@@ -34,7 +34,7 @@
 ; Segment type: Pure code
 ; segment "ROM"
 ; ROM segment
-off_0:          dc.l unk_FFFBD8         ; DATA XREF: ROM:stru_25A634   o
+off_0:          dc.l stack_top         ; DATA XREF: ROM:stru_25A634   o
                                         ; ROM:stru_25A64C   o ...
 off_4:          dc.l Reset
                 dc.l $23F1388
@@ -226,7 +226,7 @@ word_2A4:       dc.w $8000              ; DATA XREF: Reset+10   o
 ; ---------------------------------------------------------------------------
 loc_310:                                ; CODE XREF: Reset:loc_2A2   j
                 tst.w   (VDP_CTRL).l
-                st      (byte_FF993F).l
+                st      (joypad_poll_disabled).l
                 clr.l   d0
                 move.b  (IO_PCBVER+1).l,d0
                 lsr.b   #6,d0
@@ -5068,7 +5068,7 @@ off_1AD47E:     dc.w off_2064           ; DATA XREF: ROM:001AD484   o
                 fa_if_jim_near_x 200, byte_1AD498
                 fa_set_obj_b $3C, $0
 byte_1AD498:                            ; DATA XREF: ROM:001AD48E   o
-                fa_if_b FM_EQ, byte_FFFE03, $0, anim_hamster
+                fa_if_b FM_EQ, is_sea_gate_open, $0, anim_hamster
                 fa_set_obj_l $A, byte_1AC674
                 fa_loop 3
                 dc.w off_2060
@@ -5891,12 +5891,12 @@ byte_1ADEA0:
                 fa_set_w jim_walking_speed, $0
                 fa_if_b FM_NE, is_wall_left, $0, word_1ADED2
                                         ; DATA XREF: ROM:001ADE94   o
-                fa_if_b FM_NE, byte_FFFD04, $0, word_1ADED2
+                fa_if_b FM_NE, is_wall_left_near, $0, word_1ADED2
                 fa_spawn 2, stru_25A88C, 0, 0, anim_dust_2, 0
 word_1ADED2:                            ; DATA XREF: ROM:001ADEB4   o
                 fa_if_b FM_NE, is_wall_right, $0, off_1ADEF6
                                         ; ROM:001ADEBE   o
-                fa_if_b FM_NE, byte_FFFD07, $0, off_1ADEF6
+                fa_if_b FM_NE, is_wall_right_near, $0, off_1ADEF6
                 fa_spawn 2, stru_25A88C, 0, 0, off_1B0420, 0
 off_1ADEF6:     dc.w off_1A54           ; DATA XREF: ROM:001ADED8   o
                                         ; ROM:001ADEE2   o
@@ -7285,17 +7285,17 @@ off_1AECFA:     dc.w off_1CB8           ; DATA XREF: oksub_2464C8:loc_246604   o
 off_1AED08:     dc.w off_1CC0           ; DATA XREF: oksub_2464C8+130   o
                 dc.w off_1CC0
                 dc.w off_1CC4
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1CC8
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 fa_sound $17
                 fa_spawn 1, object_whip_air_fx, 79, -8, 0, 0
                 dc.w off_1CCC
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1CD0
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1CD0
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 fa_set_b timer_whip_blocking, $1
                 dc.w off_1CD4
                 dc.w off_1CD4
@@ -7314,17 +7314,17 @@ off_1AED62:     dc.w off_1CE8           ; DATA XREF: oksub_2464C8:loc_2465CE   o
 off_1AED6C:     dc.w off_1CEC           ; DATA XREF: oksub_2464C8+FA   o
                 dc.w off_1CEC
                 dc.w off_1CF0
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1CF4
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 fa_spawn 1, object_whip_air_fx, 77, 50, 0, 0
                 dc.w off_1CF8
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 fa_sound $17
                 dc.w off_1CFC
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1CFC
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 fa_set_b timer_whip_blocking, $1
                 dc.w off_1D00
                 dc.w off_1D00
@@ -7347,22 +7347,22 @@ off_1AEDD4:     dc.w off_1D6C           ; DATA XREF: oksub_2464C8+1B6   o
                 dc.w off_1D70
                 dc.w off_1D70
                 dc.w off_1D74
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1D78
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 fa_sound $17
                 fa_spawn 1, object_whip_air_fx, 75, -65, 0, 0
                 dc.w off_1D7C
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1D80
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 fa_set_b timer_whip_blocking, $1
                 dc.w off_1D80
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1D84
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1D84
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1D88
                 dc.w off_1D88
                 dc.w off_1CDC
@@ -7382,17 +7382,17 @@ off_1AEE4C:     dc.w off_1D48           ; DATA XREF: oksub_2464C8+180   o
                 dc.w off_1D4C
                 dc.w off_1D4C
                 dc.w off_1D50
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1D50
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1D54
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1D54
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 fa_sound $17
                 fa_spawn 1, object_whip_air_fx, 0, -96, 0, 0
                 dc.w off_1D58
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 fa_set_b timer_whip_blocking, $1
                                         ; Сколько времени блокировать следующий удар кнутом, после конечного кадра удара вверх (чтение на 2492BC)
                 dc.w off_1D5C
@@ -7417,27 +7417,27 @@ off_1AEEB2:     dc.w off_1D14           ; DATA XREF: oksub_2464C8+156   o
                 dc.w off_1D18
                 dc.w off_1D1C
                 dc.w off_1D20
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1D24
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 fa_sound $17
                 dc.w off_1D28
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1D28
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1D2C
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1D2C
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1D30
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 fa_spawn 1, object_whip_air_fx, 84, -48, 0, 0
                 dc.w off_1D30
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1D34
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 dc.w off_1D34
-                fa_set_b byte_FFFDEE, $1
+                fa_set_b whip_hitbox_active, $1
                 fa_set_b timer_whip_blocking, $1
                 dc.w off_1D38
                 dc.w off_1D3C
@@ -8743,7 +8743,7 @@ off_1AFDE4:     dc.w off_1B44           ; DATA XREF: collision_with_asteroid+CC 
                 dc.w off_1B58
                 dc.w off_1B58
                 dc.w off_1B58
-                fa_set_w word_FFFC9E, $0
+                fa_set_w andy_asteroid_hit_active, $0
                 fa_end
 off_1AFE0A:     dc.w off_1B5C           ; DATA XREF: collision_with_asteroid+EC   o
                 dc.w off_1B60
@@ -8760,7 +8760,7 @@ off_1AFE0A:     dc.w off_1B5C           ; DATA XREF: collision_with_asteroid+EC 
                 dc.w off_1B70
                 dc.w off_1B70
                 dc.w off_1B70
-                fa_set_w word_FFFC9E, $0
+                fa_set_w andy_asteroid_hit_active, $0
                 fa_end
 off_1AFE30:     dc.w off_1CB4           ; DATA XREF: ROM:001AD340   o
                                         ; ROM:001AFF72   o ...
@@ -11421,7 +11421,7 @@ off_1B1B50:     dc.w off_2318           ; DATA XREF: ROM:0000C674   o
 off_1B1B5A:     dc.w off_231C           ; DATA XREF: ROM:0000C67C   o
                                         ; ROM:0000C698   o ...
                 fa_set_obj_b $9, $0
-                fa_set_b byte_FFFD30, $8
+                fa_set_b frog_sound_timer, $8
                 fa_end
 off_1B1B6A:     dc.w off_2320           ; DATA XREF: ROM:0000C680   o
                                         ; ROM:0000C68C   o ...
@@ -11454,7 +11454,7 @@ off_1B1BA6:     dc.w off_2318           ; DATA XREF: ROM:0000C6F8   o
 off_1B1BB0:     dc.w off_231C           ; DATA XREF: ROM:0000C700   o
                                         ; ROM:0000C71C   o ...
                 fa_set_obj_b $9, $FF
-                fa_set_b byte_FFFD30, $8
+                fa_set_b frog_sound_timer, $8
                 fa_end
 off_1B1BC0:     dc.w off_2320           ; DATA XREF: ROM:0000C704   o
                                         ; ROM:0000C710   o ...
@@ -12438,7 +12438,7 @@ off_1B2B36:     dc.w off_1464           ; DATA XREF: sub_252FF4+10   o
 anim_dark_monster:     dc.w off_1E54           ; DATA XREF: ROM:001B2B82   o
                                         ; ROM:object_dark_monster   o
                 fa_call oksub_24951E
-                fa_if_b FM_EQ, byte_FFFD9F, $0, anim_dark_monster
+                fa_if_b FM_EQ, dark_monster_triggered, $0, anim_dark_monster
                 fa_face_jim
                 fa_call oksub_249526
                 dc.w off_1E54
@@ -13322,11 +13322,11 @@ anim_hell_gates:dc.w off_2050           ; DATA XREF: ROM:stru_25AC34   o
                 fa_end
 anim_chain_mechanism:dc.w off_B20       ; DATA XREF: ROM:001B3988   o
                                         ; ROM:stru_25AC1C   o
-                fa_set_b byte_FFFD38, $FF
+                fa_set_b hell_gate_motion, $FF
                 fa_set_obj_b $0, $D
                 fa_end
 off_1B392A:     dc.w off_B20            ; DATA XREF: whip_to_hellgate_lever+4   o
-                fa_set_b byte_FFFD38, $2
+                fa_set_b hell_gate_motion, $2
                 dc.w off_B24
                 dc.w off_B28
                 dc.w off_B2C
@@ -13337,7 +13337,7 @@ off_1B392A:     dc.w off_B20            ; DATA XREF: whip_to_hellgate_lever+4   
                 dc.w off_B28
                 dc.w off_B2C
                 dc.w off_B2C
-                fa_set_b byte_FFFD38, $1
+                fa_set_b hell_gate_motion, $1
                 dc.w off_B20
                 dc.w off_B20
                 dc.w off_B24
@@ -13362,7 +13362,7 @@ off_1B392A:     dc.w off_B20            ; DATA XREF: whip_to_hellgate_lever+4   
                 dc.w off_B28
                 fa_hold 5
                 dc.w off_B2C
-                fa_set_b byte_FFFD38, $0
+                fa_set_b hell_gate_motion, $0
                 fa_goto anim_chain_mechanism
 anim_stalactite:dc.w off_35CC           ; DATA XREF: ROM:001B3996   o
                                         ; ROM:object_stalactite   o
@@ -16133,12 +16133,12 @@ off_1B59C6:     dc.w off_2D9C           ; DATA XREF: ROM:001B59BE   o
                 fa_delete
 anim_sea_gate:     dc.w off_E94            ; DATA XREF: ROM:001B59D2   o
                                         ; ROM:object_sea_gate   o
-                fa_if_b FM_EQ, byte_FFFE03, $0, anim_sea_gate
+                fa_if_b FM_EQ, is_sea_gate_open, $0, anim_sea_gate
                 fa_call oksub_24950E
                 fa_end
 off_1B59DE:     dc.w off_E94            ; DATA XREF: ROM:001B59E6   o
                                         ; spawn_sea_gate_2+18   o
-                fa_if_b FM_EQ, byte_FFFE04, $0, off_1B59DE
+                fa_if_b FM_EQ, is_sea_gate_2_open, $0, off_1B59DE
                 fa_call oksub_24950E
                 fa_end
 anim_open_handler:     dc.w off_E98            ; DATA XREF: spawn_open_handler_2+10   o
@@ -17725,7 +17725,7 @@ drk5_map_rnc:
 
                 align 2,0
 oksub_2456C8:                           ; CODE XREF: j_oksub_2456C8   j
-                lea     (unk_FFFBD8).l,sp
+                lea     (stack_top).l,sp
                 move    #$2000,sr
                 bsr.w   sub_247576
 loc_2456D6:                             ; CODE XREF: restore_respawn_point+16C   j
@@ -17807,7 +17807,7 @@ loc_2457FC:                             ; CODE XREF: oksub_2456C8+120   j
                 bsr.w   load_level_palette
 loc_24584E:                             ; CODE XREF: oksub_2456C8+2C0   j
                 jsr     (level_finish).l
-                tst.b   (byte_FFFDEC).l
+                tst.b   (song_replay_enabled).l
                 beq.s   loc_24588E
                 bra.s   loc_245870
 ; ---------------------------------------------------------------------------
@@ -17824,7 +17824,7 @@ loc_245874:                             ; CODE XREF: oksub_2456C8+1B2   j
                 bne.s   loc_245874
                 move.l  d0,-(sp)
                 jsr     (gems_stop_song).l
-                tst.b   (byte_FFFDEC).l
+                tst.b   (song_replay_enabled).l
                 beq.s   loc_24588E
                 bra.s   loc_24585E
 ; ---------------------------------------------------------------------------
@@ -18228,13 +18228,13 @@ jim_fire:                               ; CODE XREF: oksub_2456C8+26C   p
                 move.b  (frame_counter).l,d7
                 andi.b  #7,d7
                 bne.s   loc_245E72
-                move.b  (byte_FFFD17).l,d7
+                move.b  (plasma_icon_anim_offset).l,d7
                 addq.b  #6,d7
                 cmpi.b  #$2A,d7 ; '*'
                 bcs.s   loc_245E6C
                 clr.b   d7
 loc_245E6C:                             ; CODE XREF: jim_fire+18   j
-                move.b  d7,(byte_FFFD17).l
+                move.b  d7,(plasma_icon_anim_offset).l
 loc_245E72:                             ; CODE XREF: jim_fire+A   j
                 clr.b   (is_new_shot_started).l
                 tst.b   (is_jim_ropejumper).l
@@ -19475,7 +19475,7 @@ loc_247042:                             ; CODE XREF: sub_247022+18   j
                 bra.w   loc_247190
 ; ---------------------------------------------------------------------------
 loc_247046:                             ; CODE XREF: sub_247022+10   j
-                tst.w   (word_FFFC9E).l
+                tst.w   (andy_asteroid_hit_active).l
                 beq.s   loc_247050
                 rts
 ; ---------------------------------------------------------------------------
@@ -19661,7 +19661,7 @@ loc_2472A8:                             ; CODE XREF: sub_247022+260   j
                 bne.w   locret_24752E
                 cmpi.w  #$130,(jim_collider_x).l
                 bcc.w   locret_24752E
-                tst.b   (byte_FFFD27).l
+                tst.b   (jim_walk_right_override).l
                 bne.w   loc_24754A
                 tst.w   (jim_y_speed).l
                 bmi.s   loc_247332
@@ -19703,7 +19703,7 @@ loc_247352:                             ; CODE XREF: sub_247022+28C   j
                 bne.w   locret_24752E
                 cmpi.w  #$14,(jim_collider_x).l
                 bcs.w   locret_24752E
-                tst.b   (byte_FFFD26).l
+                tst.b   (jim_walk_left_override).l
                 bne.w   loc_247560
                 tst.b   (is_jim_jumping).l
                 bne.w   loc_2473DE
@@ -19797,7 +19797,7 @@ loc_2474F4:                             ; CODE XREF: sub_247022+474   j
                 clr.w   (jim_walking_speed).l
                 tst.b   (jim_walking_direction).l
                 beq.w   locret_24752E
-                tst.b   (byte_FFFD1C).l
+                tst.b   (jim_skip_idle_reset).l
                 bne.w   locret_24752E
                 bsr.w   set_jim_default_anim
                 clr.b   (jim_walking_direction).l
@@ -19842,8 +19842,8 @@ sub_247576:                             ; CODE XREF: oksub_2456C8+A   p
                 jsr     (gems_stop_all).l
                 movem.l (sp)+,d0-d1/a0-a1/a6
                 jsr     (sub_24DA50).l
-                clr.b   (byte_FF993F).l
-                clr.b   (byte_FFFD31).l
+                clr.b   (joypad_poll_disabled).l
+                clr.b   (run_frame_during_fade).l
                 clr.b   (byte_FF993E).l
                 move.b  #0,(demo_mode).l
                 clr.w   (demo_index).l
@@ -19856,10 +19856,10 @@ sub_247576:                             ; CODE XREF: oksub_2456C8+A   p
                 bne.s   loc_2475F6
                 move.b  #$3C,d1 ; '<'
 loc_2475F6:                             ; CODE XREF: sub_247576+7A   j
-                move.b  d1,(byte_FFA6CE).l
+                move.b  d1,(video_refresh_hz).l
                 clr.b   (game_paused).l
                 clr.b   (start_btn_latch).l
-                cmpi.l  #$294C,(dword_FF9936).l
+                cmpi.l  #$294C,(settings_init_signature).l
                 beq.s   locret_247650
                 move.l  #default_joy_cfg,(cur_joy_cfg_ptr).l
                 lea     (default_joy_cfg).w,a0
@@ -19868,7 +19868,7 @@ loc_2475F6:                             ; CODE XREF: sub_247576+7A   j
                 move.b  #1,(music_enable).l
                 move.b  #1,(difficulty_level).l
                 jsr     (oksub_1A27A0).l
-                move.l  #$294C,(dword_FF9936).l
+                move.l  #$294C,(settings_init_signature).l
 locret_247650:                          ; CODE XREF: sub_247576+9C   j
                 rts
 ; End of function sub_247576
@@ -20073,7 +20073,7 @@ loc_247914:                             ; CODE XREF: sub_24790A+C   j
 ; обнуляет $1E1 байт $FFFDA0..$FFFF80 (блок сразу за clear_vram_alloc_and_vars), в т.ч. cheat_*_used и joypad_state
 clear_level_vars:                             ; CODE XREF: load_level+1C   p
                                         ; sub_259DFE+5F2   p
-                lea     (dword_FFFDA0).l,a0
+                lea     (hamster_obj_ptr).l,a0
                 move.w  #$1E0,d0
 loc_247926:                             ; CODE XREF: clear_level_vars+C   j
                 clr.b   (a0)+
@@ -20235,7 +20235,7 @@ loc_247ABC:                             ; CODE XREF: prefill_level_view+1D6   j
 sub_247B2C:                             ; CODE XREF: oksub_2456C8+268   p
                                         ; sub_24EB7A+1A   p
                                         ; DATA XREF: ...
-                move.w  (camera_y).l,(word_FFFD74).l
+                move.w  (camera_y).l,(camera_y_prev).l
                 move.b  (camera_freeze_timer).l,d0
                 beq.s   loc_247B48
                 subq.b  #1,d0
@@ -20316,7 +20316,7 @@ loc_247C36:                             ; CODE XREF: sub_247B2C+8E   j
                                         ; sub_247B2C+9A   j ...
                 lea     (camera_step_y_table).w,a0
                 clr.w   d1
-                tst.b   (byte_FFFD5C).l
+                tst.b   (camera_lock_y).l
                 bne.s   loc_247C4C
                 tst.b   (camera_disable_value).l
                 beq.s   loc_247C68
@@ -20934,8 +20934,8 @@ flush_sprite_table:                             ; CODE XREF: oksub_2456C8+176   
                                         ; oksub_2456C8+2B0   p ...
                 move.l  (vdpregs_35D8).w,(VDP_CTRL).l
                 lea     (VDP_DATA).l,a1
-                lea     (unk_FF9B52).l,a0
-                move.w  (word_FFFBE0).l,d4
+                lea     (sprite_table_buf).l,a0
+                move.w  (sprite_table_last_index).l,d4
                 beq.s   locret_24845A
                 cmpi.b  #$80,d4
                 bcc.s   locret_24845C
@@ -20952,7 +20952,7 @@ locret_24845C:                          ; CODE XREF: flush_sprite_table+20   j
 
 
 build_sprite_table_no_hud:                             ; CODE XREF: run_one_frame+E   p
-                lea     (unk_FF9B52).l,a1
+                lea     (sprite_table_buf).l,a1
                 move.w  #$901,d1
                 move.w  (camera_x).l,d7
                 move.w  (camera_y).l,d6
@@ -20964,7 +20964,7 @@ build_sprite_table_no_hud:                             ; CODE XREF: run_one_fram
 build_sprite_table:                             ; CODE XREF: oksub_2456C8+16E   p
                                         ; oksub_2456C8+298   p ...
                 clr.b   (byte_FFFD2E).l
-                lea     (unk_FF9B52).l,a1
+                lea     (sprite_table_buf).l,a1
                 move.w  #$A01,d1
                 move.w  (camera_x).l,d7
                 move.w  (camera_y).l,d6
@@ -21124,7 +21124,7 @@ loc_248618:                             ; CODE XREF: build_sprite_table+2A   j
                 move.w  #$140,(a1)+
                 move.w  d1,(a1)+
                 clr.w   d3
-                move.b  (byte_FFFD17).l,d3
+                move.b  (plasma_icon_anim_offset).l,d3
                 addi.w  #-$1840,d3
                 move.w  d3,(a1)+
                 move.w  #$90,(a1)+
@@ -21261,7 +21261,7 @@ loc_2487F8:                             ; CODE XREF: build_sprite_table+356   j
                 move.w  #$94,(a1)+
                 move.w  d1,(a1)+
                 clr.w   d3
-                move.b  (byte_FFFD16).l,d3
+                move.b  (health_icon_anim_offset).l,d3
                 btst    #0,(frame_counter).l
                 beq.s   loc_24882E
                 addq.b  #4,d3
@@ -21269,7 +21269,7 @@ loc_2487F8:                             ; CODE XREF: build_sprite_table+356   j
                 bcs.s   loc_248828
                 clr.b   d3
 loc_248828:                             ; CODE XREF: build_sprite_table+3A6   j
-                move.b  d3,(byte_FFFD16).l
+                move.b  d3,(health_icon_anim_offset).l
 loc_24882E:                             ; CODE XREF: build_sprite_table+39E   j
                 addi.w  #-$196E,d3
                 move.w  d3,(a1)+
@@ -21349,7 +21349,7 @@ loc_2488E2:                             ; CODE XREF: build_sprite_table_no_hud+1
                 move.w  #$25,d0 ; '%'
                 tst.b   (is_jim_ropejumper).l
                 bne.s   loc_248912
-                tst.w   (word_FFFC9E).l
+                tst.w   (andy_asteroid_hit_active).l
                 bne.s   loc_248912
                 cmpi.b  #$3E,(jim_state).l ; '>'
                 beq.s   loc_248912
@@ -21486,7 +21486,7 @@ loc_248A92:                             ; CODE XREF: build_sprite_table+60A   j
                 ori.w   #$1000,d5
 loc_248AA0:                             ; CODE XREF: build_sprite_table+618   j
                 move.w  d5,(a1)+
-                sub.w   (word_FFFCA4).l,d3
+                sub.w   (sprite_x_offset).l,d3
                 move.w  d3,(a1)+
                 addq.b  #1,d1
 loc_248AAC:                             ; CODE XREF: build_sprite_table+568   j
@@ -21601,7 +21601,7 @@ loc_248BF2:                             ; CODE XREF: build_sprite_table+76A   j
                 ori.w   #$1000,d5
 loc_248C00:                             ; CODE XREF: build_sprite_table+778   j
                 move.w  d5,(a1)+
-                sub.w   (word_FFFCA4).l,d3
+                sub.w   (sprite_x_offset).l,d3
                 move.w  d3,(a1)+
                 addq.b  #1,d1
 loc_248C0C:                             ; CODE XREF: build_sprite_table+6C8   j
@@ -21617,7 +21617,7 @@ loc_248C1A:                             ; CODE XREF: build_sprite_table+668   j
                 move.w  #0,(a1)+
                 move.w  #0,(a1)+
                 move.w  #1,(a1)
-                move.b  d1,(word_FFFBE0+1).l
+                move.b  d1,(sprite_table_last_index+1).l
                 rts
 ; End of function build_sprite_table
 
@@ -21625,17 +21625,17 @@ loc_248C1A:                             ; CODE XREF: build_sprite_table+668   j
 sub_248C3A:                             ; CODE XREF: oksub_2456C8+1F8   p
                 tst.b   (is_tunnel_level).l
                 bne.w   sub_24BEDC
-                clr.l   (dword_FFFDA8).l
+                clr.l   (butt_sub_boss_platform_ptr).l
                 clr.b   (jim_at_air_refiller).l
-                clr.b   (byte_FFFD27).l
-                clr.b   (byte_FFFD26).l
+                clr.b   (jim_walk_right_override).l
+                clr.b   (jim_walk_left_override).l
                 tst.b   (invincibility_timer).l
                 beq.s   loc_248C6A
                 subq.b  #1,(invincibility_timer).l
 loc_248C6A:                             ; CODE XREF: sub_248C3A+28   j
                 move.b  (jim_ride_obj_id).l,(jim_ride_obj_id_prev).l
                 clr.b   (jim_ride_obj_id).l
-                clr.b   (byte_FFFD2A).l
+                clr.b   (jim_contact_obj_id).l
                 clr.b   (is_jim_hanging).l
                 tst.l   (jim_current_sprite_offset).l
                 beq.w   locret_248E56
@@ -21658,9 +21658,9 @@ loc_248CBC:                             ; CODE XREF: sub_248C3A+72   j
                 move.b  4(a3),d2
 loc_248CC4:                             ; CODE XREF: sub_248C3A+80   j
                 add.w   2(a2),d0
-                move.w  d0,(word_FFFCB8).l
+                move.w  d0,(jim_hitbox_left).l
                 add.w   2(a2),d2
-                move.w  d2,(word_FFFCBA).l
+                move.w  d2,(jim_hitbox_right).l
                 lea     (obj_01).l,a1
                 move.w  #$19,d4
 loc_248CE2:                             ; CODE XREF: sub_248C3A+218   j
@@ -21672,7 +21672,7 @@ loc_248CE2:                             ; CODE XREF: sub_248C3A+218   j
                 tst.l   $14(a1)
                 beq.w   loc_248E4E
                 movea.l $14(a1),a0
-                move.w  (word_FFFCBA).l,d0
+                move.w  (jim_hitbox_right).l,d0
                 tst.b   9(a1)
                 beq.s   loc_248D1A
                 clr.w   d2
@@ -21696,7 +21696,7 @@ loc_248D24:                             ; CODE XREF: sub_248C3A+DE   j
                 add.w   4(a1),d3
                 cmp.w   d3,d1
                 bcs.w   loc_248E4E
-                move.w  (word_FFFCB8).l,d0
+                move.w  (jim_hitbox_left).l,d0
                 tst.b   9(a1)
                 beq.s   loc_248D5E
                 clr.w   d2
@@ -21720,11 +21720,11 @@ loc_248D68:                             ; CODE XREF: sub_248C3A+122   j
                 add.w   4(a1),d3
                 cmp.w   d3,d1
                 bcc.w   loc_248E4E
-                clr.b   (byte_FFFD29).l
+                clr.b   (skip_platform_landing).l
                 lea     (off_35E4).w,a4
                 clr.w   d1
                 move.b  (a1),d1
-                move.b  d1,(byte_FFFD2A).l
+                move.b  d1,(jim_contact_obj_id).l
                 add.w   d1,d1
                 add.w   d1,d1
                 movea.l (a4,d1.w),a4    ; Zadampil
@@ -21738,7 +21738,7 @@ loc_248D68:                             ; CODE XREF: sub_248C3A+122   j
                 bra.w   loc_248E4E
 ; ---------------------------------------------------------------------------
 loc_248DBE:                             ; CODE XREF: sub_248C3A+178   j
-                tst.b   (byte_FFFD29).l
+                tst.b   (skip_platform_landing).l
                 bne.w   loc_248E4E
                 st      $54(a1)
                 cmpi.b  #$57,(a1) ; 'W'
@@ -21782,7 +21782,7 @@ locret_248E56:                          ; CODE XREF: sub_248C3A+52   j
 
 
 sub_248E58:                             ; CODE XREF: oksub_2456C8+274   p
-                clr.b   (byte_FFFDF8).l
+                clr.b   (is_whip_attack).l
                 lea     (obj_pool_ad96).l,a1
                 move.w  #$A,d5
 loc_248E68:                             ; CODE XREF: sub_248E58+120   j
@@ -21883,8 +21883,8 @@ loc_248F74:                             ; CODE XREF: sub_248E58+12   j
 
 
 sub_248F7E:                             ; CODE XREF: oksub_2456C8+278   p
-                st      (byte_FFFDF8).l
-                tst.b   (byte_FFFDEE).l
+                st      (is_whip_attack).l
+                tst.b   (whip_hitbox_active).l
                 beq.w   locret_2490B2
                 lea     (jim_obj_id).l,a1
                 tst.b   (a1)
@@ -22023,7 +22023,7 @@ loc_2490C6:                             ; CODE XREF: load_sprites+50   j
 
 load_sprites_dma:                       ; CODE XREF: oksub_2456C8+172   p
                                         ; oksub_2456C8+2AC   p ...
-                lea     (unk_FF9F52).l,a0
+                lea     (sprite_dma_cmd_buf).l,a0
                 lea     (VDP_CTRL).l,a1
                 move.w  (vdp_ctrl_counter).l,d4
                 beq.s   locret_249166
@@ -22041,8 +22041,8 @@ write_to_vdp_ctrl:                      ; CODE XREF: load_sprites_dma+3A   j
                 move.l  (a0)+,(a1)
                 move.l  (a0)+,(a1)
                 move.l  (a0)+,(a1)
-                move.w  (a0)+,(dword_FFB544).l
-                move.w  (dword_FFB544).l,(a1)
+                move.w  (a0)+,(vdp_dma_cmd_temp).l
+                move.w  (vdp_dma_cmd_temp).l,(a1)
                 dbf     d4,write_to_vdp_ctrl
                 move.w  #$8164,(VDP_CTRL).l ; GENESIS_DISPLAY_MODE_BIT2
                                         ; SET_NTSC_MODE
@@ -22073,13 +22073,13 @@ update_objects_anim_odd_frame:                             ; CODE XREF: oksub_24
 
 update_objects_anim:                             ; CODE XREF: oksub_2456C8+16A   p
                                         ; sub_245AE4+1C4   p ...
-                clr.b   (byte_FFFDEE).l
-                clr.b   (byte_FFFD1C).l
+                clr.b   (whip_hitbox_active).l
+                clr.b   (jim_skip_idle_reset).l
                 clr.b   (is_move_script).l
                 move.l  #loc_249224,(script_yield_addr).l ; Это место как-то связано со сменой кадров в спрайте
                 move.l  #loc_249228,(script_abort_addr).l
                 clr.b   ($FFFBE3).l
-                lea     (unk_FF9F52).l,a3
+                lea     (sprite_dma_cmd_buf).l,a3
                 lea     (obj_script_cmd_table).w,a4
                 lea     (jim_obj_id).l,a1
                 move.w  #$25,d4 ; '%'
@@ -23313,13 +23313,13 @@ jim_wall_collision:                             ; CODE XREF: oksub_2456C8+1EC   
                 adda.w  d0,a0
                 move.w  (a0),d3
                 lsr.w   #1,d3
-                lea     (unk_FFB86A).l,a1
+                lea     (tile_activity_table).l,a1
                 move.b  #$EF,d6
                 move.w  (map_width_x2).l,d7
                 move.l  a0,-(sp)
                 clr.b   (is_wall_left).l
-                clr.b   (byte_FFFD04).l
-                clr.b   (byte_FFFD05).l
+                clr.b   (is_wall_left_near).l
+                clr.b   (is_wall_left_far).l
                 move.w  (a0),d0
                 lsr.w   #1,d0
                 move.b  (a1,d0.w),d5
@@ -23375,7 +23375,7 @@ loc_249D64:                             ; CODE XREF: jim_wall_collision+108   j
 ; ---------------------------------------------------------------------------
 loc_249D86:                             ; CODE XREF: jim_wall_collision+11A   j
                                         ; jim_wall_collision+122   j ...
-                st      (byte_FFFD04).l
+                st      (is_wall_left_near).l
 loc_249D8C:                             ; CODE XREF: jim_wall_collision+12E   j
                 move.w  -4(a0),d0
                 lsr.w   #1,d0
@@ -23390,7 +23390,7 @@ loc_249D8C:                             ; CODE XREF: jim_wall_collision+12E   j
 ; ---------------------------------------------------------------------------
 loc_249DAE:                             ; CODE XREF: jim_wall_collision+142   j
                                         ; jim_wall_collision+14A   j ...
-                st      (byte_FFFD05).l
+                st      (is_wall_left_far).l
 loc_249DB4:                             ; CODE XREF: jim_wall_collision+156   j
                 bra.s   loc_249DBC
 ; ---------------------------------------------------------------------------
@@ -23402,8 +23402,8 @@ loc_249DBC:                             ; CODE XREF: jim_wall_collision:loc_249D
                 move.l  a0,-(sp)
                 addq.w  #4,a0
                 clr.b   (is_wall_right).l
-                clr.b   (byte_FFFD07).l
-                clr.b   (byte_FFFD08).l
+                clr.b   (is_wall_right_near).l
+                clr.b   (is_wall_right_far).l
                 move.w  (a0),d0
                 lsr.w   #1,d0
                 move.b  (a1,d0.w),d5
@@ -23455,7 +23455,7 @@ loc_249E4A:                             ; CODE XREF: jim_wall_collision+1D2   j
 ; ---------------------------------------------------------------------------
 loc_249E6C:                             ; CODE XREF: jim_wall_collision+200   j
                                         ; jim_wall_collision+208   j ...
-                st      (byte_FFFD07).l
+                st      (is_wall_right_near).l
 loc_249E72:                             ; CODE XREF: jim_wall_collision+214   j
                 move.w  4(a0),d0
                 lsr.w   #1,d0
@@ -23470,7 +23470,7 @@ loc_249E72:                             ; CODE XREF: jim_wall_collision+214   j
 ; ---------------------------------------------------------------------------
 loc_249E94:                             ; CODE XREF: jim_wall_collision+228   j
                                         ; jim_wall_collision+230   j ...
-                st      (byte_FFFD08).l
+                st      (is_wall_right_far).l
 loc_249E9A:                             ; CODE XREF: jim_wall_collision+23C   j
                 bra.s   loc_249EA2
 ; ---------------------------------------------------------------------------
@@ -23534,15 +23534,15 @@ loc_249EEE:                             ; CODE XREF: jim_wall_collision+8   j
                 adda.w  d0,a0
                 move.w  (a0),d3
                 lsr.w   #1,d3
-                lea     (unk_FFB86A).l,a1
+                lea     (tile_activity_table).l,a1
                 move.b  #$EF,d6
                 move.b  #$74,d4 ; 't'
                 move.b  #$75,d5 ; 'u'
                 move.w  (map_width_x2).l,d7
                 move.l  a0,-(sp)
                 clr.b   (is_wall_left).l
-                clr.b   (byte_FFFD04).l
-                clr.b   (byte_FFFD05).l
+                clr.b   (is_wall_left_near).l
+                clr.b   (is_wall_left_far).l
                 adda.w  d7,a0
                 move.w  (a0),d0
                 lsr.w   #1,d0
@@ -23565,8 +23565,8 @@ loc_249FA6:                             ; CODE XREF: jim_wall_collision+348   j
                 move.l  a0,-(sp)
                 addq.w  #4,a0
                 clr.b   (is_wall_right).l
-                clr.b   (byte_FFFD07).l
-                clr.b   (byte_FFFD08).l
+                clr.b   (is_wall_right_near).l
+                clr.b   (is_wall_right_far).l
                 adda.w  d7,a0
                 move.w  (a0),d0
                 lsr.w   #1,d0
@@ -24582,13 +24582,13 @@ loc_24ABC2:                             ; CODE XREF: background_anim+6E   j
                 bne.s   loc_24ABC2
                 jsr     (z80_bus_grab).l ; Захватить шины z80
                 move    (sp)+,sr
-                move.l  (a0)+,(dword_FFB544).l
+                move.l  (a0)+,(vdp_dma_cmd_temp).l
                 move.w  (a0)+,(VDP_CTRL).l
                 move.w  (a0)+,(VDP_CTRL).l
                 move.w  (a0)+,(VDP_CTRL).l
                 move.w  (a0)+,(VDP_CTRL).l
                 move.w  (a0)+,(VDP_CTRL).l
-                move.l  (dword_FFB544).l,(VDP_CTRL).l
+                move.l  (vdp_dma_cmd_temp).l,(VDP_CTRL).l
                 move.w  #$8164,(VDP_CTRL).l ; GENESIS_DISPLAY_MODE_BIT2
                                         ; SET_NTSC_MODE
                                         ; DISABLE_DMA
@@ -25481,26 +25481,26 @@ save_respawn_point:                             ; CODE XREF: oksub_2456C8+138   
                 move.w  (camera_x).l,d0
                 andi.w  #$F,d0
                 add.w   (jim_collider_x).l,d0
-                move.w  d0,(word_FFA68A).l
+                move.w  d0,(respawn_jim_x).l
                 move.w  (camera_y).l,d0
                 andi.w  #$F,d0
                 add.w   (jim_collider_y).l,d0
-                move.w  d0,(word_FFA68C).l
+                move.w  d0,(respawn_jim_y).l
                 move.w  (camera_x).l,d0
                 andi.w  #$FFF0,d0
-                move.w  d0,(word_FFA68E).l
+                move.w  d0,(respawn_camera_x).l
                 move.w  (camera_y).l,d0
                 andi.w  #$FFF0,d0
-                move.w  d0,(word_FFA690).l
+                move.w  d0,(respawn_camera_y).l
                 rts
 ; End of function save_respawn_point
 
 
 restore_respawn_point:                             ; CODE XREF: sub_245AE4+16E   p
-                move.w  (word_FFA68A).l,(jim_collider_x).l
-                move.w  (word_FFA68C).l,(jim_collider_y).l
-                move.w  (word_FFA68E).l,(camera_x).l
-                move.w  (word_FFA690).l,(camera_y).l
+                move.w  (respawn_jim_x).l,(jim_collider_x).l
+                move.w  (respawn_jim_y).l,(jim_collider_y).l
+                move.w  (respawn_camera_x).l,(camera_x).l
+                move.w  (respawn_camera_y).l,(camera_y).l
                 move.w  (camera_x).l,d0
                 add.w   (jim_collider_x).l,d0
                 move.w  d0,(jim_x).l
@@ -25889,7 +25889,7 @@ loc_24BA84:                             ; CODE XREF: cheat_code+138   j
                 st      (map_view_mode).l
                 clr.b   (camera_disable_value).l
                 clr.b   (camera_disable_value+1).l
-                clr.b   (byte_FFFD5C).l
+                clr.b   (camera_lock_y).l
                 clr.b   (game_paused).l
                 rts
 ; ---------------------------------------------------------------------------
@@ -26114,7 +26114,7 @@ jim_activities_collision:                             ; CODE XREF: oksub_2456C8+
                 move.w  a0,d3
                 cmp.w   (map_size_x2).l,d3
                 bcc.w   locret_24BDA6
-                lea     (unk_FFB86A).l,a1
+                lea     (tile_activity_table).l,a1
                 move.w  (a0),d3
                 lsr.w   #1,d3
                 move.b  (a1,d3.w),(activity_id_under_jim).l
@@ -26122,7 +26122,7 @@ jim_activities_collision:                             ; CODE XREF: oksub_2456C8+
                 move.b  (activity_id_under_jim).l,d0
                 cmpi.b  #$44,d0 ; 'D'
                 beq.s   loc_24BD94
-                clr.b   (byte_FFFD00).l
+                clr.b   (collision_layer_toggle_latch).l
 loc_24BD94:                             ; CODE XREF: jim_activities_collision+A8   j
                 tst.b   d0
                 beq.s   locret_24BDA6
@@ -26338,7 +26338,7 @@ loc_24C070:                             ; CODE XREF: sub_24BEDC+178   j
                 beq.w   loc_24C0A8
                 lea     (obj_01).l,a1
                 move.b  #$86,(a1)
-                move.w  #$F0,(word_FFFE92).l
+                move.w  #$F0,(psycrow_bubble_hit_timer).l
                 clr.w   (andy_side_speed).l
                 move.l  #off_1B29E4,$20(a1)
                 jsr     (nullsub_4).l
@@ -26488,7 +26488,7 @@ loc_24C1E6:                             ; CODE XREF: ure_the_best_screen+AC   j
 loc_24C324:                             ; CODE XREF: ure_the_best_screen+1EE   j
                 clr.b   (screen_shake_phase).l
                 lea     (word_1B83B4).l,a0
-                lea     (unk_FFB496).l,a1
+                lea     (palette_cycle_buf).l,a1
                 move.w  #6,d0
 loc_24C33A:                             ; CODE XREF: ure_the_best_screen+222   j
                 move.w  (a0)+,(a1)+
@@ -26562,8 +26562,8 @@ sub_24C40A:                             ; CODE XREF: ure_the_best_screen+232   p
                 andi.b  #3,d7
                 bne.s   locret_24C448
                 move.l  #$C0120000,(VDP_CTRL).l
-                lea     (unk_FFB496).l,a0
-                lea     (unk_FFB498).l,a1
+                lea     (palette_cycle_buf).l,a0
+                lea     ((palette_cycle_buf+2)).l,a1
                 move.w  (a0),d1
                 move.w  #5,d0
 loc_24C432:                             ; CODE XREF: sub_24C40A+32   j
@@ -27131,10 +27131,10 @@ loc_24C94E:                             ; CODE XREF: sub_24C934+12   j
 
 VBLANK:                                 ; DATA XREF: ROM:00000078   o
                 st      (vblank_flag).l
-                tst.b   (byte_FF993F).l
+                tst.b   (joypad_poll_disabled).l
                 bne.s   loc_24C9AA
                 movem.l d0-d2/a0-a1,-(sp)
-                move.b  (joypad_state).l,(byte_FFFF80).l
+                move.b  (joypad_state).l,(saved_joypad_state).l
                 bsr.w   sub_24DAA2
                 bsr.w   sub_24D9BA
                 movem.l (sp)+,d0-d2/a0-a1
@@ -27155,7 +27155,7 @@ loc_24C9AA:                             ; CODE XREF: VBLANK+C   j
                                         ; VBLANK+2E   j ...
                 cmpi.b  #1,(demo_mode).l
                 bne.s   locret_24C9BE
-                move.b  (byte_FFFF80).l,(joypad_state).l
+                move.b  (saved_joypad_state).l,(joypad_state).l
 locret_24C9BE:                          ; CODE XREF: VBLANK+56   j
                 rte
 ; End of function VBLANK
@@ -27428,7 +27428,7 @@ loc_24CBFA:                             ; CODE XREF: sub_24CBE6+1A   j
 
 
 sub_24CC06:
-                move.l  a0,(dword_FFA6C0).l
+                move.l  a0,(fade_target_palette_ptr).l
                 move.l  a0,d0
                 move.l  d0,(palette_line0_src).l
                 addi.w  #$20,d0 ; ' '
@@ -27443,7 +27443,7 @@ sub_24CC06:
 loc_24CC46:                             ; CODE XREF: sub_24CC06+46   j
                 move.w  (VDP_DATA).l,(a1)+
                 dbf     d0,loc_24CC46
-                move.w  #0,(word_FFFBE6).l
+                move.w  #0,(palette_fade_last_index).l
                 move.w  #$2E,d0 ; '.'
 loc_24CC5C:                             ; CODE XREF: sub_24CC06+8E   j
                 move.w  d0,-(sp)
@@ -27452,9 +27452,9 @@ loc_24CC5C:                             ; CODE XREF: sub_24CC06+8E   j
                 andi.w  #1,d0
                 move.l  #$70000003,(VDP_CTRL).l
                 move.w  d0,(VDP_DATA).l
-                movea.l (dword_FFA6C0).l,a0
+                movea.l (fade_target_palette_ptr).l,a0
                 bsr.w   sub_24CE3C
-                addq.w  #1,(word_FFFBE6).l
+                addq.w  #1,(palette_fade_last_index).l
                 addq.b  #1,(frame_counter).l
                 move.w  (sp)+,d0
                 dbf     d0,loc_24CC5C
@@ -27470,7 +27470,7 @@ fade_palettes_to_black:                             ; CODE XREF: oksub_2459F0:lo
 
 fade_palettes_to:                             ; CODE XREF: cheat_menu+106   p
                                         ; sub_251306+74   p ...
-                move.l  a0,(dword_FFA6C0).l
+                move.l  a0,(fade_target_palette_ptr).l
                 move.l  a0,d0
                 move.l  d0,(palette_line0_src).l
                 addi.w  #$20,d0 ; ' '
@@ -27488,7 +27488,7 @@ loc_24CCE0:                             ; CODE XREF: fade_palettes_to+46   j
                 move.w  #$F,d0
 loc_24CCEE:                             ; CODE XREF: fade_palettes_to+72   j
                 move.w  d0,-(sp)
-                tst.b   (byte_FFFD31).l
+                tst.b   (run_frame_during_fade).l
                 beq.s   loc_24CD02
                 move.l  a0,-(sp)
                 bsr.w   run_one_frame
@@ -27498,7 +27498,7 @@ loc_24CCEE:                             ; CODE XREF: fade_palettes_to+72   j
 loc_24CD02:                             ; CODE XREF: fade_palettes_to+56   j
                 bsr.w   wait_for_vblank
 loc_24CD06:                             ; CODE XREF: fade_palettes_to+60   j
-                movea.l (dword_FFA6C0).l,a0
+                movea.l (fade_target_palette_ptr).l,a0
                 bsr.w   sub_24CDA2
                 move.w  (sp)+,d0
                 dbf     d0,loc_24CCEE
@@ -27639,7 +27639,7 @@ loc_24CE30:                             ; CODE XREF: fade_cram_step+5A   j
 
 
 sub_24CE3C:                             ; CODE XREF: sub_24CC06+7C   p
-                move.w  (word_FFFBE6).l,d0
+                move.w  (palette_fade_last_index).l,d0
                 lea     (cram_work_buf).l,a1
                 move.l  #$C0000000,(VDP_CTRL).l
 loc_24CE52:                             ; CODE XREF: sub_24CE3C+70   j
@@ -27791,7 +27791,7 @@ cheat_menu:                             ; CODE XREF: cheat_code+28C   p
                 move.w  #4,d0
                 move.w  #1,d1
                 lea     (cheat_menu_PAL).l,a0
-                move.b  (byte_FFA6CE).l,d3
+                move.b  (video_refresh_hz).l,d3
                 cmpi.b  #$32,d3 ; '2'
                 beq.s   loc_24D026
                 lea     (cheat_menu_ntsc).l,a0
@@ -28224,7 +28224,7 @@ sub_24D4AC:
                 bne.w   locret_24D560
                 tst.b   (map_view_mode).l
                 bne.w   locret_24D560
-                addq.w  #1,(word_FFFF8C).l
+                addq.w  #1,(demo_record_frame_count).l
                 move.b  (joypad_state).l,d0
                 cmp.b   (demo_pad_state).l,d0
                 bne.s   loc_24D4E8
@@ -28258,8 +28258,8 @@ loc_24D4E8:                             ; CODE XREF: sub_24D4AC+28   j
                 move.b  (demo_pad_state).l,d0
                 move.w  d0,(VDP_DATA).l
                 addq.w  #2,d2
-                addq.w  #2,(word_FFFF8E).l
-                cmpi.w  #$A8C,(word_FFFF8C).l
+                addq.w  #2,(demo_record_size).l
+                cmpi.w  #$A8C,(demo_record_frame_count).l
                 bcc.s   loc_24D562
                 move.l  d2,(demo_stream_ptr).l
 loc_24D550:                             ; CODE XREF: sub_24D4AC+42   j
@@ -28272,23 +28272,23 @@ locret_24D560:                          ; CODE XREF: sub_24D4AC+8   j
 loc_24D562:                             ; CODE XREF: sub_24D4AC+9C   j
                 lea     (M68K_RAM).l,a0
                 moveq   #0,d1
-                move.w  (word_FFFF8E).l,d0
+                move.w  (demo_record_size).l,d0
                 subq.w  #1,d0
                 rol.l   #2,d1
                 lsr.w   #2,d1
                 swap    d1
                 move.l  d1,(VDP_CTRL).l
-                move.w  (word_FFFF90).l,(a0)+
-                move.w  (word_FFFF92).l,(a0)+
-                move.w  (word_FFFF94).l,(a0)+
-                move.w  (word_FFFF96).l,(a0)+
+                move.w  (demo_start_jim_x).l,(a0)+
+                move.w  (demo_start_jim_y).l,(a0)+
+                move.w  (demo_start_camera_x).l,(a0)+
+                move.w  (demo_start_camera_y).l,(a0)+
 loc_24D596:                             ; CODE XREF: sub_24D4AC+F2   j
                 move.w  (VDP_DATA).l,d7
                 move.b  d7,(a0)+
                 dbf     d0,loc_24D596
                 clr.w   (a0)+
                 clr.w   (a0)
-                addi.w  #$A,(word_FFFF8E).l
+                addi.w  #$A,(demo_record_size).l
 loc_24D5AE:                             ; CODE XREF: sub_24D4AC+112   j
                 bsr.w   wait_for_vblank
                 bsr.w   fill_palettes_black
@@ -28333,10 +28333,10 @@ loc_24D60A:                             ; CODE XREF: sub_24D5C0+30   j
                 move.b  4(a0,d7.w),(selectedLevelOption).l
                 clr.b   (demo_repeat_count).l
                 movea.l (demo_stream_ptr).l,a0
-                move.w  (a0)+,(word_FFFF90).l
-                move.w  (a0)+,(word_FFFF92).l
-                move.w  (a0)+,(word_FFFF94).l
-                move.w  (a0)+,(word_FFFF96).l
+                move.w  (a0)+,(demo_start_jim_x).l
+                move.w  (a0)+,(demo_start_jim_y).l
+                move.w  (a0)+,(demo_start_camera_x).l
+                move.w  (a0)+,(demo_start_camera_y).l
                 move.l  a0,(demo_stream_ptr).l
                 addq.w  #1,(demo_index).l
                 cmpi.w  #8,(demo_index).l
@@ -28710,7 +28710,7 @@ loc_24D9C6:                             ; CODE XREF: sub_24D9BA+14   j
                 lea     (IO_CT1_DATA).l,a0
                 lea     (joypad_state).l,a1
                 clr.l   d0
-                cmpi.w  #$D,(word_FFFF7C).l
+                cmpi.w  #$D,(joypad_device_id).l
                 bne.w   loc_24D9F2
                 bsr.s   sub_24DA28
                 jsr     (sub_24DA02).l
@@ -28783,7 +28783,7 @@ loc_24DAAE:                             ; CODE XREF: sub_24DAA2+14   j
                 bne.s   loc_24DAAE
                 lea     ($A10003).l,a0
                 bsr.w   sub_24DAD2
-                move.w  d0,(word_FFFF7C).l
+                move.w  d0,(joypad_device_id).l
                 move.w  #0,(IO_Z80BUS).l
                 rts
 ; End of function sub_24DAA2
@@ -28883,13 +28883,13 @@ nullsub_25:                             ; DATA XREF: ROM:00005878   o
 
 
 sub_24DB8A:                             ; CODE XREF: fire_to_lever+42   p
-                st      (byte_FFFDFA).l
+                st      (lab_map_update_pending).l
                 rts
 ; End of function sub_24DB8A
 
 
 sub_24DB92:                             ; DATA XREF: ROM:0000587C   o
-                st      (byte_FFFDFB).l
+                st      (evil_cat_map_update_pending).l
                 rts
 ; End of function sub_24DB92
 
@@ -28919,7 +28919,7 @@ sub_24DBB2:                             ; DATA XREF: ROM:0000588C   o
 
 
 sub_24DBBA:                             ; DATA XREF: ROM:00005890   o
-                st      (byte_FFFE00).l
+                st      (queen_butt_map_update_pending).l
                 rts
 ; End of function sub_24DBBA
 
@@ -29187,7 +29187,7 @@ locret_24DEF0:                          ; CODE XREF: sub_24DEA6+6   j
 sub_24DEF2:                             ; DATA XREF: ROM:00005754   o
                 tst.b   (bucket_boss_started).l
                 bne.w   locret_24DFE6
-                tst.b   (byte_FFFBF0).l
+                tst.b   (bucket_boss_cleared).l
                 bne.w   locret_24DFE6
                 move.w  (camera_x).l,(camera_target_x).l
                 st      (camera_disable_value+1).l
@@ -29389,12 +29389,12 @@ locret_24E190:                          ; CODE XREF: activity_tire_4+66   j
                 rts
 ; ---------------------------------------------------------------------------
 activity_falling:                             ; DATA XREF: ROM:00005650   o
-                tst.b   (byte_FFFD9F).l
+                tst.b   (dark_monster_triggered).l
                 bne.s   locret_24E1B6
                 st      (is_jim_blocked_by_enemy).l
                 move.l  #off_1AF42C,(obj_01_anim_ptr).l
                 clr.b   (obj_01_anim_delay).l
-                st      (byte_FFFD9F).l
+                st      (dark_monster_triggered).l
 locret_24E1B6:                          ; CODE XREF: activity_tire_4+7C   j
                 rts
 ; End of function activity_tire_4
@@ -29741,9 +29741,9 @@ sub_24E5F2:                             ; DATA XREF: ROM:00005790   o
 sub_24E5FA:                             ; DATA XREF: ROM:00005688   o
                 tst.b   (jim_platforms_disabled).l
                 bne.w   locret_24E61A
-                tst.b   (byte_FFFD00).l
+                tst.b   (collision_layer_toggle_latch).l
                 bne.s   locret_24E61A
-                st      (byte_FFFD00).l
+                st      (collision_layer_toggle_latch).l
                 eori.w  #1,(collision_layer).l
 locret_24E61A:                          ; CODE XREF: sub_24E5FA+6   j
                                         ; sub_24E5FA+10   j
@@ -29807,7 +29807,7 @@ sub_24E6C8:                             ; DATA XREF: ROM:00005830   o
                 st      (camera_disable_value).l
                 move.w  #$1729,(camera_target_x).l
                 move.w  #$172,(camera_target_y).l
-                move.w  #$338,(word_FFFDAE).l
+                move.w  #$338,(queen_butt_platform_base_y).l
                 move.w  #7,d4
                 move.w  #$1744,d2
                 move.w  #$338,d3
@@ -29898,7 +29898,7 @@ loc_24E800:                             ; CODE XREF: sub_24E764+AA   j
 loc_24E810:                             ; CODE XREF: sub_24E764+A2   j
                 move.l  a6,$48(a1)
                 ext.w   d7
-                add.w   (word_FFFDAE).l,d7
+                add.w   (queen_butt_platform_base_y).l,d7
                 move.w  d7,4(a1)
                 movem.l (sp)+,d7/a6
                 rts
@@ -30029,11 +30029,11 @@ loc_24E95C:                             ; DATA XREF: ROM:000055EC   o
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
 activity_teleport_return_to_darkroom:                             ; DATA XREF: ROM:000055F0   o
-                tst.b   (byte_FFFC01).l
+                tst.b   (darkroom_return_used).l
                 bne.s   locret_24E99A
                 clr.b   (palette2_index_loaded).l
                 clr.b   (palette2_index).l
-                st      (byte_FFFC01).l
+                st      (darkroom_return_used).l
                 move.l  #byte_25C35E,(teleport_data_offset).l
                 move.w  #0,(collision_layer).l
                 bra.w   loc_24EADC
@@ -30544,7 +30544,7 @@ loc_24F0FA:                             ; CODE XREF: njc_level_events+94   j
                 bra.s   loc_24F122
 ; ---------------------------------------------------------------------------
 loc_24F0FC:                             ; CODE XREF: njc_level_events+20   j
-                st      (byte_FFFBF0).l
+                st      (bucket_boss_cleared).l
                 clr.b   (is_bucket_boss_destroyed).l
                 clr.b   (camera_disable_value+1).l
                 move.w  #$190,(camera_anchor_y).l
@@ -30648,24 +30648,24 @@ nullsub_45:
 
 
 wth_snw_level_events:                             ; DATA XREF: ROM:0025BC70   o
-                tst.w   (word_FFFCD8).l
+                tst.w   (snowman_death_timer).l
                 beq.w   loc_24F318
                 jsr     find_free_obj_slot_ad4e(pc)
                 bne.w   loc_24F318
-                subq.w  #1,(word_FFFCD8).l
+                subq.w  #1,(snowman_death_timer).l
                 bne.s   loc_24F28A
                 lea     (stru_25ADCC).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 move.b  #$5C,(a5) ; '\'
-                move.w  (word_FFFCD4).l,d7
+                move.w  (snowman_death_x).l,d7
                 move.w  d7,2(a5)
-                move.w  (word_FFFCD6).l,d7
+                move.w  (snowman_death_y).l,d7
                 move.w  d7,4(a5)
                 lea     (wth_palette).l,a0
                 jsr     load_palette_line2(pc)
                 move.w  #$4000,$1E(a5)
 loc_24F28A:                             ; CODE XREF: wth_snw_level_events+18   j
-                move.w  (word_FFFCD8).l,d7
+                move.w  (snowman_death_timer).l,d7
                 cmpi.w  #$20,d7 ; ' '
                 bcs.w   loc_24F318
                 andi.w  #3,d7
@@ -30686,12 +30686,12 @@ loc_24F2C6:                             ; CODE XREF: wth_snw_level_events+74   j
                 jsr     random_function(pc)
                 andi.w  #$1F,d7
                 subi.w  #$F,d7
-                add.w   (word_FFFCD4).l,d7
+                add.w   (snowman_death_x).l,d7
                 move.w  d7,2(a5)
                 jsr     random_function(pc)
                 andi.w  #$1F,d7
                 subi.w  #$F,d7
-                add.w   (word_FFFCD6).l,d7
+                add.w   (snowman_death_y).l,d7
                 move.w  d7,4(a5)
                 tst.b   (sound_fx_enable).l
                 beq.s   loc_24F318
@@ -30733,7 +30733,7 @@ locret_24F372:                          ; CODE XREF: wth_evl_level_events+24   j
                 rts
 ; ---------------------------------------------------------------------------
 loc_24F374:                             ; CODE XREF: wth_evl_level_events+6   j
-                tst.b   (byte_FFFDFB).l
+                tst.b   (evil_cat_map_update_pending).l
                 beq.w   loc_24F3B0
                 lea     (unk_FF0640).l,a0
                 lea     (unk_FF0258).l,a1
@@ -30747,7 +30747,7 @@ loc_24F396:                             ; CODE XREF: wth_evl_level_events+62   j
                 adda.w  d7,a0
                 adda.w  d7,a1
                 dbf     d0,loc_24F392
-                clr.b   (byte_FFFDFB).l
+                clr.b   (evil_cat_map_update_pending).l
                 clr.b   (evil_cat_phase1_active).l
 loc_24F3B0:                             ; CODE XREF: wth_evl_level_events+44   j
                 cmpi.b  #9,(evil_cat_souls_killed).l
@@ -30770,9 +30770,9 @@ loc_24F3E6:                             ; CODE XREF: wth_evl_level_events+8C   j
                 bra.w   locret_24F49E
 ; ---------------------------------------------------------------------------
 loc_24F410:                             ; CODE XREF: wth_evl_level_events+B6   j
-                tst.w   (word_FFFD92).l
+                tst.w   (evil_cat_soul_spawn_timer).l
                 beq.s   loc_24F422
-                subq.w  #1,(word_FFFD92).l
+                subq.w  #1,(evil_cat_soul_spawn_timer).l
                 bra.w   locret_24F49E
 ; ---------------------------------------------------------------------------
 loc_24F422:                             ; CODE XREF: wth_evl_level_events+E0   j
@@ -30784,7 +30784,7 @@ loc_24F43C:                             ; CODE XREF: wth_evl_level_events+F4   j
                 jsr     random_function(pc)
                 andi.w  #$7F,d7
                 addi.w  #$B4,d7
-                move.w  d7,(word_FFFD92).l
+                move.w  d7,(evil_cat_soul_spawn_timer).l
                 jsr     random_function(pc)
                 andi.w  #7,d7
                 asl.w   #3,d7
@@ -30838,8 +30838,8 @@ snt_level_events:                             ; DATA XREF: ROM:0025BCF0   o
                 andi.b  #3,d7
                 bne.s   loc_24F52E
                 move.l  #$C0120000,(VDP_CTRL).l
-                lea     (unk_FFB496).l,a0
-                lea     (unk_FFB498).l,a1
+                lea     (palette_cycle_buf).l,a0
+                lea     ((palette_cycle_buf+2)).l,a1
                 move.w  (a0),d1
                 move.w  #5,d0
 loc_24F518:                             ; CODE XREF: snt_level_events+32   j
@@ -30850,12 +30850,12 @@ loc_24F518:                             ; CODE XREF: snt_level_events+32   j
                 move.w  d1,(a0)
                 move.w  d1,(VDP_DATA).l
 loc_24F52E:                             ; CODE XREF: snt_level_events+A   j
-                tst.b   (byte_FFFD68).l
+                tst.b   (snot_frame_70_latch).l
                 bne.s   loc_24F548
                 move.b  (frame_counter).l,d7
                 cmpi.b  #$70,d7 ; 'p'
                 bne.s   loc_24F548
-                st      (byte_FFFD68).l
+                st      (snot_frame_70_latch).l
 loc_24F548:                             ; CODE XREF: snt_level_events+44   j
                                         ; snt_level_events+50   j
                 tst.b   (snot_level_intro_delay).l
@@ -30935,7 +30935,7 @@ locret_24F642:                          ; CODE XREF: pete_level_events+A   j
 
 
 btv_sfb_level_events:                             ; DATA XREF: ROM:0025BDF0   o
-                tst.b   (byte_FFFE00).l
+                tst.b   (queen_butt_map_update_pending).l
                 beq.s   loc_24F678
                 lea     (unk_FF00F8).l,a0
                 lea     (unk_FF70D8).l,a1
@@ -30949,7 +30949,7 @@ loc_24F664:                             ; CODE XREF: btv_sfb_level_events+22   j
                 adda.w  d7,a0
                 adda.w  d7,a1
                 dbf     d0,loc_24F660
-                clr.b   (byte_FFFE00).l
+                clr.b   (queen_butt_map_update_pending).l
 loc_24F678:                             ; CODE XREF: btv_sfb_level_events+6   j
                 tst.b   (butt_boss_debris_timer).l
                 beq.s   loc_24F6D6
@@ -30977,9 +30977,9 @@ loc_24F6B2:                             ; CODE XREF: btv_sfb_level_events+66   j
                 move.w  d7,4(a5)
 loc_24F6D6:                             ; CODE XREF: btv_sfb_level_events+3A   j
                                         ; btv_sfb_level_events+4C   j ...
-                tst.b   (byte_FFFD30).l
+                tst.b   (frog_sound_timer).l
                 beq.s   loc_24F710
-                cmpi.b  #8,(byte_FFFD30).l
+                cmpi.b  #8,(frog_sound_timer).l
                 bne.s   loc_24F70A
                 tst.b   (sound_fx_enable).l
                 beq.s   loc_24F70A
@@ -30991,7 +30991,7 @@ loc_24F6D6:                             ; CODE XREF: btv_sfb_level_events+3A   j
                 movem.l (sp)+,d0-d1/a0-a1/a6
 loc_24F70A:                             ; CODE XREF: btv_sfb_level_events+A2   j
                                         ; btv_sfb_level_events+AA   j
-                subq.b  #1,(byte_FFFD30).l
+                subq.b  #1,(frog_sound_timer).l
 loc_24F710:                             ; CODE XREF: btv_sfb_level_events+98   j
                 move.b  (frame_counter).l,d7
                 andi.b  #1,d7
@@ -31015,14 +31015,14 @@ btv_heli_level_events:                             ; CODE XREF: btv_sfb_level_ev
                 bcs.w   locret_24F806
                 clr.b   (pal_flash_delay).l
                 clr.l   d0
-                move.w  (word_FFFC9A).l,d0
+                move.w  (pal_flash_offset).l,d0
                 cmpi.w  #$190,d0
                 bcs.s   loc_24F780
                 clr.b   (pal_flash_active).l
                 rts
 ; ---------------------------------------------------------------------------
 loc_24F780:                             ; CODE XREF: btv_sfb_level_events+132   j
-                addi.w  #$10,(word_FFFC9A).l
+                addi.w  #$10,(pal_flash_offset).l
                 move.l  #$C0300000,(VDP_CTRL).l
                 lea     (word_1B7CAC).l,a0
                 tst.b   (is_queen_butt_defeated).l
@@ -31048,10 +31048,10 @@ loc_24F7DA:                             ; CODE XREF: btv_sfb_level_events+10A   
                 cmp.b   d6,d7
                 bcc.s   locret_24F806
                 st      (pal_flash_active).l
-                clr.w   (word_FFFC9A).l
+                clr.w   (pal_flash_offset).l
                 jsr     random_function(pc)
                 andi.w  #$1FF,d7
-                move.w  d7,(word_FFFC9C).l
+                move.w  d7,(butt_bg_hscroll_base).l
 locret_24F806:                          ; CODE XREF: btv_sfb_level_events+11C   j
                                         ; btv_sfb_level_events+1A6   j
                 rts
@@ -31063,16 +31063,16 @@ lvl5_lab_level_events:                             ; DATA XREF: ROM:0025BE70   o
                 beq.s   loc_24F816
                 subq.b  #1,(chicken_lever_cooldown).l
 loc_24F816:                             ; CODE XREF: lvl5_lab_level_events+6   j
-                tst.b   (byte_FFFDF6).l
+                tst.b   (teleport_request_after_chicken_boss).l
                 beq.s   loc_24F838
-                clr.b   (byte_FFFDF6).l
+                clr.b   (teleport_request_after_chicken_boss).l
                 move.l  #byte_25C3C2,(teleport_data_offset).l
                 bsr.w   teleport
                 bsr.w   set_jim_level_start_anim
                 rts
 ; ---------------------------------------------------------------------------
 loc_24F838:                             ; CODE XREF: lvl5_lab_level_events+14   j
-                tst.b   (byte_FFFDFA).l
+                tst.b   (lab_map_update_pending).l
                 beq.s   locret_24F86C
                 lea     (unk_FF783A).l,a0
                 lea     (unk_FF5770).l,a1
@@ -31086,7 +31086,7 @@ loc_24F858:                             ; CODE XREF: lvl5_lab_level_events+52   
                 adda.w  d7,a0
                 adda.w  d7,a1
                 dbf     d0,loc_24F854
-                clr.b   (byte_FFFDFA).l
+                clr.b   (lab_map_update_pending).l
 locret_24F86C:                          ; CODE XREF: lvl5_lab_level_events+36   j
                 rts
 ; End of function lvl5_lab_level_events
@@ -31542,9 +31542,9 @@ locret_24FD26:                          ; CODE XREF: andy_spawn_speed_bubble+16 
 
 
 psy_level_events:                             ; DATA XREF: ROM:0025C2F0   o
-                tst.b   (byte_FFFD9E).l
+                tst.b   (psycrow_intro_text_shown).l
                 bne.s   loc_24FD42
-                st      (byte_FFFD9E).l
+                st      (psycrow_intro_text_shown).l
                 move.b  #$28,(funchar_text_id).l ; '('
                 jsr     show_funchar_text(pc)
 loc_24FD42:                             ; CODE XREF: psy_level_events+6   j
@@ -31651,7 +31651,7 @@ loc_24FEAC:                             ; CODE XREF: wth_evl_level_init+20   j
                 jsr     random_function(pc)
                 andi.w  #$7F,d7
                 addi.w  #$B4,d7
-                move.w  d7,(word_FFFD92).l
+                move.w  d7,(evil_cat_soul_spawn_timer).l
                 rts
 ; End of function wth_evl_level_init
 
@@ -31686,7 +31686,7 @@ snt3_level_init:                             ; DATA XREF: ROM:0025BD6C   o
 sub_24FF20:                             ; CODE XREF: snt1_level_init+16   p
                                         ; snt2_level_init+16   p ...
                 lea     ((snt_palette+$12)).l,a0
-                lea     (unk_FFB496).l,a1
+                lea     (palette_cycle_buf).l,a1
                 move.w  #6,d0
 loc_24FF30:                             ; CODE XREF: sub_24FF20+12   j
                 move.w  (a0)+,(a1)+
@@ -31738,12 +31738,12 @@ sub_24FF38:                             ; CODE XREF: snt1_level_init   p
                 bne.w   loc_25007A
                 lea     (stru_25AF94).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.l  a5,(dword_FFFCE4).l
+                move.l  a5,(snot_obj_ptr).l
                 clr.b   (is_snot_defeated).l
                 move.w  #$178,2(a5)
                 move.w  #$179,4(a5)
                 move.w  #$80,(word_FFFCE8).l
-                move.w  #$180,(word_FFFCEA).l
+                move.w  #$180,(snot_spring_base_y).l
                 clr.w   (word_FFFCEC).l
                 clr.w   (word_FFFCEE).l
                 move.b  #$A,(snot_bungee_health_shown).l
@@ -31780,7 +31780,7 @@ loc_25009E:                             ; CODE XREF: sub_250082+C   j
 pete_level_init:                             ; DATA XREF: ROM:0025BDAC   o
                 move.w  #$6A,(camera_anchor_x).l ; 'j'
                 move.w  #$8B06,(VDP_CTRL).l
-                move.l  #word_252142,(dword_FFA6C4).l
+                move.l  #word_252142,(pete_screen_shake_ptr).l
                 move.l  #$40000010,(VDP_CTRL).l
                 move.w  #$13,d4
                 move.w  #$14,d0
@@ -32125,7 +32125,7 @@ nullsub_11:                             ; DATA XREF: ROM:off_35E4   o
 
 
 spawn_sea_gate:                             ; DATA XREF: ROM:00005528   o
-                tst.b   (byte_FFFE03).l
+                tst.b   (is_sea_gate_open).l
                 bne.s   locret_250538
                 lea     (object_sea_gate).l,a6
                 jsr     spawn_object(pc)
@@ -32171,7 +32171,7 @@ locret_250586:                          ; CODE XREF: spawn_air_refiller_99_sec+2
 
 
 spawn_sea_gate_2:                             ; DATA XREF: ROM:0000552C   o
-                tst.b   (byte_FFFE04).l
+                tst.b   (is_sea_gate_2_open).l
                 bne.s   locret_2505A8
                 lea     (object_sea_gate).l,a6
                 jsr     spawn_object(pc)
@@ -32188,7 +32188,7 @@ spawn_open_handler:                             ; DATA XREF: ROM:00005520   o
                 lea     (object_open_handler).l,a6
                 jsr     spawn_object(pc)
                 bne.s   locret_2505CA
-                tst.b   (byte_FFFE03).l
+                tst.b   (is_sea_gate_open).l
                 beq.s   locret_2505CA
                 move.b  #$86,(a5)
                 move.l  #off_1B59F6,$20(a5)
@@ -32204,7 +32204,7 @@ spawn_open_handler_2:                             ; DATA XREF: ROM:00005524   o
                 bne.s   locret_2505F8
                 move.b  #$3D,(a5) ; '='
                 move.l  #anim_open_handler,$20(a5)
-                tst.b   (byte_FFFE04).l
+                tst.b   (is_sea_gate_2_open).l
                 beq.s   locret_2505F8
                 move.b  #$86,(a5)
                 move.l  #off_1B59F6,$20(a5)
@@ -32254,9 +32254,9 @@ spawn_minicow_to_right:                             ; DATA XREF: ROM:00005234   
 spawn_minicow_to_left:                             ; DATA XREF: ROM:00005230   o
                 move.w  #1,d7
 loc_25065C:                             ; CODE XREF: spawn_minicow_to_right+4   j
-                tst.b   (byte_FFFE09).l
+                tst.b   (minicow_spawned).l
                 bne.s   locret_2506B4
-                st      (byte_FFFE09).l
+                st      (minicow_spawned).l
                 move.w  d7,-(sp)
                 lea     (stru_25AA54).l,a6
                 jsr     loc_24DB10(pc)
@@ -32910,7 +32910,7 @@ spawn_hamster:                             ; DATA XREF: ROM:0000551C   o
 spawn_hamster_left:                             ; DATA XREF: ROM:0000555C   o
                 move.w  #-48,d1
 loc_250C44:                             ; CODE XREF: spawn_hamster+4   j
-                movea.l (dword_FFFDA0).l,a5
+                movea.l (hamster_obj_ptr).l,a5
                 beq.s   loc_250C58
                 cmpi.b  #$72,(a5) ; 'r'
                 beq.s   locret_250C76
@@ -32921,7 +32921,7 @@ loc_250C58:                             ; CODE XREF: spawn_hamster+10   j
                 jsr     spawn_object(pc)
                 bne.s   locret_250C76
                 add.w   d1,2(a5)
-                move.l  a5,(dword_FFFDA0).l
+                move.l  a5,(hamster_obj_ptr).l
                 move.b  #8,(palette2_index).l
 locret_250C76:                          ; CODE XREF: spawn_hamster+16   j
                                         ; spawn_hamster+1C   j ...
@@ -32935,7 +32935,7 @@ spawn_submarine:                             ; DATA XREF: ROM:00005514   o
                 jsr     find_obj_slot_by_id(pc)
                 beq.w   loc_250D9C
                 move.b  #$F,(submarine_turbines_angle).l
-                clr.b   (byte_FFFD10).l
+                clr.b   (submarine_turbines_angle_prev).l
                 move.w  #$1E,(submarine_air_seconds_left).l
                 move.b  #$41,(submarine_air_tick_timer).l ; 'A'
                 lea     (stru_25B1A4).l,a6
@@ -33582,7 +33582,7 @@ locret_2512D2:                          ; CODE XREF: spawn_incubator_right_up+A 
 spawn_lever:                             ; DATA XREF: ROM:0000537C   o
                 lea     (object_lever).l,a6
                 jsr     spawn_object(pc)
-                clr.b   (byte_FFFD34).l
+                clr.b   (is_escalator_lever_activated).l
                 rts
 ; End of function spawn_lever
 
@@ -33593,7 +33593,7 @@ spawn_lever_actived:                             ; DATA XREF: ROM:00005570   o
                 bne.s   locret_251304
                 move.l  #off_1B38C6,$20(a5)
                 move.b  #7,(a5)
-                st      (byte_FFFD34).l
+                st      (is_escalator_lever_activated).l
 locret_251304:                          ; CODE XREF: spawn_lever_actived+A   j
                 rts
 ; End of function spawn_lever_actived
@@ -33851,7 +33851,7 @@ loc_2516A8:                             ; CODE XREF: wth_evl_level_scroll+8E   j
 loc_2516C0:                             ; CODE XREF: wth_evl_level_scroll+66   j
                 move.w  d0,(VDP_DATA).l
                 move.w  #$140,d0
-                sub.w   (word_FFFD90).l,d0
+                sub.w   (evil_cat_bg_anchor_y).l,d0
                 add.w   d1,d0
                 move.l  #$40020010,(VDP_CTRL).l
                 move.w  d0,(VDP_DATA).l
@@ -34153,7 +34153,7 @@ btv_sfb_level_scroll:                             ; DATA XREF: ROM:0025BDF8   o
                 move.l  #$70020003,(VDP_CTRL).l
                 move.b  (frame_counter).l,d0
                 andi.w  #1,d0
-                add.w   (word_FFFC9C).l,d0
+                add.w   (butt_bg_hscroll_base).l,d0
                 move.w  d0,(VDP_DATA).l
                 move.w  (camera_x).l,d0
                 addi.w  #$10,d0
@@ -34302,10 +34302,10 @@ lvl5_chi_level_scroll:                             ; DATA XREF: ROM:0025BEB8   o
                 andi.w  #$1FF,d0
                 move.l  #$70000003,(VDP_CTRL).l
                 move.w  d0,(VDP_DATA).l
-                move.w  (word_FFFDCA).l,d0
+                move.w  (lvl5_chi_bg_vscroll).l,d0
                 addi.w  #9,d0
                 andi.w  #$FF,d0
-                move.w  d0,(word_FFFDCA).l
+                move.w  d0,(lvl5_chi_bg_vscroll).l
                 move.l  #$40020010,(VDP_CTRL).l
                 move.w  d0,(VDP_DATA).l
                 move.w  (camera_y).l,d0
@@ -34397,41 +34397,41 @@ snt_level_scroll:                             ; DATA XREF: ROM:0025BCF8   o
 
 
 pete_level_scroll:                             ; DATA XREF: ROM:0025BDB8   o
-                move.w  (word_FFFCAE).l,d0
+                move.w  (pete_bg_hscroll_fast).l,d0
                 addq.w  #1,d0
                 move.b  (frame_counter).l,d7
                 andi.b  #1,d7
                 bne.s   loc_251F7C
                 addq.w  #1,d0
 loc_251F7C:                             ; CODE XREF: pete_level_scroll+12   j
-                move.w  d0,(word_FFFCAE).l
+                move.w  d0,(pete_bg_hscroll_fast).l
                 andi.w  #$1FF,d0
-                move.w  (word_FFFCB0).l,d1
+                move.w  (pete_bg_hscroll_medium).l,d1
                 addq.w  #1,d1
                 move.b  (frame_counter).l,d7
                 andi.b  #3,d7
                 bne.s   loc_251F9C
                 addq.w  #1,d1
 loc_251F9C:                             ; CODE XREF: pete_level_scroll+32   j
-                move.w  d1,(word_FFFCB0).l
+                move.w  d1,(pete_bg_hscroll_medium).l
                 andi.w  #$1FF,d1
-                move.w  (word_FFFCB2).l,d2
+                move.w  (pete_bg_hscroll_slow).l,d2
                 addq.w  #1,d2
                 move.b  (frame_counter).l,d7
                 andi.b  #7,d7
                 bne.s   loc_251FBC
                 addq.w  #1,d2
 loc_251FBC:                             ; CODE XREF: pete_level_scroll+52   j
-                move.w  d2,(word_FFFCB2).l
+                move.w  d2,(pete_bg_hscroll_slow).l
                 andi.w  #$1FF,d2
-                move.w  (word_FFFCB4).l,d3
+                move.w  (pete_bg_hscroll_slowest).l,d3
                 addq.w  #1,d3
                 move.b  (frame_counter).l,d7
                 andi.b  #$F,d7
                 bne.s   loc_251FDC
                 addq.w  #1,d3
 loc_251FDC:                             ; CODE XREF: pete_level_scroll+72   j
-                move.w  d3,(word_FFFCB4).l
+                move.w  d3,(pete_bg_hscroll_slowest).l
                 andi.w  #$1FF,d3
                 move.w  #$8F20,(VDP_CTRL).l
                 move.l  #$70020003,(VDP_CTRL).l
@@ -34484,11 +34484,11 @@ loc_2520D0:                             ; CODE XREF: pete_level_scroll+170   j
                 move.w  #$14,d0
                 lea     word_25012E(pc),a1
                 clr.w   d6
-                movea.l (dword_FFA6C4).l,a2
+                movea.l (pete_screen_shake_ptr).l,a2
                 cmpi.w  #$80,(a2)
                 beq.s   loc_25210E
                 move.w  (a2)+,d6
-                move.l  a2,(dword_FFA6C4).l
+                move.l  a2,(pete_screen_shake_ptr).l
 loc_25210E:                             ; CODE XREF: pete_level_scroll+19E   j
                 move.w  d6,(screen_shake_sprite_offset).l
                 add.w   d6,d0
@@ -35537,7 +35537,7 @@ loc_252C74:                             ; CODE XREF: collision_with_hell_gates+E
                 rts
 ; ---------------------------------------------------------------------------
 loc_252C8C:                             ; CODE XREF: collision_with_hell_gates+1E   j
-                cmpi.b  #$FF,(byte_FFFD38).l
+                cmpi.b  #$FF,(hell_gate_motion).l
                 bne.s   loc_252C58
                 jsr     do_damage_from_enemy(pc)
                 rts
@@ -35967,9 +35967,9 @@ byte_2531EA:    dc.b 0, 0, 2, 0, 4, 0, 2, 0
 collision_with_butt_sub_boss_platform:                             ; DATA XREF: ROM:00003768   o
                 cmpi.b  #$45,(jim_state).l ; 'E'
                 beq.w   loc_253CF6
-                tst.l   (dword_FFFDA8).l
+                tst.l   (butt_sub_boss_platform_ptr).l
                 beq.s   loc_25321C
-                movea.l (dword_FFFDA8).l,a5
+                movea.l (butt_sub_boss_platform_ptr).l,a5
                 move.w  4(a5),d7
                 cmp.w   4(a1),d7
                 bcs.w   loc_253CF6
@@ -35998,7 +35998,7 @@ loc_25324A:                             ; CODE XREF: collision_with_butt_sub_bos
                 cmpi.w  #$60,d5 ; '`'
                 bcc.w   loc_253CF6
                 move.w  d6,(jim_collider_y).l
-                move.l  a1,(dword_FFFDA8).l
+                move.l  a1,(butt_sub_boss_platform_ptr).l
                 clr.b   (jim_timer_in_air).l
                 rts
 ; End of function collision_with_butt_sub_boss_platform
@@ -36256,9 +36256,9 @@ submarine_show_air:                             ; CODE XREF: spawn_submarine+11E
                                         ; collision_with_submarine:loc_25347C   p
                 clr.w   d7
                 move.b  (submarine_turbines_angle).l,d7
-                cmp.b   (byte_FFFD10).l,d7
+                cmp.b   (submarine_turbines_angle_prev).l,d7
                 beq.s   loc_25361A
-                move.b  d7,(byte_FFFD10).l
+                move.b  d7,(submarine_turbines_angle_prev).l
                 add.w   d7,d7
                 add.w   d7,d7
                 movem.l d6/a2-a3,-(sp)
@@ -36468,7 +36468,7 @@ loc_2538AE:                             ; CODE XREF: collision_with_diamond+170 
 ; ---------------------------------------------------------------------------
 loc_2538B0:                             ; CODE XREF: collision_with_diamond+102   j
                                         ; collision_with_diamond+10E   j ...
-                st      (byte_FFFD29).l
+                st      (skip_platform_landing).l
 loc_2538B6:                             ; CODE XREF: collision_with_diamond+192   j
                                         ; collision_with_diamond:loc_2538AE   j
                 movea.l (sp)+,a2
@@ -36653,9 +36653,9 @@ loc_253AF8:                             ; CODE XREF: collision_with_diamond+3D6 
 collision_with_fox:                             ; DATA XREF: ROM:000036B0   o
                 cmpi.b  #$4B,(jim_state).l ; 'K'
                 beq.w   loc_253BC6
-                tst.l   (dword_FFFDA0).l
+                tst.l   (hamster_obj_ptr).l
                 beq.s   loc_253B44
-                movea.l (dword_FFFDA0).l,a6
+                movea.l (hamster_obj_ptr).l,a6
                 move.b  #$86,(a6)
 loc_253B44:                             ; CODE XREF: collision_with_diamond+432   j
                 st      (is_jim_blocked_by_enemy).l ; Fox мутузит Джима (Down the tubes)
@@ -36754,7 +36754,7 @@ locret_253CF4:                          ; CODE XREF: collision_with_diamond+4E2 
 ; ---------------------------------------------------------------------------
 loc_253CF6:                             ; CODE XREF: collision_with_funicular+6   j
                                         ; collision_with_funicular+12   j ...
-                st      (byte_FFFD29).l
+                st      (skip_platform_landing).l
                 rts
 ; End of function collision_with_diamond
 
@@ -37422,7 +37422,7 @@ loc_254430:                             ; CODE XREF: fire_to_butt_sub_boss+40   
 loc_254438:                             ; CODE XREF: fire_to_butt_sub_boss+12   j
                                         ; fire_to_butt_sub_boss+1C   j ...
                 st      (is_queen_butt_defeated).l
-                st      (byte_FFFE00).l
+                st      (queen_butt_map_update_pending).l
                 clr.b   (a2)
                 jsr     (free_obj_vram_a2).l
                 movea.l a2,a5
@@ -38060,10 +38060,10 @@ loc_254BE0:                             ; CODE XREF: fire_to_snowman_boss+1E   j
                 clr.b   (a2)
                 jsr     (free_obj_vram_a2).l
                 move.w  2(a2),d7
-                move.w  d7,(word_FFFCD4).l
+                move.w  d7,(snowman_death_x).l
                 move.w  4(a2),d7
-                move.w  d7,(word_FFFCD6).l
-                move.w  #$96,(word_FFFCD8).l
+                move.w  d7,(snowman_death_y).l
+                move.w  #$96,(snowman_death_timer).l
                 movea.l a2,a5
                 lea     (stru_25ACC4).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
@@ -38384,7 +38384,7 @@ nullsub_22:                             ; DATA XREF: ROM:000038BC   o
 
 
 whip_to_seagate_lever:                             ; DATA XREF: ROM:000039F8   o
-                st      (byte_FFFE03).l
+                st      (is_sea_gate_open).l
                 move.b  #$86,(a2)
                 move.l  #off_1B59F6,$20(a2)
                 rts
@@ -38392,7 +38392,7 @@ whip_to_seagate_lever:                             ; DATA XREF: ROM:000039F8   o
 
 
 whip_to_seagate_lever_2:                             ; DATA XREF: ROM:000039FC   o
-                st      (byte_FFFE04).l
+                st      (is_sea_gate_2_open).l
                 move.b  #$86,(a2)
                 move.l  #off_1B59F6,$20(a2)
                 rts
@@ -38606,7 +38606,7 @@ fire_to_bucket_boss:                             ; DATA XREF: ROM:0000381C   o
                 rts
 ; ---------------------------------------------------------------------------
 loc_2551EA:                             ; CODE XREF: fire_to_bucket_boss+12C   j
-                tst.b   (byte_FFFDF8).l
+                tst.b   (is_whip_attack).l
                 bne.s   locret_255224
                 move.b  (frame_counter).l,d7
                 andi.b  #7,d7
@@ -38649,7 +38649,7 @@ loc_25526A:                             ; CODE XREF: fire_to_bucket_boss+EE   j
                 move.b  (frame_counter).l,d7
                 andi.b  #7,d7
                 bne.s   locret_255224
-                tst.b   (byte_FFFDF8).l
+                tst.b   (is_whip_attack).l
                 bne.s   locret_255224
                 tst.b   (sound_fx_enable).l
                 beq.s   loc_2552A0
@@ -38677,7 +38677,7 @@ loc_2552B2:                             ; CODE XREF: fire_to_bucket_boss+136   j
                 clr.w   d7
                 move.b  1(a2),d7
                 add.w   d0,d7
-                tst.b   (byte_FFFDF8).l
+                tst.b   (is_whip_attack).l
                 beq.w   loc_2552D8
                 add.w   d0,d7
                 add.w   d0,d7
@@ -39164,7 +39164,7 @@ locret_2558C2:                          ; CODE XREF: sub_255814+52   j
                 rts
 ; ---------------------------------------------------------------------------
 loc_2558C4:                             ; CODE XREF: sub_255814+A   j
-                st      (byte_FFFDF6).l
+                st      (teleport_request_after_chicken_boss).l
                 bsr.w   spawn_hit_effect
                 clr.b   (a2)
                 jsr     (free_obj_vram_a2).l
@@ -39773,7 +39773,7 @@ whip_to_escalator_lever:                             ; DATA XREF: ROM:00003920  
 loc_2560BA:                             ; CODE XREF: fire_to_lever+14   j
                 move.l  #off_1B38A8,$20(a2)
                 clr.b   $37(a2)
-                st      (byte_FFFD34).l
+                st      (is_escalator_lever_activated).l
                 jsr     (sub_24DB8A).l
                 rts
 ; End of function fire_to_lever
@@ -41225,7 +41225,7 @@ loc_257238:                             ; CODE XREF: sub_257224+A   j
                 bclr    #7,$3C(a1)
 loc_25723E:                             ; CODE XREF: sub_257224+12   j
                 clr.w   d7
-                move.b  (byte_FFFD38).l,d7
+                move.b  (hell_gate_motion).l,d7
                 cmpi.b  #$FF,d7
                 beq.s   loc_257268
                 cmpi.w  #$64,$52(a1) ; 'd'
@@ -41552,7 +41552,7 @@ sub_257602:                             ; CODE XREF: sub_2573D4+46   p
                                         ; sub_2573D4+AC   p
                 move.b  #2,(ropejump_impact_timer).l
                 move.w  2(a1),d7
-                move.w  d7,(word_FFFCF0).l
+                move.w  d7,(ropejump_impact_x).l
                 rts
 ; End of function sub_257602
 
@@ -41756,7 +41756,7 @@ loc_257920:                             ; CODE XREF: collision_with_snot+1C0   j
                 move.w  (jim_obj_x).l,d7
                 add.w   2(a1),d7
                 lsr.w   #1,d7
-                move.w  d7,(word_FFFCF0).l
+                move.w  d7,(ropejump_impact_x).l
                 move.b  #2,(ropejump_impact_timer).l
                 move.w  d2,-(sp)
                 move.w  #$500,d2
@@ -42171,7 +42171,7 @@ locret_257E4E:                          ; CODE XREF: snot_defeated_fall+4   j
 ; End of function snot_defeated_fall
 
 
-; Snot a Problem: вертикальное качание сопли на верёвке пружиной. Цель Y = word_FFFCEA + camera_y -$10 (jim_bungee_going_up != 0) / +$10;
+; Snot a Problem: вертикальное качание сопли на верёвке пружиной. Цель Y = snot_spring_base_y + camera_y -$10 (jim_bungee_going_up != 0) / +$10;
 ; выше цели vel_y ($1A(a1), 8.8) += $C8, ниже -= $C8, предел скорости (abs(jim_ropejumper_obj_delta_y)+1)*$100 (0, если Джим по Y стоит) - сопля раскачивается в такт Джиму
 snot_spring_to_target_y:                             ; CODE XREF: snot_on_rope+56   p
                                         ; snot_on_rope+90   p ...
@@ -42189,7 +42189,7 @@ loc_257E64:                             ; CODE XREF: snot_spring_to_target_y+C  
                 move.w  d7,d1
                 neg.w   d7
                 move.w  d7,d2
-                move.w  (word_FFFCEA).l,d7
+                move.w  (snot_spring_base_y).l,d7
                 add.w   (camera_y).l,d7
                 move.w  d7,d0
                 move.w  #$FFF0,d7
@@ -42234,7 +42234,7 @@ sub_257ECA:
 
 sub_257ED4:                             ; DATA XREF: ROM:stru_25AFAC   o
                 move.l  a2,-(sp)
-                movea.l (dword_FFFCE4).l,a2
+                movea.l (snot_obj_ptr).l,a2
                 tst.b   (a2)
                 beq.s   loc_257F56
                 cmpi.b  #$93,(a2)
@@ -42255,7 +42255,7 @@ loc_257F08:                             ; CODE XREF: sub_257ED4+1E   j
 ; ---------------------------------------------------------------------------
 loc_257F18:                             ; CODE XREF: sub_257ED4+18   j
                 move.w  (camera_y).l,d0
-                sub.w   (word_FFFD74).l,d0
+                sub.w   (camera_y_prev).l,d0
                 addi.w  #$170,d0
                 move.w  4(a2),d7
                 subi.w  #$80,d7
@@ -42406,7 +42406,7 @@ loc_2580D4:                             ; CODE XREF: sub_2580C8+2   j
 
 sub_2580D8:                             ; DATA XREF: ROM:stru_25AF34   o
                 move.l  a2,-(sp)
-                movea.l (dword_FFFCE4).l,a2
+                movea.l (snot_obj_ptr).l,a2
                 move.b  1(a2),d7
                 cmp.b   (snot_bungee_health_shown).l,d7
                 beq.w   loc_25810E
@@ -42813,9 +42813,9 @@ loc_2585C4:                             ; CODE XREF: sub_258518+58   j
 
 sub_2585CA:                             ; DATA XREF: ROM:object_psycrow   o
                 movem.l d0-d7/a0-a6,-(sp)
-                tst.w   (word_FFFE92).l
+                tst.w   (psycrow_bubble_hit_timer).l
                 beq.s   loc_258624
-                subq.w  #1,(word_FFFE92).l
+                subq.w  #1,(psycrow_bubble_hit_timer).l
                 move.w  $52(a1),d0
                 clr.w   d2
                 move.b  (andy_flight_speed).l,d2
@@ -42844,7 +42844,7 @@ loc_258624:                             ; CODE XREF: sub_2585CA+A   j
                 subq.b  #1,(psycrow_dodge_timer).l
                 clr.w   d7
                 move.b  (psycrow_dodge_timer).l,d7
-                move.w  d7,(word_FFFEA6).l
+                move.w  d7,(psycrow_target_angle_lock_timer).l
                 jsr     (sub_2587CC).l
                 move.w  (jim_tunnel_dist).l,d0
                 subi.w  #$100,d0
@@ -42857,7 +42857,7 @@ loc_25865A:                             ; CODE XREF: sub_2585CA+8A   j
 loc_25865E:                             ; CODE XREF: sub_2585CA+60   j
                 move.b  #$F,(a1)
                 jsr     (sub_2587CC).l
-                tst.w   (word_FFFEA6).l
+                tst.w   (psycrow_target_angle_lock_timer).l
                 bne.s   loc_2586A6
                 move.w  $52(a1),d1
                 bpl.s   loc_258678
@@ -42877,9 +42877,9 @@ loc_258682:                             ; CODE XREF: sub_2585CA+B2   j
                 move.w  d7,(psycrow_target_angle).l
 loc_2586A6:                             ; CODE XREF: sub_2585CA:loc_25865A   j
                                         ; sub_2585CA+A4   j
-                tst.w   (word_FFFEA6).l
+                tst.w   (psycrow_target_angle_lock_timer).l
                 beq.w   loc_2586B6
-                subq.w  #1,(word_FFFEA6).l
+                subq.w  #1,(psycrow_target_angle_lock_timer).l
 loc_2586B6:                             ; CODE XREF: sub_2585CA+E2   j
                 move.w  $50(a1),d0
                 sub.w   (psycrow_target_angle).l,d0
@@ -42934,7 +42934,7 @@ loc_25873A:                             ; CODE XREF: sub_2585CA+160   j
                 add.w   d7,4(a1)
 loc_258754:                             ; CODE XREF: sub_2585CA+150   j
                                         ; sub_2585CA+156   j
-                tst.w   (word_FFFEA6).l
+                tst.w   (psycrow_target_angle_lock_timer).l
                 bne.w   loc_258792
                 clr.b   (psycrow_facing_front).l
                 lea     (psycrow_scale_anims_side).w,a0
@@ -43133,7 +43133,7 @@ loc_25896C:                             ; CODE XREF: collision_with_asteroid+3C 
 loc_258996:                             ; CODE XREF: collision_with_asteroid+94   j
                 jsr     (damage_jim_10_invul).l
                 move.b  #1,(andy_flight_speed).l
-                move.w  #$FFFF,(word_FFFC9E).l
+                move.w  #$FFFF,(andy_asteroid_hit_active).l
                 clr.w   (andy_side_speed).l
                 move.l  #off_1AFDE4,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
@@ -43391,7 +43391,7 @@ sub_258C50:                             ; DATA XREF: ROM:object_rocket_flame   o
                 movem.l d0-d7/a0-a6,-(sp)
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.w   loc_258C70
-                tst.w   (word_FFFC9E).l
+                tst.w   (andy_asteroid_hit_active).l
                 bne.w   loc_258C70
                 tst.b   (andy_boost_active).l
                 bne.s   loc_258C78
@@ -43662,8 +43662,8 @@ locret_258FE0:                          ; CODE XREF: spawn_stalactite+6   j
 
 sub_258FE2:                             ; DATA XREF: ROM:stru_25AED4   o
                 move.w  2(a1),(word_FFFD8E).l
-                move.w  4(a1),(word_FFFD90).l
-                addi.w  #$2C,(word_FFFD90).l ; ','
+                move.w  4(a1),(evil_cat_bg_anchor_y).l
+                addi.w  #$2C,(evil_cat_bg_anchor_y).l ; ','
                 tst.b   (is_evil_cat_defeated).l
                 beq.w   locret_25902E
                 bset    #0,6(a1)
@@ -43727,8 +43727,8 @@ sub_2590A2:                             ; DATA XREF: ROM:stru_25AE44   o
                 move.l  #off_1B3BC6,$20(a1)
                 clr.b   $37(a1)
                 st      (is_evil_cat_defeated).l
-                st      (byte_FFFDFB).l
-                st      (byte_FFFD5C).l
+                st      (evil_cat_map_update_pending).l
+                st      (camera_lock_y).l
                 clr.b   (camera_disable_value).l
                 bra.s   locret_259104
 ; ---------------------------------------------------------------------------
@@ -44961,7 +44961,7 @@ sub_259DB4:                             ; CODE XREF: sub_259DFE+DE   p
                                         ; DATA XREF: ...
                 btst    #0,(frame_counter).l
                 bne.s   locret_259DFC
-                move.w  (word_FF9B4A).l,d0
+                move.w  (title_palette_cycle_offset).l,d0
                 lea     (word_1B834C).l,a0
                 adda.w  d0,a0
                 move.l  #$C0020000,(VDP_CTRL).l
@@ -44969,13 +44969,13 @@ sub_259DB4:                             ; CODE XREF: sub_259DFE+DE   p
 loc_259DDA:                             ; CODE XREF: sub_259DB4+2C   j
                 move.w  (a0)+,(VDP_DATA).l
                 dbf     d0,loc_259DDA
-                move.w  (word_FF9B4A).l,d0
+                move.w  (title_palette_cycle_offset).l,d0
                 addq.w  #2,d0
                 cmpi.w  #$38,d0 ; '8'
                 bcs.w   loc_259DF6
                 clr.w   d0
 loc_259DF6:                             ; CODE XREF: sub_259DB4+3C   j
-                move.w  d0,(word_FF9B4A).l
+                move.w  d0,(title_palette_cycle_offset).l
 locret_259DFC:                          ; CODE XREF: sub_259DB4+8   j
                 rts
 ; End of function sub_259DB4
@@ -45011,7 +45011,7 @@ sub_259DFE:                             ; CODE XREF: oksub_2456C8+DC   p
                 lea     (0).w,a1
                 jsr     (pre_unpack_rnc).l
                 jsr     (run_first_frame).l
-                clr.w   (word_FF9B4A).l
+                clr.w   (title_palette_cycle_offset).l
                 lea     (stru_25A64C).l,a6
                 lea     (obj_01).l,a5
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
@@ -45063,7 +45063,7 @@ loc_259EEA:                             ; CODE XREF: sub_259DFE+104   j
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 loc_259FA4:                             ; CODE XREF: sub_259DFE+18A   j
-                st      (byte_FFFD2F).l
+                st      (skip_title_music_restart).l
                 jsr     (destroy_all_objects).l
                 jsr     (clear_sprite_table).l
                 jsr     (clear_obj_array).l
@@ -45082,7 +45082,7 @@ loc_259FA4:                             ; CODE XREF: sub_259DFE+18A   j
 loc_259FFC:                             ; CODE XREF: sub_259DFE+100   j
                                         ; sub_259DFE+114   j ...
                 jsr     (fill_palettes_black).l
-                tst.b   (byte_FFFD2F).l
+                tst.b   (skip_title_music_restart).l
                 bne.s   loc_25A02C
                 tst.b   (music_enable).l
                 beq.s   loc_25A02C
@@ -45130,11 +45130,11 @@ loc_25A0C6:                             ; CODE XREF: sub_259DFE+2AC   j
                 clr.w   (menu_selected_item).l
 loc_25A0E0:                             ; CODE XREF: sub_259DFE+310   j
                                         ; sub_259DFE+328   j ...
-                move.w  #$1E0,(word_FFFDB4).l
+                move.w  #$1E0,(menu_idle_timer).l
 loc_25A0E8:                             ; CODE XREF: sub_259DFE+346   j
                                         ; sub_259DFE+364   j
                 addq.b  #1,(frame_counter).l
-                subq.w  #1,(word_FFFDB4).l
+                subq.w  #1,(menu_idle_timer).l
                 beq.w   loc_25A3D2
                 jsr     (run_one_frame).l
                 jsr     (is_joypad_button_any).l
@@ -45324,10 +45324,10 @@ loc_25A3D2:                             ; CODE XREF: sub_259DFE+2F6   j
                 move.b  4(a0,d7.w),(selectedLevelOption).l
                 clr.b   (demo_repeat_count).l
                 movea.l (demo_stream_ptr).l,a0
-                move.w  (a0)+,(word_FFFF90).l
-                move.w  (a0)+,(word_FFFF92).l
-                move.w  (a0)+,(word_FFFF94).l
-                move.w  (a0)+,(word_FFFF96).l
+                move.w  (a0)+,(demo_start_jim_x).l
+                move.w  (a0)+,(demo_start_jim_y).l
+                move.w  (a0)+,(demo_start_camera_x).l
+                move.w  (a0)+,(demo_start_camera_y).l
                 move.l  a0,(demo_stream_ptr).l
                 jsr     (enable_skip).l
                 addq.w  #1,(demo_index).l

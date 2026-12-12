@@ -18,7 +18,7 @@ demo_entry macro stream, level
         dc.b level, 0
         endm
 
-; заголовок потока: 4 слова в word_FFFF90..96 (игрой не используются)
+; заголовок потока: 4 слова в demo_start_jim_x..demo_start_camera_y (игрой не используются)
 demo_start macro w0, w1, w2, w3
         dc.w w0, w1, w2, w3
         endm

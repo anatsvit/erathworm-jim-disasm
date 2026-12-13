@@ -1,5 +1,5 @@
-byte_2D253A:    dc.b   0,  2,$5D,$4A,$A3,$73,$69,$65,$6A,$65
-                                        ; DATA XREF: ROM:off_EDC   o
+spr_sphere_energy_2_8:    dc.b   0,  2,$5D,$4A,$A3,$73,$69,$65,$6A,$65
+                                        ; DATA XREF: ROM:frame_sphere_energy_2_8   o
                 dc.w sprite_16_8
                 dc.w $645C
                 dc.w $9500 ! ((grp_C9E40 / 2) & $00FF)

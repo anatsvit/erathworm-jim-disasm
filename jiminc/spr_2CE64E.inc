@@ -1,5 +1,5 @@
-byte_2CE64E:    dc.b   0,  1,$74,$73,$8D,$8E,$80,$80,$81,$80
-                                        ; DATA XREF: ROM:off_AC4   o
+spr_hook_briliance_4:    dc.b   0,  1,$74,$73,$8D,$8E,$80,$80,$81,$80
+                                        ; DATA XREF: ROM:frame_hook_briliance_4   o
                 dc.w sprite_16_8
                 dc.w $797A
                 dc.w $9500 ! ((grp_C7680 / 2) & $00FF)

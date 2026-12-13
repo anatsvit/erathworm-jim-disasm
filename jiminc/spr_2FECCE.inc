@@ -1,5 +1,5 @@
-byte_2FECCE:    dc.b   0,  2,$7B,$7F,$85,$8D,$81,$82,$82,$82
-                                        ; DATA XREF: ROM:off_34CC   o
+spr_bomb_5:    dc.b   0,  2,$7B,$7F,$85,$8D,$81,$82,$82,$82
+                                        ; DATA XREF: ROM:frame_bomb_5   o
                 dc.w sprite_16_16
                 dc.w $7986
                 dc.w $9500 ! ((grp_96380 / 2) & $00FF)

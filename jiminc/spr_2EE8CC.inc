@@ -1,5 +1,5 @@
-byte_2EE8CC:    dc.b   0,  6,$6C,$69,$96,$92,$81,$7B,$82,$7B
-                                        ; DATA XREF: ROM:off_23E8   o
+spr_snot_rage_1:    dc.b   0,  6,$6C,$69,$96,$92,$81,$7B,$82,$7B
+                                        ; DATA XREF: ROM:frame_snot_rage_1   o
                 dc.w sprite_32_32
                 dc.w $7061
                 dc.w $9500 ! ((grp_32400 / 2) & $00FF)

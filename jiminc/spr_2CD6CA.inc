@@ -1,5 +1,5 @@
-byte_2CD6CA:    dc.b   0,  2,$6E,$5C,$84,$79,$82,$8F,$81,$8F
-                                        ; DATA XREF: ROM:off_8FC   o
+spr_fireburn_4_9:    dc.b   0,  2,$6E,$5C,$84,$79,$82,$8F,$81,$8F
+                                        ; DATA XREF: ROM:frame_fireburn_4_9   o
                 dc.w sprite_32_24
                 dc.w $6A60
                 dc.w $9500 ! ((grp_11EFC0 / 2) & $00FF)

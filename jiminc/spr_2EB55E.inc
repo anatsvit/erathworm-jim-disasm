@@ -1,5 +1,5 @@
-byte_2EB55E:    dc.b   0,  5,$71,$55,$8F,$8D,$7F,$80,$80,$80
-                                        ; DATA XREF: ROM:off_202C   o
+spr_diamond_waiting_3:    dc.b   0,  5,$71,$55,$8F,$8D,$7F,$80,$80,$80
+                                        ; DATA XREF: ROM:frame_diamond_waiting_3   o
                 dc.w sprite_32_32
                 dc.w $706C
                 dc.w $9500 ! ((grp_2AC00 / 2) & $00FF)

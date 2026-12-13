@@ -1,5 +1,5 @@
-byte_2F55A8:    dc.b   0,  4,$71,$54,$95,$8E,$83,$71,$84,$71
-                                        ; DATA XREF: ROM:off_2AB8   o
+spr_princess_4:    dc.b   0,  4,$71,$54,$95,$8E,$83,$71,$84,$71
+                                        ; DATA XREF: ROM:frame_princess_4   o
                 dc.w sprite_32_32
                 dc.w $706A
                 dc.w $9500 ! ((grp_3CE00 / 2) & $00FF)

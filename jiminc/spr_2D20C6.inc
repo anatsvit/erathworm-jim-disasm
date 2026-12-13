@@ -1,5 +1,5 @@
-byte_2D20C6:    dc.b   0,  3,$6D,$62,$92,$9F,$80,$80,$81,$80
-                                        ; DATA XREF: ROM:off_E94   o
+spr_sea_gate_0:    dc.b   0,  3,$6D,$62,$92,$9F,$80,$80,$81,$80
+                                        ; DATA XREF: ROM:frame_sea_gate_0   o
                 dc.w sprite_24_32
                 dc.w $7668
                 dc.w $9500 ! ((grp_FD0C0 / 2) & $00FF)

@@ -1,5 +1,5 @@
-byte_2CF5D2:    dc.b   0, $A,$5E,$6E,$A8,$92,$87,$75,$88,$75
-                                        ; DATA XREF: ROM:off_B6C   o
+spr_chuck_throw_fish_3:    dc.b   0, $A,$5E,$6E,$A8,$92,$87,$75,$88,$75
+                                        ; DATA XREF: ROM:frame_chuck_throw_fish_3   o
                 dc.w sprite_24_32
                 dc.w $7C6E
                 dc.w $9500 ! ((grp_FB5C0 / 2) & $00FF)

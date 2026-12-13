@@ -1,4 +1,4 @@
-word_2DAF16:    dc.w    $A              ; DATA XREF: ROM:off_1524   o
+spr_jim_strong_1:    dc.w    $A              ; DATA XREF: ROM:frame_jim_strong_1   o
                 dc.w $6561
                 dc.w $9F8E
                 dc.w $8277

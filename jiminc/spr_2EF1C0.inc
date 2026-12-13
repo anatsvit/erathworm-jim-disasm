@@ -1,5 +1,5 @@
-byte_2EF1C0:    dc.b   0,  0,$7D,$7D,$86,$84,$81,$80,$82,$80
-                                        ; DATA XREF: ROM:off_2490   o
+spr_health_molecule_2:    dc.b   0,  0,$7D,$7D,$86,$84,$81,$80,$82,$80
+                                        ; DATA XREF: ROM:frame_health_molecule_2   o
                 dc.w sprite_16_16
                 dc.w $7B7B
                 dc.w $9500 ! ((grp_8AD00 / 2) & $00FF)

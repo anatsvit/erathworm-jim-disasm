@@ -1,5 +1,5 @@
-byte_2CE670:    dc.b   0,  1,$79,$79,$86,$86,$7F,$7F,$80,$7F
-                                        ; DATA XREF: ROM:off_AC8   o
+spr_car_tire_0:    dc.b   0,  1,$79,$79,$86,$86,$7F,$7F,$80,$7F
+                                        ; DATA XREF: ROM:frame_car_tire_0   o
                 dc.w sprite_16_16
                 dc.w $7777
                 dc.w $9500 ! ((grp_73980 / 2) & $00FF)

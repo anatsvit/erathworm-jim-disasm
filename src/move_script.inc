@@ -40,6 +40,11 @@ fm_end macro
         dc.b $82, 0
         endm
 
+; $82 01: сбросить указатель анимации $20(obj), сохранив скрипт движения.
+fm_stop_anim macro
+        dc.b $82, 1
+        endm
+
 ; $83: записать значение. Байт берётся из младшего байта слова val.
 ; fm_set_* - в RAM: [addr] = val; fm_set_obj_* - в поле объекта: obj+ofs = val
 fm_set_b macro addr,val

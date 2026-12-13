@@ -1,5 +1,5 @@
-byte_2D0D9A:    dc.b   0, $D,$46,$5F,$73,$8F,$66,$77,$67,$77
-                                        ; DATA XREF: ROM:off_DD4   o
+spr_bob_cat_attack_4:    dc.b   0, $D,$46,$5F,$73,$8F,$66,$77,$67,$77
+                                        ; DATA XREF: ROM:frame_bob_cat_attack_4   o
                 dc.w sprite_24_32
                 dc.w $5969
                 dc.w $9500 ! ((grp_FBA40 / 2) & $00FF)

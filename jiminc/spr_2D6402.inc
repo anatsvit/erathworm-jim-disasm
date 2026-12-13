@@ -1,5 +1,5 @@
-byte_2D6402:    dc.b   0,  7,$6F,$5B,$8E,$8F,$7F,$70,$81,$5E
-                                        ; DATA XREF: ROM:off_1234   o
+spr_jim_idle_93:    dc.b   0,  7,$6F,$5B,$8E,$8F,$7F,$70,$81,$5E
+                                        ; DATA XREF: ROM:frame_jim_idle_93   o
                 dc.w sprite_24_32
                 dc.w $7855
                 dc.w $9500 ! ((grp_106FC0 / 2) & $00FF)

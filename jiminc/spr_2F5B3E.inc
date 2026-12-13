@@ -1,5 +1,5 @@
-byte_2F5B3E:    dc.b   0,  4,$74,$45,$8C,$85,$54,$85,$55,$85
-                                        ; DATA XREF: ROM:off_2B14   o
+spr_queen_closed_0:    dc.b   0,  4,$74,$45,$8C,$85,$54,$85,$55,$85
+                                        ; DATA XREF: ROM:frame_queen_closed_0   o
                 dc.w sprite_24_32
                 dc.w $764B
                 dc.w $9500 ! ((grp_116A40 / 2) & $00FF)

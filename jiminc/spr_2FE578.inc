@@ -1,5 +1,5 @@
-byte_2FE578:    dc.b   0,  1,$7F,$7C,$8B,$85,$85,$80,$86,$80
-                                        ; DATA XREF: ROM:off_33E8   o
+spr_chemical_flask_1:    dc.b   0,  1,$7F,$7C,$8B,$85,$85,$80,$86,$80
+                                        ; DATA XREF: ROM:frame_chemical_flask_1   o
                 dc.w sprite_16_8
                 dc.w $7D82
                 dc.w $9500 ! ((grp_E0DC0 / 2) & $00FF)

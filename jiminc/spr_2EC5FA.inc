@@ -1,5 +1,5 @@
-byte_2EC5FA:    dc.b   0,  1,$75,$7D,$8E,$90,$81,$86,$82,$86
-                                        ; DATA XREF: ROM:off_212C   o
+spr_egg_with_needles_0:    dc.b   0,  1,$75,$7D,$8E,$90,$81,$86,$82,$86
+                                        ; DATA XREF: ROM:frame_egg_with_needles_0   o
                 dc.w sprite_24_24
                 dc.w $737B
                 dc.w $9500 ! ((grp_14B9C0 / 2) & $00FF)

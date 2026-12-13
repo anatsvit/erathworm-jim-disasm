@@ -66,7 +66,7 @@ object_spacesuit:    dc.b $69                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1AC396        ; move_script
+                dc.l spacesuit_move_script ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_spacesuit     ; anim_address
                 dc.b 7                  ; vram_blocks
@@ -158,7 +158,7 @@ stru_25A724:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A3A70        ; move_script
+                dc.l debris_launch_up        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_shell_casing  ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -204,7 +204,7 @@ stru_25A76C:    dc.b $6D                ; obj_id
                 dc.b $20                ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A44C2        ; move_script
+                dc.l air_part_3_wait        ; move_script
                 dc.w $2000              ; sprite_attr
                 dc.l anim_air_part_3    ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -219,7 +219,7 @@ stru_25A784:    dc.b $6D                ; obj_id
                 dc.b $20                ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A4520        ; move_script
+                dc.l air_part_4_rise        ; move_script
                 dc.w $2000              ; sprite_attr
                 dc.l anim_air_part_4    ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -234,7 +234,7 @@ stru_25A79C:    dc.b $6D                ; obj_id
                 dc.b $20                ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A4510        ; move_script
+                dc.l fireburn_move        ; move_script
                 dc.w $2000              ; sprite_attr
                 dc.l anim_fireburn      ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -484,7 +484,7 @@ stru_25A91C:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A3FD4        ; move_script
+                dc.l rock_move_script        ; move_script
                 dc.w $2000              ; sprite_attr
                 dc.l anim_rock          ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -499,7 +499,7 @@ stru_25A934:    dc.b $4D                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A4616        ; move_script
+                dc.l anvil_flight_script        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_anvil         ; anim_address
                 dc.b 3                  ; vram_blocks
@@ -514,7 +514,7 @@ object_health_atom:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A3396        ; move_script
+                dc.l health_atom_move        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_health_atom   ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -530,7 +530,7 @@ stru_25A964:    dc.b $51                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A33E4        ; move_script
+                dc.l health_atom_bob        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_health_atom   ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -561,7 +561,7 @@ stru_25A994:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1AC8CA        ; move_script
+                dc.l secret_stars_move        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_stars         ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -603,7 +603,7 @@ object_gun:    dc.b $53                ; obj_id
                 dc.l off_0              ; update_proc
 stru_25A9DC:    dc.b $54                ; obj_id
                                         ; DATA XREF: spawn_plasma_gun_conditionally+14   o
-                                        ; sub_254CB2+7C   o ...
+                                        ; fire_to_whipped_lawyer+7C   o ...
                 dc.b 0                  ; health
                 dc.b $20                ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -684,7 +684,7 @@ stru_25AA54:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1AC804        ; move_script
+                dc.l minicow_move_script        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_cow_mini      ; anim_address
                 dc.b 2                  ; vram_blocks
@@ -760,7 +760,7 @@ object_chuck_boss:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1AC600        ; move_script
+                dc.l chuck_entry_script ; move_script
                 dc.w $4000              ; sprite_attr
                 dc.l anim_boss_chuck    ; anim_address
                 dc.b $E                 ; vram_blocks
@@ -775,7 +775,7 @@ stru_25AAE4:    dc.b $6F                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A4104        ; move_script
+                dc.l chuck_fish_move        ; move_script
                 dc.w $4000              ; sprite_attr
                 dc.l anim_chuck_fish    ; anim_address
                 dc.b 3                  ; vram_blocks
@@ -805,7 +805,7 @@ object_bucket_boss:    dc.b $14                ; obj_id
                 dc.b $20                ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A282A        ; move_script
+                dc.l bucket_boss_idle        ; move_script
                 dc.w $4000              ; sprite_attr
                 dc.l anim_unknown       ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -881,7 +881,7 @@ stru_25AB8C:    dc.b $3F                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A4006        ; move_script
+                dc.l faucet_move_script        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_faucet        ; anim_address
                 dc.b 5                  ; vram_blocks
@@ -896,7 +896,7 @@ stru_25ABA4:    dc.b $15                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A4092        ; move_script
+                dc.l saxophone_fall_script        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_saxophone     ; anim_address
                 dc.b 2                  ; vram_blocks
@@ -911,7 +911,7 @@ stru_25ABBC:    dc.b $3E                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A41D0        ; move_script
+                dc.l crow_chase_loop        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_crow          ; anim_address
                 dc.b 2                  ; vram_blocks
@@ -926,7 +926,7 @@ stru_25ABD4:    dc.b 5                  ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A41D0        ; move_script
+                dc.l crow_chase_loop        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_crow          ; anim_address
                 dc.b 2                  ; vram_blocks
@@ -941,7 +941,7 @@ stru_25ABEC:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A4266        ; move_script
+                dc.l crow_feather_fall        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_crow_plumage  ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -956,7 +956,7 @@ stru_25AC04:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A3A70        ; move_script
+                dc.l debris_launch_up        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_crow_beak     ; anim_address
                 dc.b 2                  ; vram_blocks
@@ -1032,7 +1032,7 @@ stru_25AC7C:    dc.b $2E                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1AC7FC        ; move_script
+                dc.l snowman_bullet_move        ; move_script
                 dc.w $2000              ; sprite_attr
                 dc.l anim_snowman_bullet; anim_address
                 dc.b 2                  ; vram_blocks
@@ -1108,7 +1108,7 @@ stru_25ACF4:    dc.b $35                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1AC742        ; move_script
+                dc.l lawyer_papers_move        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_lawyer_papers ; anim_address
                 dc.b 5                  ; vram_blocks
@@ -1124,7 +1124,7 @@ stru_25AD0C:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1AC760        ; move_script
+                dc.l lawyer_papers_fall        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_lawyer_papers_2; anim_address
                 dc.b 0                  ; vram_blocks
@@ -1134,13 +1134,13 @@ stru_25AD0C:    dc.b $86                ; obj_id
                 dc.l off_0              ; update_proc
 stru_25AD24:    dc.b $9B                ; obj_id
                                         ; DATA XREF: ROM:001B09E2   o
-                                        ; sub_254CB2+4C   o
+                                        ; fire_to_whipped_lawyer+4C   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1AC790        ; move_script
+                dc.l lawyer_suitcase_arc        ; move_script
                 dc.w $4000              ; sprite_attr
                 dc.l anim_lawyer_suitcase; anim_address
                 dc.b 1                  ; vram_blocks
@@ -1266,7 +1266,7 @@ stru_25ADE4:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1AD1B8        ; move_script
+                dc.l bomb_bounce_script        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_bomb          ; anim_address
                 dc.b 2                  ; vram_blocks
@@ -1281,7 +1281,7 @@ object_stalactite:    dc.b $76                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1AD194        ; move_script
+                dc.l stalactite_fall_script        ; move_script
                 dc.w $2000              ; sprite_attr
                 dc.l anim_stalactite    ; anim_address
                 dc.b 2                  ; vram_blocks
@@ -1312,7 +1312,7 @@ stru_25AE2C:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1ACF6A        ; move_script
+                dc.l evil_cat_soul_rise        ; move_script
                 dc.w $4000              ; sprite_attr
                 dc.l anim_evilcat_soul  ; anim_address
                 dc.b 7                  ; vram_blocks
@@ -1372,7 +1372,7 @@ stru_25AE8C:    dc.b $6D                ; obj_id
                 dc.b $20                ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1ACEB6        ; move_script
+                dc.l evil_cat_flame_move        ; move_script
                 dc.w $2000              ; sprite_attr
                 dc.l anim_fireburn_5    ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -1388,7 +1388,7 @@ stru_25AEA4:    dc.b $6D                ; obj_id
                 dc.b $20                ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1ACEF2        ; move_script
+                dc.l evil_cat_fire_wait        ; move_script
                 dc.w $2000              ; sprite_attr
                 dc.l anim_fireburn_5    ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -1403,7 +1403,7 @@ stru_25AEBC:    dc.b $2E                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1ACE8A        ; move_script
+                dc.l evil_cat_projectile_move        ; move_script
                 dc.w $2000              ; sprite_attr
                 dc.l anim_snowman_bullet; anim_address
                 dc.b 2                  ; vram_blocks
@@ -1667,7 +1667,7 @@ stru_25B054:    dc.b $6B                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A3262        ; move_script
+                dc.l pete_small_rock_fall        ; move_script
                 dc.w 0                  ; sprite_attr
                 dc.l anim_unknown_5     ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -1682,7 +1682,7 @@ stru_25B06C:    dc.b $36                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A328C        ; move_script
+                dc.l pete_medium_rock_fall        ; move_script
                 dc.w 0                  ; sprite_attr
                 dc.l anim_rock_2        ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -1697,7 +1697,7 @@ stru_25B084:    dc.b $37                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A32B8        ; move_script
+                dc.l pete_large_rock_fall        ; move_script
                 dc.w 0                  ; sprite_attr
                 dc.l anim_big_skyrock   ; anim_address
                 dc.b 9                  ; vram_blocks
@@ -1713,7 +1713,7 @@ stru_25B09C:    dc.b $16                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A4660        ; move_script
+                dc.l pete_walk_slow        ; move_script
                 dc.w $4000              ; sprite_attr
                 dc.l anim_pete          ; anim_address
                 dc.b $13                ; vram_blocks
@@ -1728,7 +1728,7 @@ stru_25B0B4:    dc.b $2A                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A3212        ; move_script
+                dc.l ufo_move_script        ; move_script
                 dc.w 0                  ; sprite_attr
                 dc.l anim_ufo           ; anim_address
                 dc.b 6                  ; vram_blocks
@@ -1758,7 +1758,7 @@ object_machine:    dc.b $38                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A335E        ; move_script
+                dc.l machine_dark_enemy_patrol        ; move_script
                 dc.w 0                  ; sprite_attr
                 dc.l anim_machine       ; anim_address
                 dc.b 8                  ; vram_blocks
@@ -1788,7 +1788,7 @@ object_bob_cat:    dc.b $2B                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1AC640        ; move_script
+                dc.l bob_cat_patrol        ; move_script
                 dc.w $4000              ; sprite_attr
                 dc.l anim_bob_cat       ; anim_address
                 dc.b $F                 ; vram_blocks
@@ -1928,7 +1928,7 @@ stru_25B1EC:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A322A        ; move_script
+                dc.l ufo_fragment_move        ; move_script
                 dc.w 0                  ; sprite_attr
                 dc.l anim_unknown_10    ; anim_address
                 dc.b 6                  ; vram_blocks
@@ -2035,7 +2035,7 @@ stru_25B294:    dc.b $74                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A3306        ; move_script
+                dc.l debris_scatter_script        ; move_script
                 dc.w $4000              ; sprite_attr
                 dc.l anim_unknown_11    ; anim_address
                 dc.b 1                  ; vram_blocks
@@ -2095,7 +2095,7 @@ stru_25B2F4:    dc.b $7D                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A3F24        ; move_script
+                dc.l needle_egg_fall        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_egg_with_needles; anim_address
                 dc.b 2                  ; vram_blocks
@@ -2264,7 +2264,7 @@ object_bee:    dc.b $18                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A47A4        ; move_script
+                dc.l bee_move_script      ; move_script
                 dc.w $4000              ; sprite_attr
                 dc.l anim_bee           ; anim_address
                 dc.b 2                  ; vram_blocks
@@ -2372,7 +2372,7 @@ object_chemical_flask:    dc.b $4B                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A39AA        ; move_script
+                dc.l chemical_flask_fall        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_chemical_flask         ; anim_address
                 dc.b 1                  ; vram_blocks
@@ -2403,7 +2403,7 @@ object_larva:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A3F3A        ; move_script
+                dc.l larva_move        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_larva         ; anim_address
                 dc.b 1                  ; vram_blocks
@@ -2555,7 +2555,7 @@ object_fan_fish:    dc.b $45                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1AC6E8        ; move_script
+                dc.l fan_fish_bob        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_fan_fish         ; anim_address
                 dc.b 6                  ; vram_blocks
@@ -2618,7 +2618,7 @@ object_daemon:    dc.b $44                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1ACCFA        ; move_script
+                dc.l daemon_hover        ; move_script
                 dc.w $4000              ; sprite_attr
                 dc.l anim_daemon         ; anim_address
                 dc.b 7                  ; vram_blocks
@@ -2678,7 +2678,7 @@ object_sponge:    dc.b $43                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1ACD54        ; move_script
+                dc.l sponge_float        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_sponge         ; anim_address
                 dc.b 3                  ; vram_blocks
@@ -2694,7 +2694,7 @@ stru_25B69C:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1ACA96        ; move_script
+                dc.l submarine_hud_move        ; move_script
                 dc.w $E000              ; sprite_attr
                 dc.l off_1B5A1C         ; anim_address
                 dc.b 3                  ; vram_blocks
@@ -2741,7 +2741,7 @@ object_air_bubble:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1AC9AA        ; move_script
+                dc.l air_bubble_move        ; move_script
                 dc.w 0                  ; sprite_attr
                 dc.l anim_air_bubble         ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -2772,7 +2772,7 @@ object_planet:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A45D0        ; move_script
+                dc.l planet_rise        ; move_script
                 dc.w $4000              ; sprite_attr
                 dc.l anim_planet         ; anim_address
                 dc.b $24                ; vram_blocks
@@ -3027,7 +3027,7 @@ object_dark_enemy_2:    dc.b $1B                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A335E        ; move_script
+                dc.l machine_dark_enemy_patrol        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_dark_enemy_2         ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -3049,7 +3049,7 @@ object_jim_eyes_in_dark:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_y
                 dc.b $82                ; behavior_flags
                 dc.b 0                  ; skipped_2
-                dc.l sub_256D2E         ; update_proc
+                dc.l update_jim_eyes_position ; update_proc
 object_jim_tosses_gun_up:    dc.b $86                ; obj_id
                                         ; DATA XREF: sub_24B638+8C   o
                 dc.b 0                  ; health
@@ -3072,7 +3072,7 @@ object_jim_end_screen:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1ACACC        ; move_script
+                dc.l ending_jim_move        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l off_1B5C9C         ; anim_address
                 dc.b $14                ; vram_blocks
@@ -3087,7 +3087,7 @@ object_princess:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b $FF                ; flip_x
-                dc.l byte_1ACBE4        ; move_script
+                dc.l ending_princess_move        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_princess         ; anim_address
                 dc.b 9                  ; vram_blocks
@@ -3102,7 +3102,7 @@ object_crown:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b $FF                ; flip_x
-                dc.l byte_1ACC2C        ; move_script
+                dc.l ending_crown_move        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l off_1B5BA4         ; anim_address
                 dc.b 9                  ; vram_blocks
@@ -3117,7 +3117,7 @@ object_gleam:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b $FF                ; flip_x
-                dc.l byte_1ACC2C        ; move_script
+                dc.l ending_crown_move        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l off_1B5BFA         ; anim_address
                 dc.b 9                  ; vram_blocks
@@ -3147,7 +3147,7 @@ object_cow_end_screen:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1ACB22        ; move_script
+                dc.l ending_cow_move        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l off_1B5C56         ; anim_address
                 dc.b $C                 ; vram_blocks
@@ -3162,7 +3162,7 @@ object_princess_land:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1ACBE4        ; move_script
+                dc.l ending_princess_move        ; move_script
                 dc.w $2000              ; sprite_attr
                 dc.l off_1B5ECC         ; anim_address
                 dc.b 5                  ; vram_blocks
@@ -3192,7 +3192,7 @@ stru_25B9B4:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1ACBF6        ; move_script
+                dc.l ending_debris_fall        ; move_script
                 dc.w $2000              ; sprite_attr
                 dc.l off_1B5F3A         ; anim_address
                 dc.b 1                  ; vram_blocks
@@ -3207,7 +3207,7 @@ stru_25B9CC:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1ACBF6        ; move_script
+                dc.l ending_debris_fall        ; move_script
                 dc.w $2000              ; sprite_attr
                 dc.l off_1B5F3E         ; anim_address
                 dc.b 1                  ; vram_blocks
@@ -3254,7 +3254,7 @@ object_jim_on_rocket_win:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b $FF                ; flip_x
-                dc.l byte_1AC348        ; move_script
+                dc.l jim_rocket_win_script ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l off_1AF7E8         ; anim_address
                 dc.b $E                 ; vram_blocks
@@ -3269,7 +3269,7 @@ object_jim_on_rocket_fail:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b $FF                ; flip_x
-                dc.l byte_1AC342        ; move_script
+                dc.l jim_rocket_fail_script ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l jim_on_rocket_fail         ; anim_address
                 dc.b 5                  ; vram_blocks
@@ -3314,7 +3314,7 @@ object_bomb:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A4444        ; move_script
+                dc.l bomb_flight_loop        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_bomb_2         ; anim_address
                 dc.b 2                  ; vram_blocks
@@ -3345,7 +3345,7 @@ object_prize_stars:    dc.b $86                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1ACE4E        ; move_script
+                dc.l prize_stars_move        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l off_1B01BC         ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -3390,7 +3390,7 @@ object_moving_platform:    dc.b $61                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1ACFDA        ; move_script
+                dc.l moving_platform_cycle        ; move_script
                 dc.w $4000              ; sprite_attr
                 dc.l anim_moving_platform         ; anim_address
                 dc.b 4                  ; vram_blocks
@@ -3405,14 +3405,14 @@ object_psyq_boss:    dc.b $25                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1AC454        ; move_script
+                dc.l psycrow_flight_script ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_psyq_boss         ; anim_address
                 dc.b $B                 ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b $82                ; behavior_flags
                 dc.b 0                  ; skipped_2
-                dc.l sub_2592EC         ; update_proc
+                dc.l update_psycrow     ; update_proc
 object_psyq_hook:    dc.b $26                ; obj_id
                                         ; DATA XREF: ROM:001B473E   o
                                         ; ROM:001B476E   o ...
@@ -3421,7 +3421,7 @@ object_psyq_hook:    dc.b $26                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1AC5C8        ; move_script
+                dc.l psycrow_hook_script ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_psyq_hook         ; anim_address
                 dc.b 1                  ; vram_blocks

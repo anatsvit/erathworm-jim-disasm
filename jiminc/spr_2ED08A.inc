@@ -1,5 +1,5 @@
-byte_2ED08A:    dc.b   0,  9,$6E,$4A,$A3,$9A,$88,$72,$89,$72
-                                        ; DATA XREF: ROM:off_225C   o
+spr_tree_trampoline_2:    dc.b   0,  9,$6E,$4A,$A3,$9A,$88,$72,$89,$72
+                                        ; DATA XREF: ROM:frame_tree_trampoline_2   o
                 dc.w sprite_24_16
                 dc.w $8A88
                 dc.w $9500 ! ((grp_1648C0 / 2) & $00FF)

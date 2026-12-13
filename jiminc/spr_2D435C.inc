@@ -1,5 +1,5 @@
-byte_2D435C:    dc.b   0,  5,$65,$68,$92,$90,$73,$74,$74,$74
-                                        ; DATA XREF: ROM:off_10C0   o
+spr_evilcat_16:    dc.b   0,  5,$65,$68,$92,$90,$73,$74,$74,$74
+                                        ; DATA XREF: ROM:frame_evilcat_16   o
                 dc.w sprite_32_24
                 dc.w $746A
                 dc.w $9500 ! ((grp_123040 / 2) & $00FF)

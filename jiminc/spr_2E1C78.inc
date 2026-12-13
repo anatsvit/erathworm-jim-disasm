@@ -1,5 +1,5 @@
-byte_2E1C78:    dc.b   0,  3,$56,$5C,$96,$7A,$76,$6B,$75,$6C
-                                        ; DATA XREF: ROM:off_1998   o
+spr_jim_death_bitten_in_half_3:    dc.b   0,  3,$56,$5C,$96,$7A,$76,$6B,$75,$6C
+                                        ; DATA XREF: ROM:frame_jim_death_bitten_in_half_3   o
                 dc.w sprite_32_24
                 dc.w $6C62
                 dc.w $9500 ! ((grp_127FC0 / 2) & $00FF)

@@ -1,5 +1,5 @@
-byte_2F7F28:    dc.b   0,  3,$7B,$7C,$95,$A3,$88,$8F,$89,$8F
-                                        ; DATA XREF: ROM:off_2BE8   o
+spr_bee_generator_7:    dc.b   0,  3,$7B,$7C,$95,$A3,$88,$8F,$89,$8F
+                                        ; DATA XREF: ROM:frame_bee_generator_7   o
                 dc.w sprite_16_24
                 dc.w $7B7C
                 dc.w $9500 ! ((grp_17F8C0 / 2) & $00FF)

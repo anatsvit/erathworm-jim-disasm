@@ -1,5 +1,5 @@
-byte_2CD47A:    dc.b   0,  1,$97,$6D,$A7,$7B,$8C,$95,$8D,$95
-                                        ; DATA XREF: ROM:off_8BC   o
+spr_flame_22:    dc.b   0,  1,$97,$6D,$A7,$7B,$8C,$95,$8D,$95
+                                        ; DATA XREF: ROM:frame_flame_22   o
                 dc.w sprite_16_24
                 dc.w $9A66
                 dc.w $9500 ! ((grp_16FB40 / 2) & $00FF)

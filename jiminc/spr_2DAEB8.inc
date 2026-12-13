@@ -1,5 +1,5 @@
-byte_2DAEB8:    dc.b   0,  6,$69,$69,$96,$8E,$7F,$7B,$80,$7B
-                                        ; DATA XREF: ROM:off_1520   o
+spr_jim_strong_0:    dc.b   0,  6,$69,$69,$96,$8E,$7F,$7B,$80,$7B
+                                        ; DATA XREF: ROM:frame_jim_strong_0   o
                                         ; количество циклов, размер (в чем измеряем?)
                 dc.w sprite_24_24
                 dc.w $736F

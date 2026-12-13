@@ -1,5 +1,5 @@
-byte_2EE576:    dc.b   0,  2,$7A,$62,$84,$9D,$7F,$7F,$80,$7F
-                                        ; DATA XREF: ROM:off_23A4   o
+spr_rope_health_bar_2_0:    dc.b   0,  2,$7A,$62,$84,$9D,$7F,$7F,$80,$7F
+                                        ; DATA XREF: ROM:frame_rope_health_bar_2_0   o
                 dc.w sprite_16_32
                 dc.w $7878
                 dc.w $9500 ! ((grp_69300 / 2) & $00FF)

@@ -1,5 +1,5 @@
-byte_2CE096:    dc.b   0,  1,$83,$86,$96,$8D,$8C,$89,$8D,$89
-                                        ; DATA XREF: ROM:off_9EC   o
+spr_dust_2_1:    dc.b   0,  1,$83,$86,$96,$8D,$8C,$89,$8D,$89
+                                        ; DATA XREF: ROM:frame_dust_2_1   o
                 dc.w sprite_16_16
                 dc.w $8180
                 dc.w $9500 ! ((grp_74100 / 2) & $00FF)

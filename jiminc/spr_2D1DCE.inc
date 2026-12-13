@@ -1,5 +1,5 @@
-byte_2D1DCE:    dc.b   0,  2,$6F,$7B,$93,$8E,$83,$84,$84,$84
-                                        ; DATA XREF: ROM:off_E6C   o
+spr_intestinal_boss_2:    dc.b   0,  2,$6F,$7B,$93,$8E,$83,$84,$84,$84
+                                        ; DATA XREF: ROM:frame_intestinal_boss_2   o
                 dc.w sprite_32_24
                 dc.w $6C78
                 dc.w $9500 ! ((grp_1219C0 / 2) & $00FF)

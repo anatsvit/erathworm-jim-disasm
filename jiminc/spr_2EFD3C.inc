@@ -1,5 +1,5 @@
-byte_2EFD3C:    dc.b   0,  2,$7A,$6E,$88,$8E,$81,$7E,$82,$7E
-                                        ; DATA XREF: ROM:off_2598   o
+spr_saxophone_1:    dc.b   0,  2,$7A,$6E,$88,$8E,$81,$7E,$82,$7E
+                                        ; DATA XREF: ROM:frame_saxophone_1   o
                 dc.w sprite_16_32
                 dc.w $7A74
                 dc.w $9500 ! ((grp_6AE00 / 2) & $00FF)

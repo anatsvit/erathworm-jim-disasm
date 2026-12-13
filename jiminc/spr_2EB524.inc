@@ -1,5 +1,5 @@
-byte_2EB524:    dc.b   0,  3,$71,$55,$8F,$8D,$80,$7F,$81,$7F
-                                        ; DATA XREF: ROM:off_2028   o
+spr_diamond_waiting_2:    dc.b   0,  3,$71,$55,$8F,$8D,$80,$7F,$81,$7F
+                                        ; DATA XREF: ROM:frame_diamond_waiting_2   o
                 dc.w sprite_32_32
                 dc.w $716B
                 dc.w $9500 ! ((grp_2AA00 / 2) & $00FF)

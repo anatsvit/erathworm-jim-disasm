@@ -1,5 +1,5 @@
-byte_2FE3CA:    dc.b   0,  4,$75,$78,$8B,$89,$85,$79,$86,$79
-                                        ; DATA XREF: ROM:off_33CC   o
+spr_sponge_7:    dc.b   0,  4,$75,$78,$8B,$89,$85,$79,$86,$79
+                                        ; DATA XREF: ROM:frame_sponge_7   o
                 dc.w sprite_24_16
                 dc.w $7577
                 dc.w $9500 ! ((grp_16DA40 / 2) & $00FF)

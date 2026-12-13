@@ -1,5 +1,5 @@
-byte_2CC578:    dc.b   0,  2,$75,$78,$8A,$8D,$7F,$82,$80,$82
-                                        ; DATA XREF: ROM:off_788   o
+spr_aquarium_breaking_0:    dc.b   0,  2,$75,$78,$8A,$8D,$7F,$82,$80,$82
+                                        ; DATA XREF: ROM:frame_aquarium_breaking_0   o
                 dc.w sprite_24_24
                 dc.w $7576
                 dc.w $9500 ! ((grp_13DC20 / 2) & $00FF)

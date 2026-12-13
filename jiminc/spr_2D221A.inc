@@ -1,5 +1,5 @@
-byte_2D221A:    dc.b   0,  2,$76,$A8,$8B,$B7,$89,$B2,$8A,$B2
-                                        ; DATA XREF: ROM:off_EA4   o
+spr_electro_up_down_0:    dc.b   0,  2,$76,$A8,$8B,$B7,$89,$B2,$8A,$B2
+                                        ; DATA XREF: ROM:frame_electro_up_down_0   o
                 dc.w sprite_24_8
                 dc.w $75AA
                 dc.w $9500 ! ((grp_184600 / 2) & $00FF)

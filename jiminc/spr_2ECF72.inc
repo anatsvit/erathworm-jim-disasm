@@ -1,5 +1,5 @@
-byte_2ECF72:    dc.b   0,  3,$6E,$72,$96,$96,$82,$84,$83,$84
-                                        ; DATA XREF: ROM:off_224C   o
+spr_green_goose_death_2:    dc.b   0,  3,$6E,$72,$96,$96,$82,$84,$83,$84
+                                        ; DATA XREF: ROM:frame_green_goose_death_2   o
                 dc.w sprite_32_32
                 dc.w $7170
                 dc.w $9500 ! ((grp_30400 / 2) & $00FF)

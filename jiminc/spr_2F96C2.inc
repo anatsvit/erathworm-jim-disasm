@@ -1,5 +1,5 @@
-byte_2F96C2:    dc.b   0,  1,$87,$7D,$99,$85,$90,$81,$91,$81
-                                        ; DATA XREF: ROM:off_2D74   o
+spr_snowman_burp_1:    dc.b   0,  1,$87,$7D,$99,$85,$90,$81,$91,$81
+                                        ; DATA XREF: ROM:frame_snowman_burp_1   o
                 dc.w sprite_24_8
                 dc.w $847B
                 dc.w $9500 ! ((grp_190000 / 2) & $00FF)

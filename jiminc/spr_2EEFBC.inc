@@ -1,5 +1,5 @@
-byte_2EEFBC:    dc.b   0,  1,$79,$6B,$85,$8E,$7F,$84,$80,$84
-                                        ; DATA XREF: ROM:off_2448   o
+spr_water_monster_1:    dc.b   0,  1,$79,$6B,$85,$8E,$7F,$84,$80,$84
+                                        ; DATA XREF: ROM:frame_water_monster_1   o
                 dc.w sprite_16_24
                 dc.w $7878
                 dc.w $9500 ! ((grp_17C380 / 2) & $00FF)

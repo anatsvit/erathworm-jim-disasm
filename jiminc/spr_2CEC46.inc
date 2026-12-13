@@ -1,5 +1,5 @@
-byte_2CEC46:    dc.b   0,$13,$6A,$7D,$9A,$CD,$81,$59,$82,$59
-                                        ; DATA XREF: ROM:off_B1C   o
+spr_cage_0:    dc.b   0,$13,$6A,$7D,$9A,$CD,$81,$59,$82,$59
+                                        ; DATA XREF: ROM:frame_cage_0   o
                 dc.w sprite_32_32
                 dc.w $6691
                 dc.w $9500 ! ((grp_12E00 / 2) & $00FF)

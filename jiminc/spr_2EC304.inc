@@ -1,5 +1,5 @@
-byte_2EC304:    dc.b   0,  5,$6D,$66,$92,$91,$7F,$7B,$80,$7B
-                                        ; DATA XREF: ROM:off_20D0   o
+spr_eyes_generator_3:    dc.b   0,  5,$6D,$66,$92,$91,$7F,$7B,$80,$7B
+                                        ; DATA XREF: ROM:frame_eyes_generator_3   o
                 dc.w sprite_32_32
                 dc.w $6B6C
                 dc.w $9500 ! ((grp_30000 / 2) & $00FF)

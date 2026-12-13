@@ -1,5 +1,5 @@
-byte_2CF34A:    dc.b   0,  8,$69,$69,$96,$94,$81,$79,$82,$79
-                                        ; DATA XREF: ROM:off_B54   o
+spr_boss_chuck_0:    dc.b   0,  8,$69,$69,$96,$94,$81,$79,$82,$79
+                                        ; DATA XREF: ROM:frame_boss_chuck_0   o
                 dc.w sprite_32_32
                 dc.w $7672
                 dc.w $9500 ! ((grp_13800 / 2) & $00FF)

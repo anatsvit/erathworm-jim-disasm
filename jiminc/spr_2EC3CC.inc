@@ -1,5 +1,5 @@
-byte_2EC3CC:    dc.b   0,  2,$77,$7B,$8A,$8D,$80,$84,$81,$84
-                                        ; DATA XREF: ROM:off_20D8   o
+spr_faucet_0:    dc.b   0,  2,$77,$7B,$8A,$8D,$80,$84,$81,$84
+                                        ; DATA XREF: ROM:frame_faucet_0   o
                 dc.w sprite_16_24
                 dc.w $7B79
                 dc.w $9500 ! ((grp_17B180 / 2) & $00FF)

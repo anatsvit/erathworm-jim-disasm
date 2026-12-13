@@ -36,7 +36,7 @@ atr_finish macro
         dc.w 8
         endm
 
-; 9: Psy-Crow (obj_01) получает скрипт byte_1A4542
+; 9: Psy-Crow (obj_01) получает скрипт andy_rival_exit
 atr_psycrow_script macro
         dc.w 9
         endm

@@ -1,5 +1,5 @@
-byte_2FE51C:    dc.b   0,  3,$97,$7F,$D1,$92,$8F,$88,$90,$88
-                                        ; DATA XREF: ROM:off_33E0   o
+spr_air_refiller_0:    dc.b   0,  3,$97,$7F,$D1,$92,$8F,$88,$90,$88
+                                        ; DATA XREF: ROM:frame_air_refiller_0   o
                 dc.w sprite_32_32
                 dc.w $717A
                 dc.w $9500 ! ((grp_44C00 / 2) & $00FF)

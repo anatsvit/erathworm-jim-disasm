@@ -188,7 +188,7 @@ byte_1A4C28:                            ; DATA XREF: ROM:001A4C5E   o
                 fm_step 0, 0
                 fm_if_obj_bit_clr $7, 4, byte_1A4C28
                 fm_goto byte_1A4D66
-byte_1A4C68:                            ; DATA XREF: sub_255814+38   o
+byte_1A4C68:                            ; DATA XREF: fire_to_chicken_boss+38   o
                 fm_step 0, 0
                 fm_chicken_anim $11
                 fm_sound $4A
@@ -238,7 +238,7 @@ byte_1A4CC0:                            ; DATA XREF: fire_to_chicken_fly_boss+B0
                 fm_set_obj_b $0, $27
                 fm_chase_jim 3, 32, 0
                 fm_goto byte_1A4F6A
-byte_1A4D0E:                            ; DATA XREF: sub_255814+1E   o
+byte_1A4D0E:                            ; DATA XREF: fire_to_chicken_boss+1E   o
                 fm_step 0, 0
                 fm_chicken_anim $13
                 fm_sound $4A

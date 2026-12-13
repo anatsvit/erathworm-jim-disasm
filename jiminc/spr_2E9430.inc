@@ -1,4 +1,4 @@
-word_2E9430:    dc.w 8                  ; DATA XREF: ROM:off_1E60   o
+spr_dark_monster_3:    dc.w 8                  ; DATA XREF: ROM:frame_dark_monster_3   o
                 dc.b $55 ; U
                 dc.w sprite_24_16
                 dc.w $8079

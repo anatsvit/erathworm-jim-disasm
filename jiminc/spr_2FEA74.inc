@@ -1,4 +1,4 @@
-byte_2FEA74:    dc.b   0,  0,$78,$78,$88,$88,$80,$80,$81,$80
+spr_none:    dc.b   0,  0,$78,$78,$88,$88,$80,$80,$81,$80
                                         ; DATA XREF: ROM:off_3470   o
                 dc.w sprite_8_8
                 dc.w $7D7D

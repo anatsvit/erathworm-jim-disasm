@@ -1,5 +1,5 @@
-byte_2EDCAE:    dc.b   0,  3,$73,$69,$9D,$95,$87,$7C,$88,$7C
-                                        ; DATA XREF: ROM:off_2304   o
+spr_lawyer_7:    dc.b   0,  3,$73,$69,$9D,$95,$87,$7C,$88,$7C
+                                        ; DATA XREF: ROM:frame_lawyer_7   o
                 dc.w sprite_32_32
                 dc.w $7870
                 dc.w $9500 ! ((grp_30A00 / 2) & $00FF)

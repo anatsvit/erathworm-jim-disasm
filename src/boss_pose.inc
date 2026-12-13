@@ -37,3 +37,17 @@ fm_chicken_pose macro n
 fm_chicken_anim macro n
         fm_set_b chicken_boss_anim_id, n
         endm
+
+; Босс-ведро (jiminc/bucket_boss_scripts.inc). В фазе 1 меняется только младший байт.
+fm_bucket_idle_pose macro n
+        fm_set_b bucket_boss_pose+1, n
+        fm_hold 3
+        fm_step 0, 0
+        endm
+
+; В остальных неподвижных фазах поза записывается словом. frames включает первый кадр.
+fm_bucket_pose macro n,frames
+        fm_set_w bucket_boss_pose, n
+        fm_hold (frames)-1
+        fm_step 0, 0
+        endm

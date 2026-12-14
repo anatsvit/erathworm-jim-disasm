@@ -555,7 +555,7 @@ stru_25A97C:    dc.b $52                ; obj_id
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
 stru_25A994:    dc.b $86                ; obj_id
-                                        ; DATA XREF: sub_24DBCC+36   o
+                                        ; DATA XREF: activity_enable_secret_continue+36   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -739,7 +739,7 @@ stru_25AA9C:    dc.b $15                ; obj_id
                 dc.b 0                  ; skipped_2
                 dc.l saxophone_on_magnet         ; update_proc
 object_magnet:    dc.b $86                ; obj_id
-                                        ; DATA XREF: sub_24DCB2+4E   o
+                                        ; DATA XREF: activity_start_chuck_boss+4E   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -754,7 +754,7 @@ object_magnet:    dc.b $86                ; obj_id
                 dc.b 0                  ; skipped_2
                 dc.l chuck_boss_magnet         ; update_proc
 object_chuck_boss:    dc.b $86                ; obj_id
-                                        ; DATA XREF: sub_24DCB2+26   o
+                                        ; DATA XREF: activity_start_chuck_boss+26   o
                 dc.b 5                  ; health
                 dc.b $20                ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -784,7 +784,7 @@ stru_25AAE4:    dc.b $6F                ; obj_id
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
 stru_25AAFC:    dc.b $8D                ; obj_id
-                                        ; DATA XREF: sub_24DEF2:loc_24DF84   o
+                                        ; DATA XREF: activity_start_bucket_boss:loc_24DF84   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -799,7 +799,7 @@ stru_25AAFC:    dc.b $8D                ; obj_id
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
 object_bucket_boss:    dc.b $14                ; obj_id
-                                        ; DATA XREF: sub_24DEF2+54   o
+                                        ; DATA XREF: activity_start_bucket_boss+54   o
                 dc.b $A                 ; health ; Что-то связанное с боссом ведром на NJC
                 dc.b $21                ; obj_flags
                 dc.b $20                ; draw_flags
@@ -2074,7 +2074,7 @@ stru_25B2C4:    dc.b $6C                ; obj_id
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
 object_lever_chicken_boss:    dc.b $39                ; obj_id
-                                        ; DATA XREF: sub_24DD18+66   o
+                                        ; DATA XREF: activity_start_chicken_boss+66   o
                 dc.b 0                  ; health
                 dc.b $20                ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -2136,7 +2136,7 @@ stru_25B324:    dc.b $28                ; obj_id
                 dc.b 0                  ; skipped_2
                 dc.l sub_258B50         ; update_proc
 stru_25B33C:    dc.b $8E                ; obj_id
-                                        ; DATA XREF: sub_24DD18:loc_24DE18   o
+                                        ; DATA XREF: activity_start_chicken_boss:loc_24DE18   o
                                         ; lvl5_chi_level_init:loc_25020E   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
@@ -2152,7 +2152,7 @@ stru_25B33C:    dc.b $8E                ; obj_id
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
 object_chicken_boss:    dc.b $1C                ; obj_id
-                                        ; DATA XREF: sub_24DD18+C2   o
+                                        ; DATA XREF: activity_start_chicken_boss+C2   o
                 dc.b 4                  ; health
                 dc.b $21                ; obj_flags
                 dc.b $20                ; draw_flags
@@ -2564,7 +2564,7 @@ object_fan_fish:    dc.b $45                ; obj_id
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
 object_intestinal_boss:    dc.b $17                ; obj_id
-                                        ; DATA XREF: sub_24DEA6+2C   o
+                                        ; DATA XREF: activity_start_intestinal_boss+2C   o
                 dc.b $14                ; health
                 dc.b $21                ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -3368,7 +3368,7 @@ object_prize_stars:    dc.b $86                ; obj_id
                 dc.b 0                  ; skipped_2
                 dc.l sub_24E764         ; update_proc
 object_platform_queen_butt:    dc.b $61                ; obj_id
-                                        ; DATA XREF: sub_24E6C8:loc_24E72A   o
+                                        ; DATA XREF: activity_init_queen_butt_arena:loc_24E72A   o
                 dc.b 0                  ; health
                 dc.b $10                ; obj_flags
                 dc.b 0                  ; draw_flags

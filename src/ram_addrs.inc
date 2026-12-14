@@ -176,7 +176,7 @@ jim_hitbox_right equ $FFFFFCBA
 obj_prev_x equ $FFFFFCBC ; X объекта (2(a1)) до выполнения скрипта движения в update_objects_motion; в конце dX = X - obj_prev_x пишется в $1C(a1)
 obj_prev_y equ $FFFFFCBE ; Y объекта (4(a1)) до выполнения скрипта движения в update_objects_motion; в конце dY = Y - obj_prev_y пишется в $1D(a1)
 wth_bg_drift_x equ $FFFFFCC4 ; What The Heck: автосдвиг фона, +1 каждый кадр в wth_level_scroll (hscroll), прибавляется к camera_x для части слоёв параллакса - фон плывёт сам
-collision_layer equ $FFFFFCC6 ; слой карты коллизий 0/1: в jim_platform_collision прибавляется к objects_map_memory (чётный/нечётный байт). 0 - sub_24E85C (ROM:5680), activity_teleport_return_to_darkroom; 1 - sub_24E866 (ROM:5684), lvl5_lab_level_init (Level 5); переключает sub_24E5FA (ROM:5688) один раз через защёлку collision_layer_toggle_latch
+collision_layer equ $FFFFFCC6 ; слой карты коллизий 0/1: в jim_platform_collision прибавляется к objects_map_memory (чётный/нечётный байт). 0 - activity_set_collision_layer_0 (ROM:5680), activity_teleport_return_to_darkroom; 1 - activity_set_collision_layer_1 (ROM:5684), lvl5_lab_level_init (Level 5); переключает activity_toggle_collision_layer (ROM:5688) один раз через защёлку collision_layer_toggle_latch
 frog_anim_pos equ $FFFFFCC8 ; Buttville: общая фаза анимации лягушек object_frog, btv_sfb_level_events раз в 2 кадра +4, до $108; sub_252440 берёт анимацию из off_C61C - все лягушки синхронны
 frog2_anim_pos equ $FFFFFCCA ; Buttville: то же для лягушек spawn_frog_2, до $F8; sub_252456, таблица off_C724
 jim_walking_speed equ $FFFFFCCE
@@ -199,17 +199,17 @@ scroll_redraw_left equ $FFFFFCF3 ; камера сдвинулась влево 
 scroll_redraw_right equ $FFFFFCF4 ; камера сдвинулась вправо (camera_x увеличен), redraw_scroll_edges вызывает draw_map_column_right и сбрасывает
 scroll_redraw_up equ $FFFFFCF5 ; камера сдвинулась вверх (camera_y уменьшен), redraw_scroll_edges вызывает draw_map_row_top и сбрасывает
 scroll_redraw_down equ $FFFFFCF6 ; камера сдвинулась вниз (camera_y увеличен), redraw_scroll_edges вызывает draw_map_row_bottom и сбрасывает
-jim_platforms_disabled equ $FFFFFCF7 ; Джим проваливается сквозь платформы: jim_platform_collision не приземляет. Ставит activity sub_24E5EA (ROM:578C), сбрасывает sub_24E5F2 (ROM:5790); блокирует переключение collision_layer в sub_24E5FA
+jim_platforms_disabled equ $FFFFFCF7 ; Джим проваливается сквозь платформы: jim_platform_collision не приземляет. Ставит activity_disable_platforms (ROM:578C), сбрасывает activity_enable_platforms (ROM:5790); блокирует переключение collision_layer в activity_toggle_collision_layer
 is_jim_jumping equ $FFFFFCF8
 jump_hold_timer equ $FFFFFCF9
 is_jump_apex_reached equ $FFFFFCFA ; восходящая фаза прыжка закончена: |jim_y_speed| упала ниже $3C либо удар головой о потолок. Пока сброшен, гравитация к Джиму не применяется и за цепь не зацепиться
 heli_hover_frames equ $FFFFFCFB ; зависание в падении (sub_246860): старт 8, пока >0 каждый кадр jim_y_speed=$200, jim_timer_in_air=$34, -1
 heli_hover_used equ $FFFFFCFC ; зависание уже использовано (sub_246860), взводится и при обычном прыжке; сбрасывается по is_jump_pressed
-conveyor_stop_timer equ $FFFFFCFD ; конвейер/фон остановлен: background_anim не анимирует, sub_24E8A8/sub_24E8CA не двигают Джима; -1 в lvl5_nkd_level_events; читает скрипт скафандра (spacesuit_check_surface)
+conveyor_stop_timer equ $FFFFFCFD ; конвейер/фон остановлен: background_anim не анимирует, activity_conveyor_left/activity_conveyor_right не двигают Джима; -1 в lvl5_nkd_level_events; читает скрипт скафандра (spacesuit_check_surface)
 submarine_air_tick_timer equ $FFFFFCFE ; делитель воздуха в подлодке: -1 каждый кадр в collision_with_submarine, на 0 = $41 и submarine_air_seconds_left -1 (если не cheat_mode)
 platform_type_under_jim equ $FFFFFCFF
 collision_layer_toggle_latch equ $FFFFFD00
-activity_id_under_jim equ $FFFFFD01 ; тип спецтайла под Джимом: байт из tile_activity_table по тайлу карты, индекс в таблицу обработчиков off_5578. 0 - обычный тайл
+activity_id_under_jim equ $FFFFFD01 ; тип спецтайла под Джимом: байт из tile_activity_table по тайлу карты, индекс в таблицу обработчиков activity_handler_table. 0 - обычный тайл
 is_wall_left equ $FFFFFD03 ;Флаг: слева от Джима стена/препятствие. Ставит jim_wall_collision (тайлы карты) и коллизии с объектами-барьерами (ворота ада, морские ворота, алмаз, подлодка). Блокирует движение влево
 is_wall_left_near equ $FFFFFD04 ;Стена на 1 тайл левее основной точки проверки. При ненулевом флаге fa_if_b пропускает создание эффекта пыли с этой стороны.
 is_wall_left_far equ $FFFFFD05 ;Доп. проба слева, только пишется, нигде не читается
@@ -260,10 +260,10 @@ active_objects_count equ $FFFFFD3D ; число занятых слотов об
 eyes_generator_valve_state equ $FFFFFD3E ; состояние вентиля Monkey Head / генератора глаз: spawn_eyes_generator_closed ставит 1, anim_monkey_head_2 пишет 1/5/6 через $ED01
 pal_flash_delay equ $FFFFFD3F ; счётчик кадров 0..2 между шагами вспышки палитры (btv_sfb_level_events)
 pal_flash_active equ $FFFFFD40 ; вспышка палитры активна: построчная загрузка word_1B7CAC/word_1B7E3C в CRAM, запуск случайный (шанс растёт с jim_x)
-bucket_boss_started equ $FFFFFD41 ; бой с bucket boss запущен (sub_24DEF2), повторно не спавнить
-chuck_boss_started equ $FFFFFD42 ; бой с Chuck (уровень 1) запущен (sub_24DCB2), повторно не спавнить
-chicken_boss_started equ $FFFFFD43 ; арена chicken boss запущена (sub_24DD18), повторно не спавнить
-intestinal_boss_started equ $FFFFFD44 ; intestinal boss заспавнен (sub_24DEA6), повторно не спавнить
+bucket_boss_started equ $FFFFFD41 ; бой с bucket boss запущен (activity_start_bucket_boss), повторно не спавнить
+chuck_boss_started equ $FFFFFD42 ; бой с Chuck (уровень 1) запущен (activity_start_chuck_boss), повторно не спавнить
+chicken_boss_started equ $FFFFFD43 ; арена chicken boss запущена (activity_start_chicken_boss), повторно не спавнить
+intestinal_boss_started equ $FFFFFD44 ; intestinal boss заспавнен (activity_start_intestinal_boss), повторно не спавнить
 chicken_fly_boss_invul_timer equ $FFFFFD45 ; неуязвимость летающего chicken boss после попадания, $3C кадров, уменьшается в lvl5_chi_level_events
 fall_long_wrap_flag equ $FFFFFD46 ; уровень с падением: следующий перескок камеры по порогу $8AF вместо $6CF, взводится случайно 1/9 (lvl5_chi_level_events)
 chicken_fly_boss_death_timer equ $FFFFFD47 ; после победы над летающим chicken boss = $25, -1 каждые 8 кадров, на 0 -> level_end_timer; пока !=0 collision_with_flying_bomb игнорируется
@@ -271,14 +271,14 @@ teleport_request_to_snowman equ $FFFFFD48 ; флаг от объекта $5B, о
 teleport_request_from_snowman equ $FFFFFD49 ; флаг от объекта $5C, обрабатывается в wth_snw_level_events (byte_25C3AE)
 teleport_request_to_evilcat equ $FFFFFD4A ; флаг от объекта $5D, обрабатывается в wth_level_events (byte_25C3B8)
 naked_worm_enable equ $FFFFFD4B
-rock_shower_active equ $FFFFFD4C ; For Pete's Sake: каменный дождь идёт (растёт rock_shower_intensity). Ставит sub_24DC72 (ROM:58B8) при pete_state<9 и intensity=0; сбрасывают pete_level_events при intensity>=$B4 и collision_with_puppy_evil
+rock_shower_active equ $FFFFFD4C ; For Pete's Sake: каменный дождь идёт (растёт rock_shower_intensity). Ставит activity_start_rock_shower (ROM:58B8) при pete_state<9 и intensity=0; сбрасывают pete_level_events при intensity>=$B4 и collision_with_puppy_evil
 ufo_bump_cooldown equ $FFFFFD4D ; пауза после столкновения с НЛО: анимация off_1B144A (после удара) ставит $14, collision_with_ufo уменьшает и выходит, пока не 0
 jim_at_air_refiller equ $FFFFFD4E ; Джим у станции подкачки воздуха: сбрасывается каждый кадр в sub_248C3A, ставит refill_submarine_air (ROM:38CC) - примагничивает Джима, перезапускает submarine_air_tick_timer, раз в 8 кадров +1 submarine_air_seconds_left. Пока стоит - анимации подлодки не выпускают пузыри object_air_bubble
 submarine_hud_spawned equ $FFFFFD4F ; объекты табло подлодки созданы: collision_with_submarine при посадке создаёт два stru_25B69C (цифры off_1B5A1C, sub_258CC2/sub_258D18) в $1D7/$D3 и $1FA/$D3 - видимо счётчик воздуха; цифры при jim_ride_obj_id != $40 сбрасывают флаг и удаляются
 chicken_lever_cooldown equ $FFFFFD50 ; пауза после удара по рычагу у босса-курицы: whip_to_chicken_boss_lever ставит $12 (звук $32, анимация off_1B6016, патроны), пока не 0 - удар игнорируется; уменьшается каждый кадр в lvl5_lab_level_events (ROM:25BE70)
 butt_boss_counterattack equ $FFFFFD51 ; запрос контратаки саб-босса задницы: fire_to_butt_sub_boss ставит при попадании обычным оружием под углом (shot_angle_current != 0, раз в 8 кадров). Анимация босса ждёт флаг, затем поворот к Джиму, снаряды stru_25B264/stru_25B294 (звук $43) и сброс
 monkey_head_variant equ $FFFFFD52 ; вариант головы Monkey-for-a-Head 0/1/2: ставят activity_monkey_head_variant_0/1/2 (ROM:56C4/56C8/56CC); spawn_monkey_head/_2/_3 срабатывает только свой - голова появляется в точке последнего триггера
-rock_shower_intensity equ $FFFFFD54 ; For Pete's Sake: интенсивность каменного дождя. pete_level_events раз в 8 кадров: +1 пока стоит rock_shower_active, иначе -4 до 0; random_in_range+intensity >= $1E - камень снизу экрана (<$3C stru_25B054, <$5A stru_25B06C, иначе stru_25B084 big_skyrock), >= $B4 - дождь выключается. sub_24DC72 (ROM:58B8) включает дождь только при 0; collision_with_puppy_evil сбрасывает
+rock_shower_intensity equ $FFFFFD54 ; For Pete's Sake: интенсивность каменного дождя. pete_level_events раз в 8 кадров: +1 пока стоит rock_shower_active, иначе -4 до 0; random_in_range+intensity >= $1E - камень снизу экрана (<$3C stru_25B054, <$5A stru_25B06C, иначе stru_25B084 big_skyrock), >= $B4 - дождь выключается. activity_start_rock_shower (ROM:58B8) включает дождь только при 0; collision_with_puppy_evil сбрасывает
 camera_target_x equ $FFFFFD56
 camera_target_y equ $FFFFFD58
 camera_disable_value equ $FFFFFD5A
@@ -328,12 +328,12 @@ psycrow_facing equ $FFFFFD8D ;Направление взгляда Psy-Crow: 0 
 word_FFFD8E equ $FFFFFD8E
 evil_cat_bg_anchor_y equ $FFFFFD90
 evil_cat_soul_spawn_timer equ $FFFFFD92
-secret_continue_enabled equ $FFFFFD94 ;Флаг тайника континью. Ставится один раз в sub_24DBCC (вызов из скрипта объекта): звук $3C + объект stru_25A994 у Джима. Пока не 0, spawn_continue_conditionally создаёт континью
-secret_life_enabled equ $FFFFFD95 ;Флаг тайника жизни. Ставится один раз в sub_24DC1E (вызов из скрипта объекта). Пока не 0, spawn_live_conditionally создаёт жизнь
-secret_hp_atom_enabled equ $FFFFFD96 ;Флаг тайника атома здоровья. Ставится один раз в sub_24DC2E (вызов из скрипта объекта). Пока не 0, spawn_hp_atom_conditionally создаёт атом
-secret_hp_molecule_enabled equ $FFFFFD97 ;Флаг тайника молекулы здоровья. Ставится один раз в sub_24DC3E (вызов из скрипта объекта). Пока не 0, spawn_hp_molecule_conditionally создаёт молекулу
-secret_gun_enabled equ $FFFFFD98 ;Флаг тайника патронов. Ставится один раз в sub_24DC4E (вызов из скрипта объекта). Пока не 0, spawn_gun_conditionally создаёт патроны
-secret_plasma_enabled equ $FFFFFD99 ;Флаг тайника плазмы. Ставится один раз в sub_24DC60 (вызов из скрипта объекта). Пока не 0, spawn_plasma_gun_conditionally создаёт плазму (если plasma_count_ammo < 9)
+secret_continue_enabled equ $FFFFFD94 ;Флаг тайника континью. Ставится один раз в activity_enable_secret_continue (вызов из скрипта объекта): звук $3C + объект stru_25A994 у Джима. Пока не 0, spawn_continue_conditionally создаёт континью
+secret_life_enabled equ $FFFFFD95 ;Флаг тайника жизни. Ставится один раз в activity_enable_secret_life (вызов из скрипта объекта). Пока не 0, spawn_live_conditionally создаёт жизнь
+secret_hp_atom_enabled equ $FFFFFD96 ;Флаг тайника атома здоровья. Ставится один раз в activity_enable_secret_hp_atom (вызов из скрипта объекта). Пока не 0, spawn_hp_atom_conditionally создаёт атом
+secret_hp_molecule_enabled equ $FFFFFD97 ;Флаг тайника молекулы здоровья. Ставится один раз в activity_enable_secret_hp_molecule (вызов из скрипта объекта). Пока не 0, spawn_hp_molecule_conditionally создаёт молекулу
+secret_gun_enabled equ $FFFFFD98 ;Флаг тайника патронов. Ставится один раз в activity_enable_secret_gun (вызов из скрипта объекта). Пока не 0, spawn_gun_conditionally создаёт патроны
+secret_plasma_enabled equ $FFFFFD99 ;Флаг тайника плазмы. Ставится один раз в activity_enable_secret_plasma (вызов из скрипта объекта). Пока не 0, spawn_plasma_gun_conditionally создаёт плазму (если plasma_count_ammo < 9)
 is_continue_screen equ $FFFFFD9A ;Флаг экрана континью (sub_24B638). $FF на время экрана, сбрасывается при выходе. Пока не 0, scmd_0E_jim_default_anim держит Джима в anim_jim_idle (jim_state = 4)
 queen_boss_damage equ $FFFFFD9B ;Урон боссу-королеве, 0..$3C. Плазма +5, обычный выстрел +1 (раз в 8 кадров), jim_win_queen +3. При $3C - победа (loc_254308)
 palette2_index equ $FFFFFD9C
@@ -370,7 +370,7 @@ options_page equ $FFFFFDE2 ; страница меню опций в sub_259DFE:
 game_paused equ $FFFFFDE3 ; != 0 - идёт цикл паузы в pause_handler; обнуление (чит карты в cheat_code, сброс уровня) выводит из паузы
 funchar_text_id equ $FFFFFDE4
 level_map_on_plane_b equ $FFFFFDE5 ; из поля $3C описания уровня: != 0 - карта уровня на plane B ($E000), backmap на plane A ($C000); обычно наоборот
-camera_freeze_timer equ $FFFFFDE6 ; != 0 - sub_247B2C пропускает обновление камеры и уменьшает счётчик на 1 за кадр; обнуляет prefill_level_view
+camera_freeze_timer equ $FFFFFDE6 ; != 0 - update_camera_position пропускает обновление камеры и уменьшает счётчик на 1 за кадр; обнуляет prefill_level_view
 start_btn_latch equ $FFFFFDE7 ; Start держат с последнего переключения паузы - новое нажатие не засчитывается; ставит pause_handler при входе и выходе, сбрасывается при отпускании Start
 is_map_prescrolling equ $FFFFFDE9 ; != 0 - идёт предпрокрутка карты в prefill_level_view; чтений в коде не найдено
 jim_state equ $FFFFFDEA
@@ -379,7 +379,7 @@ song_replay_enabled equ $FFFFFDEC ; Ветка ожидания кнопки и 
 plasma_count_ammo equ $FFFFFDED
 whip_hitbox_active equ $FFFFFDEE ; Активное окно удара хлыстом. Скрипт анимации ставит 1 для проверки столкновений
 level_transition_active equ $FFFFFDF0 ; ставится на время телепорта (activity_teleport_toilet) и перехода секции Level 5 (darkness_next_section), нигде не читается
-teleport_anim_sync equ $FFFFFDF1 ; телепорт: анимация off_1AD964 ставит 1 в конце дематериализации и ждёт, пока код загрузит точку назначения и обнулит; в конце материализации снова 1 - код ждёт её, чтобы вернуть управление
+teleport_anim_sync equ $FFFFFDF1 ; телепорт: анимация anim_jim_teleport ставит 1 в конце дематериализации и ждёт, пока код загрузит точку назначения и обнулит; в конце материализации снова 1 - код ждёт её, чтобы вернуть управление
 exit_door_entered equ $FFFFFDF2 ; Level 5: anim_jim_exit_door в конце ставит 1, процедура уровня darkness_level_update переходит в следующую секцию (darkness_next_section, selectedLevelOption+1) и сбрасывает
 bucket_boss_phase equ $FFFFFDF3 ;Фаза босса-ведра на NJC (объект object_bucket_boss, проц update_bucket_boss). 0 - бой не начался, 1 - просто стоит и ждёт (HP $A), 2 - прикрывает голову, на Джима сверху падают саксофоны (HP $96), 5 - трансформация в ведро-мобиль, стоит (HP $FA, неуязвим), 4 - ведро-мобиль стреляет наковальнями стоя на месте, 3 - ведро-мобиль ездит туда-сюда, попадания засчитываются только с той стороны, куда он смотрит (HP $FA), 6 - босс дотронулся до Джима, по концу скрипта откат в фазу 1. Цепочка при расстреле: 1 -> 2 -> 5 -> 4 -> 3 -> уничтожен (is_bucket_boss_destroyed). Номер фазы пишут сами move-скрипты объекта командой $83,1,$FD,$F3,0,N
 chicken_boss_anim_id equ $FFFFFDF4
@@ -390,12 +390,12 @@ is_whip_attack equ $FFFFFDF8
 is_chicken_boss_fight equ $FFFFFDF9
 lab_map_update_pending equ $FFFFFDFA
 evil_cat_map_update_pending equ $FFFFFDFB
-byte_FFFDFC equ $FFFFFDFC
-byte_FFFDFD equ $FFFFFDFD
-byte_FFFDFE equ $FFFFFDFE
-byte_FFFDFF equ $FFFFFDFF
+flag_FDFC equ $FFFFFDFC
+flag_FDFD equ $FFFFFDFD
+flag_FDFE equ $FFFFFDFE
+flag_FDFF equ $FFFFFDFF
 queen_butt_map_update_pending equ $FFFFFE00
-byte_FFFE01 equ $FFFFFE01
+flag_FE01 equ $FFFFFE01
 level_finish_enable equ $FFFFFE02
 is_sea_gate_open equ $FFFFFE03
 is_sea_gate_2_open equ $FFFFFE04
@@ -454,7 +454,7 @@ psycrow_facing_front equ $FFFFFF63 ; Psy-Crow в угловой секции Д�
 bubble_count equ $FFFFFF64
 tunnel_pal_fade_timer equ $FFFFFF65 ; смена палитры туннеля: команда 6 трека (andy_level_update) ставит $1F, пока >0 andy_tunnel_pal_fade_step смешивает andy_tunnel_palettes+andy_tunnel_pal_target в andy_tunnel_pal_src
 rocket_flame_anim_frame equ $FFFFFF66 ; кадр пламени ракеты 5..0 по кругу (sub_258C50), /2 -> rocket_flame_angle_anims
-frame_mod6_counter equ $FFFFFF67 ; счётчик 5..0 по кругу каждый кадр в главном цикле oksub_2456C8; sub_258518 по нему мигает пламенем Psy-Crow
+frame_mod6_counter equ $FFFFFF67 ; счётчик 5..0 по кругу каждый кадр в главном цикле game_main; sub_258518 по нему мигает пламенем Psy-Crow
 level_flag_bit1_off equ $FFFFFF68 ; инвертированный бит 1 байта $3D описателя уровня (load_level); в коде не читается
 level_flag_bit2_off equ $FFFFFF69 ; инвертированный бит 2 байта $3D описателя уровня (load_level); в коде не читается
 level_flag_bit3_off equ $FFFFFF6A ; инвертированный бит 3 байта $3D описателя уровня (load_level); в коде не читается
@@ -462,7 +462,7 @@ level_jump_enabled equ $FFFFFF6B ; инвертированный бит 5 ба�
 is_tunnel_level equ $FFFFFF6C ; бит 4 байта $3D описателя уровня (load_level); при !=0 sub_248C3A уходит в sub_24BEDC (логика Andy Asteroids)
 psycrow_dodge_timer equ $FFFFFF6D ; Psy-Crow уходит вбок: sub_24BEDC ставит $5A вместе с andy_side_speed +-$1C0 и psycrow_target_angle; sub_2585CA -1 и копирует в psycrow_target_angle_lock_timer
 is_queen_butt_defeated equ $FFFFFF6E ; Buttville: подбосс-зад добит - меняются спавны (нарывы, платформы вместо хвоста) и палитра фона
-bucket_boss_warning_shown equ $FFFFFF6F ; надпись WARNING (funchar $24, warning_txt) перед bucket boss на уровне 1 уже показана (sub_24DC8E, activity ROM:5750)
+bucket_boss_warning_shown equ $FFFFFF6F ; надпись WARNING (funchar $24, warning_txt) перед bucket boss на уровне 1 уже показана (activity_bucket_boss_warning, activity ROM:5750)
 cheat_extra_life_used equ $FFFFFF72 ; чит add_live уже использован (cheat_code), повтор заблокирован
 cheat_full_health_used equ $FFFFFF73 ; чит set_100_health уже использован (cheat_code), повтор заблокирован
 cheat_ammo_used equ $FFFFFF74 ; чит bullets_count='1000' уже использован (cheat_code), повтор заблокирован

@@ -1,5 +1,5 @@
 ; Босс-ведро: анимации частей. Индекс = байт кадра в раскладке позы (bp_part ..., frame, ...),
-; 0 - часть скрыта. Читают sub_24DEF2 (создание частей) и update_bucket_boss (смена позы):
+; 0 - часть скрыта. Читают activity_start_bucket_boss (создание частей) и update_bucket_boss (смена позы):
 ; $20(часть) = bucket_boss_part_anims[кадр]. bucket_boss_part_anim_01 - ещё и анимация шаблона части stru_25AAFC.
 ; Все анимации однокадровые: bucket_boss_part_anim_NN -> frame_bucket_boss_part_NN
 ; (кадры 45-48 - колесо, их же перебирает anim_car_tire_2).

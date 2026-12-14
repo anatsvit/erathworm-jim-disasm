@@ -2142,29 +2142,29 @@ frame_jim_legs_6:       dc.l spr_jim_legs_6
 
 frame_jim_legs_7:       dc.l spr_jim_legs_7
 
-off_19C4:       dc.l byte_2E1EEA
+frame_jim_teleport_0:       dc.l spr_jim_teleport_0
 
-off_19C8:       dc.l byte_2E1F24
+frame_jim_teleport_1:       dc.l spr_jim_teleport_1
 
-off_19CC:       dc.l byte_2E1F5E
+frame_jim_teleport_2:       dc.l spr_jim_teleport_2
 
-off_19D0:       dc.l byte_2E1F8C
+frame_jim_teleport_3:       dc.l spr_jim_teleport_3
 
-off_19D4:       dc.l byte_2E1FBA
+frame_jim_teleport_4:       dc.l spr_jim_teleport_4
 
-off_19D8:       dc.l byte_2E1FF4
+frame_jim_teleport_5:       dc.l spr_jim_teleport_5
 
-off_19DC:       dc.l byte_2E202E
+frame_jim_teleport_6:       dc.l spr_jim_teleport_6
 
-off_19E0:       dc.l byte_2E2080
+frame_jim_teleport_7:       dc.l spr_jim_teleport_7
 
-off_19E4:       dc.l byte_2E20C6
+frame_jim_teleport_8:       dc.l spr_jim_teleport_8
 
-off_19E8:       dc.l byte_2E2130
+frame_jim_teleport_9:       dc.l spr_jim_teleport_9
 
-off_19EC:       dc.l byte_2E21B2
+frame_jim_teleport_10:       dc.l spr_jim_teleport_10
 
-off_19F0:       dc.l byte_2E221C
+frame_jim_teleport_11:       dc.l spr_jim_teleport_11
 
 off_19F4:       dc.l byte_2E226E
 
@@ -5120,38 +5120,38 @@ frame_plasma_shot_7:       dc.l spr_plasma_shot_7
 
 frame_plasma_shot_8:       dc.l spr_plasma_shot_8
 
-off_3584:       dc.l byte_2FF48E
+frame_plasma_shot_diagonal_0:       dc.l spr_plasma_shot_diagonal_0
 
-off_3588:       dc.l byte_2FF4D4
+frame_plasma_shot_diagonal_1:       dc.l spr_plasma_shot_diagonal_1
 
-off_358C:       dc.l byte_2FF53E
+frame_plasma_shot_diagonal_2:       dc.l spr_plasma_shot_diagonal_2
 
-off_3590:       dc.l byte_2FF5F0
+frame_plasma_shot_diagonal_3:       dc.l spr_plasma_shot_diagonal_3
 
-off_3594:       dc.l byte_2FF67E
-off_3598:       dc.l byte_2FF70C
-off_359C:       dc.l byte_2FF79A
-off_35A0:       dc.l byte_2FF834
+frame_plasma_shot_diagonal_4:       dc.l spr_plasma_shot_diagonal_4
+frame_plasma_shot_diagonal_5:       dc.l spr_plasma_shot_diagonal_5
+frame_plasma_shot_diagonal_6:       dc.l spr_plasma_shot_diagonal_6
+frame_plasma_shot_diagonal_7:       dc.l spr_plasma_shot_diagonal_7
 
-off_35A4:       dc.l byte_2FF8C2
+frame_plasma_shot_diagonal_8:       dc.l spr_plasma_shot_diagonal_8
 
-off_35A8:       dc.l byte_2FF920
+frame_plasma_shot_diagonal_9:       dc.l spr_plasma_shot_diagonal_9
 
-off_35AC:       dc.l byte_2FF936
+frame_plasma_shot_vertical_0:       dc.l spr_plasma_shot_vertical_0
 
-off_35B0:       dc.l byte_2FF964
+frame_plasma_shot_vertical_1:       dc.l spr_plasma_shot_vertical_1
 
-off_35B4:       dc.l byte_2FF9AA
+frame_plasma_shot_vertical_2:       dc.l spr_plasma_shot_vertical_2
 
-off_35B8:       dc.l byte_2FF9F0
+frame_plasma_shot_vertical_3:       dc.l spr_plasma_shot_vertical_3
 
-off_35BC:       dc.l byte_2FFA36
+frame_plasma_shot_vertical_4:       dc.l spr_plasma_shot_vertical_4
 
-off_35C0:       dc.l byte_2FFA7C
+frame_plasma_shot_vertical_5:       dc.l spr_plasma_shot_vertical_5
 
-off_35C4:       dc.l byte_2FFAAA
+frame_plasma_shot_vertical_6:       dc.l spr_plasma_shot_vertical_6
 
-off_35C8:       dc.l byte_2FFAC0
+frame_plasma_shot_vertical_7:       dc.l spr_plasma_shot_vertical_7
 
 frame_stalactite_0:       dc.l spr_stalactite_0
 frame_stalactite_1:       dc.l spr_stalactite_1

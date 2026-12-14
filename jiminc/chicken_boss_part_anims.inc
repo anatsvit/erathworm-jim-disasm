@@ -1,5 +1,5 @@
 ; Курица-босс: анимации частей. Индекс = байт кадра в раскладке позы (bp_part ..., frame, ...),
-; 0 - часть скрыта. Читают sub_24DD18 и lvl5_chi_level_init (создание частей) и update_chicken_boss
+; 0 - часть скрыта. Читают activity_start_chicken_boss и lvl5_chi_level_init (создание частей) и update_chicken_boss
 ; (смена позы): $20(часть) = chicken_boss_part_anims[кадр]. chicken_boss_part_anim_01 - ещё и анимация
 ; шаблона части stru_25B33C. Все анимации однокадровые: chicken_boss_part_anim_NN -> frame_chicken_boss_part_NN.
 chicken_boss_part_anims:

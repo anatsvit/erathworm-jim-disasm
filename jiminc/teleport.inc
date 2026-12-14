@@ -1,0 +1,41 @@
+;               Level, camera X/Y, Jim collider X/Y
+teleport_toilet_data:                   ; DATA XREF: activity_teleport_toilet   o
+                teleport_dest $00, $1330, $0260, $00BB, $0192
+byte_25C30E:                            ; DATA XREF: activity_teleport_toilet:loc_24E8FA   o
+                teleport_dest $01, $0360, $0600, $00B0, $01A7
+byte_25C318:                            ; DATA XREF: activity_teleport_toilet:loc_24E908   o
+                teleport_dest $01, $0320, $0700, $00B5, $01A8
+byte_25C322:                            ; DATA XREF: activity_teleport_toilet:loc_24E916   o
+                teleport_dest $03, $0010, $02D0, $0075, $019D
+byte_25C32C:                            ; DATA XREF: activity_teleport_toilet:loc_24E924   o
+                teleport_dest $01, $0310, $0360, $00BF, $01A8
+byte_25C336:                            ; DATA XREF: activity_teleport_toilet:loc_24E932   o
+                teleport_dest $01, $0010, $0390, $005B, $0191
+byte_25C340:                            ; DATA XREF: activity_teleport_toilet:loc_24E940   o
+                teleport_dest $01, $04C0, $0030, $00E2, $01B7
+byte_25C34A:                            ; DATA XREF: activity_teleport_toilet:loc_24E94E   o
+                teleport_dest $01, $00A0, $0180, $00B7, $0171
+byte_25C354:                            ; DATA XREF: activity_teleport_toilet:loc_24E95C   o
+                teleport_dest $01, $00A0, $0180, $00B7, $0171
+byte_25C35E:                            ; DATA XREF: activity_teleport_toilet+98   o
+                teleport_dest $17, $0000, $0100, $004D, $01A0
+teleport_return_from_darkroom_data:     ; DATA XREF: activity_teleport_toilet:activity_teleport_return_from_darkroom   o
+                teleport_dest $0A, $0800, $0010, $00B8, $018F
+byte_25C372:                            ; DATA XREF: activity_teleport_toilet:loc_24E9AA   o
+                teleport_dest $0A, $0C20, $0270, $00B6, $019B
+byte_25C37C:                            ; DATA XREF: activity_teleport_toilet:loc_24E9B8   o
+                teleport_dest $0A, $0AE0, $0280, $00BA, $019F
+byte_25C386:                            ; DATA XREF: activity_teleport_toilet:loc_24E9C6   o
+                teleport_dest $0C, $0010, $0000, $0066, $015F
+byte_25C390:                            ; DATA XREF: activity_teleport_toilet:loc_24E9D4   o
+                teleport_dest $0A, $0BB0, $0000, $00B4, $014F
+teleport_to_slug_for_butt_data:         ; DATA XREF: activity_teleport_toilet:activity_teleport_to_slug_for_butt   o
+                teleport_dest $08, $0010, $01B0, $001A, $0193
+byte_25C3A4:                            ; DATA XREF: wth_level_events+E   o
+                teleport_dest $02, $0000, $0020, $0094, $019B
+byte_25C3AE:                            ; DATA XREF: wth_snw_level_events+E8   o
+                teleport_dest $01, $02C0, $03C0, $00B7, $019C
+byte_25C3B8:                            ; DATA XREF: wth_level_events+2A   o
+                teleport_dest $03, $0030, $0000, $00B7, $01C3
+byte_25C3C2:                            ; DATA XREF: lvl5_lab_level_events+1C   o
+                teleport_dest $0B, $0000, $0000, $00B0, $0170

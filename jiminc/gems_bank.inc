@@ -1,10 +1,10 @@
-; Банк звука GEMS: таблицы, которые load_z80_driver / sub_247576 передают драйверу Z80:
+; Банк звука GEMS: таблицы, которые load_z80_driver / game_init передают драйверу Z80:
 ;   PATCH_TBL_Z80    - патчи (инструменты FM/PSG/DAC), PATCH_xx
 ;   ENVELOPE_TBL_Z80 - огибающие, ENV_xx
 ;   SEQUENCE_TBL_Z80 - секвенции (музыка и эффекты), SEQH_xx -> src/gems_seq.inc
 ;   DIGITAL_TBL_Z80  - сэмплы, SMP_xx (данные в binaries/sounds/)
 ; Макросы gems_* - src/gems.inc.
-PATCH_TBL_Z80:                          ; DATA XREF: sub_247576+12   o
+PATCH_TBL_Z80:                          ; DATA XREF: game_init+12   o
                                         ; load_z80_driver+1A   o
                                         ; patch bank: смещения (LE) патчей, номер = аргумент команды $61 в секвенциях
                 gems_patch_ofs PATCH_00
@@ -1041,7 +1041,7 @@ PATCH_7C:       gems_fm $07, $00, 5, 2, 3, 2, 0                             ; lf
                 gems_op   3,   1,  16,   2,  31,   0,   8,   2,  10,   5   ; +$C
                 gems_ch3 $1FFF, $1FFF, $1FFF, $1FFF
                 gems_keyon $F, 0
-ENVELOPE_TBL_Z80:                       ; DATA XREF: sub_247576+C   o
+ENVELOPE_TBL_Z80:                       ; DATA XREF: game_init+C   o
                                         ; огибающие высоты тона: смещения (LE) огибающих
                 gems_env_ofs ENV_00
                 gems_env_ofs ENV_01
@@ -1065,7 +1065,7 @@ ENV_03:         gems_env_start 0
                 gems_env_seg 15, -72
                 gems_env_seg 24, 43
                 gems_env_end
-SEQUENCE_TBL_Z80:                       ; DATA XREF: sub_247576+6   o
+SEQUENCE_TBL_Z80:                       ; DATA XREF: game_init+6   o
                                         ; sequence table: смещения (LE) заголовков секвенций
                 gems_seq_ofs SEQH_PETER_PUPPY               ;   0 $00
                 gems_seq_ofs SEQH_BUNGEE123                 ;   1 $01
@@ -1549,7 +1549,7 @@ SEQH_PSYQ_HIT_4:dc.b 1                                  ; seq 123
 SEQH_PSYQ_HIT_5:dc.b 1                                  ; seq 124
                 gems_seq_ofs SEQ_PSYQ_HIT_5
     include "src/gems_seq.inc"
-DIGITAL_TBL_Z80:                        ; DATA XREF: sub_247576   o
+DIGITAL_TBL_Z80:                        ; DATA XREF: game_init   o
                                         ; digital sample table: 12 байт на сэмпл, номер сэмпла = (нота - $30) mod $60
 SMP_DRUM_00:    gems_sample $05, SMP_DRUM_00_DAT, SMP_DRUM_00_END       ;   0 $00
 SMP_DRUM_01:    gems_sample $05, SMP_DRUM_01_DAT, SMP_DRUM_01_END       ;   1 $01

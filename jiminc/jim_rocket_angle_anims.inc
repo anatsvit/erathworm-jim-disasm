@@ -1,4 +1,4 @@
-; Andy Asteroids, тоннель: кадр Джима на ракете (sub_247022 -> jim_anim_offset).
+; Andy Asteroids, тоннель: кадр Джима на ракете (andy_control_rocket -> jim_anim_offset).
 ; Индекс = сектор*4 + фаза: сектор = jim_tunnel_angle>>10 (0..31), фаза = (frame_counter>>2)&3 - покачивание.
 ; Зеркалирование: is_jim_left_direction = (jim_tunnel_angle & $4000) == 0.
 ; Кадры: anim_jim_rocket_S_P - группа угла S, фаза P (0_0 = anim_jim_on_rocket).

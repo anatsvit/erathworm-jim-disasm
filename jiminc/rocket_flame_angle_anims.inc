@@ -1,4 +1,4 @@
-; Andy Asteroids, тоннель: кадр пламени ракеты Джима (sub_258C50, object_rocket_flame; видно только при andy_boost_active).
+; Andy Asteroids, тоннель: кадр пламени ракеты Джима (update_jim_rocket_flame, object_rocket_flame; видно только при andy_boost_active).
 ; Индекс = сектор*4 + фаза: сектор = jim_tunnel_angle>>10 (0..31), фаза = rocket_flame_anim_frame/2 (0..2, мерцание).
 ; 4-й элемент каждой строки кодом не выбирается (заполнитель). Кадры: anim_rocket_flame_S_P - группа угла S, фаза P.
 rocket_flame_angle_anims:

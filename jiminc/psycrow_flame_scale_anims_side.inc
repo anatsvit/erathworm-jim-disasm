@@ -1,5 +1,5 @@
-; Andy Asteroids, тоннель: кадр пламени ракеты Psy-Crow (sub_258518, object_psycrow_rocket_flame) по psycrow_scale_index
-; (индекс масштаба Psy-Crow, считает set_scale_anim_by_dist в sub_2585CA). Используется при psycrow_facing_front = 0.
+; Andy Asteroids, тоннель: кадр пламени ракеты Psy-Crow (update_psycrow_rocket_flame, object_psycrow_rocket_flame) по psycrow_scale_index
+; (индекс масштаба Psy-Crow, считает set_scale_anim_by_dist в update_andy_psycrow). Используется при psycrow_facing_front = 0.
 ; anim_psycrow_flame_NN - общие с front, anim_psycrow_flame_side_NN - только здесь.
 psycrow_flame_scale_anims_side:
                 dc.l anim_psycrow_flame_00, anim_psycrow_flame_00, anim_psycrow_flame_00, anim_psycrow_flame_00           ; idx 0-3

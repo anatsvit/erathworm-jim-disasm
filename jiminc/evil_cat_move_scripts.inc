@@ -27,7 +27,7 @@ evil_cat_fire_wait:
                 fm_rand_goto 246, evil_cat_fire_wait
                 fm_hold 19
                 fm_step 3, 0
-                fm_call oksub_249506
+                fm_call obj_allow_offscreen_despawn
 
 evil_cat_fire_loop:
                 fm_step 3, 0

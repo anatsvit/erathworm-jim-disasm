@@ -46,18 +46,18 @@ jim_hook_swing_right:
                 fm_add_obj_w $18, $200
                 fm_sub_obj_w $1A, $100
                 fm_loop 2
-                fm_call oksub_2562A6
+                fm_call jim_hook_apply_input
                 fm_step 0, 0
                 fm_next
                 fm_step 5, 0
                 fm_add_obj_w $18, $100
                 fm_loop 2
-                fm_call oksub_2562A6
+                fm_call jim_hook_apply_input
                 fm_step 0, 0
                 fm_next
                 fm_step 5, 0
                 fm_loop 2
-                fm_call oksub_2562A6
+                fm_call jim_hook_apply_input
                 fm_step 0, 0
                 fm_next
                 fm_step 5, -28
@@ -110,17 +110,17 @@ jim_hook_swing_left:
                 fm_sub_obj_w $18, $200
                 fm_sub_obj_w $1A, $100
                 fm_loop 2
-                fm_call oksub_2562A6
+                fm_call jim_hook_apply_input
                 fm_step 0, 0
                 fm_next
                 fm_step -5, 0
                 fm_loop 2
-                fm_call oksub_2562A6
+                fm_call jim_hook_apply_input
                 fm_step 0, 0
                 fm_next
                 fm_step -5, 0
                 fm_loop 2
-                fm_call oksub_2562A6
+                fm_call jim_hook_apply_input
                 fm_step 0, 0
                 fm_next
                 fm_step -5, -28

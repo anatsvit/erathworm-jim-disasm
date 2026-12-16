@@ -174,7 +174,7 @@ psycrow_defeat_script:
                 fm_step 2, -1
                 fm_step 2, -1
                 fm_step 3, -2
-                fm_call oksub_249506
+                fm_call obj_allow_offscreen_despawn
 psycrow_defeat_fly_loop:
                 fm_step 2, -3
                 fm_add_obj_w $18, $50
@@ -188,6 +188,6 @@ psycrow_hook_script:
                 fm_step 0, 0
                 fm_if_obj_bit_clr 7, 4, psycrow_hook_script
                 fm_sound $2D
-                fm_call oksub_2495DE
-                fm_call oksub_24950E
+                fm_call obj_disable_ground_stop
+                fm_call obj_enable_gravity
                 fm_end

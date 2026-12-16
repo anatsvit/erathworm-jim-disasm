@@ -5,8 +5,8 @@
 ; Используется:
 ;   jim_platform_collision - тип тайла под Джимом -> jim_slope_under; при скольжении
 ;                            jim_delta_x_speed +/- (jim_y_speed >> 4) по знаку уклона
-;   sub_2595F4             - отскок объекта: X-скорость +/-(1 + |уклон|/2), Y-скорость -(10 - |уклон|)
-;   sub_259658             - object_intestinal_wheel: колесо катится, X-скорость +/-(|уклон|*8 + $3C)
+;   bounce_intestinal_ball_on_slope             - отскок объекта: X-скорость +/-(1 + |уклон|/2), Y-скорость -(10 - |уклон|)
+;   update_intestinal_wheel             - object_intestinal_wheel: колесо катится, X-скорость +/-(|уклон|*8 + $3C)
 tile_slope_tbl:
                 ;     x0  x1  x2  x3  x4  x5  x6  x7  x8  x9  xA  xB  xC  xD  xE  xF
                 dc.b   0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0   ; $00-$0F

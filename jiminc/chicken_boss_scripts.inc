@@ -454,27 +454,27 @@ byte_1A4FC0:                            ; DATA XREF: fire_to_chicken_fly_boss+11
                 fm_hold 3
                 fm_step 4, 0
                 fm_spawn 0, object_spiral_explode, 0, 0, 0, 0
-                fm_call oksub_252518
+                fm_call play_random_boss_sound
                 fm_hold 4
                 fm_step 3, 0
                 fm_spawn 0, object_small_explode, 0, 0, 0, 0
                 fm_hold 4
                 fm_step 3, 0
-                fm_call oksub_252518
+                fm_call play_random_boss_sound
                 fm_spawn 0, object_spiral_explode, 0, 0, 0, 0
 byte_1A5020:                            ; DATA XREF: ROM:001A5040   o
                                         ; ROM:001A5126   o
                 fm_hold 4
                 fm_step 3, 1
                 fm_spawn 0, object_small_explode, 0, 0, 0, 0
-                fm_call oksub_252518
+                fm_call play_random_boss_sound
                 fm_hold 4
                 fm_step 2, 1
                 fm_rand_goto $D6, byte_1A5020
                 fm_spawn 0, object_spiral_explode, 0, 0, 0, 0
                 fm_hold 4
                 fm_step 2, 1
-                fm_call oksub_252518
+                fm_call play_random_boss_sound
                 fm_spawn 0, object_small_explode, 0, 0, 0, 0
                 fm_hold 4
                 fm_step 2, 2
@@ -485,7 +485,7 @@ byte_1A5020:                            ; DATA XREF: ROM:001A5040   o
                 fm_hold 4
                 fm_step 1, 2
                 fm_spawn 0, object_spiral_explode, 0, 0, 0, 0
-                fm_call oksub_252518
+                fm_call play_random_boss_sound
                 fm_hold 4
                 fm_step 1, 3
                 fm_spawn 0, object_small_explode, 0, 0, 0, 0
@@ -501,7 +501,7 @@ byte_1A50CE:                            ; DATA XREF: ROM:001A4FD4   o
                 fm_spawn 0, object_small_explode, 0, 0, 0, 0
                 fm_hold 4
                 fm_step -3, 0
-                fm_call oksub_252518
+                fm_call play_random_boss_sound
                 fm_spawn 0, object_spiral_explode, 0, 0, 0, 0
                 fm_hold 4
                 fm_step -3, 1
@@ -512,7 +512,7 @@ byte_1A50CE:                            ; DATA XREF: ROM:001A4FD4   o
                 fm_spawn 0, object_spiral_explode, 0, 0, 0, 0
                 fm_hold 4
                 fm_step -2, 1
-                fm_call oksub_252518
+                fm_call play_random_boss_sound
                 fm_hold 4
                 fm_step -2, 1
                 fm_spawn 0, object_small_explode, 0, 0, 0, 0
@@ -523,7 +523,7 @@ byte_1A50CE:                            ; DATA XREF: ROM:001A4FD4   o
                 fm_spawn 0, object_spiral_explode, 0, 0, 0, 0
                 fm_hold 4
                 fm_step -1, 2
-                fm_call oksub_252518
+                fm_call play_random_boss_sound
                 fm_spawn 0, object_small_explode, 0, 0, 0, 0
                 fm_hold 4
                 fm_step -1, 2
@@ -1063,7 +1063,7 @@ byte_1A5782:                            ; DATA XREF: ROM:001A4B1E   o
                 fm_hold 3
                 fm_step 0, 0
 byte_1A5832:                            ; DATA XREF: ROM:001A577E   o
-                fm_call oksub_2495DE
+                fm_call obj_disable_ground_stop
                 fm_loop 5
                 fm_set_obj_b $0, $1C
                 fm_chicken_pose $8E
@@ -1083,7 +1083,7 @@ byte_1A5832:                            ; DATA XREF: ROM:001A577E   o
                 fm_hold 3
                 fm_step 2, 0
                 fm_next
-                fm_call oksub_2495B0
+                fm_call obj_enable_ground_stop
                 fm_chicken_pose $93
                 fm_hold 3
                 fm_step 1, 0

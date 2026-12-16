@@ -62,7 +62,7 @@ bucket_boss_guard_loop:
                 fm_bucket_pose $2B, 4
                 fm_set_b screen_shake_phase, 1
                 fm_sound $29
-                fm_call oksub_25655C          ; создать саксофон над Джимом
+                fm_call bucket_spawn_saxophone          ; создать саксофон над Джимом
                 fm_hold 9
                 fm_step 0, 0
                 fm_bucket_pose $2C, 8

@@ -22,7 +22,7 @@ cheat_input_pos equ $FFFF9941 ; ввод чит-кода: номер шага 0.
 cheat_input_buf equ $FFFF9942 ; ввод чит-кода: 8 байт, кнопки каждого шага (OR всех нажатых, пока шаг держат)
 vram_block_addr_table equ $FFFF994A
 title_palette_cycle_offset equ $FFFF9B4A
-cur_joy_cfg_ptr equ $FFFF9B4C ; указатель на текущую раскладку кнопок в joy_cfgs (запись $1C байт: 3 указателя is_joypad_button_* + 3 строки названий). Холодный старт (sub_247576, нет сигнатуры $294C в settings_init_signature) - default_joy_cfg; в опциях (sub_259DFE) +$1C, при 0 - снова joy_cfgs; применяется через joypad_reconfig
+cur_joy_cfg_ptr equ $FFFF9B4C ; указатель на текущую раскладку кнопок в joy_cfgs (запись $1C байт: 3 указателя is_joypad_button_* + 3 строки названий). Холодный старт (game_init, нет сигнатуры $294C в settings_init_signature) - default_joy_cfg; в опциях (run_title_and_options_menu) +$1C, при 0 - снова joy_cfgs; применяется через joypad_reconfig
 sprite_table_buf equ $FFFF9B52
 sprite_dma_cmd_buf equ $FFFF9F52
 script_yield_addr equ $FFFFA65A ; адрес возврата для команд скрипта "остановиться на этот кадр": сохраняет указатель скрипта a2 в объект (loc_249224 для анимации, loc_24AAEC для движения). Используют подменой (sp) перед rts
@@ -130,15 +130,15 @@ objects_map_memory equ $FFFFB868
 tile_activity_table equ $FFFFB86A
 block_spawner_ids equ $FFFFB86B ; номер спавнера (индекс object_spawners) по номеру блока карты (слово карты/2), 0 - без объекта
 stack_top equ $FFFFFBD8
-level_palette_ptr equ $FFFFFBDC ; указатель на палитру текущего уровня (4 линии, 64 цвета) из level_config+$20; пишет load_level_palette, обнуляет sub_24790A
+level_palette_ptr equ $FFFFFBDC ; указатель на палитру текущего уровня (4 линии, 64 цвета) из level_config+$20; пишет load_level_palette, обнуляет clear_game_vars
 sprite_table_last_index equ $FFFFFBE0 ; Последний индекс для dbf в flush_sprite_table. Ноль пропускает вывод.
 vdp_ctrl_counter equ $FFFFFBE2
 font_params equ $FFFFFBE4
 palette_fade_last_index equ $FFFFFBE6
 pause_screen_active equ $FFFFFBE8 ; ставится на время цикла паузы в pause_handler, по имени нигде не читается
-text_typewriter_enable equ $FFFFFBEB ; посимвольный вывод текста (печатная машинка): draw_funchar_text ждёт 1 кадр (wait_frames_skippable) перед каждым символом, write_text вызывает nullsub_3 (задержка вырезана). Ставится только вокруг write_text (sub_24C69C без xrefs, cheat_menu_splash_text в sub_24D7EA), поэтому фактически ни на что не влияет
+text_typewriter_enable equ $FFFFFBEB ; посимвольный вывод текста (печатная машинка): draw_funchar_text ждёт 1 кадр (wait_frames_skippable) перед каждым символом, write_text вызывает nullsub_3 (задержка вырезана). Ставится только вокруг write_text (write_text_with_typewriter_flag без xrefs, cheat_menu_splash_text в show_cheat_menu_splash), поэтому фактически ни на что не влияет
 is_jim_fire equ $FFFFFBEC
-menu_wait_release equ $FFFFFBED ; меню в sub_259DFE: ждём, пока отпустят все кнопки. Ставится при входе на основной экран, сбрасывается когда is_joypad_button_any не нажата; пока стоит - выбор пункта и выход игнорируются (кнопка с прошлого экрана не срабатывает повторно)
+menu_wait_release equ $FFFFFBED ; меню в run_title_and_options_menu: ждём, пока отпустят все кнопки. Ставится при входе на основной экран, сбрасывается когда is_joypad_button_any не нажата; пока стоит - выбор пункта и выход игнорируются (кнопка с прошлого экрана не срабатывает повторно)
 timer_whip_blocking equ $FFFFFBEE
 cow_scene_state equ $FFFFFBEF
 bucket_boss_cleared equ $FFFFFBF0
@@ -177,8 +177,8 @@ obj_prev_x equ $FFFFFCBC ; X объекта (2(a1)) до выполнения с
 obj_prev_y equ $FFFFFCBE ; Y объекта (4(a1)) до выполнения скрипта движения в update_objects_motion; в конце dY = Y - obj_prev_y пишется в $1D(a1)
 wth_bg_drift_x equ $FFFFFCC4 ; What The Heck: автосдвиг фона, +1 каждый кадр в wth_level_scroll (hscroll), прибавляется к camera_x для части слоёв параллакса - фон плывёт сам
 collision_layer equ $FFFFFCC6 ; слой карты коллизий 0/1: в jim_platform_collision прибавляется к objects_map_memory (чётный/нечётный байт). 0 - activity_set_collision_layer_0 (ROM:5680), activity_teleport_return_to_darkroom; 1 - activity_set_collision_layer_1 (ROM:5684), lvl5_lab_level_init (Level 5); переключает activity_toggle_collision_layer (ROM:5688) один раз через защёлку collision_layer_toggle_latch
-frog_anim_pos equ $FFFFFCC8 ; Buttville: общая фаза анимации лягушек object_frog, btv_sfb_level_events раз в 2 кадра +4, до $108; sub_252440 берёт анимацию из off_C61C - все лягушки синхронны
-frog2_anim_pos equ $FFFFFCCA ; Buttville: то же для лягушек spawn_frog_2, до $F8; sub_252456, таблица off_C724
+frog_anim_pos equ $FFFFFCC8 ; Buttville: общая фаза анимации лягушек object_frog, btv_sfb_level_events раз в 2 кадра +4, до $108; update_frog_anim берёт анимацию из off_C61C - все лягушки синхронны
+frog2_anim_pos equ $FFFFFCCA ; Buttville: то же для лягушек spawn_frog_2, до $F8; update_frog2_anim, таблица off_C724
 jim_walking_speed equ $FFFFFCCE
 scroll_debt_x equ $FFFFFCD0
 scroll_debt_y equ $FFFFFCD2
@@ -186,7 +186,7 @@ snowman_death_x equ $FFFFFCD4
 snowman_death_y equ $FFFFFCD6
 snowman_death_timer equ $FFFFFCD8
 dword_FFFCDA equ $FFFFFCDA
-ropejump_swing_pos equ $FFFFFCDE ; Snot a Problem: смещение в скрипте рывка на тарзанке (word_BF08), $FFFF - рывка нет. Старт по нажатию кнопки (sub_25757E) из word_BEE6 по |jim_ropejumper_obj_delta_y| - чем сильнее растянута тарзанка, тем сильнее рывок. sub_2574F8 раз в кадр: $100-$102 - анимация из off_BECE/off_BEDA, <$100 - сдвиг jim_collider_x в сторону взгляда, $80 - конец. Пока идёт - sub_2574A4 не даёт раскачиваться влево-вправо. Сбрасывается ударом о край экрана (sub_2573D4) и столкновением со Снотом
+ropejump_swing_pos equ $FFFFFCDE ; Snot a Problem: смещение в скрипте рывка на тарзанке (word_BF08), $FFFF - рывка нет. Старт по нажатию кнопки (sub_25757E) из word_BEE6 по |jim_ropejumper_obj_delta_y| - чем сильнее растянута тарзанка, тем сильнее рывок. sub_2574F8 раз в кадр: $100-$102 - анимация из off_BECE/off_BEDA, <$100 - сдвиг jim_collider_x в сторону взгляда, $80 - конец. Пока идёт - ropejump_handle_horizontal_input не даёт раскачиваться влево-вправо. Сбрасывается ударом о край экрана (ropejump_check_wall_collisions) и столкновением со Снотом
 water_monster_speed_x equ $FFFFFCE0 ; шаг по X за кадр, с которым водяной монстр преследует Джима на банджи-уровне (1/1/2 по раундам)
 snot_knockback_speed_x equ $FFFFFCE2 ; импульс сопли по X при столкновении с Джимом, задаётся на раунд банджи-уровня ($700/$600/$580)
 snot_obj_ptr equ $FFFFFCE4
@@ -233,7 +233,7 @@ plasma_icon_anim_offset equ $FFFFFD17
 submarine_x_frac equ $FFFFFD18 ; дробная часть X подлодки: в update_objects_motion младший байт скорости $18(a1) (8.8) копится сюда, при переносе X (2(a1)) ±1 пиксель
 submarine_y_frac equ $FFFFFD1A ; дробная часть Y подлодки: то же для скорости $1A(a1) и Y (4(a1))
 jim_skip_idle_reset equ $FFFFFD1C
-is_jim_crouching equ $FFFFFD1E ;Джим сидит: ставится в sub_247022 при нажатом «вниз» на земле (jim_state=$23, анимация off_1AE6DC/off_1AE74A), сбрасывается при отпускании «вниз» и при прыжке. Пока стоит - анимация сидения зациклена, после сброса - вставание. Удар хлыстом сидя (off_1AED62). Не путать с is_jim_downing (кнопка «вниз»)
+is_jim_crouching equ $FFFFFD1E ;Джим сидит: ставится в loc_247210 при нажатом «вниз» на земле (jim_state=$23, анимация off_1AE6DC/off_1AE74A), сбрасывается при отпускании «вниз» и при прыжке. Пока стоит - анимация сидения зациклена, после сброса - вставание. Удар хлыстом сидя (off_1AED62). Не путать с is_jim_downing (кнопка «вниз»)
 jim_dead_enable equ $FFFFFD21
 byte_FFFD22 equ $FFFFFD22
 is_jim_blocked_by_enemy equ $FFFFFD23
@@ -274,7 +274,7 @@ naked_worm_enable equ $FFFFFD4B
 rock_shower_active equ $FFFFFD4C ; For Pete's Sake: каменный дождь идёт (растёт rock_shower_intensity). Ставит activity_start_rock_shower (ROM:58B8) при pete_state<9 и intensity=0; сбрасывают pete_level_events при intensity>=$B4 и collision_with_puppy_evil
 ufo_bump_cooldown equ $FFFFFD4D ; пауза после столкновения с НЛО: анимация off_1B144A (после удара) ставит $14, collision_with_ufo уменьшает и выходит, пока не 0
 jim_at_air_refiller equ $FFFFFD4E ; Джим у станции подкачки воздуха: сбрасывается каждый кадр в sub_248C3A, ставит refill_submarine_air (ROM:38CC) - примагничивает Джима, перезапускает submarine_air_tick_timer, раз в 8 кадров +1 submarine_air_seconds_left. Пока стоит - анимации подлодки не выпускают пузыри object_air_bubble
-submarine_hud_spawned equ $FFFFFD4F ; объекты табло подлодки созданы: collision_with_submarine при посадке создаёт два stru_25B69C (цифры off_1B5A1C, sub_258CC2/sub_258D18) в $1D7/$D3 и $1FA/$D3 - видимо счётчик воздуха; цифры при jim_ride_obj_id != $40 сбрасывают флаг и удаляются
+submarine_hud_spawned equ $FFFFFD4F ; объекты табло подлодки созданы: collision_with_submarine при посадке создаёт два stru_25B69C (цифры off_1B5A1C, update_submarine_air_tens/update_submarine_air_units) в $1D7/$D3 и $1FA/$D3 - видимо счётчик воздуха; цифры при jim_ride_obj_id != $40 сбрасывают флаг и удаляются
 chicken_lever_cooldown equ $FFFFFD50 ; пауза после удара по рычагу у босса-курицы: whip_to_chicken_boss_lever ставит $12 (звук $32, анимация off_1B6016, патроны), пока не 0 - удар игнорируется; уменьшается каждый кадр в lvl5_lab_level_events (ROM:25BE70)
 butt_boss_counterattack equ $FFFFFD51 ; запрос контратаки саб-босса задницы: fire_to_butt_sub_boss ставит при попадании обычным оружием под углом (shot_angle_current != 0, раз в 8 кадров). Анимация босса ждёт флаг, затем поворот к Джиму, снаряды stru_25B264/stru_25B294 (звук $43) и сброс
 monkey_head_variant equ $FFFFFD52 ; вариант головы Monkey-for-a-Head 0/1/2: ставят activity_monkey_head_variant_0/1/2 (ROM:56C4/56C8/56CC); spawn_monkey_head/_2/_3 срабатывает только свой - голова появляется в точке последнего триггера
@@ -292,18 +292,18 @@ incubator_left_down_egg_chance equ $FFFFFD63
 incubator_right_up_egg_chance equ $FFFFFD64
 incubator_left_up_egg_chance equ $FFFFFD65
 snot_level_intro_delay equ $FFFFFD66 ; Snot a Problem: счётчик 1..$1E в начале раунда, блокирует ropejump_control и snot_on_rope, по истечении запускает move-скрипт jim_bungee_move_script
-ropejump_button_latch equ $FFFFFD67 ;Snot a Problem: защёлка кнопок на тарзанке (sub_25734E). 0 когда отпущены кнут, огонь и прыжок; $FF при первом нажатии, тогда при ropejump_swing_pos<0 вызывается sub_25757E - срабатывание один раз на нажатие
+ropejump_button_latch equ $FFFFFD67 ;Snot a Problem: защёлка кнопок на тарзанке (ropejump_handle_swing_button). 0 когда отпущены кнут, огонь и прыжок; $FF при первом нажатии, тогда при ropejump_swing_pos<0 вызывается sub_25757E - срабатывание один раз на нажатие
 snot_frame_70_latch equ $FFFFFD68 ; snt_level_events ставит флаг при frame_counter = $70
-ropejump_impact_timer equ $FFFFFD69 ;Snot a Problem: таймер удара. 2 при ударе о стену каньона (sub_257602) и при столкновении с соплёй (collision_with_snot), вместе с X точки удара в ropejump_impact_x. В snt_level_events -1 раз в 16 кадров (~32 кадра). Кроме этого декремента в коде не читается
-is_jim_bungee_snapped equ $FFFFFD6A ;Snot a Problem: Джим сорвался с тарзанки. 0 при старте (sub_24FF38), $FF в sub_257FE8 когда jim_bungee_health_shown дошло до 0 (Джим падает, звук $3D). В коде не читается
+ropejump_impact_timer equ $FFFFFD69 ;Snot a Problem: таймер удара. 2 при ударе о стену каньона (ropejump_record_impact) и при столкновении с соплёй (collision_with_snot), вместе с X точки удара в ropejump_impact_x. В snt_level_events -1 раз в 16 кадров (~32 кадра). Кроме этого декремента в коде не читается
+is_jim_bungee_snapped equ $FFFFFD6A ;Snot a Problem: Джим сорвался с тарзанки. 0 при старте (snot_init_bungee_round), $FF в update_jim_bungee_health когда jim_bungee_health_shown дошло до 0 (Джим падает, звук $3D). В коде не читается
 byte_FFFD6B equ $FFFFFD6B
-snot_intro_bungee_phase equ $FFFFFD6C ;Snot a Problem: фаза спуска на тарзанке во вступлении. 2 при старте (sub_24FF38), move-скрипт jim_bungee_move_script по ходу спуска пишет 1 -> 0 -> 1 -> 2 (команда $83,1). Читатель не найден
+snot_intro_bungee_phase equ $FFFFFD6C ;Snot a Problem: фаза спуска на тарзанке во вступлении. 2 при старте (snot_init_bungee_round), move-скрипт jim_bungee_move_script по ходу спуска пишет 1 -> 0 -> 1 -> 2 (команда $83,1). Читатель не найден
 snot_hits_count equ $FFFFFD6D ; счётчик столкновений Джима с соплёй, на 12-м обнуляется и включает snot_rage_timer
 is_snot_defeated equ $FFFFFD6E
 byte_FFFD6F equ $FFFFFD6F
-jim_bungee_health_shown equ $FFFFFD70 ;Snot a Problem: последнее отображённое здоровье Джима (две ASCII-цифры jim_health+1/+2) для индикатора stru_25AF1C (sub_257FE8). $A при старте (sub_24FF38). При изменении анимация из off_258112, при 0 Джим срывается (is_jim_bungee_snapped=$FF)
-snot_bungee_health_shown equ $FFFFFD71 ;Snot a Problem: последнее отображённое здоровье сопли (младший полубайт байта 1 объекта snot_obj_ptr) для индикатора stru_25AF34 (sub_2580D8). $A при старте (sub_24FF38). При изменении анимация из off_25813E
-rope_anim_index equ $FFFFFD72 ;Snot a Problem: анимация верёвки stru_25AF7C (anim_rope), читается в sub_257F62. Бит 7 - зеркалирование (байт 9 объекта), биты 0-6 - индекс в off_257FB0. Записи нет ни в коде, ни в скриптах - всегда 0 (off_1B0FDC)
+jim_bungee_health_shown equ $FFFFFD70 ;Snot a Problem: последнее отображённое здоровье Джима (две ASCII-цифры jim_health+1/+2) для индикатора stru_25AF1C (update_jim_bungee_health). $A при старте (snot_init_bungee_round). При изменении анимация из off_258112, при 0 Джим срывается (is_jim_bungee_snapped=$FF)
+snot_bungee_health_shown equ $FFFFFD71 ;Snot a Problem: последнее отображённое здоровье сопли (младший полубайт байта 1 объекта snot_obj_ptr) для индикатора stru_25AF34 (update_snot_bungee_health). $A при старте (snot_init_bungee_round). При изменении анимация из off_25813E
+rope_anim_index equ $FFFFFD72 ;Snot a Problem: анимация верёвки stru_25AF7C (anim_rope), читается в update_jim_bungee_rope. Бит 7 - зеркалирование (байт 9 объекта), биты 0-6 - индекс в off_257FB0. Записи нет ни в коде, ни в скриптах - всегда 0 (off_1B0FDC)
 camera_y_prev equ $FFFFFD74
 butt_boss_debris_timer equ $FFFFFD76 ;Таймер обломков после победы над саб-боссом Buttville. $1E в whip_to_butt_sub_boss, в btv_sfb_level_events -1 за кадр, раз в 4 кадра спавнит обломок stru_25B294 около X=$17CC
 ure_the_best_state equ $FFFFFD77 ;Фаза финального экрана ure_the_best_screen. Обнуляется при входе, промежуточные значения пишут анимационные скрипты. 7 + Start -> 8 (белая палитра, очистка plane A), $D - выход
@@ -312,11 +312,11 @@ evil_cat_phase2_state equ $FFFFFD79 ;Evil the Cat, начало второй ф�
 evil_cat_souls_killed equ $FFFFFD7A ;Evil the Cat: число убитых кошачьих душ во второй фазе, 0..9. +1 в whip_to_evil_cat_soul, индекс в off_C902. При 9 - конец боя (wth_evl_level_events)
 evil_cat_invul_timer equ $FFFFFD7B ;Evil the Cat: кулдаун после попадания, $1E кадров. Пока не 0, evil_cat_hit_pending обнуляется (wth_evl_level_events)
 evil_cat_hit_pending equ $FFFFFD7C ;Evil the Cat: попадание. +1 делает скрипт evil_cat_flame_move объекта stru_25AE8C (anim_fireburn_5) командой $90 (scmd_10_add_var/loc_249970). Если не 0 и нет кулдауна - evil_cat_hp -1
-evil_cat_hp equ $FFFFFD7D ;Evil the Cat: здоровье первой фазы, $14 в wth_evl_level_init. -1 за попадание в wth_evl_level_events. При 0 - вторая фаза (sub_2590A2)
-evil_cat_hp_shown equ $FFFFFD7E ;Evil the Cat: последнее отображённое evil_cat_hp. sub_2590A2 при изменении выбирает анимацию off_C926[hp/4], при 0 ставит is_evil_cat_defeated/evil_cat_map_update_pending/camera_lock_y
+evil_cat_hp equ $FFFFFD7D ;Evil the Cat: здоровье первой фазы, $14 в wth_evl_level_init. -1 за попадание в wth_evl_level_events. При 0 - вторая фаза (update_evil_cat_health)
+evil_cat_hp_shown equ $FFFFFD7E ;Evil the Cat: последнее отображённое evil_cat_hp. update_evil_cat_health при изменении выбирает анимацию off_C926[hp/4], при 0 ставит is_evil_cat_defeated/evil_cat_map_update_pending/camera_lock_y
 stalactite_spawn_vel_y equ $FFFFFD80 ;Сталактиты: начальная скорость Y (8.8) для следующего сталактита, пишется в $1A объекта в spawn_stalactite. Старт серии $FE00 (подскок вверх), каждый спавн +$80; в режиме 2 сброс в 0 при смене направления. Дальше падение гравитацией ($3C/кадр)
 stalactite_spawn_x equ $FFFFFD82 ;Сталактиты: X следующего сталактита. В начале серии camera_x+$140 (режим 0, правый край) или camera_x-$14 (режим 1, левый край), затем каждый спавн -/+ stalactite_spawn_step_x
-stalactite_rain_cooldown equ $FFFFFD84 ;Сталактиты: пауза перед следующей бомбой Evil the Cat. sub_258E3C (бомбардировщик stru_25AE14) уменьшает раз в 2 кадра; при 0 и бомбардировщике в окне экрана ставит $F0 и включает анимацию off_1B3A30, которая сбрасывает бомбу stru_25ADE4. Каждый спавн сталактита (spawn_stalactite) снова ставит $F0 - пока сыплются сталактиты, новой бомбы нет
+stalactite_rain_cooldown equ $FFFFFD84 ;Сталактиты: пауза перед следующей бомбой Evil the Cat. update_evil_cat_bomber (бомбардировщик stru_25AE14) уменьшает раз в 2 кадра; при 0 и бомбардировщике в окне экрана ставит $F0 и включает анимацию off_1B3A30, которая сбрасывает бомбу stru_25ADE4. Каждый спавн сталактита (spawn_stalactite) снова ставит $F0 - пока сыплются сталактиты, новой бомбы нет
 stalactite_rain_pattern equ $FFFFFD85 ;Сталактиты: режим серии, пишет анимация бомбы anim_bomb командой $ED01 после взрыва - по очереди 0, 1, 2. 0 - 15 штук справа налево, 1 - 15 штук слева направо, 2 - зигзаг: 10 справа налево, затем 10 слева направо, по кругу
 stalactite_spawn_index equ $FFFFFD86 ;Сталактиты: номер сталактита в серии, +1 за спавн, обнуляется анимацией anim_bomb ($ED01). 0 - взять стартовый X от камеры. В режиме 2: $0A - смена направления, $14 - сброс в $FF (-> 0)
 stalactite_spawn_step_x equ $FFFFFD87 ;Сталактиты: шаг по X между соседними сталактитами. $1E в режимах 0/1, $1D в режиме 2
@@ -334,7 +334,7 @@ secret_hp_atom_enabled equ $FFFFFD96 ;Флаг тайника атома здо�
 secret_hp_molecule_enabled equ $FFFFFD97 ;Флаг тайника молекулы здоровья. Ставится один раз в activity_enable_secret_hp_molecule (вызов из скрипта объекта). Пока не 0, spawn_hp_molecule_conditionally создаёт молекулу
 secret_gun_enabled equ $FFFFFD98 ;Флаг тайника патронов. Ставится один раз в activity_enable_secret_gun (вызов из скрипта объекта). Пока не 0, spawn_gun_conditionally создаёт патроны
 secret_plasma_enabled equ $FFFFFD99 ;Флаг тайника плазмы. Ставится один раз в activity_enable_secret_plasma (вызов из скрипта объекта). Пока не 0, spawn_plasma_gun_conditionally создаёт плазму (если plasma_count_ammo < 9)
-is_continue_screen equ $FFFFFD9A ;Флаг экрана континью (sub_24B638). $FF на время экрана, сбрасывается при выходе. Пока не 0, scmd_0E_jim_default_anim держит Джима в anim_jim_idle (jim_state = 4)
+is_continue_screen equ $FFFFFD9A ;Флаг экрана континью (show_continue_screen). $FF на время экрана, сбрасывается при выходе. Пока не 0, scmd_0E_jim_default_anim держит Джима в anim_jim_idle (jim_state = 4)
 queen_boss_damage equ $FFFFFD9B ;Урон боссу-королеве, 0..$3C. Плазма +5, обычный выстрел +1 (раз в 8 кадров), jim_win_queen +3. При $3C - победа (loc_254308)
 palette2_index equ $FFFFFD9C
 palette2_index_loaded equ $FFFFFD9D
@@ -344,8 +344,8 @@ hamster_obj_ptr equ $FFFFFDA0
 butt_sub_boss_platform_ptr equ $FFFFFDA8
 menu_selected_item equ $FFFFFDAC
 queen_butt_platform_base_y equ $FFFFFDAE
-andy_jim_progress_y equ $FFFFFDB0 ; Andy Asteroids: оставшийся путь Джима 0..$A0, Y-смещение значка Джима на HUD-индикаторе гонки (Y=$9C+знач, X=$A0), sub_246FFC
-andy_psycrow_progress_y equ $FFFFFDB2 ; Andy Asteroids: оставшийся путь Psy-Crow 0..$A0 (с поправкой на obj_01_tunnel_dist), Y-смещение его значка на HUD-индикаторе (X=$89), sub_246FB4
+andy_jim_progress_y equ $FFFFFDB0 ; Andy Asteroids: оставшийся путь Джима 0..$A0, Y-смещение значка Джима на HUD-индикаторе гонки (Y=$9C+знач, X=$A0), andy_update_jim_progress
+andy_psycrow_progress_y equ $FFFFFDB2 ; Andy Asteroids: оставшийся путь Psy-Crow 0..$A0 (с поправкой на obj_01_tunnel_dist), Y-смещение его значка на HUD-индикаторе (X=$89), andy_update_psycrow_progress
 menu_idle_timer equ $FFFFFDB4
 chain_climb_anim_offset equ $FFFFFDB6 ; фаза лазания по цепи: смещение в stru_1ADC0C (24 записи по 6 байт - анимация + шаг по X), шаг +6, сброс на $90
 bg_anim_data_ptr equ $FFFFFDB8 ; поле $14 level_config: кадры фоновой анимации для background_anim (конвейер NJC, кот, эскалатор), 0 - нет анимации
@@ -365,8 +365,8 @@ level_attack_enabled equ $FFFFFDDD ; инвертированный бит 0 п�
 left_edge_mask_enabled equ $FFFFFDDE ; поле $1B level_config (For Pete's Sake): != 0 - build_sprite_table ставит колонку из 7 priority-спрайтов 16x32 (тайл $E6BC) на x=0, маска левых 16 px экрана
 is_jim_ropejumper equ $FFFFFDDF
 continue_picked equ $FFFFFDE0 ; подобран continue: ставит pickup_continue (вместе с save_respawn_point, звук $6A), нигде не читается
-is_evil_cat_defeated equ $FFFFFDE1 ; Evil the Cat побеждён: ставит sub_2590A2 при evil_cat_hp=0 (анимация off_1B3BC6, evil_cat_map_update_pending, camera_lock_y). wth_evl_level_events перестаёт считать попадания, wth_evl_level_init не создаёт босса, sub_258FE2/sub_259030/sub_259052 гасят объекты боя
-options_page equ $FFFFFDE2 ; страница меню опций в sub_259DFE: 0 - основной экран, 1 - настройка кнопок джойстика; нигде не читается
+is_evil_cat_defeated equ $FFFFFDE1 ; Evil the Cat побеждён: ставит update_evil_cat_health при evil_cat_hp=0 (анимация off_1B3BC6, evil_cat_map_update_pending, camera_lock_y). wth_evl_level_events перестаёт считать попадания, wth_evl_level_init не создаёт босса, update_evil_cat_gun/update_evil_cat_spacesuit/start_evil_cat_fall_on_defeat гасят объекты боя
+options_page equ $FFFFFDE2 ; страница меню опций в run_title_and_options_menu: 0 - основной экран, 1 - настройка кнопок джойстика; нигде не читается
 game_paused equ $FFFFFDE3 ; != 0 - идёт цикл паузы в pause_handler; обнуление (чит карты в cheat_code, сброс уровня) выводит из паузы
 funchar_text_id equ $FFFFFDE4
 level_map_on_plane_b equ $FFFFFDE5 ; из поля $3C описания уровня: != 0 - карта уровня на plane B ($E000), backmap на plane A ($C000); обычно наоборот
@@ -403,7 +403,7 @@ pete_return_x equ $FFFFFE06
 pete_state equ $FFFFFE08
 minicow_spawned equ $FFFFFE09
 andy_track_ptr equ $FFFFFE0A ; Andy Asteroids: указатель на текущую команду трассы (andy_track_7 / andy_track_6), двигается по мере полёта
-psycrow_path_buf equ $FFFFFE0E ; Andy Asteroids: кольцевой буфер 64 слова ($80 байт) углов пути Psy-Crow по сегментам трассы (из psycrow_path_angle), голова psycrow_path_buf_head; sub_2585CA берёт угол по дистанции ворона в psycrow_target_angle
+psycrow_path_buf equ $FFFFFE0E ; Andy Asteroids: кольцевой буфер 64 слова ($80 байт) углов пути Psy-Crow по сегментам трассы (из psycrow_path_angle), голова psycrow_path_buf_head; update_andy_psycrow берёт угол по дистанции ворона в psycrow_target_angle
 andy_side_speed equ $FFFFFE8E
 super_bubble_timer equ $FFFFFE90
 psycrow_bubble_hit_timer equ $FFFFFE92
@@ -423,7 +423,7 @@ andy_tunnel_pal_target equ $FFFFFEAC ; Andy Asteroids, тоннель: смещ�
 andy_tunnel_pal_phase equ $FFFFFEAE ; Andy Asteroids, тоннель: фаза бегущей палитры, каждый кадр += max(andy_flight_speed,4), по модулю $F0; >>3 (чётное) = сдвиг в байтах по цветам 0-14 andy_tunnel_pal_src при заполнении andy_tunnel_pal_buf (8 единиц на цвет)
 andy_track_stack equ $FFFFFEB0 ; Andy Asteroids: стек адресов возврата для подпрограмм трассы (команды 2/3), $40 байт = 16 long, вершина в andy_track_stack_pos
 andy_track_stack_pos equ $FFFFFEF0 ; Andy Asteroids: смещение вершины стека возвратов трассы andy_track_stack (16 адресов), +4 на команде 2 (вызов), -4 на команде 3 (возврат)
-jim_hitbox_angle_min equ $FFFFFEF2 ; Andy Asteroids: хитбокс Джима в туннеле, jim_tunnel_angle-$280 (sub_24BEDC). Пересечение с объектами obj_02.. (тип < $7A) - обработчик из off_35E4 по типу; с psycrow_hitbox_* (dist расширен на +-$58) - ворон догнал Джима
+jim_hitbox_angle_min equ $FFFFFEF2 ; Andy Asteroids: хитбокс Джима в туннеле, jim_tunnel_angle-$280 (andy_check_tunnel_collisions). Пересечение с объектами obj_02.. (тип < $7A) - обработчик из off_35E4 по типу; с psycrow_hitbox_* (dist расширен на +-$58) - ворон догнал Джима
 jim_hitbox_angle_max equ $FFFFFEF4 ; Andy Asteroids: хитбокс Джима, jim_tunnel_angle+$280
 jim_hitbox_dist_min equ $FFFFFEF6 ; Andy Asteroids: хитбокс Джима, jim_tunnel_dist-$1C
 jim_hitbox_dist_max equ $FFFFFEF8 ; Andy Asteroids: хитбокс Джима, jim_tunnel_dist+$1C
@@ -440,27 +440,27 @@ snot_state_request equ $FFFFFF48 ; заявка на состояние сопл
 snot_state equ $FFFFFF4A ; применённое состояние сопли: 0 - вверх ногами (тянет вниз), 2 - ногами вниз (тянет вверх), 1 и 3 - трансформации в 0 и 2, 4 - rage, $FF - сброс
 snot_rage_timer equ $FFFFFF4C ; Snot a Problem: 360 кадров бешеного режима сопли (состояние snot_state=4) после 12 таранов, хаотичная цель и тройной шаг, урона о стены не получает
 snot_target_x equ $FFFFFF52 ; Snot a Problem: X-цель сопли на верёвке, snot_step_to_target_x тянет к ней X сопли на 1 за вызов; раунд 1 - $180, раунды 2-3 - jim_obj_x раз в 128 кадров, в бешенстве - случайная $F2..$1C3 раз в 32 кадра
-snot_bump_cooldown equ $FFFFFF54 ; Snot a Problem: пауза после столкновения Джима со Снотом. collision_with_snot взводит в 8 (звук $38, удар, snot_hits_count++, отбрасывание, урон), пока не ноль - повторные столкновения игнорируются; уменьшается каждый кадр в sub_257B10; пока не ноль ropejump_control не вызывает sub_2574A4/sub_2572C4 (управление тарзанкой)
-psycrow_hitbox_angle_min equ $FFFFFF56 ; Andy Asteroids: хитбокс Psy-Crow в туннеле, obj_01_tunnel_angle-$280 (sub_24BEDC). Пересечение с объектами - psycrow_hit_object, с хитбоксом Джима jim_hitbox_* - ворон догнал Джима
+snot_bump_cooldown equ $FFFFFF54 ; Snot a Problem: пауза после столкновения Джима со Снотом. collision_with_snot взводит в 8 (звук $38, удар, snot_hits_count++, отбрасывание, урон), пока не ноль - повторные столкновения игнорируются; уменьшается каждый кадр в update_snot_boss; пока не ноль ropejump_control не вызывает ropejump_handle_horizontal_input/ropejump_adjust_vertical_position (управление тарзанкой)
+psycrow_hitbox_angle_min equ $FFFFFF56 ; Andy Asteroids: хитбокс Psy-Crow в туннеле, obj_01_tunnel_angle-$280 (andy_check_tunnel_collisions). Пересечение с объектами - psycrow_hit_object, с хитбоксом Джима jim_hitbox_* - ворон догнал Джима
 psycrow_hitbox_angle_max equ $FFFFFF58 ; Andy Asteroids: хитбокс Psy-Crow, obj_01_tunnel_angle+$280
 psycrow_hitbox_dist_min equ $FFFFFF5A ; Andy Asteroids: хитбокс Psy-Crow, obj_01_tunnel_dist-$1C
 psycrow_hitbox_dist_max equ $FFFFFF5C ; Andy Asteroids: хитбокс Psy-Crow, obj_01_tunnel_dist+$1C
 ropejump_anim_locked equ $FFFFFF5E ; Snot a Problem: особая анимация Джима, пока взведён sub_2574F8/collision_with_snot не меняют jim_anim_offset. Ставит jim_bungee_set_bottom_anim (anim off_1AFAA8), сбрасывает anim-скрипт off_1AF900 ($ED01,$FF5E,0)
-andy_boost_active equ $FFFFFF5F ; Andy Asteroids: ускорение по кнопке огня (sub_247022, раз в 8 кадров), целевая andy_flight_speed $10 вместо 4; по нему sub_258C50 показывает пламя ракеты
+andy_boost_active equ $FFFFFF5F ; Andy Asteroids: ускорение по кнопке огня (andy_control_rocket, раз в 8 кадров), целевая andy_flight_speed $10 вместо 4; по нему update_jim_rocket_flame показывает пламя ракеты
 andy_flight_speed equ $FFFFFF60
 super_bubble_count equ $FFFFFF61
-psycrow_scale_index equ $FFFFFF62 ; индекс масштаба Psy-Crow по расстоянию (set_scale_anim_by_dist в sub_2585CA), sub_258518 берёт по нему кадр из psycrow_flame_scale_anims_side/psycrow_flame_scale_anims_front
+psycrow_scale_index equ $FFFFFF62 ; индекс масштаба Psy-Crow по расстоянию (set_scale_anim_by_dist в update_andy_psycrow), update_psycrow_rocket_flame берёт по нему кадр из psycrow_flame_scale_anims_side/psycrow_flame_scale_anims_front
 psycrow_facing_front equ $FFFFFF63 ; Psy-Crow в угловой секции Джима (abs(jim_tunnel_angle-$50(a1))<$800): таблицы psycrow_scale_anims_front/psycrow_flame_scale_anims_front вместо psycrow_scale_anims_side/psycrow_flame_scale_anims_side
 bubble_count equ $FFFFFF64
 tunnel_pal_fade_timer equ $FFFFFF65 ; смена палитры туннеля: команда 6 трека (andy_level_update) ставит $1F, пока >0 andy_tunnel_pal_fade_step смешивает andy_tunnel_palettes+andy_tunnel_pal_target в andy_tunnel_pal_src
-rocket_flame_anim_frame equ $FFFFFF66 ; кадр пламени ракеты 5..0 по кругу (sub_258C50), /2 -> rocket_flame_angle_anims
-frame_mod6_counter equ $FFFFFF67 ; счётчик 5..0 по кругу каждый кадр в главном цикле game_main; sub_258518 по нему мигает пламенем Psy-Crow
+rocket_flame_anim_frame equ $FFFFFF66 ; кадр пламени ракеты 5..0 по кругу (update_jim_rocket_flame), /2 -> rocket_flame_angle_anims
+frame_mod6_counter equ $FFFFFF67 ; счётчик 5..0 по кругу каждый кадр в главном цикле game_main; update_psycrow_rocket_flame по нему мигает пламенем Psy-Crow
 level_flag_bit1_off equ $FFFFFF68 ; инвертированный бит 1 байта $3D описателя уровня (load_level); в коде не читается
 level_flag_bit2_off equ $FFFFFF69 ; инвертированный бит 2 байта $3D описателя уровня (load_level); в коде не читается
 level_flag_bit3_off equ $FFFFFF6A ; инвертированный бит 3 байта $3D описателя уровня (load_level); в коде не читается
 level_jump_enabled equ $FFFFFF6B ; инвертированный бит 5 байта $3D описателя уровня (load_level); при 0 sub_24669E (прыжок) и sub_246860 (зависание) не работают
-is_tunnel_level equ $FFFFFF6C ; бит 4 байта $3D описателя уровня (load_level); при !=0 sub_248C3A уходит в sub_24BEDC (логика Andy Asteroids)
-psycrow_dodge_timer equ $FFFFFF6D ; Psy-Crow уходит вбок: sub_24BEDC ставит $5A вместе с andy_side_speed +-$1C0 и psycrow_target_angle; sub_2585CA -1 и копирует в psycrow_target_angle_lock_timer
+is_tunnel_level equ $FFFFFF6C ; бит 4 байта $3D описателя уровня (load_level); при !=0 sub_248C3A уходит в andy_check_tunnel_collisions (логика Andy Asteroids)
+psycrow_dodge_timer equ $FFFFFF6D ; Psy-Crow уходит вбок: andy_check_tunnel_collisions ставит $5A вместе с andy_side_speed +-$1C0 и psycrow_target_angle; update_andy_psycrow -1 и копирует в psycrow_target_angle_lock_timer
 is_queen_butt_defeated equ $FFFFFF6E ; Buttville: подбосс-зад добит - меняются спавны (нарывы, платформы вместо хвоста) и палитра фона
 bucket_boss_warning_shown equ $FFFFFF6F ; надпись WARNING (funchar $24, warning_txt) перед bucket boss на уровне 1 уже показана (activity_bucket_boss_warning, activity ROM:5750)
 cheat_extra_life_used equ $FFFFFF72 ; чит add_live уже использован (cheat_code), повтор заблокирован
@@ -473,7 +473,7 @@ is_jim_off_gravity equ $FFFFFF78
 joypad_state equ $FFFFFF7A
 joypad_device_id equ $FFFFFF7C
 saved_joypad_state equ $FFFFFF80
-level_order_ptr equ $FFFFFF82 ; указатель на следующую пару (тип, уровень) в level_order_table; сбрасывает sub_247652 при новой игре, двигает oksub_2459F0 после уровня, ставит cheat_menu, читает босс Psy-Crow (psy_level_init)
+level_order_ptr equ $FFFFFF82 ; указатель на следующую пару (тип, уровень) в level_order_table; сбрасывает reset_game_state при новой игре, двигает oksub_2459F0 после уровня, ставит cheat_menu, читает босс Psy-Crow (psy_level_init)
 demo_stream_ptr equ $FFFFFF86
 demo_index equ $FFFFFF8A
 demo_record_frame_count equ $FFFFFF8C

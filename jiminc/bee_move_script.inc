@@ -282,5 +282,5 @@ bee_flight_entry_3:
                 fm_step -6, 4
                 fm_set_obj_b $3C, 0
                 fm_next
-                fm_call oksub_24950E
+                fm_call obj_enable_gravity
                 fm_goto bee_flight_loop

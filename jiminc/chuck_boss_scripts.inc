@@ -72,7 +72,7 @@ chuck_entry_data macro
 ; Броски рыбы. Повтор зависит от сложности и оставшегося здоровья.
 anim_chuck_throw_fish_data macro
                 dc.w frame_chuck_throw_fish_0
-                fa_call oksub_2495A0
+                fa_call chuck_disable_hit_reactions
                 fa_set_b byte_FFFDF7, $0
                 fa_loop 6
                 dc.w frame_chuck_throw_fish_0
@@ -105,7 +105,7 @@ anim_chuck_throw_fish_data macro
 anim_boss_chuck_data macro
                 dc.w frame_boss_chuck_0
                 fa_set_obj_b $0, $C
-                fa_call oksub_2495A8
+                fa_call chuck_enable_hit_reactions
                 dc.w frame_boss_chuck_0
                 fa_if_b FM_EQ, magnet_move_state, $1, chuck_magnet_state_1
                 dc.w frame_boss_chuck_0
@@ -126,7 +126,7 @@ chuck_magnet_state_2:
 ; Взрывы при гибели.
 anim_chuck_death_data macro
                 dc.w frame_boss_chuck_2
-                fa_call oksub_252518
+                fa_call play_random_boss_sound
                 fa_spawn 1, object_small_explode, 0, -32, 0, 0
                 dc.w frame_boss_chuck_2
                 dc.w frame_boss_chuck_2
@@ -137,7 +137,7 @@ anim_chuck_death_data macro
 ; Реакция на обычный выстрел.
 anim_chuck_block_data macro
                 dc.w frame_chuck_block_0
-                fa_call oksub_2495A0
+                fa_call chuck_disable_hit_reactions
                 fa_loop 2
                 dc.w frame_chuck_block_0
                 dc.w frame_chuck_block_1

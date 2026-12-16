@@ -1,4 +1,4 @@
-; Andy Asteroids, тоннель: кадр Psy-Crow по дистанции - set_scale_anim_by_dist (sub_2585CA) кладёт в $20(a1)
+; Andy Asteroids, тоннель: кадр Psy-Crow по дистанции - set_scale_anim_by_dist (update_andy_psycrow) кладёт в $20(a1)
 ; элемент [clamp($52(a1), 0..$7FF) >> 5], индекс ограничен 47 ($BC/4). 00 - ближе всего (крупный кадр).
 ; Используется, когда psycrow_facing_front = 0 (Psy-Crow не в угловой секции Джима), иначе psycrow_scale_anims_front.
 ; anim_psycrow_NN - общие с front, anim_psycrow_side_NN - только здесь.

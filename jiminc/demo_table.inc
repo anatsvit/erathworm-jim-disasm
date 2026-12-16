@@ -1,6 +1,6 @@
 ; Демо-записи (attract mode): 8 записей, по кругу через demo_index (cmpi.w #8).
 ; demo_entry поток, уровень - 6 байт: указатель на поток и selectedLevelOption.
-; Поток (sub_24D5C0 воспроизводит, sub_24D4AC записывает при demo_mode = 2):
+; Поток (play_demo_input_frame воспроизводит, record_demo_input_frame записывает при demo_mode = 2):
 ;   demo_start  - 4 слова, читаются в demo_start_jim_x..demo_start_camera_y и игрой не используются. Рекордер
 ;                 пишет туда то, что лежало в demo_start_jim_x..demo_start_camera_y (формат начала level_config:
 ;                 старт Джима X/Y, камеры X/Y); почти везде это значения New Junk City

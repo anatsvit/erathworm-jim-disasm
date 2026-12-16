@@ -15,8 +15,8 @@ incubator_egg_horizontal:
 incubator_egg_horizontal_check:
                 fm_step 6, 0
                 fm_if_obj_bit_set 7, 4, incubator_egg_horizontal_check
-                fm_call oksub_2495DE
-                fm_call oksub_24950E
+                fm_call obj_disable_ground_stop
+                fm_call obj_enable_gravity
                 fm_hold 3
                 fm_step 6, 0
                 fm_hold 3
@@ -38,8 +38,8 @@ incubator_egg_up:
 incubator_egg_up_check:
                 fm_step 4, 4
                 fm_if_obj_bit_set 7, 4, incubator_egg_up_check
-                fm_call oksub_2495DE
-                fm_call oksub_24950E
+                fm_call obj_disable_ground_stop
+                fm_call obj_enable_gravity
 
 incubator_egg_up_glide:
                 fm_step 3, 3
@@ -63,8 +63,8 @@ incubator_egg_down:
 incubator_egg_down_check:
                 fm_step 7, 0
                 fm_if_obj_bit_set 7, 4, incubator_egg_down_check
-                fm_call oksub_2495DE
-                fm_call oksub_24950E
+                fm_call obj_disable_ground_stop
+                fm_call obj_enable_gravity
                 fm_hold 3
                 fm_step 6, 0
                 fm_hold 3

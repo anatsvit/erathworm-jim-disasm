@@ -122,7 +122,7 @@ ending_shake:
 ; Корона. Скорости по X и Y записываются в поля +$18 и +$1A.
 ending_crown_move:
                 fm_step 0, 0
-                fm_call oksub_24950E
+                fm_call obj_enable_gravity
                 fm_set_obj_w $18, $F840
                 fm_set_obj_w $1A, $F300
 
@@ -142,7 +142,7 @@ ending_crown_land:
                 fm_set_obj_w $18, 0
                 fm_set_obj_w $1A, 0
                 fm_set_b ure_the_best_state, 5
-                fm_call oksub_249516
+                fm_call obj_disable_gravity
                 fm_spawn 1, object_gleam, 3, -5, 0, ending_gleam_move
 
 ending_gleam_move:

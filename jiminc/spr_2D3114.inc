@@ -48,8 +48,8 @@ byte_2D3114:    dc.b   0,  7,$6D,$66,$9A,$8E,$83,$7A,$84,$7A
                 dc.w $9600 ! (((grp_E4E60 / 2) >> 8) & $00FF)
                 dc.w $9700 ! ((grp_E4E60 / 2) >> 16)
                 dc.w 1
-char_1:         dc.b   0,  0,$81,$83,$80,$85,$80,$84,$81,$84
-                                        ; DATA XREF: ROM:off_F5C   o
+spr_evilcat_soul_digit_1_0: dc.b   0,  0,$81,$83,$80,$85,$80,$84,$81,$84
+                                        ; DATA XREF: ROM:frame_evilcat_soul_digit_1_0   o
                 dc.w sprite_8_8
                 dc.w $7B81
                 dc.w $9500 ! ((grp_E4680 / 2) & $00FF)

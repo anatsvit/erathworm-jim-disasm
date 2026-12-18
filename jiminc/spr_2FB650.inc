@@ -1,5 +1,5 @@
-byte_2FB650:    dc.b   0,  2,$76,$62,$84,$8D,$7D,$77,$7E,$77
-                                        ; DATA XREF: ROM:off_2F80   o
+spr_joystick_cable_3: dc.b   0,  2,$76,$62,$84,$8D,$7D,$77,$7E,$77
+                                        ; DATA XREF: ROM:frame_joystick_cable_3   o
                 dc.w sprite_16_32
                 dc.w $7760
                 dc.w $9500 ! ((grp_70900 / 2) & $00FF)

@@ -2412,134 +2412,134 @@ ropejump_swing_anims_up:       dc.l off_1AF808         ; DATA XREF: ropejump_upd
 
     include "jiminc/ropejump_swing_data.inc"
 
-off_C120:       dc.l off_1B4B6E         ; DATA XREF: submarine_update_turbines+10   o
-                dc.l off_1B4B5E
-                dc.l off_1B4B4E
-                dc.l off_1B4B3E
-                dc.l off_1B4B2E
-                dc.l off_1B4B1E
-                dc.l off_1B4B0E
-                dc.l off_1B4AFE
-                dc.l off_1B4AEE
-                dc.l off_1B4ADE
-                dc.l off_1B4ACE
-                dc.l off_1B4ABE
-                dc.l off_1B4AAE
-                dc.l off_1B4A9E
-                dc.l off_1B4A8E
-                dc.l anim_unknown_9
-                dc.l off_1B4A6E
-                dc.l off_1B4A5E
-                dc.l off_1B4A4E
-                dc.l off_1B4A3E
-                dc.l off_1B4A2E
-                dc.l off_1B4A1E
-                dc.l off_1B4A0E
-                dc.l off_1B49FE
-                dc.l off_1B49EE
-                dc.l off_1B49DE
-                dc.l off_1B49CE
-                dc.l off_1B49BE
-                dc.l off_1B49AE
-                dc.l off_1B499E
-                dc.l off_1B498E
-                dc.l off_1B497E
-                dc.l off_1B4B7E
-                dc.l off_1B4B8E
-                dc.l off_1B4B9E
-                dc.l off_1B4BAE
-                dc.l off_1B4BBE
-                dc.l off_1B4BCE
-                dc.l off_1B4BDE
-                dc.l off_1B4BEE
-                dc.l off_1B4BFE
-                dc.l off_1B4C0E
-                dc.l off_1B4C1E
-                dc.l off_1B4C2E
-                dc.l off_1B4C3E
-                dc.l off_1B4C4E
-                dc.l off_1B4C5E
-                dc.l off_1B4C6E
-                dc.l off_1B4C7E
-                dc.l off_1B4C8E
-                dc.l off_1B4C9E
-                dc.l off_1B4CAE
-                dc.l off_1B4CBE
-                dc.l off_1B4CCE
-                dc.l off_1B4CDE
-                dc.l off_1B4CEE
-                dc.l off_1B4CFE
-                dc.l off_1B4D0E
-                dc.l off_1B4D1E
-                dc.l off_1B4D2E
-                dc.l off_1B4D3E
-                dc.l off_1B4D4E
-                dc.l off_1B4D5E
-                dc.l off_1B4D6E
-off_C220:       dc.l anim_submarine_air ; DATA XREF: submarine_show_air+1E   o
-                dc.l off_1B5278
-                dc.l off_1B5292
-                dc.l off_1B52AC
-                dc.l off_1B52C6
-                dc.l off_1B52E0
-                dc.l off_1B52FA
-                dc.l off_1B5314
-                dc.l off_1B532E
-                dc.l off_1B5348
-                dc.l off_1B5362
-                dc.l off_1B537C
-                dc.l off_1B5396
-                dc.l off_1B53B0
-                dc.l off_1B53CA
-                dc.l off_1B53E4
-                dc.l off_1B50BE
-                dc.l off_1B50D8
-                dc.l off_1B50F2
-                dc.l off_1B510C
-                dc.l off_1B5126
-                dc.l off_1B5140
-                dc.l off_1B515A
-                dc.l off_1B5174
-                dc.l off_1B518E
-                dc.l off_1B51A8
-                dc.l off_1B51C2
-                dc.l off_1B51DC
-                dc.l off_1B51F6
-                dc.l off_1B5210
-                dc.l off_1B522A
-                dc.l off_1B5244
-                dc.l off_1B4F04
-                dc.l off_1B4EEA
-                dc.l off_1B4ED0
-                dc.l off_1B4EB6
-                dc.l off_1B4E9C
-                dc.l off_1B4E82
-                dc.l off_1B4E68
-                dc.l off_1B4E4E
-                dc.l off_1B4E34
-                dc.l off_1B4E1A
-                dc.l off_1B4E00
-                dc.l off_1B4DE6
-                dc.l off_1B4DCC
-                dc.l off_1B4DB2
-                dc.l off_1B4D98
-                dc.l off_1B4D7E
-                dc.l off_1B50A4
-                dc.l off_1B508A
-                dc.l off_1B5070
-                dc.l off_1B5056
-                dc.l off_1B503C
-                dc.l off_1B5022
-                dc.l off_1B5008
-                dc.l off_1B4FEE
-                dc.l off_1B4FD4
-                dc.l off_1B4FBA
-                dc.l off_1B4FA0
-                dc.l off_1B4F86
-                dc.l off_1B4F6C
-                dc.l off_1B4F52
-                dc.l off_1B4F38
-                dc.l off_1B4F1E
+submarine_turbine_anims: dc.l anim_submarine_turbine_00         ; DATA XREF: submarine_update_turbines+10   o
+                dc.l anim_submarine_turbine_01
+                dc.l anim_submarine_turbine_02
+                dc.l anim_submarine_turbine_03
+                dc.l anim_submarine_turbine_04
+                dc.l anim_submarine_turbine_05
+                dc.l anim_submarine_turbine_06
+                dc.l anim_submarine_turbine_07
+                dc.l anim_submarine_turbine_08
+                dc.l anim_submarine_turbine_09
+                dc.l anim_submarine_turbine_0A
+                dc.l anim_submarine_turbine_0B
+                dc.l anim_submarine_turbine_0C
+                dc.l anim_submarine_turbine_0D
+                dc.l anim_submarine_turbine_0E
+                dc.l anim_submarine_turbine_0F
+                dc.l anim_submarine_turbine_10
+                dc.l anim_submarine_turbine_11
+                dc.l anim_submarine_turbine_12
+                dc.l anim_submarine_turbine_13
+                dc.l anim_submarine_turbine_14
+                dc.l anim_submarine_turbine_15
+                dc.l anim_submarine_turbine_16
+                dc.l anim_submarine_turbine_17
+                dc.l anim_submarine_turbine_18
+                dc.l anim_submarine_turbine_19
+                dc.l anim_submarine_turbine_1A
+                dc.l anim_submarine_turbine_1B
+                dc.l anim_submarine_turbine_1C
+                dc.l anim_submarine_turbine_1D
+                dc.l anim_submarine_turbine_1E
+                dc.l anim_submarine_turbine_1F
+                dc.l anim_submarine_turbine_20
+                dc.l anim_submarine_turbine_21
+                dc.l anim_submarine_turbine_22
+                dc.l anim_submarine_turbine_23
+                dc.l anim_submarine_turbine_24
+                dc.l anim_submarine_turbine_25
+                dc.l anim_submarine_turbine_26
+                dc.l anim_submarine_turbine_27
+                dc.l anim_submarine_turbine_28
+                dc.l anim_submarine_turbine_29
+                dc.l anim_submarine_turbine_2A
+                dc.l anim_submarine_turbine_2B
+                dc.l anim_submarine_turbine_2C
+                dc.l anim_submarine_turbine_2D
+                dc.l anim_submarine_turbine_2E
+                dc.l anim_submarine_turbine_2F
+                dc.l anim_submarine_turbine_30
+                dc.l anim_submarine_turbine_31
+                dc.l anim_submarine_turbine_32
+                dc.l anim_submarine_turbine_33
+                dc.l anim_submarine_turbine_34
+                dc.l anim_submarine_turbine_35
+                dc.l anim_submarine_turbine_36
+                dc.l anim_submarine_turbine_37
+                dc.l anim_submarine_turbine_38
+                dc.l anim_submarine_turbine_39
+                dc.l anim_submarine_turbine_3A
+                dc.l anim_submarine_turbine_3B
+                dc.l anim_submarine_turbine_3C
+                dc.l anim_submarine_turbine_3D
+                dc.l anim_submarine_turbine_3E
+                dc.l anim_submarine_turbine_3F
+submarine_air_anims: dc.l anim_submarine_air_00 ; DATA XREF: submarine_show_air+1E   o
+                dc.l anim_submarine_air_01
+                dc.l anim_submarine_air_02
+                dc.l anim_submarine_air_03
+                dc.l anim_submarine_air_04
+                dc.l anim_submarine_air_05
+                dc.l anim_submarine_air_06
+                dc.l anim_submarine_air_07
+                dc.l anim_submarine_air_08
+                dc.l anim_submarine_air_09
+                dc.l anim_submarine_air_0A
+                dc.l anim_submarine_air_0B
+                dc.l anim_submarine_air_0C
+                dc.l anim_submarine_air_0D
+                dc.l anim_submarine_air_0E
+                dc.l anim_submarine_air_0F
+                dc.l anim_submarine_air_10
+                dc.l anim_submarine_air_11
+                dc.l anim_submarine_air_12
+                dc.l anim_submarine_air_13
+                dc.l anim_submarine_air_14
+                dc.l anim_submarine_air_15
+                dc.l anim_submarine_air_16
+                dc.l anim_submarine_air_17
+                dc.l anim_submarine_air_18
+                dc.l anim_submarine_air_19
+                dc.l anim_submarine_air_1A
+                dc.l anim_submarine_air_1B
+                dc.l anim_submarine_air_1C
+                dc.l anim_submarine_air_1D
+                dc.l anim_submarine_air_1E
+                dc.l anim_submarine_air_1F
+                dc.l anim_submarine_air_20
+                dc.l anim_submarine_air_21
+                dc.l anim_submarine_air_22
+                dc.l anim_submarine_air_23
+                dc.l anim_submarine_air_24
+                dc.l anim_submarine_air_25
+                dc.l anim_submarine_air_26
+                dc.l anim_submarine_air_27
+                dc.l anim_submarine_air_28
+                dc.l anim_submarine_air_29
+                dc.l anim_submarine_air_2A
+                dc.l anim_submarine_air_2B
+                dc.l anim_submarine_air_2C
+                dc.l anim_submarine_air_2D
+                dc.l anim_submarine_air_2E
+                dc.l anim_submarine_air_2F
+                dc.l anim_submarine_air_30
+                dc.l anim_submarine_air_31
+                dc.l anim_submarine_air_32
+                dc.l anim_submarine_air_33
+                dc.l anim_submarine_air_34
+                dc.l anim_submarine_air_35
+                dc.l anim_submarine_air_36
+                dc.l anim_submarine_air_37
+                dc.l anim_submarine_air_38
+                dc.l anim_submarine_air_39
+                dc.l anim_submarine_air_3A
+                dc.l anim_submarine_air_3B
+                dc.l anim_submarine_air_3C
+                dc.l anim_submarine_air_3D
+                dc.l anim_submarine_air_3E
+                dc.l anim_submarine_air_3F
 byte_C320:
     binclude "binaries/byte_C320.bin"
     align 2,0
@@ -2565,214 +2565,247 @@ byte_C52C:      dc.b 0                  ; DATA XREF: update_submarine_air_tens+2
 byte_C52D:
     binclude "binaries/byte_C52D.bin"
     align 2,0
-funchars_0_9:   dc.l off_1B5A1C         ; DATA XREF: update_submarine_air_tens+8   o
+submarine_air_digit_anims: dc.l anim_submarine_air_digit_0         ; DATA XREF: update_submarine_air_tens+8   o
                                         ; update_submarine_air_units+8   o
-                dc.l off_1B5A30
-                dc.l off_1B5A44
-                dc.l off_1B5A58
-                dc.l off_1B5A6C
-                dc.l off_1B5A80
-                dc.l off_1B5A94
-                dc.l off_1B5AA8
-                dc.l off_1B5ABC
-                dc.l off_1B5AD0
-off_C61C:       dc.l off_1B1B88         ; DATA XREF: update_frog_anim+6   o
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B3C
-                dc.l off_1B1B3C
-                dc.l off_1B1B3C
-                dc.l off_1B1B46
-                dc.l off_1B1B46
-                dc.l off_1B1B46
-                dc.l off_1B1B50
-                dc.l off_1B1B50
-                dc.l off_1B1B5A
-                dc.l off_1B1B6A
-                dc.l off_1B1B74
-                dc.l off_1B1B7E
-                dc.l off_1B1B6A
-                dc.l off_1B1B74
-                dc.l off_1B1B7E
-                dc.l off_1B1B5A
-                dc.l off_1B1B46
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B92
-                dc.l off_1B1B92
-                dc.l off_1B1B92
-                dc.l off_1B1B9C
-                dc.l off_1B1B9C
-                dc.l off_1B1B9C
-                dc.l off_1B1BA6
-                dc.l off_1B1BA6
-                dc.l off_1B1BB0
-                dc.l off_1B1BC0
-                dc.l off_1B1BCA
-                dc.l off_1B1BD4
-                dc.l off_1B1BC0
-                dc.l off_1B1BCA
-                dc.l off_1B1BD4
-                dc.l off_1B1BB0
-                dc.l off_1B1B9C
-off_C724:       dc.l off_1B1B88         ; DATA XREF: update_frog2_anim+6   o
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B88
-                dc.l off_1B1B3C
-                dc.l off_1B1B3C
-                dc.l off_1B1B3C
-                dc.l off_1B1B3C
-                dc.l off_1B1B3C
-                dc.l off_1B1B46
-                dc.l off_1B1B46
-                dc.l off_1B1B46
-                dc.l off_1B1B46
-                dc.l off_1B1B50
-                dc.l off_1B1B50
-                dc.l off_1B1B50
-                dc.l off_1B1B5A
-                dc.l off_1B1B6A
-                dc.l off_1B1B74
-                dc.l off_1B1B7E
-                dc.l off_1B1B6A
-                dc.l off_1B1B74
-                dc.l off_1B1B7E
-                dc.l off_1B1B5A
-                dc.l off_1B1B46
-                dc.l off_1B1BDE
-                dc.l off_1B1BDE
-                dc.l off_1B1BDE
-                dc.l off_1B1BDE
-                dc.l off_1B1BDE
-                dc.l off_1B1BDE
-                dc.l off_1B1BDE
-                dc.l off_1B1BDE
-                dc.l off_1B1BDE
-                dc.l off_1B1BDE
-                dc.l off_1B1B92
-                dc.l off_1B1B92
-                dc.l off_1B1B92
-                dc.l off_1B1B92
-                dc.l off_1B1B92
-                dc.l off_1B1B9C
-                dc.l off_1B1B9C
-                dc.l off_1B1B9C
-                dc.l off_1B1B9C
-                dc.l off_1B1BA6
-                dc.l off_1B1BA6
-                dc.l off_1B1BA6
-                dc.l off_1B1BB0
-                dc.l off_1B1BC0
-                dc.l off_1B1BCA
-                dc.l off_1B1BD4
-                dc.l off_1B1BC0
-                dc.l off_1B1BCA
-                dc.l off_1B1BD4
-                dc.l off_1B1BB0
-                dc.l off_1B1B9C
+                dc.l anim_submarine_air_digit_1
+                dc.l anim_submarine_air_digit_2
+                dc.l anim_submarine_air_digit_3
+                dc.l anim_submarine_air_digit_4
+                dc.l anim_submarine_air_digit_5
+                dc.l anim_submarine_air_digit_6
+                dc.l anim_submarine_air_digit_7
+                dc.l anim_submarine_air_digit_8
+                dc.l anim_submarine_air_digit_9
+frog_phase_anims: dc.l anim_frog_pose_13         ; DATA XREF: update_frog_anim+6   o
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_15
+                dc.l anim_frog_pose_15
+                dc.l anim_frog_pose_15
+                dc.l anim_frog_pose_16
+                dc.l anim_frog_pose_16
+                dc.l anim_frog_pose_16
+                dc.l anim_frog_pose_17
+                dc.l anim_frog_pose_17
+                dc.l anim_frog_pose_18
+                dc.l anim_frog_pose_19
+                dc.l anim_frog_pose_20
+                dc.l anim_frog_pose_21
+                dc.l anim_frog_pose_19
+                dc.l anim_frog_pose_20
+                dc.l anim_frog_pose_21
+                dc.l anim_frog_pose_18
+                dc.l anim_frog_pose_16
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_15_flip
+                dc.l anim_frog_pose_15_flip
+                dc.l anim_frog_pose_15_flip
+                dc.l anim_frog_pose_16_flip
+                dc.l anim_frog_pose_16_flip
+                dc.l anim_frog_pose_16_flip
+                dc.l anim_frog_pose_17_flip
+                dc.l anim_frog_pose_17_flip
+                dc.l anim_frog_pose_18_flip
+                dc.l anim_frog_pose_19_flip
+                dc.l anim_frog_pose_20_flip
+                dc.l anim_frog_pose_21_flip
+                dc.l anim_frog_pose_19_flip
+                dc.l anim_frog_pose_20_flip
+                dc.l anim_frog_pose_21_flip
+                dc.l anim_frog_pose_18_flip
+                dc.l anim_frog_pose_16_flip
+frog2_phase_anims: dc.l anim_frog_pose_13         ; DATA XREF: update_frog2_anim+6   o
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_13
+                dc.l anim_frog_pose_15
+                dc.l anim_frog_pose_15
+                dc.l anim_frog_pose_15
+                dc.l anim_frog_pose_15
+                dc.l anim_frog_pose_15
+                dc.l anim_frog_pose_16
+                dc.l anim_frog_pose_16
+                dc.l anim_frog_pose_16
+                dc.l anim_frog_pose_16
+                dc.l anim_frog_pose_17
+                dc.l anim_frog_pose_17
+                dc.l anim_frog_pose_17
+                dc.l anim_frog_pose_18
+                dc.l anim_frog_pose_19
+                dc.l anim_frog_pose_20
+                dc.l anim_frog_pose_21
+                dc.l anim_frog_pose_19
+                dc.l anim_frog_pose_20
+                dc.l anim_frog_pose_21
+                dc.l anim_frog_pose_18
+                dc.l anim_frog_pose_16
+                dc.l anim_frog_pose_13_flip
+                dc.l anim_frog_pose_13_flip
+                dc.l anim_frog_pose_13_flip
+                dc.l anim_frog_pose_13_flip
+                dc.l anim_frog_pose_13_flip
+                dc.l anim_frog_pose_13_flip
+                dc.l anim_frog_pose_13_flip
+                dc.l anim_frog_pose_13_flip
+                dc.l anim_frog_pose_13_flip
+                dc.l anim_frog_pose_13_flip
+                dc.l anim_frog_pose_15_flip
+                dc.l anim_frog_pose_15_flip
+                dc.l anim_frog_pose_15_flip
+                dc.l anim_frog_pose_15_flip
+                dc.l anim_frog_pose_15_flip
+                dc.l anim_frog_pose_16_flip
+                dc.l anim_frog_pose_16_flip
+                dc.l anim_frog_pose_16_flip
+                dc.l anim_frog_pose_16_flip
+                dc.l anim_frog_pose_17_flip
+                dc.l anim_frog_pose_17_flip
+                dc.l anim_frog_pose_17_flip
+                dc.l anim_frog_pose_18_flip
+                dc.l anim_frog_pose_19_flip
+                dc.l anim_frog_pose_20_flip
+                dc.l anim_frog_pose_21_flip
+                dc.l anim_frog_pose_19_flip
+                dc.l anim_frog_pose_20_flip
+                dc.l anim_frog_pose_21_flip
+                dc.l anim_frog_pose_18_flip
+                dc.l anim_frog_pose_16_flip
 byte_C81C:
     binclude "binaries/byte_C81C.bin"
     align 2,0
-off_C902:       dc.l off_1B3E02         ; DATA XREF: fire_to_evil_cat_soul_boss+AC   o
-                dc.l off_1B3E26
-                dc.l off_1B3E4A
-                dc.l off_1B3E6E
-                dc.l off_1B3E92
-                dc.l off_1B3EB6
-                dc.l off_1B3EDA
-                dc.l off_1B3EFE
-                dc.l off_1B3F22
-off_C926:       dc.l off_1B3BC2         ; DATA XREF: update_evil_cat_health+50   o
-                dc.l off_1B3BBE
-                dc.l off_1B3BBA
-                dc.l off_1B3BB6
-                dc.l anim_evilcat_pillar
-off_C93A:       dc.l anim_submarine     ; DATA XREF: advance_submarine_damage_anim+26   o
+evilcat_soul_digit_anims: dc.l anim_evilcat_soul_digit_1         ; DATA XREF: fire_to_evil_cat_soul_boss+AC   o
+                dc.l anim_evilcat_soul_digit_2
+                dc.l anim_evilcat_soul_digit_3
+                dc.l anim_evilcat_soul_digit_4
+                dc.l anim_evilcat_soul_digit_5
+                dc.l anim_evilcat_soul_digit_6
+                dc.l anim_evilcat_soul_digit_7
+                dc.l anim_evilcat_soul_digit_8
+                dc.l anim_evilcat_soul_digit_9
+evilcat_pillar_damage_anims: dc.l anim_evilcat_pillar_4         ; DATA XREF: update_evil_cat_health+50   o
+                dc.l anim_evilcat_pillar_3
+                dc.l anim_evilcat_pillar_2
+                dc.l anim_evilcat_pillar_1
+                dc.l anim_evilcat_pillar_0
+submarine_damage_anims: dc.l anim_submarine_damage_0     ; DATA XREF: advance_submarine_damage_anim+26   o
                 dc.l 0
-                dc.l off_1B23F6
+                dc.l anim_submarine_damage_1
                 dc.l 0
-                dc.l off_1B2420
+                dc.l anim_submarine_damage_2
                 dc.l 0
-                dc.l off_1B2448
+                dc.l anim_submarine_damage_3
                 dc.l 0
-                dc.l off_1B2470
+                dc.l anim_submarine_damage_4
                 dc.l 0
-                dc.l off_1B2498
+                dc.l anim_submarine_damage_5
                 dc.l 0
-                dc.l off_1B24D0
+                dc.l anim_submarine_damage_6
                 dc.l 0
-                dc.l off_1B2508
+                dc.l anim_submarine_damage_7
                 dc.l 0
-                dc.l off_1B2540
+                dc.l anim_submarine_damage_8
                 dc.l 0
-                dc.l dword_1ADA32
-                dc.l dword_1ADA32
-                dc.l dword_1ADA32
-                dc.l dword_1ADA32
-                dc.l dword_1ADA32
-                dc.l dword_1ADA32
-                dc.l dword_1ADA32
-                dc.l dword_1ADA32
-                dc.l dword_1ADA32
-                dc.l dword_1ADA32
-                dc.l dword_1ADA32
-                dc.l dword_1ADA32
-                dc.l dword_1ADA32
-                dc.l dword_1ADA32
-                dc.l dword_1ADA32
-dword_C9BE:     dc.l $2FD96             ; DATA XREF: update_psycrow+10C   o
-                dc.l $2A5A4
-                dc.l $2A1EC
-                dc.l $2A114
-                dc.l $2AF5C
-                dc.l $2036A
-off_C9D6:       dc.l anim_psyq_boss         ; DATA XREF: update_psycrow+E6   o
-                dc.l off_1B4706
-                dc.l off_1B4710
-                dc.l off_1B471A
-off_C9E6:       dc.l off_1B4796         ; DATA XREF: update_psycrow+188   o
-                dc.l off_1B4766
-                dc.l off_1B4736
-                dc.l off_1B4736
-                dc.l off_1B4766
-                dc.l off_1B4796
-byte_C9FE:      dc.b   1,  2,  2,  2,  4,  4,  4,  6,  8,  8,  5,  5,  5,  7,  3,  3,  0,  0,  0,  0,  0,  0,  0,  5,  5,  5,  5,  5,  2,$FF
-                                        ; DATA XREF: psy_level_init+26   o
-byte_CA1C:
+                dc.l anim_submarine_death
+                dc.l anim_submarine_death
+                dc.l anim_submarine_death
+                dc.l anim_submarine_death
+                dc.l anim_submarine_death
+                dc.l anim_submarine_death
+                dc.l anim_submarine_death
+                dc.l anim_submarine_death
+                dc.l anim_submarine_death
+                dc.l anim_submarine_death
+                dc.l anim_submarine_death
+                dc.l anim_submarine_death
+                dc.l anim_submarine_death
+                dc.l anim_submarine_death
+                dc.l anim_submarine_death
+; update_psycrow calls scmd_0F_chase_jim directly, skipping the first byte.
+; Each slot stores padding, acceleration, signed dy, signed dx relative to Jim.
+psycrow_attack_targets:
+psycrow_target_left:        dc.b 0, 2,  -3, -106   ; slot 0
+psycrow_target_upper_left:  dc.b 0, 2, -91,  -92   ; slot 1
+psycrow_target_above_left:  dc.b 0, 2, -95,  -20   ; slot 2
+psycrow_target_above_right: dc.b 0, 2, -95,   20   ; slot 3
+psycrow_target_upper_right: dc.b 0, 2, -81,   92   ; slot 4
+psycrow_target_right:       dc.b 0, 2,   3,  106   ; slot 5
+psycrow_aim_anims: dc.l anim_psycrow_aim_neutral         ; DATA XREF: update_psycrow+E6   o
+                dc.l anim_psycrow_aim_down
+                dc.l anim_psycrow_aim_diagonal
+                dc.l anim_psycrow_aim_horizontal
+psycrow_attack_anims: dc.l anim_psycrow_attack_horizontal         ; DATA XREF: update_psycrow+188   o
+                dc.l anim_psycrow_attack_diagonal
+                dc.l anim_psycrow_attack_down
+                dc.l anim_psycrow_attack_down
+                dc.l anim_psycrow_attack_diagonal
+                dc.l anim_psycrow_attack_horizontal
+; Psy-Crow starting HP indexed by the pending level ID at level_order_ptr + 2.
+psycrow_hp_by_next_level:
+psycrow_hp_njc:                 dc.b 1    ; $00 New Junk City
+psycrow_hp_wth:                 dc.b 2    ; $01 What the Heck?
+psycrow_hp_snowman:             dc.b 2    ; $02 What the Heck? - Snowman
+psycrow_hp_evilcat:             dc.b 2    ; $03 What the Heck? - Evil the Cat
+psycrow_hp_snot_1:              dc.b 4    ; $04 Snot a Problem, раунд 1
+psycrow_hp_snot_2:              dc.b 4    ; $05 Snot a Problem, раунд 2
+psycrow_hp_snot_3:              dc.b 4    ; $06 Snot a Problem, раунд 3
+psycrow_hp_pete:                dc.b 6    ; $07 For Petes Sake
+psycrow_hp_buttville_slug:      dc.b 8    ; $08 Buttville - Slug for Butt
+psycrow_hp_buttville_heli:      dc.b 8    ; $09 Buttville - Helicopter
+psycrow_hp_lab:                 dc.b 5    ; $0A Level 5 - Profs Lab
+psycrow_hp_chicken:             dc.b 5    ; $0B Level 5 - Chicken boss
+psycrow_hp_naked_worm:          dc.b 5    ; $0C Level 5 - Naked Worm
+psycrow_hp_intestines:          dc.b 7    ; $0D Intestinal Distress
+psycrow_hp_sea_tunnels:         dc.b 3    ; $0E Down the Tubes - Sea tunnels
+psycrow_hp_pod_races:           dc.b 3    ; $0F Down the Tubes - Pod races
+psycrow_hp_andy_1:              dc.b 0    ; $10 Andy Asteroids 1
+psycrow_hp_andy_2:              dc.b 0    ; $11 Andy Asteroids 2
+psycrow_hp_andy_3:              dc.b 0    ; $12 Andy Asteroids 3
+psycrow_hp_andy_4:              dc.b 0    ; $13 Andy Asteroids 4
+psycrow_hp_andy_5:              dc.b 0    ; $14 Andy Asteroids 5
+psycrow_hp_andy_6:              dc.b 0    ; $15 Andy Asteroids 6
+psycrow_hp_andy_7:              dc.b 0    ; $16 Andy Asteroids 7
+psycrow_hp_darkness_1:          dc.b 5    ; $17 Darkness 1
+psycrow_hp_darkness_2:          dc.b 5    ; $18 Darkness 2
+psycrow_hp_darkness_3:          dc.b 5    ; $19 Darkness 3
+psycrow_hp_darkness_4:          dc.b 5    ; $1A Darkness 4
+psycrow_hp_darkness_5:          dc.b 5    ; $1B Darkness 5
+psycrow_hp_psycrow:             dc.b 2    ; $1C Psy-Crow
+                dc.b $FF                ; outside level IDs $00..$1C
+rom_padding_before_sprite_graphics: ; $CA1C..$FFFF: $35E4 bytes of $FF before grp_10000
     binclude "binaries/ffbytes.bin"
     align 2,0
     include "jiminc/sprinc.inc"
@@ -2839,53 +2872,8 @@ funicular_slow_loop:
 
     include "jiminc/bucket_boss_scripts.inc"
 
-byte_1A2D74:    dc.b   0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  1,  0,  2,  0,  2,  0,  3,  0,  3,  0,$84,$84,  4,  0
-                                        ; DATA XREF: dog_try_start_run+20   o
-byte_1A2D8C:    dc.b   5,  0,$80,  0    ; DATA XREF: ROM:001A2D90   o
-                dc.l byte_1A2D8C
-byte_1A2D94:    dc.b   0,  3,  0,  2,  0,  1,$84,$82,  0,  0,  0,$FF,  0,  0,  0,  0,  0,$FF,  0,  0,  0,$FF,  0,  0,  0,$FF,  0,$FF,  0,$FF,$82,  0
-                                        ; DATA XREF: collision_with_diamond+66   o
-                                        ; collision_with_diamond+266   o
-byte_1A2DB4:    dc.b   0,  0,$8B,  0    ; DATA XREF: ROM:001A2E7A   o
-                                        ; fire_to_chicken_fly_boss+44   o ...
-                dc.l object_prize_stars
-                dc.b   0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,$FF,  0,  0,  0,  0,  0,$FF,$8B,  0
-                dc.l object_prize_stars
-                dc.b   0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,$FF,  0,  0,  0,$FF,  0,$FF,  0,$FF,$8B,  0
-                dc.l object_prize_stars
-                dc.b   0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,$FF,  0,  0,  0,$FF,  0,  0,  0,  0,$8B,  0
-                dc.l object_prize_stars
-                dc.b   0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,$FF,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,$8B,  0
-                dc.l object_prize_stars
-                dc.b   0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  0,  0,  1,  0,  0,$8B,  0
-                dc.l object_prize_stars
-                dc.b   0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  1,  0,  1,  0,  0,  0,  1,  0,  0,$8B,  0
-                dc.l object_prize_stars
-                dc.b   0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  0,  0,  0,  0,  1,  0,  0,  0,  0,$80,  0
-                dc.l byte_1A2DB4
-byte_1A2E7E:    dc.b   0,  0,  0,  0,  0,$FF,  0,  0,  0,  0,  0,$FF,  0,  0,  0,$FF,  0,  0,  0,$FF,  0,$FF,  0,$FF,  0,  0,  0,$FF,  0,  0,  0,$FF
-                                        ; DATA XREF: ROM:001A2EE0   o
-                                        ; ROM:object_green_goose   o
-                dc.b   0,  0,  0,  0,  0,$FF
-byte_1A2EA4:    dc.b   0,  0,  0,  0,$86,$9A
-                                        ; DATA XREF: ROM:001A2EAA   o
-                dc.l byte_1A2EA4
-                dc.b   0,  0,  0,  0,  0,  1,  0,  0,  0,  0,  0,  1,  0,  0,  0,  1,  0,  0,  0,  1,  0,  1,  0,  1,  0,  0,  0,  1,  0,  0,  0,  1
-                dc.b   0,  0,  0,  0,  0,  1
-byte_1A2ED4:    dc.b   0,  0,  0,  0,$86,$9A
-                                        ; DATA XREF: ROM:001A2EDA   o
-                dc.l byte_1A2ED4
-                dc.b $80,  0
-                dc.l byte_1A2E7E
-byte_1A2EE4:    dc.b   0,  0,$8A,$11    ; DATA XREF: ROM:001A2EEC   o
-                                        ; ROM:stru_25ADB4   o
-                dc.w $FD11
-                dc.w 0
-                dc.l byte_1A2EE4
-byte_1A2EF0:    dc.b $84,$57,  0,$FF,  0,$FF,  0,$FF,  0,$FF,$85,  0,$84,$99,  0,$FF,$84,$87,  0,  0,$84,$8C,  0,  1,$84,$57,  0,  2,  0,  2,$85,  0
-                                        ; DATA XREF: ROM:001A2F1A   o
-                dc.b $84,$8C,  0,  1,$84,$87,  0,  0,$80,  0
-                dc.l byte_1A2EF0
+    include "jiminc/object_move_1A2D74.inc"
+
                 dc.b $FD,$FD,$84,$9D,$FD,$FD,$8C,  0,  3,$FD,$84,$9D,  3,$FD,$8C,  0,$FD,  3,$84,$9D,$FD,  3,$8C,  0,  3,  3,$84,$9D,  3,  3,$8C,  0
 
     include "jiminc/jim_bungee_move_script.inc"
@@ -4218,36 +4206,47 @@ loc_1A4718:                             ; CODE XREF: intestinal_boss_randomize_x
                 rts
 ; End of function intestinal_boss_randomize_x_speed
 ; ---------------------------------------------------------------------------
-byte_1A471E:    dc.b   0,  0,$91,  0    ; DATA XREF: ROM:001AD7B4   o
-                                        ; ROM:001AD7C6   o ...
-                dc.l launch_chips_randomly
-byte_1A4726:    dc.b   0,  0,$88,$84,  0,  7
-                                        ; DATA XREF: ROM:001A472C   o
-                dc.l byte_1A4726
-byte_1A4730:    dc.b $83,$14,  0,$20    ; DATA XREF: ROM:001A47A0   o
-                dc.l off_1AD6E6
-                dc.b $83,$12,  0,$18,  0,  0,$83,$12,  0,$1A,  0,  0,$83,$11,  0,  6,  0,  0,$82,  0,  0,  0,$91,  0
-                dc.l bounce_chips_randomly
-byte_1A4754:    dc.b   0,  0,$88,$84,  0,  7
-                                        ; DATA XREF: ROM:001A475A   o
-                dc.l byte_1A4754
-byte_1A475E:    dc.b $83,$14,  0,$20    ; DATA XREF: ROM:001A4788   o
-                dc.l off_1AD6B4
-                dc.b $83,$12,  0,$18,  0,  0,$83,$12,  0,$1A,  0,  0,$83,$11,  0,  6,  0,  0,$82,  0
-byte_1A477A:    dc.b   6,  0            ; DATA XREF: ROM:001AD822   o
-                                        ; ROM:001AD832   o ...
-byte_1A477C:    dc.b   6,  0,$88,$84,  0,  7
-                                        ; DATA XREF: ROM:001A4782   o
-                dc.l byte_1A477C
-                dc.b $80,  0
-                dc.l byte_1A475E
-byte_1A478C:    dc.b $FE,  0,$83,$12    ; DATA XREF: ROM:001AD80A   o
-                dc.w $1A, $FC00
-byte_1A4794:    dc.b $FE,  0,$88,$84,  0,  7
-                                        ; DATA XREF: ROM:001A479A   o
-                dc.l byte_1A4794
-                dc.b $80,  0
-                dc.l byte_1A4730
+; Intestinal Distress: chips and boss tears ($1A471E..$1A47A3).
+chips_random_launch:
+                fm_step 0, 0
+                fm_call launch_chips_randomly
+chips_wait_ground:
+                fm_step 0, 0
+                fm_if_obj_bit_clr 7, 4, chips_wait_ground
+chips_land:
+                fm_set_obj_l $20, off_1AD6E6
+                fm_set_obj_w $18, 0
+                fm_set_obj_w $1A, 0
+                fm_set_obj_b 6, 0
+                fm_end
+
+chips_random_bounce:
+                fm_step 0, 0
+                fm_call bounce_chips_randomly
+chips_bounce_wait_ground:
+                fm_step 0, 0
+                fm_if_obj_bit_clr 7, 4, chips_bounce_wait_ground
+intestinal_tear_land:
+                fm_set_obj_l $20, off_1AD6B4
+                fm_set_obj_w $18, 0
+                fm_set_obj_w $1A, 0
+                fm_set_obj_b 6, 0
+                fm_end
+
+intestinal_tear_move:
+                fm_step 6, 0
+intestinal_tear_fly:
+                fm_step 6, 0
+                fm_if_obj_bit_clr 7, 4, intestinal_tear_fly
+                fm_goto intestinal_tear_land
+
+chips_arc_launch:
+                fm_step -2, 0
+                fm_set_obj_w $1A, $FC00
+chips_arc_fly:
+                fm_step -2, 0
+                fm_if_obj_bit_clr 7, 4, chips_arc_fly
+                fm_goto chips_land
 
     include "jiminc/bee_move_script.inc"
 
@@ -5756,11 +5755,11 @@ off_1AD788:     dc.w frame_intestinal_boss_8            ; DATA XREF: ROM:001AD79
                 fa_sound $38
                 fa_set_b screen_shake_phase, $10
                 fa_set_obj_l $A, 0
-                fa_spawn 0, object_chips, -8, 0, off_1AD6D8, byte_1A471E
+                fa_spawn 0, object_chips, -8, 0, off_1AD6D8, chips_random_launch
                 dc.w frame_intestinal_boss_1
-                fa_spawn 0, object_chips, 0, -2, off_1AD6D0, byte_1A471E
+                fa_spawn 0, object_chips, 0, -2, off_1AD6D0, chips_random_launch
                 dc.w frame_intestinal_boss_1
-                fa_spawn 0, object_chips, 8, -4, off_1AD6D4, byte_1A471E
+                fa_spawn 0, object_chips, 8, -4, off_1AD6D4, chips_random_launch
                 dc.w frame_intestinal_boss_1
                 dc.w frame_intestinal_boss_1
                 dc.w frame_intestinal_boss_1
@@ -5777,14 +5776,14 @@ off_1AD7E8:     dc.w frame_intestinal_boss_0            ; DATA XREF: ROM:001AD70
                 dc.w frame_intestinal_boss_12
                 dc.w frame_intestinal_boss_12
                 dc.w frame_intestinal_boss_13
-                fa_spawn 0, object_chips, -12, -36, off_1AD6D8, byte_1A478C
+                fa_spawn 0, object_chips, -12, -36, off_1AD6D8, chips_arc_launch
                 dc.w frame_intestinal_boss_13
                 fa_sound $38
                 dc.w frame_intestinal_boss_14
                 dc.w frame_intestinal_boss_14
-                fa_spawn 0, object_intestinal_boss_tear, 69, -38, off_1AD6A6, byte_1A477A
-                fa_spawn 0, object_intestinal_boss_tear, 48, 0, off_1AD6A2, byte_1A477A
-                fa_spawn 0, object_intestinal_boss_tear, 71, -28, off_1AD6AA, byte_1A477A
+                fa_spawn 0, object_intestinal_boss_tear, 69, -38, off_1AD6A6, intestinal_tear_move
+                fa_spawn 0, object_intestinal_boss_tear, 48, 0, off_1AD6A2, intestinal_tear_move
+                fa_spawn 0, object_intestinal_boss_tear, 71, -28, off_1AD6AA, intestinal_tear_move
                 dc.w frame_intestinal_boss_15
                 dc.w frame_intestinal_boss_15
                 fa_set_obj_b $0, $17
@@ -5814,13 +5813,13 @@ off_1AD87A:     dc.w off_E88            ; DATA XREF: whip_to_intestinal_boss+26 
                 dc.w off_E8C
                 fa_sound $38
                 dc.w off_E90
-                fa_spawn 0, object_chips, -8, -4, off_1AD6D8, byte_1A471E
+                fa_spawn 0, object_chips, -8, -4, off_1AD6D8, chips_random_launch
                 dc.w off_E90
-                fa_spawn 0, object_chips, 16, -16, anim_chips, byte_1A471E
+                fa_spawn 0, object_chips, 16, -16, anim_chips, chips_random_launch
                 dc.w off_E90
-                fa_spawn 0, object_chips, 4, 4, off_1AD6D0, byte_1A471E
+                fa_spawn 0, object_chips, 4, 4, off_1AD6D0, chips_random_launch
                 dc.w off_E90
-                fa_spawn 0, object_chips, 0, -32, off_1AD6D4, byte_1A471E
+                fa_spawn 0, object_chips, 0, -32, off_1AD6D4, chips_random_launch
                 fa_delete
 anim_sphere_parts:dc.w frame_sphere_parts_0          ; DATA XREF: ROM:stru_25B3B4   o
                 dc.w frame_sphere_parts_0
@@ -5968,87 +5967,87 @@ off_1ADA04:     dc.w frame_health_atom_0           ; DATA XREF: ROM:001A33A2   o
                 dc.w frame_health_atom_9
                 fa_chase_jim 1, 0, 0
                 fa_goto off_1ADA04
-dword_1ADA32:   dc.w $25E8              ; DATA XREF: ROM:0000C982   o
+anim_submarine_death: dc.w frame_submarine_death_2              ; DATA XREF: ROM:0000C982   o
                 fa_spawn 0, object_air_bubble, 12, 12, 0, 0
                                         ; ROM:0000C986   o ...
                 fa_set_b jim_obj_draw_flags, $20
                 fa_call fill_palettes_white
                 fa_spawn 0, object_air_bubble, 0, 0, 0, 0
                 fa_sound $1E
-                dc.w $25E8
+                dc.w frame_submarine_death_2
                 fa_call restore_palette_lines_from_sources
                 fa_spawn 0, object_air_bubble, 8, -12, 0, 0
-                dc.w $25E4
+                dc.w frame_submarine_death_1
                 fa_spawn 0, object_air_bubble, 0, -14, 0, 0
-                dc.w $25E4
+                dc.w frame_submarine_death_1
                 fa_spawn 0, object_air_bubble, -16, 16, 0, 0
-                dc.w $25E0
+                dc.w frame_submarine_death_0
                 fa_spawn 0, object_air_bubble, 22, 0, 0, 0
-                dc.w $25E0
+                dc.w frame_submarine_death_0
                 fa_spawn 0, object_air_bubble, -32, 32, 0, 0
-                dc.w $25E4
+                dc.w frame_submarine_death_1
                 fa_spawn 0, object_air_bubble, -22, 4, 0, 0
-                dc.w $25E4
+                dc.w frame_submarine_death_1
                 fa_spawn 0, object_air_bubble, 0, -32, 0, 0
-                dc.w $25E8
+                dc.w frame_submarine_death_2
                 fa_spawn 0, object_air_bubble, -4, 24, 0, 0
-                dc.w $25E8
+                dc.w frame_submarine_death_2
                 fa_spawn 0, object_air_bubble, 14, -14, 0, 0
                 fa_sound $1E
-                dc.w $25EC
+                dc.w frame_submarine_death_3
                 fa_spawn 0, object_air_bubble, -8, -32, 0, 0
-                dc.w $25EC
+                dc.w frame_submarine_death_3
                 fa_spawn 0, object_air_bubble, 0, 0, 0, 0
-                dc.w $25F0
-                dc.w $25F0
+                dc.w frame_submarine_death_4
+                dc.w frame_submarine_death_4
                 fa_set_b jim_dead_enable, $FF
                 fa_end
 anim_chuck_throw_fish:
                 anim_chuck_throw_fish_data
-off_1ADBB2:     dc.w off_2F74           ; DATA XREF: run_title_and_options_menu+548   o
-                dc.w off_2F78
-                dc.w off_2F78
-                dc.w off_2F7C
-                dc.w off_2F7C
-                dc.w off_2F80
-                dc.w off_2F84
+anim_joystick_cable: dc.w frame_joystick_cable_0           ; DATA XREF: run_title_and_options_menu+548   o
+                dc.w frame_joystick_cable_1
+                dc.w frame_joystick_cable_1
+                dc.w frame_joystick_cable_2
+                dc.w frame_joystick_cable_2
+                dc.w frame_joystick_cable_3
+                dc.w frame_joystick_cable_4
                 fa_sound $38
-                dc.w off_2F88
-                dc.w off_2F88
-                dc.w off_2F88
-                dc.w off_2F8C
-                dc.w off_2F8C
-                dc.w off_2F8C
-                dc.w off_2F8C
-                dc.w off_2F90
-                dc.w off_2F90
-                dc.w off_2F94
-                dc.w off_2F94
-                dc.w off_2F94
-                dc.w off_2F98
-                dc.w off_2F9C
-                dc.w off_2FA0
-                dc.w off_2FA4
-                dc.w off_2FA4
-off_1ADBE4:     dc.w off_2F74           ; DATA XREF: ROM:object_joystick_cable   o
+                dc.w frame_joystick_cable_5
+                dc.w frame_joystick_cable_5
+                dc.w frame_joystick_cable_5
+                dc.w frame_joystick_cable_6
+                dc.w frame_joystick_cable_6
+                dc.w frame_joystick_cable_6
+                dc.w frame_joystick_cable_6
+                dc.w frame_joystick_cable_7
+                dc.w frame_joystick_cable_7
+                dc.w frame_joystick_cable_8
+                dc.w frame_joystick_cable_8
+                dc.w frame_joystick_cable_8
+                dc.w frame_joystick_cable_9
+                dc.w frame_joystick_cable_10
+                dc.w frame_joystick_cable_11
+                dc.w frame_joystick_cable_12
+                dc.w frame_joystick_cable_12
+anim_joystick_cable_idle: dc.w frame_joystick_cable_0           ; DATA XREF: ROM:object_joystick_cable   o
                 fa_end
-off_1ADBE8:     dc.w off_2F60           ; DATA XREF: run_title_and_options_menu+53E   o
-                dc.w off_2F60
-                dc.w off_2F60
-                dc.w off_2F60
-                dc.w off_2F64
-                dc.w off_2F64
-                dc.w off_2F64
-                dc.w off_2F64
-                dc.w off_2F68
-                dc.w off_2F68
-                dc.w off_2F68
-                dc.w off_2F68
-                dc.w off_2F6C
-                dc.w off_2F6C
-                dc.w off_2F6C
-                dc.w off_2F6C
-off_1ADC08:     dc.w off_2F60           ; DATA XREF: ROM:object_joystick_buttons   o
+anim_joystick_buttons: dc.w frame_joystick_buttons_0           ; DATA XREF: run_title_and_options_menu+53E   o
+                dc.w frame_joystick_buttons_0
+                dc.w frame_joystick_buttons_0
+                dc.w frame_joystick_buttons_0
+                dc.w frame_joystick_buttons_1
+                dc.w frame_joystick_buttons_1
+                dc.w frame_joystick_buttons_1
+                dc.w frame_joystick_buttons_1
+                dc.w frame_joystick_buttons_2
+                dc.w frame_joystick_buttons_2
+                dc.w frame_joystick_buttons_2
+                dc.w frame_joystick_buttons_2
+                dc.w frame_joystick_buttons_3
+                dc.w frame_joystick_buttons_3
+                dc.w frame_joystick_buttons_3
+                dc.w frame_joystick_buttons_3
+anim_joystick_buttons_idle: dc.w frame_joystick_buttons_0           ; DATA XREF: ROM:object_joystick_buttons   o
                 fa_end
 stru_1ADC0C:    dc.l off_1ADC9C         ; field_0
                                         ; DATA XREF: chain_move_left+E   o
@@ -11799,69 +11798,69 @@ off_1B1B0C:     dc.w frame_frog_2_13           ; DATA XREF: ROM:001B1AFC   o
                 dc.w frame_frog_2_15
                 dc.w frame_frog_2_15
                 fa_goto off_1B1ACC
-off_1B1B3C:     dc.w frame_frog_2_15           ; DATA XREF: ROM:0000C65C   o
+anim_frog_pose_15: dc.w frame_frog_2_15           ; DATA XREF: ROM:0000C65C   o
                                         ; ROM:0000C660   o ...
                 fa_set_obj_b $9, $0
                 fa_end
-off_1B1B46:     dc.w frame_frog_2_16           ; DATA XREF: ROM:0000C668   o
+anim_frog_pose_16: dc.w frame_frog_2_16           ; DATA XREF: ROM:0000C668   o
                                         ; ROM:0000C66C   o ...
                 fa_set_obj_b $9, $0
                 fa_end
-off_1B1B50:     dc.w frame_frog_2_17           ; DATA XREF: ROM:0000C674   o
+anim_frog_pose_17: dc.w frame_frog_2_17           ; DATA XREF: ROM:0000C674   o
                                         ; ROM:0000C678   o ...
                 fa_set_obj_b $9, $0
                 fa_end
-off_1B1B5A:     dc.w frame_frog_2_18           ; DATA XREF: ROM:0000C67C   o
+anim_frog_pose_18: dc.w frame_frog_2_18           ; DATA XREF: ROM:0000C67C   o
                                         ; ROM:0000C698   o ...
                 fa_set_obj_b $9, $0
                 fa_set_b frog_sound_timer, $8
                 fa_end
-off_1B1B6A:     dc.w frame_frog_2_19           ; DATA XREF: ROM:0000C680   o
+anim_frog_pose_19: dc.w frame_frog_2_19           ; DATA XREF: ROM:0000C680   o
                                         ; ROM:0000C68C   o ...
                 fa_set_obj_b $9, $0
                 fa_end
-off_1B1B74:     dc.w frame_frog_2_20           ; DATA XREF: ROM:0000C684   o
+anim_frog_pose_20: dc.w frame_frog_2_20           ; DATA XREF: ROM:0000C684   o
                                         ; ROM:0000C690   o ...
                 fa_set_obj_b $9, $0
                 fa_end
-off_1B1B7E:     dc.w frame_frog_2_21           ; DATA XREF: ROM:0000C688   o
+anim_frog_pose_21: dc.w frame_frog_2_21           ; DATA XREF: ROM:0000C688   o
                                         ; ROM:0000C694   o ...
                 fa_set_obj_b $9, $0
                 fa_end
-off_1B1B88:     dc.w frame_frog_2_13           ; DATA XREF: ROM:off_C61C   o
+anim_frog_pose_13: dc.w frame_frog_2_13           ; DATA XREF: ROM:frog_phase_anims   o
                                         ; ROM:0000C620   o ...
                 fa_set_obj_b $9, $0
                 fa_end
-off_1B1B92:     dc.w frame_frog_2_15           ; DATA XREF: ROM:0000C6E0   o
+anim_frog_pose_15_flip: dc.w frame_frog_2_15           ; DATA XREF: ROM:0000C6E0   o
                                         ; ROM:0000C6E4   o ...
                 fa_set_obj_b $9, $FF
                 fa_end
-off_1B1B9C:     dc.w frame_frog_2_16           ; DATA XREF: ROM:0000C6EC   o
+anim_frog_pose_16_flip: dc.w frame_frog_2_16           ; DATA XREF: ROM:0000C6EC   o
                                         ; ROM:0000C6F0   o ...
                 fa_set_obj_b $9, $FF
                 fa_end
-off_1B1BA6:     dc.w frame_frog_2_17           ; DATA XREF: ROM:0000C6F8   o
+anim_frog_pose_17_flip: dc.w frame_frog_2_17           ; DATA XREF: ROM:0000C6F8   o
                                         ; ROM:0000C6FC   o ...
                 fa_set_obj_b $9, $FF
                 fa_end
-off_1B1BB0:     dc.w frame_frog_2_18           ; DATA XREF: ROM:0000C700   o
+anim_frog_pose_18_flip: dc.w frame_frog_2_18           ; DATA XREF: ROM:0000C700   o
                                         ; ROM:0000C71C   o ...
                 fa_set_obj_b $9, $FF
                 fa_set_b frog_sound_timer, $8
                 fa_end
-off_1B1BC0:     dc.w frame_frog_2_19           ; DATA XREF: ROM:0000C704   o
+anim_frog_pose_19_flip: dc.w frame_frog_2_19           ; DATA XREF: ROM:0000C704   o
                                         ; ROM:0000C710   o ...
                 fa_set_obj_b $9, $FF
                 fa_end
-off_1B1BCA:     dc.w frame_frog_2_20           ; DATA XREF: ROM:0000C708   o
+anim_frog_pose_20_flip: dc.w frame_frog_2_20           ; DATA XREF: ROM:0000C708   o
                                         ; ROM:0000C714   o ...
                 fa_set_obj_b $9, $FF
                 fa_end
-off_1B1BD4:     dc.w frame_frog_2_21           ; DATA XREF: ROM:0000C70C   o
+anim_frog_pose_21_flip: dc.w frame_frog_2_21           ; DATA XREF: ROM:0000C70C   o
                                         ; ROM:0000C718   o ...
                 fa_set_obj_b $9, $FF
                 fa_end
-off_1B1BDE:     dc.w frame_frog_2_13           ; DATA XREF: ROM:0000C7A0   o
+anim_frog_pose_13_flip: dc.w frame_frog_2_13           ; DATA XREF: ROM:0000C7A0   o
                                         ; ROM:0000C7A4   o ...
                 fa_set_obj_b $9, $FF
                 fa_end
@@ -12573,92 +12572,92 @@ anim_air_refiller:     dc.w frame_air_refiller_0           ; DATA XREF: ROM:001B
                 dc.w frame_air_refiller_0
                 fa_next
                 fa_goto anim_air_refiller
-anim_submarine: dc.w frame_submarine_0           ; DATA XREF: ROM:off_C93A   o
-                                        ; ROM:stru_25B1A4   o
-word_1B23D2:                            ; DATA XREF: ROM:001B23DC   o
+anim_submarine_damage_0: dc.w frame_submarine_damage_0           ; DATA XREF: ROM:submarine_damage_anims   o
+                                        ; ROM:obj_submarine   o
+anim_submarine_damage_0_loop: ; DATA XREF: ROM:001B23DC   o
                 fa_hold 15
                                         ; ROM:001B23F2   o
-                dc.w frame_submarine_0
-                fa_if_b FM_NE, jim_at_air_refiller, $0, word_1B23D2
+                dc.w frame_submarine_damage_0
+                fa_if_b FM_NE, jim_at_air_refiller, $0, anim_submarine_damage_0_loop
                 fa_spawn 0, object_air_bubble, -47, -13, 0, 0
-                fa_goto word_1B23D2
-off_1B23F6:     dc.w off_25F8           ; DATA XREF: ROM:0000C942   o
+                fa_goto anim_submarine_damage_0_loop
+anim_submarine_damage_1: dc.w frame_submarine_damage_1           ; DATA XREF: ROM:0000C942   o
                 fa_sound_stop $3B
                 fa_sound $1E
-word_1B23FC:                            ; DATA XREF: ROM:001B2406   o
+anim_submarine_damage_1_loop: ; DATA XREF: ROM:001B2406   o
                 fa_hold 14
                                         ; ROM:001B241C   o
-                dc.w off_25F8
-                fa_if_b FM_NE, jim_at_air_refiller, $0, word_1B23FC
+                dc.w frame_submarine_damage_1
+                fa_if_b FM_NE, jim_at_air_refiller, $0, anim_submarine_damage_1_loop
                 fa_spawn 0, object_air_bubble, -47, -13, 0, 0
-                fa_goto word_1B23FC
-off_1B2420:     dc.w off_25FC           ; DATA XREF: ROM:0000C94A   o
+                fa_goto anim_submarine_damage_1_loop
+anim_submarine_damage_2: dc.w frame_submarine_damage_2           ; DATA XREF: ROM:0000C94A   o
                 fa_sound $1E
-word_1B2424:                            ; DATA XREF: ROM:001B242E   o
+anim_submarine_damage_2_loop: ; DATA XREF: ROM:001B242E   o
                 fa_hold 13
                                         ; ROM:001B2444   o
-                dc.w off_25FC
-                fa_if_b FM_NE, jim_at_air_refiller, $0, word_1B2424
+                dc.w frame_submarine_damage_2
+                fa_if_b FM_NE, jim_at_air_refiller, $0, anim_submarine_damage_2_loop
                 fa_spawn 0, object_air_bubble, -47, -13, 0, 0
-                fa_goto word_1B2424
-off_1B2448:     dc.w off_2600           ; DATA XREF: ROM:0000C952   o
+                fa_goto anim_submarine_damage_2_loop
+anim_submarine_damage_3: dc.w frame_submarine_damage_3           ; DATA XREF: ROM:0000C952   o
                 fa_sound $1E
-word_1B244C:                            ; DATA XREF: ROM:001B2456   o
+anim_submarine_damage_3_loop: ; DATA XREF: ROM:001B2456   o
                 fa_hold 12
                                         ; ROM:001B246C   o
-                dc.w off_2600
-                fa_if_b FM_NE, jim_at_air_refiller, $0, word_1B244C
+                dc.w frame_submarine_damage_3
+                fa_if_b FM_NE, jim_at_air_refiller, $0, anim_submarine_damage_3_loop
                 fa_spawn 0, object_air_bubble, -47, -13, 0, 0
-                fa_goto word_1B244C
-off_1B2470:     dc.w off_2604           ; DATA XREF: ROM:0000C95A   o
+                fa_goto anim_submarine_damage_3_loop
+anim_submarine_damage_4: dc.w frame_submarine_damage_4           ; DATA XREF: ROM:0000C95A   o
                 fa_sound $1E
-word_1B2474:                            ; DATA XREF: ROM:001B247E   o
+anim_submarine_damage_4_loop: ; DATA XREF: ROM:001B247E   o
                 fa_hold 11
                                         ; ROM:001B2494   o
-                dc.w off_2604
-                fa_if_b FM_NE, jim_at_air_refiller, $0, word_1B2474
+                dc.w frame_submarine_damage_4
+                fa_if_b FM_NE, jim_at_air_refiller, $0, anim_submarine_damage_4_loop
                 fa_spawn 0, object_air_bubble, -47, -13, 0, 0
-                fa_goto word_1B2474
-off_1B2498:     dc.w off_2608           ; DATA XREF: ROM:0000C962   o
+                fa_goto anim_submarine_damage_4_loop
+anim_submarine_damage_5: dc.w frame_submarine_damage_5           ; DATA XREF: ROM:0000C962   o
                 fa_sound $1E
-word_1B249C:                            ; DATA XREF: ROM:001B24B6   o
+anim_submarine_damage_5_loop: ; DATA XREF: ROM:001B24B6   o
                 fa_hold 10
                                         ; ROM:001B24CC   o
-                dc.w off_2608
+                dc.w frame_submarine_damage_5
                 fa_spawn 0, object_air_bubble, 0, -32, 0, 0
-                fa_if_b FM_NE, jim_at_air_refiller, $0, word_1B249C
+                fa_if_b FM_NE, jim_at_air_refiller, $0, anim_submarine_damage_5_loop
                 fa_spawn 0, object_air_bubble, -47, -13, 0, 0
-                fa_goto word_1B249C
-off_1B24D0:     dc.w off_260C           ; DATA XREF: ROM:0000C96A   o
+                fa_goto anim_submarine_damage_5_loop
+anim_submarine_damage_6: dc.w frame_submarine_damage_6           ; DATA XREF: ROM:0000C96A   o
                 fa_sound $1E
-word_1B24D4:                            ; DATA XREF: ROM:001B24EE   o
+anim_submarine_damage_6_loop: ; DATA XREF: ROM:001B24EE   o
                 fa_hold 9
                                         ; ROM:001B2504   o
-                dc.w off_260C
+                dc.w frame_submarine_damage_6
                 fa_spawn 0, object_air_bubble, 0, -32, 0, 0
-                fa_if_b FM_NE, jim_at_air_refiller, $0, word_1B24D4
+                fa_if_b FM_NE, jim_at_air_refiller, $0, anim_submarine_damage_6_loop
                 fa_spawn 0, object_air_bubble, -47, -13, 0, 0
-                fa_goto word_1B24D4
-off_1B2508:     dc.w off_2610           ; DATA XREF: ROM:0000C972   o
+                fa_goto anim_submarine_damage_6_loop
+anim_submarine_damage_7: dc.w frame_submarine_damage_7           ; DATA XREF: ROM:0000C972   o
                 fa_sound $1E
-word_1B250C:                            ; DATA XREF: ROM:001B2526   o
+anim_submarine_damage_7_loop: ; DATA XREF: ROM:001B2526   o
                 fa_hold 8
                                         ; ROM:001B253C   o
-                dc.w off_2610
+                dc.w frame_submarine_damage_7
                 fa_spawn 0, object_air_bubble, 0, -32, 0, 0
-                fa_if_b FM_NE, jim_at_air_refiller, $0, word_1B250C
+                fa_if_b FM_NE, jim_at_air_refiller, $0, anim_submarine_damage_7_loop
                 fa_spawn 0, object_air_bubble, -47, -13, 0, 0
-                fa_goto word_1B250C
-off_1B2540:     dc.w off_2614           ; DATA XREF: ROM:0000C97A   o
+                fa_goto anim_submarine_damage_7_loop
+anim_submarine_damage_8: dc.w frame_submarine_damage_8           ; DATA XREF: ROM:0000C97A   o
                 fa_sound $1E
-word_1B2544:                            ; DATA XREF: ROM:001B255E   o
+anim_submarine_damage_8_loop: ; DATA XREF: ROM:001B255E   o
                 fa_hold 7
                                         ; ROM:001B2574   o
-                dc.w off_2614
+                dc.w frame_submarine_damage_8
                 fa_spawn 0, object_air_bubble, 0, -32, 0, 0
-                fa_if_b FM_NE, jim_at_air_refiller, $0, word_1B2544
+                fa_if_b FM_NE, jim_at_air_refiller, $0, anim_submarine_damage_8_loop
                 fa_spawn 0, object_air_bubble, -47, -13, 0, 0
-                fa_goto word_1B2544
+                fa_goto anim_submarine_damage_8_loop
 anim_bob_cat:   dc.w frame_bob_cat_attack_12            ; DATA XREF: ROM:001B25D0   o
                                         ; ROM:object_bob_cat   o
                 fa_set_obj_b $0, $2B
@@ -13896,23 +13895,23 @@ word_1B3B96:                            ; DATA XREF: ROM:001B3BAE   o
                 dc.w frame_none
                 dc.w frame_none
                 fa_goto word_1B3B96
-anim_evilcat_pillar:dc.w frame_evilcat_pillar_0       ; DATA XREF: ROM:0000C936   o
-                                        ; ROM:stru_25AE44   o
+anim_evilcat_pillar_0: dc.w frame_evilcat_pillar_0       ; DATA XREF: ROM:0000C936   o
+                                        ; ROM:obj_evilcat_pillar   o
                 fa_end
-off_1B3BB6:     dc.w off_2C8C           ; DATA XREF: ROM:0000C932   o
+anim_evilcat_pillar_1: dc.w frame_evilcat_pillar_1           ; DATA XREF: ROM:0000C932   o
                 fa_end
-off_1B3BBA:     dc.w off_2C90           ; DATA XREF: ROM:0000C92E   o
+anim_evilcat_pillar_2: dc.w frame_evilcat_pillar_2           ; DATA XREF: ROM:0000C92E   o
                 fa_end
-off_1B3BBE:     dc.w off_2C94           ; DATA XREF: ROM:0000C92A   o
+anim_evilcat_pillar_3: dc.w frame_evilcat_pillar_3           ; DATA XREF: ROM:0000C92A   o
                 fa_end
-off_1B3BC2:     dc.w off_2C98           ; DATA XREF: ROM:off_C926   o
+anim_evilcat_pillar_4: dc.w frame_evilcat_pillar_4           ; DATA XREF: ROM:evilcat_pillar_damage_anims   o
                 fa_end
-off_1B3BC6:     dc.w off_2C9C           ; DATA XREF: update_evil_cat_health+1C   o
+anim_evilcat_pillar_break: dc.w frame_evilcat_pillar_break_0           ; DATA XREF: update_evil_cat_health+1C   o
                 fa_hold 4
-                dc.w off_2C9C
+                dc.w frame_evilcat_pillar_break_0
                 fa_hold 5
-                dc.w off_2CA0
-                dc.w off_2CA4
+                dc.w frame_evilcat_pillar_break_1
+                dc.w frame_evilcat_pillar_break_2
                 fa_end
 off_1B3BD4:     dc.w frame_evilcat_0           ; DATA XREF: ROM:001B3BDA   o
                                         ; start_evil_cat_fall_on_defeat+8   o
@@ -14103,159 +14102,159 @@ anim_evilcat_soul:dc.w frame_evilcat_soul_0         ; DATA XREF: ROM:001B3DFE   
                 dc.w frame_evilcat_soul_3
                 dc.w frame_evilcat_soul_3
                 fa_goto anim_evilcat_soul
-off_1B3E02:     dc.w off_F5C            ; DATA XREF: ROM:off_C902   o
+anim_evilcat_soul_digit_1: dc.w frame_evilcat_soul_digit_1_0            ; DATA XREF: ROM:evilcat_soul_digit_anims   o
                                         ; ROM:001B3E22   o
-                dc.w off_F5C
-                dc.w off_F5C
-                dc.w off_F5C
-                dc.w off_F5C
-                dc.w off_F5C
-                dc.w off_F64
-                dc.w off_F64
-                dc.w off_F64
-                dc.w off_F68
-                dc.w off_F68
-                dc.w off_F68
-                dc.w off_F6C
-                dc.w off_F6C
-                dc.w off_F6C
-                fa_goto off_1B3E02
-off_1B3E26:     dc.w off_F70            ; DATA XREF: ROM:0000C906   o
+                dc.w frame_evilcat_soul_digit_1_0
+                dc.w frame_evilcat_soul_digit_1_0
+                dc.w frame_evilcat_soul_digit_1_0
+                dc.w frame_evilcat_soul_digit_1_0
+                dc.w frame_evilcat_soul_digit_1_0
+                dc.w frame_evilcat_soul_digit_1_1
+                dc.w frame_evilcat_soul_digit_1_1
+                dc.w frame_evilcat_soul_digit_1_1
+                dc.w frame_evilcat_soul_digit_1_2
+                dc.w frame_evilcat_soul_digit_1_2
+                dc.w frame_evilcat_soul_digit_1_2
+                dc.w frame_evilcat_soul_digit_1_3
+                dc.w frame_evilcat_soul_digit_1_3
+                dc.w frame_evilcat_soul_digit_1_3
+                fa_goto anim_evilcat_soul_digit_1
+anim_evilcat_soul_digit_2: dc.w frame_evilcat_soul_digit_2_0            ; DATA XREF: ROM:0000C906   o
                                         ; ROM:001B3E46   o
-                dc.w off_F70
-                dc.w off_F70
-                dc.w off_F70
-                dc.w off_F70
-                dc.w off_F70
-                dc.w off_F78
-                dc.w off_F78
-                dc.w off_F78
-                dc.w off_F7C
-                dc.w off_F7C
-                dc.w off_F7C
-                dc.w off_F80
-                dc.w off_F80
-                dc.w off_F80
-                fa_goto off_1B3E26
-off_1B3E4A:     dc.w off_F84            ; DATA XREF: ROM:0000C90A   o
+                dc.w frame_evilcat_soul_digit_2_0
+                dc.w frame_evilcat_soul_digit_2_0
+                dc.w frame_evilcat_soul_digit_2_0
+                dc.w frame_evilcat_soul_digit_2_0
+                dc.w frame_evilcat_soul_digit_2_0
+                dc.w frame_evilcat_soul_digit_2_1
+                dc.w frame_evilcat_soul_digit_2_1
+                dc.w frame_evilcat_soul_digit_2_1
+                dc.w frame_evilcat_soul_digit_2_2
+                dc.w frame_evilcat_soul_digit_2_2
+                dc.w frame_evilcat_soul_digit_2_2
+                dc.w frame_evilcat_soul_digit_2_3
+                dc.w frame_evilcat_soul_digit_2_3
+                dc.w frame_evilcat_soul_digit_2_3
+                fa_goto anim_evilcat_soul_digit_2
+anim_evilcat_soul_digit_3: dc.w frame_evilcat_soul_digit_3_0            ; DATA XREF: ROM:0000C90A   o
                                         ; ROM:001B3E6A   o
-                dc.w off_F84
-                dc.w off_F84
-                dc.w off_F84
-                dc.w off_F84
-                dc.w off_F84
-                dc.w off_F8C
-                dc.w off_F8C
-                dc.w off_F8C
-                dc.w off_F90
-                dc.w off_F90
-                dc.w off_F90
-                dc.w off_F94
-                dc.w off_F94
-                dc.w off_F94
-                fa_goto off_1B3E4A
-off_1B3E6E:     dc.w off_F98            ; DATA XREF: ROM:0000C90E   o
+                dc.w frame_evilcat_soul_digit_3_0
+                dc.w frame_evilcat_soul_digit_3_0
+                dc.w frame_evilcat_soul_digit_3_0
+                dc.w frame_evilcat_soul_digit_3_0
+                dc.w frame_evilcat_soul_digit_3_0
+                dc.w frame_evilcat_soul_digit_3_1
+                dc.w frame_evilcat_soul_digit_3_1
+                dc.w frame_evilcat_soul_digit_3_1
+                dc.w frame_evilcat_soul_digit_3_2
+                dc.w frame_evilcat_soul_digit_3_2
+                dc.w frame_evilcat_soul_digit_3_2
+                dc.w frame_evilcat_soul_digit_3_3
+                dc.w frame_evilcat_soul_digit_3_3
+                dc.w frame_evilcat_soul_digit_3_3
+                fa_goto anim_evilcat_soul_digit_3
+anim_evilcat_soul_digit_4: dc.w frame_evilcat_soul_digit_4_0            ; DATA XREF: ROM:0000C90E   o
                                         ; ROM:001B3E8E   o
-                dc.w off_F98
-                dc.w off_F98
-                dc.w off_F98
-                dc.w off_F98
-                dc.w off_F98
-                dc.w off_FA0
-                dc.w off_FA0
-                dc.w off_FA0
-                dc.w off_FA4
-                dc.w off_FA4
-                dc.w off_FA4
-                dc.w off_FA8
-                dc.w off_FA8
-                dc.w off_FA8
-                fa_goto off_1B3E6E
-off_1B3E92:     dc.w off_FAC            ; DATA XREF: ROM:0000C912   o
+                dc.w frame_evilcat_soul_digit_4_0
+                dc.w frame_evilcat_soul_digit_4_0
+                dc.w frame_evilcat_soul_digit_4_0
+                dc.w frame_evilcat_soul_digit_4_0
+                dc.w frame_evilcat_soul_digit_4_0
+                dc.w frame_evilcat_soul_digit_4_1
+                dc.w frame_evilcat_soul_digit_4_1
+                dc.w frame_evilcat_soul_digit_4_1
+                dc.w frame_evilcat_soul_digit_4_2
+                dc.w frame_evilcat_soul_digit_4_2
+                dc.w frame_evilcat_soul_digit_4_2
+                dc.w frame_evilcat_soul_digit_4_3
+                dc.w frame_evilcat_soul_digit_4_3
+                dc.w frame_evilcat_soul_digit_4_3
+                fa_goto anim_evilcat_soul_digit_4
+anim_evilcat_soul_digit_5: dc.w frame_evilcat_soul_digit_5_0            ; DATA XREF: ROM:0000C912   o
                                         ; ROM:001B3EB2   o
-                dc.w off_FAC
-                dc.w off_FAC
-                dc.w off_FAC
-                dc.w off_FAC
-                dc.w off_FAC
-                dc.w off_FB4
-                dc.w off_FB4
-                dc.w off_FB4
-                dc.w off_FB8
-                dc.w off_FB8
-                dc.w off_FB8
-                dc.w off_FBC
-                dc.w off_FBC
-                dc.w off_FBC
-                fa_goto off_1B3E92
-off_1B3EB6:     dc.w off_FC0            ; DATA XREF: ROM:0000C916   o
+                dc.w frame_evilcat_soul_digit_5_0
+                dc.w frame_evilcat_soul_digit_5_0
+                dc.w frame_evilcat_soul_digit_5_0
+                dc.w frame_evilcat_soul_digit_5_0
+                dc.w frame_evilcat_soul_digit_5_0
+                dc.w frame_evilcat_soul_digit_5_1
+                dc.w frame_evilcat_soul_digit_5_1
+                dc.w frame_evilcat_soul_digit_5_1
+                dc.w frame_evilcat_soul_digit_5_2
+                dc.w frame_evilcat_soul_digit_5_2
+                dc.w frame_evilcat_soul_digit_5_2
+                dc.w frame_evilcat_soul_digit_5_3
+                dc.w frame_evilcat_soul_digit_5_3
+                dc.w frame_evilcat_soul_digit_5_3
+                fa_goto anim_evilcat_soul_digit_5
+anim_evilcat_soul_digit_6: dc.w frame_evilcat_soul_digit_6_0            ; DATA XREF: ROM:0000C916   o
                                         ; ROM:001B3ED6   o
-                dc.w off_FC0
-                dc.w off_FC0
-                dc.w off_FC0
-                dc.w off_FC0
-                dc.w off_FC0
-                dc.w off_FC8
-                dc.w off_FC8
-                dc.w off_FC8
-                dc.w off_FCC
-                dc.w off_FCC
-                dc.w off_FCC
-                dc.w off_FD0
-                dc.w off_FD0
-                dc.w off_FD0
-                fa_goto off_1B3EB6
-off_1B3EDA:     dc.w off_FD4            ; DATA XREF: ROM:0000C91A   o
+                dc.w frame_evilcat_soul_digit_6_0
+                dc.w frame_evilcat_soul_digit_6_0
+                dc.w frame_evilcat_soul_digit_6_0
+                dc.w frame_evilcat_soul_digit_6_0
+                dc.w frame_evilcat_soul_digit_6_0
+                dc.w frame_evilcat_soul_digit_6_1
+                dc.w frame_evilcat_soul_digit_6_1
+                dc.w frame_evilcat_soul_digit_6_1
+                dc.w frame_evilcat_soul_digit_6_2
+                dc.w frame_evilcat_soul_digit_6_2
+                dc.w frame_evilcat_soul_digit_6_2
+                dc.w frame_evilcat_soul_digit_6_3
+                dc.w frame_evilcat_soul_digit_6_3
+                dc.w frame_evilcat_soul_digit_6_3
+                fa_goto anim_evilcat_soul_digit_6
+anim_evilcat_soul_digit_7: dc.w frame_evilcat_soul_digit_7_0            ; DATA XREF: ROM:0000C91A   o
                                         ; ROM:001B3EFA   o
-                dc.w off_FD4
-                dc.w off_FD4
-                dc.w off_FD4
-                dc.w off_FD4
-                dc.w off_FD4
-                dc.w off_FDC
-                dc.w off_FDC
-                dc.w off_FDC
-                dc.w off_FE0
-                dc.w off_FE0
-                dc.w off_FE0
-                dc.w off_FE4
-                dc.w off_FE4
-                dc.w off_FE4
-                fa_goto off_1B3EDA
-off_1B3EFE:     dc.w off_FE8            ; DATA XREF: ROM:0000C91E   o
+                dc.w frame_evilcat_soul_digit_7_0
+                dc.w frame_evilcat_soul_digit_7_0
+                dc.w frame_evilcat_soul_digit_7_0
+                dc.w frame_evilcat_soul_digit_7_0
+                dc.w frame_evilcat_soul_digit_7_0
+                dc.w frame_evilcat_soul_digit_7_1
+                dc.w frame_evilcat_soul_digit_7_1
+                dc.w frame_evilcat_soul_digit_7_1
+                dc.w frame_evilcat_soul_digit_7_2
+                dc.w frame_evilcat_soul_digit_7_2
+                dc.w frame_evilcat_soul_digit_7_2
+                dc.w frame_evilcat_soul_digit_7_3
+                dc.w frame_evilcat_soul_digit_7_3
+                dc.w frame_evilcat_soul_digit_7_3
+                fa_goto anim_evilcat_soul_digit_7
+anim_evilcat_soul_digit_8: dc.w frame_evilcat_soul_digit_8_0            ; DATA XREF: ROM:0000C91E   o
                                         ; ROM:001B3F1E   o
-                dc.w off_FE8
-                dc.w off_FE8
-                dc.w off_FE8
-                dc.w off_FE8
-                dc.w off_FE8
-                dc.w off_FF0
-                dc.w off_FF0
-                dc.w off_FF0
-                dc.w off_FF4
-                dc.w off_FF4
-                dc.w off_FF4
-                dc.w off_FF8
-                dc.w off_FF8
-                dc.w off_FF8
-                fa_goto off_1B3EFE
-off_1B3F22:     dc.w off_FFC            ; DATA XREF: ROM:0000C922   o
+                dc.w frame_evilcat_soul_digit_8_0
+                dc.w frame_evilcat_soul_digit_8_0
+                dc.w frame_evilcat_soul_digit_8_0
+                dc.w frame_evilcat_soul_digit_8_0
+                dc.w frame_evilcat_soul_digit_8_0
+                dc.w frame_evilcat_soul_digit_8_1
+                dc.w frame_evilcat_soul_digit_8_1
+                dc.w frame_evilcat_soul_digit_8_1
+                dc.w frame_evilcat_soul_digit_8_2
+                dc.w frame_evilcat_soul_digit_8_2
+                dc.w frame_evilcat_soul_digit_8_2
+                dc.w frame_evilcat_soul_digit_8_3
+                dc.w frame_evilcat_soul_digit_8_3
+                dc.w frame_evilcat_soul_digit_8_3
+                fa_goto anim_evilcat_soul_digit_8
+anim_evilcat_soul_digit_9: dc.w frame_evilcat_soul_digit_9_0            ; DATA XREF: ROM:0000C922   o
                                         ; ROM:001B3F42   o
-                dc.w off_FFC
-                dc.w off_FFC
-                dc.w off_FFC
-                dc.w off_FFC
-                dc.w off_FFC
-                dc.w off_1004
-                dc.w off_1004
-                dc.w off_1004
-                dc.w off_1008
-                dc.w off_1008
-                dc.w off_1008
-                dc.w off_100C
-                dc.w off_100C
-                dc.w off_100C
-                fa_goto off_1B3F22
+                dc.w frame_evilcat_soul_digit_9_0
+                dc.w frame_evilcat_soul_digit_9_0
+                dc.w frame_evilcat_soul_digit_9_0
+                dc.w frame_evilcat_soul_digit_9_0
+                dc.w frame_evilcat_soul_digit_9_0
+                dc.w frame_evilcat_soul_digit_9_1
+                dc.w frame_evilcat_soul_digit_9_1
+                dc.w frame_evilcat_soul_digit_9_1
+                dc.w frame_evilcat_soul_digit_9_2
+                dc.w frame_evilcat_soul_digit_9_2
+                dc.w frame_evilcat_soul_digit_9_2
+                dc.w frame_evilcat_soul_digit_9_3
+                dc.w frame_evilcat_soul_digit_9_3
+                dc.w frame_evilcat_soul_digit_9_3
+                fa_goto anim_evilcat_soul_digit_9
 off_1B3F46:     dc.w off_C98            ; DATA XREF: ROM:stru_25BA8C   o
                 fa_end
 anim_chicken_egg:dc.w frame_chicken_egg_0          ; DATA XREF: ROM:001B3F5C   o
@@ -14924,22 +14923,22 @@ off_1B46EE:     dc.w off_29F4           ; DATA XREF: ROM:001B46F8   o
                 dc.w off_29FC
                 dc.w off_2A00
                 fa_goto off_1B46EE
-anim_psyq_boss:     dc.w frame_psyq_boss_0           ; DATA XREF: ROM:off_C9D6   o
+anim_psycrow_aim_neutral: dc.w frame_psycrow_aim_neutral_0           ; DATA XREF: ROM:psycrow_aim_anims   o
                                         ; ROM:001B4702   o ...
-                dc.w frame_psyq_boss_1
-                fa_goto anim_psyq_boss
-off_1B4706:     dc.w off_2A0C           ; DATA XREF: ROM:0000C9DA   o
+                dc.w frame_psycrow_aim_neutral_1
+                fa_goto anim_psycrow_aim_neutral
+anim_psycrow_aim_down: dc.w frame_psycrow_aim_down_0           ; DATA XREF: ROM:0000C9DA   o
                                         ; ROM:001B470C   o ...
-                dc.w off_2A10
-                fa_goto off_1B4706
-off_1B4710:     dc.w off_2A18           ; DATA XREF: ROM:0000C9DE   o
+                dc.w frame_psycrow_aim_down_1
+                fa_goto anim_psycrow_aim_down
+anim_psycrow_aim_diagonal: dc.w frame_psycrow_aim_diagonal_0           ; DATA XREF: ROM:0000C9DE   o
                                         ; ROM:001B4716   o ...
-                dc.w off_2A1C
-                fa_goto off_1B4710
-off_1B471A:     dc.w off_2A24           ; DATA XREF: ROM:0000C9E2   o
+                dc.w frame_psycrow_aim_diagonal_1
+                fa_goto anim_psycrow_aim_diagonal
+anim_psycrow_aim_horizontal: dc.w frame_psycrow_aim_horizontal_0           ; DATA XREF: ROM:0000C9E2   o
                                         ; ROM:001B4720   o ...
-                dc.w off_2A28
-                fa_goto off_1B471A
+                dc.w frame_psycrow_aim_horizontal_1
+                fa_goto anim_psycrow_aim_horizontal
 off_1B4724:     dc.w off_2A38           ; DATA XREF: update_psycrow+AE   o
                 dc.w off_2A38
                 fa_flip_x
@@ -14947,48 +14946,48 @@ off_1B4724:     dc.w off_2A38           ; DATA XREF: update_psycrow+AE   o
                 dc.w off_2A38
                 fa_set_b psycrow_anim_lock_timer, $0
                 fa_end
-off_1B4736:     dc.w off_2A10           ; DATA XREF: ROM:0000C9EE   o
+anim_psycrow_attack_down: dc.w frame_psycrow_aim_down_1           ; DATA XREF: ROM:0000C9EE   o
                                         ; ROM:0000C9F2   o
-                dc.w off_2A10
+                dc.w frame_psycrow_aim_down_1
                 fa_sound $45
-                fa_spawn 0, object_psyq_hook, 22, 0, anim_psyq_hook, 0
-                dc.w off_2A30
-                dc.w off_2A30
-                dc.w off_2A34
-                dc.w off_2A34
-                dc.w off_2A34
-                dc.w off_2A14
-                dc.w off_2A14
+                fa_spawn 0, object_psyq_hook, 22, 0, anim_psycrow_hook_down, 0
+                dc.w frame_psycrow_attack_shared_0
+                dc.w frame_psycrow_attack_shared_0
+                dc.w frame_psycrow_attack_shared_1
+                dc.w frame_psycrow_attack_shared_1
+                dc.w frame_psycrow_attack_shared_1
+                dc.w frame_psycrow_attack_down
+                dc.w frame_psycrow_attack_down
                 fa_set_b psycrow_state, $1
-                fa_goto off_1B4706
-off_1B4766:     dc.w off_2A1C           ; DATA XREF: ROM:0000C9EA   o
+                fa_goto anim_psycrow_aim_down
+anim_psycrow_attack_diagonal: dc.w frame_psycrow_aim_diagonal_1           ; DATA XREF: ROM:0000C9EA   o
                                         ; ROM:0000C9F6   o
-                dc.w off_2A1C
+                dc.w frame_psycrow_aim_diagonal_1
                 fa_sound $45
-                fa_spawn 0, object_psyq_hook, 32, -16, off_1B48EC, 0
-                dc.w off_2A30
-                dc.w off_2A30
-                dc.w off_2A34
-                dc.w off_2A34
-                dc.w off_2A34
-                dc.w off_2A20
-                dc.w off_2A20
+                fa_spawn 0, object_psyq_hook, 32, -16, anim_psycrow_hook_diagonal, 0
+                dc.w frame_psycrow_attack_shared_0
+                dc.w frame_psycrow_attack_shared_0
+                dc.w frame_psycrow_attack_shared_1
+                dc.w frame_psycrow_attack_shared_1
+                dc.w frame_psycrow_attack_shared_1
+                dc.w frame_psycrow_attack_diagonal
+                dc.w frame_psycrow_attack_diagonal
                 fa_set_b psycrow_state, $2
-                fa_goto off_1B4710
-off_1B4796:     dc.w off_2A28           ; DATA XREF: ROM:off_C9E6   o
+                fa_goto anim_psycrow_aim_diagonal
+anim_psycrow_attack_horizontal: dc.w frame_psycrow_aim_horizontal_1           ; DATA XREF: ROM:psycrow_attack_anims   o
                                         ; ROM:0000C9FA   o
-                dc.w off_2A28
+                dc.w frame_psycrow_aim_horizontal_1
                 fa_sound $45
-                fa_spawn 0, object_psyq_hook, 40, -40, off_1B48A0, 0
-                dc.w off_2A30
-                dc.w off_2A30
-                dc.w off_2A34
-                dc.w off_2A34
-                dc.w off_2A34
-                dc.w off_2A2C
-                dc.w off_2A2C
+                fa_spawn 0, object_psyq_hook, 40, -40, anim_psycrow_hook_horizontal, 0
+                dc.w frame_psycrow_attack_shared_0
+                dc.w frame_psycrow_attack_shared_0
+                dc.w frame_psycrow_attack_shared_1
+                dc.w frame_psycrow_attack_shared_1
+                dc.w frame_psycrow_attack_shared_1
+                dc.w frame_psycrow_attack_horizontal
+                dc.w frame_psycrow_attack_horizontal
                 fa_set_b psycrow_state, $3
-                fa_goto off_1B471A
+                fa_goto anim_psycrow_aim_horizontal
 off_1B47C6:     dc.w off_29EC           ; DATA XREF: fire_to_psycrow+16   o
                 fa_sound $53
                 dc.w off_29EC
@@ -15007,7 +15006,7 @@ off_1B47C6:     dc.w off_29EC           ; DATA XREF: fire_to_psycrow+16   o
                 fa_next
                 fa_set_b psycrow_invul_timer, $3C
                 fa_set_b psycrow_state, $0
-                fa_goto anim_psyq_boss
+                fa_goto anim_psycrow_aim_neutral
 off_1B47F8:     dc.w off_29EC           ; DATA XREF: whip_to_psycrow:loc_259556   o
                 dc.w off_29F0
                 fa_loop 10
@@ -15019,7 +15018,7 @@ off_1B47F8:     dc.w off_29EC           ; DATA XREF: whip_to_psycrow:loc_259556 
                 fa_if_obj_b FM_EQ, $1, $0, word_1B4824
                 fa_set_b psycrow_invul_timer, $3C
                 fa_set_b psycrow_state, $0
-                fa_goto anim_psyq_boss
+                fa_goto anim_psycrow_aim_neutral
 word_1B4824:                            ; DATA XREF: ROM:001B480E   o
                 fa_set_b psycrow_state, $9
                 fa_set_obj_l $A, psycrow_defeat_script
@@ -15076,47 +15075,47 @@ word_1B4824:                            ; DATA XREF: ROM:001B480E   o
                 dc.w off_2984
                 fa_call obj_hide_sprite
                 fa_end
-off_1B48A0:     dc.w off_34D0           ; DATA XREF: ROM:001B47A4   o
+anim_psycrow_hook_horizontal: dc.w frame_psycrow_hook_horizontal_0           ; DATA XREF: ROM:001B47A4   o
                 fa_set_obj_w $18, $900
-                fa_if_obj_b FM_EQ, $9, $0, off_1B48B8
+                fa_if_obj_b FM_EQ, $9, $0, anim_psycrow_hook_horizontal_loop
                 fa_set_obj_w $18, $F700
-off_1B48B8:     dc.w off_34D0           ; DATA XREF: ROM:001B48AE   o
+anim_psycrow_hook_horizontal_loop: dc.w frame_psycrow_hook_horizontal_0           ; DATA XREF: ROM:001B48AE   o
                                         ; ROM:001B48CA   o
-                dc.w off_34D0
-                dc.w off_34D4
-                dc.w off_34D4
-                dc.w off_34D8
-                dc.w off_34D8
-                dc.w off_34DC
-                dc.w off_34DC
-                fa_goto off_1B48B8
-anim_psyq_hook:     dc.w frame_psyq_hook_0           ; DATA XREF: ROM:001B4744   o
+                dc.w frame_psycrow_hook_horizontal_0
+                dc.w frame_psycrow_hook_horizontal_1
+                dc.w frame_psycrow_hook_horizontal_1
+                dc.w frame_psycrow_hook_horizontal_2
+                dc.w frame_psycrow_hook_horizontal_2
+                dc.w frame_psycrow_hook_horizontal_3
+                dc.w frame_psycrow_hook_horizontal_3
+                fa_goto anim_psycrow_hook_horizontal_loop
+anim_psycrow_hook_down: dc.w frame_psycrow_hook_down_0           ; DATA XREF: ROM:001B4744   o
                                         ; ROM:object_psyq_hook   o
                 fa_set_obj_w $1A, $300
-off_1B48D6:     dc.w frame_psyq_hook_0           ; DATA XREF: ROM:001B48E8   o
-                dc.w frame_psyq_hook_0
-                dc.w frame_psyq_hook_1
-                dc.w frame_psyq_hook_1
-                dc.w frame_psyq_hook_2
-                dc.w frame_psyq_hook_2
-                dc.w frame_psyq_hook_3
-                dc.w frame_psyq_hook_3
-                fa_goto off_1B48D6
-off_1B48EC:     dc.w off_34E0           ; DATA XREF: ROM:001B4774   o
+anim_psycrow_hook_down_loop: dc.w frame_psycrow_hook_down_0           ; DATA XREF: ROM:001B48E8   o
+                dc.w frame_psycrow_hook_down_0
+                dc.w frame_psycrow_hook_down_1
+                dc.w frame_psycrow_hook_down_1
+                dc.w frame_psycrow_hook_down_2
+                dc.w frame_psycrow_hook_down_2
+                dc.w frame_psycrow_hook_down_3
+                dc.w frame_psycrow_hook_down_3
+                fa_goto anim_psycrow_hook_down_loop
+anim_psycrow_hook_diagonal: dc.w frame_psycrow_hook_diagonal_0           ; DATA XREF: ROM:001B4774   o
                 fa_set_obj_w $1A, $300
                 fa_set_obj_w $18, $700
-                fa_if_obj_b FM_EQ, $9, $0, off_1B490A
+                fa_if_obj_b FM_EQ, $9, $0, anim_psycrow_hook_diagonal_loop
                 fa_set_obj_w $18, $F900
-off_1B490A:     dc.w off_34E0           ; DATA XREF: ROM:001B4900   o
+anim_psycrow_hook_diagonal_loop: dc.w frame_psycrow_hook_diagonal_0           ; DATA XREF: ROM:001B4900   o
                                         ; ROM:001B491C   o
-                dc.w off_34E0
-                dc.w off_34E4
-                dc.w off_34E4
-                dc.w off_34E8
-                dc.w off_34E8
-                dc.w off_34EC
-                dc.w off_34EC
-                fa_goto off_1B490A
+                dc.w frame_psycrow_hook_diagonal_0
+                dc.w frame_psycrow_hook_diagonal_1
+                dc.w frame_psycrow_hook_diagonal_1
+                dc.w frame_psycrow_hook_diagonal_2
+                dc.w frame_psycrow_hook_diagonal_2
+                dc.w frame_psycrow_hook_diagonal_3
+                dc.w frame_psycrow_hook_diagonal_3
+                fa_goto anim_psycrow_hook_diagonal_loop
 anim_run_here:  dc.w frame_run_here_0            ; DATA XREF: ROM:object_run_here   o
                 fa_end
 anim_brain:     dc.w frame_brain_0           ; DATA XREF: ROM:001B497A   o
@@ -15154,775 +15153,775 @@ off_1B495C:     dc.w frame_brain_8           ; DATA XREF: ROM:001B4962   o
                 dc.w frame_brain_12
                 fa_flip_x
                 fa_goto anim_brain
-off_1B497E:     dc.w off_2128           ; DATA XREF: ROM:0000C19C   o
+anim_submarine_turbine_1F: dc.w frame_submarine_turbine_00           ; DATA XREF: ROM:0000C19C   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B498E:     dc.w off_2124           ; DATA XREF: ROM:0000C198   o
+anim_submarine_turbine_1E: dc.w frame_submarine_turbine_01           ; DATA XREF: ROM:0000C198   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B499E:     dc.w off_2120           ; DATA XREF: ROM:0000C194   o
+anim_submarine_turbine_1D: dc.w frame_submarine_turbine_02           ; DATA XREF: ROM:0000C194   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B49AE:     dc.w off_211C           ; DATA XREF: ROM:0000C190   o
+anim_submarine_turbine_1C: dc.w frame_submarine_turbine_03           ; DATA XREF: ROM:0000C190   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B49BE:     dc.w off_2118           ; DATA XREF: ROM:0000C18C   o
+anim_submarine_turbine_1B: dc.w frame_submarine_turbine_04           ; DATA XREF: ROM:0000C18C   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B49CE:     dc.w off_2114           ; DATA XREF: ROM:0000C188   o
+anim_submarine_turbine_1A: dc.w frame_submarine_turbine_05           ; DATA XREF: ROM:0000C188   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B49DE:     dc.w off_2110           ; DATA XREF: ROM:0000C184   o
+anim_submarine_turbine_19: dc.w frame_submarine_turbine_06           ; DATA XREF: ROM:0000C184   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B49EE:     dc.w off_210C           ; DATA XREF: ROM:0000C180   o
+anim_submarine_turbine_18: dc.w frame_submarine_turbine_07           ; DATA XREF: ROM:0000C180   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B49FE:     dc.w off_2108           ; DATA XREF: ROM:0000C17C   o
+anim_submarine_turbine_17: dc.w frame_submarine_turbine_08           ; DATA XREF: ROM:0000C17C   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4A0E:     dc.w off_2104           ; DATA XREF: ROM:0000C178   o
+anim_submarine_turbine_16: dc.w frame_submarine_turbine_09           ; DATA XREF: ROM:0000C178   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4A1E:     dc.w off_2100           ; DATA XREF: ROM:0000C174   o
+anim_submarine_turbine_15: dc.w frame_submarine_turbine_0A           ; DATA XREF: ROM:0000C174   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4A2E:     dc.w off_20FC           ; DATA XREF: ROM:0000C170   o
+anim_submarine_turbine_14: dc.w frame_submarine_turbine_0B           ; DATA XREF: ROM:0000C170   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4A3E:     dc.w off_20F8           ; DATA XREF: ROM:0000C16C   o
+anim_submarine_turbine_13: dc.w frame_submarine_turbine_0C           ; DATA XREF: ROM:0000C16C   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4A4E:     dc.w off_20F4           ; DATA XREF: ROM:0000C168   o
+anim_submarine_turbine_12: dc.w frame_submarine_turbine_0D           ; DATA XREF: ROM:0000C168   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4A5E:     dc.w off_20F0           ; DATA XREF: ROM:0000C164   o
+anim_submarine_turbine_11: dc.w frame_submarine_turbine_0E           ; DATA XREF: ROM:0000C164   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4A6E:     dc.w off_20EC           ; DATA XREF: ROM:0000C160   o
+anim_submarine_turbine_10: dc.w frame_submarine_turbine_0F           ; DATA XREF: ROM:0000C160   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
                 fa_end
-anim_unknown_9: dc.w off_20EC           ; DATA XREF: ROM:0000C15C   o
-                                        ; ROM:stru_25B1BC   o
+anim_submarine_turbine_0F: dc.w frame_submarine_turbine_0F           ; DATA XREF: ROM:0000C15C   o
+                                        ; ROM:obj_submarine_turbine   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4A8E:     dc.w off_20F0           ; DATA XREF: ROM:0000C158   o
+anim_submarine_turbine_0E: dc.w frame_submarine_turbine_0E           ; DATA XREF: ROM:0000C158   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4A9E:     dc.w off_20F4           ; DATA XREF: ROM:0000C154   o
+anim_submarine_turbine_0D: dc.w frame_submarine_turbine_0D           ; DATA XREF: ROM:0000C154   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4AAE:     dc.w off_20F8           ; DATA XREF: ROM:0000C150   o
+anim_submarine_turbine_0C: dc.w frame_submarine_turbine_0C           ; DATA XREF: ROM:0000C150   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4ABE:     dc.w off_20FC           ; DATA XREF: ROM:0000C14C   o
+anim_submarine_turbine_0B: dc.w frame_submarine_turbine_0B           ; DATA XREF: ROM:0000C14C   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4ACE:     dc.w off_2100           ; DATA XREF: ROM:0000C148   o
+anim_submarine_turbine_0A: dc.w frame_submarine_turbine_0A           ; DATA XREF: ROM:0000C148   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4ADE:     dc.w off_2104           ; DATA XREF: ROM:0000C144   o
+anim_submarine_turbine_09: dc.w frame_submarine_turbine_09           ; DATA XREF: ROM:0000C144   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4AEE:     dc.w off_2108           ; DATA XREF: ROM:0000C140   o
+anim_submarine_turbine_08: dc.w frame_submarine_turbine_08           ; DATA XREF: ROM:0000C140   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4AFE:     dc.w off_210C           ; DATA XREF: ROM:0000C13C   o
+anim_submarine_turbine_07: dc.w frame_submarine_turbine_07           ; DATA XREF: ROM:0000C13C   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4B0E:     dc.w off_2110           ; DATA XREF: ROM:0000C138   o
+anim_submarine_turbine_06: dc.w frame_submarine_turbine_06           ; DATA XREF: ROM:0000C138   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4B1E:     dc.w off_2114           ; DATA XREF: ROM:0000C134   o
+anim_submarine_turbine_05: dc.w frame_submarine_turbine_05           ; DATA XREF: ROM:0000C134   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4B2E:     dc.w off_2118           ; DATA XREF: ROM:0000C130   o
+anim_submarine_turbine_04: dc.w frame_submarine_turbine_04           ; DATA XREF: ROM:0000C130   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4B3E:     dc.w off_211C           ; DATA XREF: ROM:0000C12C   o
+anim_submarine_turbine_03: dc.w frame_submarine_turbine_03           ; DATA XREF: ROM:0000C12C   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4B4E:     dc.w off_2120           ; DATA XREF: ROM:0000C128   o
+anim_submarine_turbine_02: dc.w frame_submarine_turbine_02           ; DATA XREF: ROM:0000C128   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4B5E:     dc.w off_2124           ; DATA XREF: ROM:0000C124   o
+anim_submarine_turbine_01: dc.w frame_submarine_turbine_01           ; DATA XREF: ROM:0000C124   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4B6E:     dc.w off_2128           ; DATA XREF: ROM:off_C120   o
+anim_submarine_turbine_00: dc.w frame_submarine_turbine_00           ; DATA XREF: ROM:submarine_turbine_anims   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
                 fa_end
-off_1B4B7E:     dc.w off_2128           ; DATA XREF: ROM:0000C1A0   o
+anim_submarine_turbine_20: dc.w frame_submarine_turbine_00           ; DATA XREF: ROM:0000C1A0   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4B8E:     dc.w off_2124           ; DATA XREF: ROM:0000C1A4   o
+anim_submarine_turbine_21: dc.w frame_submarine_turbine_01           ; DATA XREF: ROM:0000C1A4   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4B9E:     dc.w off_2120           ; DATA XREF: ROM:0000C1A8   o
+anim_submarine_turbine_22: dc.w frame_submarine_turbine_02           ; DATA XREF: ROM:0000C1A8   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4BAE:     dc.w off_211C           ; DATA XREF: ROM:0000C1AC   o
+anim_submarine_turbine_23: dc.w frame_submarine_turbine_03           ; DATA XREF: ROM:0000C1AC   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4BBE:     dc.w off_2118           ; DATA XREF: ROM:0000C1B0   o
+anim_submarine_turbine_24: dc.w frame_submarine_turbine_04           ; DATA XREF: ROM:0000C1B0   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4BCE:     dc.w off_2114           ; DATA XREF: ROM:0000C1B4   o
+anim_submarine_turbine_25: dc.w frame_submarine_turbine_05           ; DATA XREF: ROM:0000C1B4   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4BDE:     dc.w off_2110           ; DATA XREF: ROM:0000C1B8   o
+anim_submarine_turbine_26: dc.w frame_submarine_turbine_06           ; DATA XREF: ROM:0000C1B8   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4BEE:     dc.w off_210C           ; DATA XREF: ROM:0000C1BC   o
+anim_submarine_turbine_27: dc.w frame_submarine_turbine_07           ; DATA XREF: ROM:0000C1BC   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4BFE:     dc.w off_2108           ; DATA XREF: ROM:0000C1C0   o
+anim_submarine_turbine_28: dc.w frame_submarine_turbine_08           ; DATA XREF: ROM:0000C1C0   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4C0E:     dc.w off_2104           ; DATA XREF: ROM:0000C1C4   o
+anim_submarine_turbine_29: dc.w frame_submarine_turbine_09           ; DATA XREF: ROM:0000C1C4   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4C1E:     dc.w off_2100           ; DATA XREF: ROM:0000C1C8   o
+anim_submarine_turbine_2A: dc.w frame_submarine_turbine_0A           ; DATA XREF: ROM:0000C1C8   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4C2E:     dc.w off_20FC           ; DATA XREF: ROM:0000C1CC   o
+anim_submarine_turbine_2B: dc.w frame_submarine_turbine_0B           ; DATA XREF: ROM:0000C1CC   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4C3E:     dc.w off_20F8           ; DATA XREF: ROM:0000C1D0   o
+anim_submarine_turbine_2C: dc.w frame_submarine_turbine_0C           ; DATA XREF: ROM:0000C1D0   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4C4E:     dc.w off_20F4           ; DATA XREF: ROM:0000C1D4   o
+anim_submarine_turbine_2D: dc.w frame_submarine_turbine_0D           ; DATA XREF: ROM:0000C1D4   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4C5E:     dc.w off_20F0           ; DATA XREF: ROM:0000C1D8   o
+anim_submarine_turbine_2E: dc.w frame_submarine_turbine_0E           ; DATA XREF: ROM:0000C1D8   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4C6E:     dc.w off_20EC           ; DATA XREF: ROM:0000C1DC   o
+anim_submarine_turbine_2F: dc.w frame_submarine_turbine_0F           ; DATA XREF: ROM:0000C1DC   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4C7E:     dc.w off_20EC           ; DATA XREF: ROM:0000C1E0   o
+anim_submarine_turbine_30: dc.w frame_submarine_turbine_0F           ; DATA XREF: ROM:0000C1E0   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4C8E:     dc.w off_20F0           ; DATA XREF: ROM:0000C1E4   o
+anim_submarine_turbine_31: dc.w frame_submarine_turbine_0E           ; DATA XREF: ROM:0000C1E4   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4C9E:     dc.w off_20F4           ; DATA XREF: ROM:0000C1E8   o
+anim_submarine_turbine_32: dc.w frame_submarine_turbine_0D           ; DATA XREF: ROM:0000C1E8   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4CAE:     dc.w off_20F8           ; DATA XREF: ROM:0000C1EC   o
+anim_submarine_turbine_33: dc.w frame_submarine_turbine_0C           ; DATA XREF: ROM:0000C1EC   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4CBE:     dc.w off_20FC           ; DATA XREF: ROM:0000C1F0   o
+anim_submarine_turbine_34: dc.w frame_submarine_turbine_0B           ; DATA XREF: ROM:0000C1F0   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4CCE:     dc.w off_2100           ; DATA XREF: ROM:0000C1F4   o
+anim_submarine_turbine_35: dc.w frame_submarine_turbine_0A           ; DATA XREF: ROM:0000C1F4   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4CDE:     dc.w off_2104           ; DATA XREF: ROM:0000C1F8   o
+anim_submarine_turbine_36: dc.w frame_submarine_turbine_09           ; DATA XREF: ROM:0000C1F8   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4CEE:     dc.w off_2108           ; DATA XREF: ROM:0000C1FC   o
+anim_submarine_turbine_37: dc.w frame_submarine_turbine_08           ; DATA XREF: ROM:0000C1FC   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4CFE:     dc.w off_210C           ; DATA XREF: ROM:0000C200   o
+anim_submarine_turbine_38: dc.w frame_submarine_turbine_07           ; DATA XREF: ROM:0000C200   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4D0E:     dc.w off_2110           ; DATA XREF: ROM:0000C204   o
+anim_submarine_turbine_39: dc.w frame_submarine_turbine_06           ; DATA XREF: ROM:0000C204   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4D1E:     dc.w off_2114           ; DATA XREF: ROM:0000C208   o
+anim_submarine_turbine_3A: dc.w frame_submarine_turbine_05           ; DATA XREF: ROM:0000C208   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4D2E:     dc.w off_2118           ; DATA XREF: ROM:0000C20C   o
+anim_submarine_turbine_3B: dc.w frame_submarine_turbine_04           ; DATA XREF: ROM:0000C20C   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4D3E:     dc.w off_211C           ; DATA XREF: ROM:0000C210   o
+anim_submarine_turbine_3C: dc.w frame_submarine_turbine_03           ; DATA XREF: ROM:0000C210   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4D4E:     dc.w off_2120           ; DATA XREF: ROM:0000C214   o
+anim_submarine_turbine_3D: dc.w frame_submarine_turbine_02           ; DATA XREF: ROM:0000C214   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4D5E:     dc.w off_2124           ; DATA XREF: ROM:0000C218   o
+anim_submarine_turbine_3E: dc.w frame_submarine_turbine_01           ; DATA XREF: ROM:0000C218   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4D6E:     dc.w off_2128           ; DATA XREF: ROM:0000C21C   o
+anim_submarine_turbine_3F: dc.w frame_submarine_turbine_00           ; DATA XREF: ROM:0000C21C   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
                 fa_end
-off_1B4D7E:     dc.w off_3090           ; DATA XREF: ROM:0000C2DC   o
+anim_submarine_air_2F: dc.w frame_submarine_air_0F_0           ; DATA XREF: ROM:0000C2DC   o
                                         ; ROM:001B4D94   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
-                dc.w off_3090
-                dc.w off_3094
-                dc.w off_3094
-                fa_goto off_1B4D7E
-off_1B4D98:     dc.w off_3098           ; DATA XREF: ROM:0000C2D8   o
+                dc.w frame_submarine_air_0F_0
+                dc.w frame_submarine_air_0F_1
+                dc.w frame_submarine_air_0F_1
+                fa_goto anim_submarine_air_2F
+anim_submarine_air_2E: dc.w frame_submarine_air_0E_0           ; DATA XREF: ROM:0000C2D8   o
                                         ; ROM:001B4DAE   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
-                dc.w off_3098
-                dc.w off_309C
-                dc.w off_309C
-                fa_goto off_1B4D98
-off_1B4DB2:     dc.w off_30A0           ; DATA XREF: ROM:0000C2D4   o
+                dc.w frame_submarine_air_0E_0
+                dc.w frame_submarine_air_0E_1
+                dc.w frame_submarine_air_0E_1
+                fa_goto anim_submarine_air_2E
+anim_submarine_air_2D: dc.w frame_submarine_air_0D_0           ; DATA XREF: ROM:0000C2D4   o
                                         ; ROM:001B4DC8   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
-                dc.w off_30A0
-                dc.w off_30A4
-                dc.w off_30A4
-                fa_goto off_1B4DB2
-off_1B4DCC:     dc.w off_30A8           ; DATA XREF: ROM:0000C2D0   o
+                dc.w frame_submarine_air_0D_0
+                dc.w frame_submarine_air_0D_1
+                dc.w frame_submarine_air_0D_1
+                fa_goto anim_submarine_air_2D
+anim_submarine_air_2C: dc.w frame_submarine_air_0C_0           ; DATA XREF: ROM:0000C2D0   o
                                         ; ROM:001B4DE2   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
-                dc.w off_30A8
-                dc.w off_30AC
-                dc.w off_30AC
-                fa_goto off_1B4DCC
-off_1B4DE6:     dc.w off_30B0           ; DATA XREF: ROM:0000C2CC   o
+                dc.w frame_submarine_air_0C_0
+                dc.w frame_submarine_air_0C_1
+                dc.w frame_submarine_air_0C_1
+                fa_goto anim_submarine_air_2C
+anim_submarine_air_2B: dc.w frame_submarine_air_0B_0           ; DATA XREF: ROM:0000C2CC   o
                                         ; ROM:001B4DFC   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
-                dc.w off_30B0
-                dc.w off_30B4
-                dc.w off_30B4
-                fa_goto off_1B4DE6
-off_1B4E00:     dc.w off_30B8           ; DATA XREF: ROM:0000C2C8   o
+                dc.w frame_submarine_air_0B_0
+                dc.w frame_submarine_air_0B_1
+                dc.w frame_submarine_air_0B_1
+                fa_goto anim_submarine_air_2B
+anim_submarine_air_2A: dc.w frame_submarine_air_0A_0           ; DATA XREF: ROM:0000C2C8   o
                                         ; ROM:001B4E16   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
-                dc.w off_30B8
-                dc.w off_30BC
-                dc.w off_30BC
-                fa_goto off_1B4E00
-off_1B4E1A:     dc.w off_30C0           ; DATA XREF: ROM:0000C2C4   o
+                dc.w frame_submarine_air_0A_0
+                dc.w frame_submarine_air_0A_1
+                dc.w frame_submarine_air_0A_1
+                fa_goto anim_submarine_air_2A
+anim_submarine_air_29: dc.w frame_submarine_air_09_0           ; DATA XREF: ROM:0000C2C4   o
                                         ; ROM:001B4E30   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
-                dc.w off_30C0
-                dc.w off_30C4
-                dc.w off_30C4
-                fa_goto off_1B4E1A
-off_1B4E34:     dc.w off_30C8           ; DATA XREF: ROM:0000C2C0   o
+                dc.w frame_submarine_air_09_0
+                dc.w frame_submarine_air_09_1
+                dc.w frame_submarine_air_09_1
+                fa_goto anim_submarine_air_29
+anim_submarine_air_28: dc.w frame_submarine_air_08_0           ; DATA XREF: ROM:0000C2C0   o
                                         ; ROM:001B4E4A   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
-                dc.w off_30C8
-                dc.w off_30CC
-                dc.w off_30CC
-                fa_goto off_1B4E34
-off_1B4E4E:     dc.w off_30D0           ; DATA XREF: ROM:0000C2BC   o
+                dc.w frame_submarine_air_08_0
+                dc.w frame_submarine_air_08_1
+                dc.w frame_submarine_air_08_1
+                fa_goto anim_submarine_air_28
+anim_submarine_air_27: dc.w frame_submarine_air_07_0           ; DATA XREF: ROM:0000C2BC   o
                                         ; ROM:001B4E64   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
-                dc.w off_30D0
-                dc.w off_30D4
-                dc.w off_30D4
-                fa_goto off_1B4E4E
-off_1B4E68:     dc.w off_30D8           ; DATA XREF: ROM:0000C2B8   o
+                dc.w frame_submarine_air_07_0
+                dc.w frame_submarine_air_07_1
+                dc.w frame_submarine_air_07_1
+                fa_goto anim_submarine_air_27
+anim_submarine_air_26: dc.w frame_submarine_air_06_0           ; DATA XREF: ROM:0000C2B8   o
                                         ; ROM:001B4E7E   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
-                dc.w off_30D8
-                dc.w off_30DC
-                dc.w off_30DC
-                fa_goto off_1B4E68
-off_1B4E82:     dc.w off_30E0           ; DATA XREF: ROM:0000C2B4   o
+                dc.w frame_submarine_air_06_0
+                dc.w frame_submarine_air_06_1
+                dc.w frame_submarine_air_06_1
+                fa_goto anim_submarine_air_26
+anim_submarine_air_25: dc.w frame_submarine_air_05_0           ; DATA XREF: ROM:0000C2B4   o
                                         ; ROM:001B4E98   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
-                dc.w off_30E0
-                dc.w off_30E4
-                dc.w off_30E4
-                fa_goto off_1B4E82
-off_1B4E9C:     dc.w off_30E8           ; DATA XREF: ROM:0000C2B0   o
+                dc.w frame_submarine_air_05_0
+                dc.w frame_submarine_air_05_1
+                dc.w frame_submarine_air_05_1
+                fa_goto anim_submarine_air_25
+anim_submarine_air_24: dc.w frame_submarine_air_04_0           ; DATA XREF: ROM:0000C2B0   o
                                         ; ROM:001B4EB2   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
-                dc.w off_30E8
-                dc.w off_30EC
-                dc.w off_30EC
-                fa_goto off_1B4E9C
-off_1B4EB6:     dc.w off_30F0           ; DATA XREF: ROM:0000C2AC   o
+                dc.w frame_submarine_air_04_0
+                dc.w frame_submarine_air_04_1
+                dc.w frame_submarine_air_04_1
+                fa_goto anim_submarine_air_24
+anim_submarine_air_23: dc.w frame_submarine_air_03_0           ; DATA XREF: ROM:0000C2AC   o
                                         ; ROM:001B4ECC   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
-                dc.w off_30F0
-                dc.w off_30F4
-                dc.w off_30F4
-                fa_goto off_1B4EB6
-off_1B4ED0:     dc.w off_30F8           ; DATA XREF: ROM:0000C2A8   o
+                dc.w frame_submarine_air_03_0
+                dc.w frame_submarine_air_03_1
+                dc.w frame_submarine_air_03_1
+                fa_goto anim_submarine_air_23
+anim_submarine_air_22: dc.w frame_submarine_air_02_0           ; DATA XREF: ROM:0000C2A8   o
                                         ; ROM:001B4EE6   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
-                dc.w off_30F8
-                dc.w off_30FC
-                dc.w off_30FC
-                fa_goto off_1B4ED0
-off_1B4EEA:     dc.w off_3100           ; DATA XREF: ROM:0000C2A4   o
+                dc.w frame_submarine_air_02_0
+                dc.w frame_submarine_air_02_1
+                dc.w frame_submarine_air_02_1
+                fa_goto anim_submarine_air_22
+anim_submarine_air_21: dc.w frame_submarine_air_01_0           ; DATA XREF: ROM:0000C2A4   o
                                         ; ROM:001B4F00   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
-                dc.w off_3100
-                dc.w off_3104
-                dc.w off_3104
-                fa_goto off_1B4EEA
-off_1B4F04:     dc.w frame_submarine_air_0           ; DATA XREF: ROM:0000C2A0   o
+                dc.w frame_submarine_air_01_0
+                dc.w frame_submarine_air_01_1
+                dc.w frame_submarine_air_01_1
+                fa_goto anim_submarine_air_21
+anim_submarine_air_20: dc.w frame_submarine_air_00_0           ; DATA XREF: ROM:0000C2A0   o
                                         ; ROM:001B4F1A   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $FF
-                dc.w frame_submarine_air_0
-                dc.w frame_submarine_air_1
-                dc.w frame_submarine_air_1
-                fa_goto off_1B4F04
-off_1B4F1E:     dc.w frame_submarine_air_0           ; DATA XREF: ROM:0000C31C   o
+                dc.w frame_submarine_air_00_0
+                dc.w frame_submarine_air_00_1
+                dc.w frame_submarine_air_00_1
+                fa_goto anim_submarine_air_20
+anim_submarine_air_3F: dc.w frame_submarine_air_00_0           ; DATA XREF: ROM:0000C31C   o
                                         ; ROM:001B4F34   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
-                dc.w frame_submarine_air_0
-                dc.w frame_submarine_air_1
-                dc.w frame_submarine_air_1
-                fa_goto off_1B4F1E
-off_1B4F38:     dc.w off_3100           ; DATA XREF: ROM:0000C318   o
+                dc.w frame_submarine_air_00_0
+                dc.w frame_submarine_air_00_1
+                dc.w frame_submarine_air_00_1
+                fa_goto anim_submarine_air_3F
+anim_submarine_air_3E: dc.w frame_submarine_air_01_0           ; DATA XREF: ROM:0000C318   o
                                         ; ROM:001B4F4E   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
-                dc.w off_3100
-                dc.w off_3104
-                dc.w off_3104
-                fa_goto off_1B4F38
-off_1B4F52:     dc.w off_30F8           ; DATA XREF: ROM:0000C314   o
+                dc.w frame_submarine_air_01_0
+                dc.w frame_submarine_air_01_1
+                dc.w frame_submarine_air_01_1
+                fa_goto anim_submarine_air_3E
+anim_submarine_air_3D: dc.w frame_submarine_air_02_0           ; DATA XREF: ROM:0000C314   o
                                         ; ROM:001B4F68   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
-                dc.w off_30F8
-                dc.w off_30FC
-                dc.w off_30FC
-                fa_goto off_1B4F52
-off_1B4F6C:     dc.w off_30F0           ; DATA XREF: ROM:0000C310   o
+                dc.w frame_submarine_air_02_0
+                dc.w frame_submarine_air_02_1
+                dc.w frame_submarine_air_02_1
+                fa_goto anim_submarine_air_3D
+anim_submarine_air_3C: dc.w frame_submarine_air_03_0           ; DATA XREF: ROM:0000C310   o
                                         ; ROM:001B4F82   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
-                dc.w off_30F0
-                dc.w off_30F4
-                dc.w off_30F4
-                fa_goto off_1B4F6C
-off_1B4F86:     dc.w off_30E8           ; DATA XREF: ROM:0000C30C   o
+                dc.w frame_submarine_air_03_0
+                dc.w frame_submarine_air_03_1
+                dc.w frame_submarine_air_03_1
+                fa_goto anim_submarine_air_3C
+anim_submarine_air_3B: dc.w frame_submarine_air_04_0           ; DATA XREF: ROM:0000C30C   o
                                         ; ROM:001B4F9C   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
-                dc.w off_30E8
-                dc.w off_30EC
-                dc.w off_30EC
-                fa_goto off_1B4F86
-off_1B4FA0:     dc.w off_30E0           ; DATA XREF: ROM:0000C308   o
+                dc.w frame_submarine_air_04_0
+                dc.w frame_submarine_air_04_1
+                dc.w frame_submarine_air_04_1
+                fa_goto anim_submarine_air_3B
+anim_submarine_air_3A: dc.w frame_submarine_air_05_0           ; DATA XREF: ROM:0000C308   o
                                         ; ROM:001B4FB6   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
-                dc.w off_30E0
-                dc.w off_30E4
-                dc.w off_30E4
-                fa_goto off_1B4FA0
-off_1B4FBA:     dc.w off_30D8           ; DATA XREF: ROM:0000C304   o
+                dc.w frame_submarine_air_05_0
+                dc.w frame_submarine_air_05_1
+                dc.w frame_submarine_air_05_1
+                fa_goto anim_submarine_air_3A
+anim_submarine_air_39: dc.w frame_submarine_air_06_0           ; DATA XREF: ROM:0000C304   o
                                         ; ROM:001B4FD0   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
-                dc.w off_30D8
-                dc.w off_30DC
-                dc.w off_30DC
-                fa_goto off_1B4FBA
-off_1B4FD4:     dc.w off_30D0           ; DATA XREF: ROM:0000C300   o
+                dc.w frame_submarine_air_06_0
+                dc.w frame_submarine_air_06_1
+                dc.w frame_submarine_air_06_1
+                fa_goto anim_submarine_air_39
+anim_submarine_air_38: dc.w frame_submarine_air_07_0           ; DATA XREF: ROM:0000C300   o
                                         ; ROM:001B4FEA   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
-                dc.w off_30D0
-                dc.w off_30D4
-                dc.w off_30D4
-                fa_goto off_1B4FD4
-off_1B4FEE:     dc.w off_30C8           ; DATA XREF: ROM:0000C2FC   o
+                dc.w frame_submarine_air_07_0
+                dc.w frame_submarine_air_07_1
+                dc.w frame_submarine_air_07_1
+                fa_goto anim_submarine_air_38
+anim_submarine_air_37: dc.w frame_submarine_air_08_0           ; DATA XREF: ROM:0000C2FC   o
                                         ; ROM:001B5004   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
-                dc.w off_30C8
-                dc.w off_30CC
-                dc.w off_30CC
-                fa_goto off_1B4FEE
-off_1B5008:     dc.w off_30C0           ; DATA XREF: ROM:0000C2F8   o
+                dc.w frame_submarine_air_08_0
+                dc.w frame_submarine_air_08_1
+                dc.w frame_submarine_air_08_1
+                fa_goto anim_submarine_air_37
+anim_submarine_air_36: dc.w frame_submarine_air_09_0           ; DATA XREF: ROM:0000C2F8   o
                                         ; ROM:001B501E   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
-                dc.w off_30C0
-                dc.w off_30C4
-                dc.w off_30C4
-                fa_goto off_1B5008
-off_1B5022:     dc.w off_30B8           ; DATA XREF: ROM:0000C2F4   o
+                dc.w frame_submarine_air_09_0
+                dc.w frame_submarine_air_09_1
+                dc.w frame_submarine_air_09_1
+                fa_goto anim_submarine_air_36
+anim_submarine_air_35: dc.w frame_submarine_air_0A_0           ; DATA XREF: ROM:0000C2F4   o
                                         ; ROM:001B5038   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
-                dc.w off_30B8
-                dc.w off_30BC
-                dc.w off_30BC
-                fa_goto off_1B5022
-off_1B503C:     dc.w off_30B0           ; DATA XREF: ROM:0000C2F0   o
+                dc.w frame_submarine_air_0A_0
+                dc.w frame_submarine_air_0A_1
+                dc.w frame_submarine_air_0A_1
+                fa_goto anim_submarine_air_35
+anim_submarine_air_34: dc.w frame_submarine_air_0B_0           ; DATA XREF: ROM:0000C2F0   o
                                         ; ROM:001B5052   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
-                dc.w off_30B0
-                dc.w off_30B4
-                dc.w off_30B4
-                fa_goto off_1B503C
-off_1B5056:     dc.w off_30A8           ; DATA XREF: ROM:0000C2EC   o
+                dc.w frame_submarine_air_0B_0
+                dc.w frame_submarine_air_0B_1
+                dc.w frame_submarine_air_0B_1
+                fa_goto anim_submarine_air_34
+anim_submarine_air_33: dc.w frame_submarine_air_0C_0           ; DATA XREF: ROM:0000C2EC   o
                                         ; ROM:001B506C   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
-                dc.w off_30A8
-                dc.w off_30AC
-                dc.w off_30AC
-                fa_goto off_1B5056
-off_1B5070:     dc.w off_30A0           ; DATA XREF: ROM:0000C2E8   o
+                dc.w frame_submarine_air_0C_0
+                dc.w frame_submarine_air_0C_1
+                dc.w frame_submarine_air_0C_1
+                fa_goto anim_submarine_air_33
+anim_submarine_air_32: dc.w frame_submarine_air_0D_0           ; DATA XREF: ROM:0000C2E8   o
                                         ; ROM:001B5086   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
-                dc.w off_30A0
-                dc.w off_30A4
-                dc.w off_30A4
-                fa_goto off_1B5070
-off_1B508A:     dc.w off_3098           ; DATA XREF: ROM:0000C2E4   o
+                dc.w frame_submarine_air_0D_0
+                dc.w frame_submarine_air_0D_1
+                dc.w frame_submarine_air_0D_1
+                fa_goto anim_submarine_air_32
+anim_submarine_air_31: dc.w frame_submarine_air_0E_0           ; DATA XREF: ROM:0000C2E4   o
                                         ; ROM:001B50A0   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
-                dc.w off_3098
-                dc.w off_309C
-                dc.w off_309C
-                fa_goto off_1B508A
-off_1B50A4:     dc.w off_3090           ; DATA XREF: ROM:0000C2E0   o
+                dc.w frame_submarine_air_0E_0
+                dc.w frame_submarine_air_0E_1
+                dc.w frame_submarine_air_0E_1
+                fa_goto anim_submarine_air_31
+anim_submarine_air_30: dc.w frame_submarine_air_0F_0           ; DATA XREF: ROM:0000C2E0   o
                                         ; ROM:001B50BA   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $FF
-                dc.w off_3090
-                dc.w off_3094
-                dc.w off_3094
-                fa_goto off_1B50A4
-off_1B50BE:     dc.w off_3090           ; DATA XREF: ROM:0000C260   o
+                dc.w frame_submarine_air_0F_0
+                dc.w frame_submarine_air_0F_1
+                dc.w frame_submarine_air_0F_1
+                fa_goto anim_submarine_air_30
+anim_submarine_air_10: dc.w frame_submarine_air_0F_0           ; DATA XREF: ROM:0000C260   o
                                         ; ROM:001B50D4   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
-                dc.w off_3090
-                dc.w off_3094
-                dc.w off_3094
-                fa_goto off_1B50BE
-off_1B50D8:     dc.w off_3098           ; DATA XREF: ROM:0000C264   o
+                dc.w frame_submarine_air_0F_0
+                dc.w frame_submarine_air_0F_1
+                dc.w frame_submarine_air_0F_1
+                fa_goto anim_submarine_air_10
+anim_submarine_air_11: dc.w frame_submarine_air_0E_0           ; DATA XREF: ROM:0000C264   o
                                         ; ROM:001B50EE   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
-                dc.w off_3098
-                dc.w off_309C
-                dc.w off_309C
-                fa_goto off_1B50D8
-off_1B50F2:     dc.w off_30A0           ; DATA XREF: ROM:0000C268   o
+                dc.w frame_submarine_air_0E_0
+                dc.w frame_submarine_air_0E_1
+                dc.w frame_submarine_air_0E_1
+                fa_goto anim_submarine_air_11
+anim_submarine_air_12: dc.w frame_submarine_air_0D_0           ; DATA XREF: ROM:0000C268   o
                                         ; ROM:001B5108   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
-                dc.w off_30A0
-                dc.w off_30A4
-                dc.w off_30A4
-                fa_goto off_1B50F2
-off_1B510C:     dc.w off_30A8           ; DATA XREF: ROM:0000C26C   o
+                dc.w frame_submarine_air_0D_0
+                dc.w frame_submarine_air_0D_1
+                dc.w frame_submarine_air_0D_1
+                fa_goto anim_submarine_air_12
+anim_submarine_air_13: dc.w frame_submarine_air_0C_0           ; DATA XREF: ROM:0000C26C   o
                                         ; ROM:001B5122   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
-                dc.w off_30A8
-                dc.w off_30AC
-                dc.w off_30AC
-                fa_goto off_1B510C
-off_1B5126:     dc.w off_30B0           ; DATA XREF: ROM:0000C270   o
+                dc.w frame_submarine_air_0C_0
+                dc.w frame_submarine_air_0C_1
+                dc.w frame_submarine_air_0C_1
+                fa_goto anim_submarine_air_13
+anim_submarine_air_14: dc.w frame_submarine_air_0B_0           ; DATA XREF: ROM:0000C270   o
                                         ; ROM:001B513C   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
-                dc.w off_30B0
-                dc.w off_30B4
-                dc.w off_30B4
-                fa_goto off_1B5126
-off_1B5140:     dc.w off_30B8           ; DATA XREF: ROM:0000C274   o
+                dc.w frame_submarine_air_0B_0
+                dc.w frame_submarine_air_0B_1
+                dc.w frame_submarine_air_0B_1
+                fa_goto anim_submarine_air_14
+anim_submarine_air_15: dc.w frame_submarine_air_0A_0           ; DATA XREF: ROM:0000C274   o
                                         ; ROM:001B5156   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
-                dc.w off_30B8
-                dc.w off_30BC
-                dc.w off_30BC
-                fa_goto off_1B5140
-off_1B515A:     dc.w off_30C0           ; DATA XREF: ROM:0000C278   o
+                dc.w frame_submarine_air_0A_0
+                dc.w frame_submarine_air_0A_1
+                dc.w frame_submarine_air_0A_1
+                fa_goto anim_submarine_air_15
+anim_submarine_air_16: dc.w frame_submarine_air_09_0           ; DATA XREF: ROM:0000C278   o
                                         ; ROM:001B5170   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
-                dc.w off_30C0
-                dc.w off_30C4
-                dc.w off_30C4
-                fa_goto off_1B515A
-off_1B5174:     dc.w off_30C8           ; DATA XREF: ROM:0000C27C   o
+                dc.w frame_submarine_air_09_0
+                dc.w frame_submarine_air_09_1
+                dc.w frame_submarine_air_09_1
+                fa_goto anim_submarine_air_16
+anim_submarine_air_17: dc.w frame_submarine_air_08_0           ; DATA XREF: ROM:0000C27C   o
                                         ; ROM:001B518A   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
-                dc.w off_30C8
-                dc.w off_30CC
-                dc.w off_30CC
-                fa_goto off_1B5174
-off_1B518E:     dc.w off_30D0           ; DATA XREF: ROM:0000C280   o
+                dc.w frame_submarine_air_08_0
+                dc.w frame_submarine_air_08_1
+                dc.w frame_submarine_air_08_1
+                fa_goto anim_submarine_air_17
+anim_submarine_air_18: dc.w frame_submarine_air_07_0           ; DATA XREF: ROM:0000C280   o
                                         ; ROM:001B51A4   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
-                dc.w off_30D0
-                dc.w off_30D4
-                dc.w off_30D4
-                fa_goto off_1B518E
-off_1B51A8:     dc.w off_30D8           ; DATA XREF: ROM:0000C284   o
+                dc.w frame_submarine_air_07_0
+                dc.w frame_submarine_air_07_1
+                dc.w frame_submarine_air_07_1
+                fa_goto anim_submarine_air_18
+anim_submarine_air_19: dc.w frame_submarine_air_06_0           ; DATA XREF: ROM:0000C284   o
                                         ; ROM:001B51BE   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
-                dc.w off_30D8
-                dc.w off_30DC
-                dc.w off_30DC
-                fa_goto off_1B51A8
-off_1B51C2:     dc.w off_30E0           ; DATA XREF: ROM:0000C288   o
+                dc.w frame_submarine_air_06_0
+                dc.w frame_submarine_air_06_1
+                dc.w frame_submarine_air_06_1
+                fa_goto anim_submarine_air_19
+anim_submarine_air_1A: dc.w frame_submarine_air_05_0           ; DATA XREF: ROM:0000C288   o
                                         ; ROM:001B51D8   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
-                dc.w off_30E0
-                dc.w off_30E4
-                dc.w off_30E4
-                fa_goto off_1B51C2
-off_1B51DC:     dc.w off_30E8           ; DATA XREF: ROM:0000C28C   o
+                dc.w frame_submarine_air_05_0
+                dc.w frame_submarine_air_05_1
+                dc.w frame_submarine_air_05_1
+                fa_goto anim_submarine_air_1A
+anim_submarine_air_1B: dc.w frame_submarine_air_04_0           ; DATA XREF: ROM:0000C28C   o
                                         ; ROM:001B51F2   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
-                dc.w off_30E8
-                dc.w off_30EC
-                dc.w off_30EC
-                fa_goto off_1B51DC
-off_1B51F6:     dc.w off_30F0           ; DATA XREF: ROM:0000C290   o
+                dc.w frame_submarine_air_04_0
+                dc.w frame_submarine_air_04_1
+                dc.w frame_submarine_air_04_1
+                fa_goto anim_submarine_air_1B
+anim_submarine_air_1C: dc.w frame_submarine_air_03_0           ; DATA XREF: ROM:0000C290   o
                                         ; ROM:001B520C   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
-                dc.w off_30F0
-                dc.w off_30F4
-                dc.w off_30F4
-                fa_goto off_1B51F6
-off_1B5210:     dc.w off_30F8           ; DATA XREF: ROM:0000C294   o
+                dc.w frame_submarine_air_03_0
+                dc.w frame_submarine_air_03_1
+                dc.w frame_submarine_air_03_1
+                fa_goto anim_submarine_air_1C
+anim_submarine_air_1D: dc.w frame_submarine_air_02_0           ; DATA XREF: ROM:0000C294   o
                                         ; ROM:001B5226   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
-                dc.w off_30F8
-                dc.w off_30FC
-                dc.w off_30FC
-                fa_goto off_1B5210
-off_1B522A:     dc.w off_3100           ; DATA XREF: ROM:0000C298   o
+                dc.w frame_submarine_air_02_0
+                dc.w frame_submarine_air_02_1
+                dc.w frame_submarine_air_02_1
+                fa_goto anim_submarine_air_1D
+anim_submarine_air_1E: dc.w frame_submarine_air_01_0           ; DATA XREF: ROM:0000C298   o
                                         ; ROM:001B5240   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
-                dc.w off_3100
-                dc.w off_3104
-                dc.w off_3104
-                fa_goto off_1B522A
-off_1B5244:     dc.w frame_submarine_air_0           ; DATA XREF: ROM:0000C29C   o
+                dc.w frame_submarine_air_01_0
+                dc.w frame_submarine_air_01_1
+                dc.w frame_submarine_air_01_1
+                fa_goto anim_submarine_air_1E
+anim_submarine_air_1F: dc.w frame_submarine_air_00_0           ; DATA XREF: ROM:0000C29C   o
                                         ; ROM:001B525A   o
                 fa_set_obj_b $9, $FF
                 fa_set_obj_b $35, $0
-                dc.w frame_submarine_air_0
-                dc.w frame_submarine_air_1
-                dc.w frame_submarine_air_1
-                fa_goto off_1B5244
-anim_submarine_air:dc.w frame_submarine_air_0        ; DATA XREF: ROM:off_C220   o
+                dc.w frame_submarine_air_00_0
+                dc.w frame_submarine_air_00_1
+                dc.w frame_submarine_air_00_1
+                fa_goto anim_submarine_air_1F
+anim_submarine_air_00: dc.w frame_submarine_air_00_0        ; DATA XREF: ROM:submarine_air_anims   o
                                         ; ROM:001B5274   o ...
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
-                dc.w frame_submarine_air_0
-                dc.w frame_submarine_air_1
-                dc.w frame_submarine_air_1
-                fa_goto anim_submarine_air
-off_1B5278:     dc.w off_3100           ; DATA XREF: ROM:0000C224   o
+                dc.w frame_submarine_air_00_0
+                dc.w frame_submarine_air_00_1
+                dc.w frame_submarine_air_00_1
+                fa_goto anim_submarine_air_00
+anim_submarine_air_01: dc.w frame_submarine_air_01_0           ; DATA XREF: ROM:0000C224   o
                                         ; ROM:001B528E   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
-                dc.w off_3100
-                dc.w off_3104
-                dc.w off_3104
-                fa_goto off_1B5278
-off_1B5292:     dc.w off_30F8           ; DATA XREF: ROM:0000C228   o
+                dc.w frame_submarine_air_01_0
+                dc.w frame_submarine_air_01_1
+                dc.w frame_submarine_air_01_1
+                fa_goto anim_submarine_air_01
+anim_submarine_air_02: dc.w frame_submarine_air_02_0           ; DATA XREF: ROM:0000C228   o
                                         ; ROM:001B52A8   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
-                dc.w off_30F8
-                dc.w off_30FC
-                dc.w off_30FC
-                fa_goto off_1B5292
-off_1B52AC:     dc.w off_30F0           ; DATA XREF: ROM:0000C22C   o
+                dc.w frame_submarine_air_02_0
+                dc.w frame_submarine_air_02_1
+                dc.w frame_submarine_air_02_1
+                fa_goto anim_submarine_air_02
+anim_submarine_air_03: dc.w frame_submarine_air_03_0           ; DATA XREF: ROM:0000C22C   o
                                         ; ROM:001B52C2   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
-                dc.w off_30F0
-                dc.w off_30F4
-                dc.w off_30F4
-                fa_goto off_1B52AC
-off_1B52C6:     dc.w off_30E8           ; DATA XREF: ROM:0000C230   o
+                dc.w frame_submarine_air_03_0
+                dc.w frame_submarine_air_03_1
+                dc.w frame_submarine_air_03_1
+                fa_goto anim_submarine_air_03
+anim_submarine_air_04: dc.w frame_submarine_air_04_0           ; DATA XREF: ROM:0000C230   o
                                         ; ROM:001B52DC   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
-                dc.w off_30E8
-                dc.w off_30EC
-                dc.w off_30EC
-                fa_goto off_1B52C6
-off_1B52E0:     dc.w off_30E0           ; DATA XREF: ROM:0000C234   o
+                dc.w frame_submarine_air_04_0
+                dc.w frame_submarine_air_04_1
+                dc.w frame_submarine_air_04_1
+                fa_goto anim_submarine_air_04
+anim_submarine_air_05: dc.w frame_submarine_air_05_0           ; DATA XREF: ROM:0000C234   o
                                         ; ROM:001B52F6   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
-                dc.w off_30E0
-                dc.w off_30E4
-                dc.w off_30E4
-                fa_goto off_1B52E0
-off_1B52FA:     dc.w off_30D8           ; DATA XREF: ROM:0000C238   o
+                dc.w frame_submarine_air_05_0
+                dc.w frame_submarine_air_05_1
+                dc.w frame_submarine_air_05_1
+                fa_goto anim_submarine_air_05
+anim_submarine_air_06: dc.w frame_submarine_air_06_0           ; DATA XREF: ROM:0000C238   o
                                         ; ROM:001B5310   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
-                dc.w off_30D8
-                dc.w off_30DC
-                dc.w off_30DC
-                fa_goto off_1B52FA
-off_1B5314:     dc.w off_30D0           ; DATA XREF: ROM:0000C23C   o
+                dc.w frame_submarine_air_06_0
+                dc.w frame_submarine_air_06_1
+                dc.w frame_submarine_air_06_1
+                fa_goto anim_submarine_air_06
+anim_submarine_air_07: dc.w frame_submarine_air_07_0           ; DATA XREF: ROM:0000C23C   o
                                         ; ROM:001B532A   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
-                dc.w off_30D0
-                dc.w off_30D4
-                dc.w off_30D4
-                fa_goto off_1B5314
-off_1B532E:     dc.w off_30C8           ; DATA XREF: ROM:0000C240   o
+                dc.w frame_submarine_air_07_0
+                dc.w frame_submarine_air_07_1
+                dc.w frame_submarine_air_07_1
+                fa_goto anim_submarine_air_07
+anim_submarine_air_08: dc.w frame_submarine_air_08_0           ; DATA XREF: ROM:0000C240   o
                                         ; ROM:001B5344   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
-                dc.w off_30C8
-                dc.w off_30CC
-                dc.w off_30CC
-                fa_goto off_1B532E
-off_1B5348:     dc.w off_30C0           ; DATA XREF: ROM:0000C244   o
+                dc.w frame_submarine_air_08_0
+                dc.w frame_submarine_air_08_1
+                dc.w frame_submarine_air_08_1
+                fa_goto anim_submarine_air_08
+anim_submarine_air_09: dc.w frame_submarine_air_09_0           ; DATA XREF: ROM:0000C244   o
                                         ; ROM:001B535E   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
-                dc.w off_30C0
-                dc.w off_30C4
-                dc.w off_30C4
-                fa_goto off_1B5348
-off_1B5362:     dc.w off_30B8           ; DATA XREF: ROM:0000C248   o
+                dc.w frame_submarine_air_09_0
+                dc.w frame_submarine_air_09_1
+                dc.w frame_submarine_air_09_1
+                fa_goto anim_submarine_air_09
+anim_submarine_air_0A: dc.w frame_submarine_air_0A_0           ; DATA XREF: ROM:0000C248   o
                                         ; ROM:001B5378   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
-                dc.w off_30B8
-                dc.w off_30BC
-                dc.w off_30BC
-                fa_goto off_1B5362
-off_1B537C:     dc.w off_30B0           ; DATA XREF: ROM:0000C24C   o
+                dc.w frame_submarine_air_0A_0
+                dc.w frame_submarine_air_0A_1
+                dc.w frame_submarine_air_0A_1
+                fa_goto anim_submarine_air_0A
+anim_submarine_air_0B: dc.w frame_submarine_air_0B_0           ; DATA XREF: ROM:0000C24C   o
                                         ; ROM:001B5392   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
-                dc.w off_30B0
-                dc.w off_30B4
-                dc.w off_30B4
-                fa_goto off_1B537C
-off_1B5396:     dc.w off_30A8           ; DATA XREF: ROM:0000C250   o
+                dc.w frame_submarine_air_0B_0
+                dc.w frame_submarine_air_0B_1
+                dc.w frame_submarine_air_0B_1
+                fa_goto anim_submarine_air_0B
+anim_submarine_air_0C: dc.w frame_submarine_air_0C_0           ; DATA XREF: ROM:0000C250   o
                                         ; ROM:001B53AC   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
-                dc.w off_30A8
-                dc.w off_30AC
-                dc.w off_30AC
-                fa_goto off_1B5396
-off_1B53B0:     dc.w off_30A0           ; DATA XREF: ROM:0000C254   o
+                dc.w frame_submarine_air_0C_0
+                dc.w frame_submarine_air_0C_1
+                dc.w frame_submarine_air_0C_1
+                fa_goto anim_submarine_air_0C
+anim_submarine_air_0D: dc.w frame_submarine_air_0D_0           ; DATA XREF: ROM:0000C254   o
                                         ; ROM:001B53C6   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
-                dc.w off_30A0
-                dc.w off_30A4
-                dc.w off_30A4
-                fa_goto off_1B53B0
-off_1B53CA:     dc.w off_3098           ; DATA XREF: ROM:0000C258   o
+                dc.w frame_submarine_air_0D_0
+                dc.w frame_submarine_air_0D_1
+                dc.w frame_submarine_air_0D_1
+                fa_goto anim_submarine_air_0D
+anim_submarine_air_0E: dc.w frame_submarine_air_0E_0           ; DATA XREF: ROM:0000C258   o
                                         ; ROM:001B53E0   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
-                dc.w off_3098
-                dc.w off_309C
-                dc.w off_309C
-                fa_goto off_1B53CA
-off_1B53E4:     dc.w off_3090           ; DATA XREF: ROM:0000C25C   o
+                dc.w frame_submarine_air_0E_0
+                dc.w frame_submarine_air_0E_1
+                dc.w frame_submarine_air_0E_1
+                fa_goto anim_submarine_air_0E
+anim_submarine_air_0F: dc.w frame_submarine_air_0F_0           ; DATA XREF: ROM:0000C25C   o
                                         ; ROM:001B53FA   o
                 fa_set_obj_b $9, $0
                 fa_set_obj_b $35, $0
-                dc.w off_3090
-                dc.w off_3094
-                dc.w off_3094
-                fa_goto off_1B53E4
+                dc.w frame_submarine_air_0F_0
+                dc.w frame_submarine_air_0F_1
+                dc.w frame_submarine_air_0F_1
+                fa_goto anim_submarine_air_0F
 anim_groovy:    dc.w groovy_frame_1     ; DATA XREF: ROM:object_groovy   o
                 dc.w groovy_frame_1
                 dc.w groovy_frame_1
@@ -16507,54 +16506,54 @@ anim_gears:     dc.w frame_gears_0           ; DATA XREF: ROM:001B5A18   o
                 dc.w frame_gears_3
                 dc.w frame_gears_3
                 fa_goto anim_gears
-off_1B5A1C:     dc.w off_3388           ; DATA XREF: ROM:funchars_0_9   o
+anim_submarine_air_digit_0: dc.w frame_submarine_air_digit_0           ; DATA XREF: ROM:submarine_air_digit_anims   o
                                         ; ROM:001B5A24   o ...
-                fa_if_b FM_EQ, jim_ride_obj_id, $40, off_1B5A1C
+                fa_if_b FM_EQ, jim_ride_obj_id, $40, anim_submarine_air_digit_0
                 fa_set_b submarine_hud_spawned, $0
                 fa_delete
-off_1B5A30:     dc.w off_338C           ; DATA XREF: ROM:0000C5F8   o
+anim_submarine_air_digit_1: dc.w frame_submarine_air_digit_1           ; DATA XREF: ROM:0000C5F8   o
                                         ; ROM:001B5A38   o
-                fa_if_b FM_EQ, jim_ride_obj_id, $40, off_1B5A30
+                fa_if_b FM_EQ, jim_ride_obj_id, $40, anim_submarine_air_digit_1
                 fa_set_b submarine_hud_spawned, $0
                 fa_delete
-off_1B5A44:     dc.w off_3390           ; DATA XREF: ROM:0000C5FC   o
+anim_submarine_air_digit_2: dc.w frame_submarine_air_digit_2           ; DATA XREF: ROM:0000C5FC   o
                                         ; ROM:001B5A4C   o
-                fa_if_b FM_EQ, jim_ride_obj_id, $40, off_1B5A44
+                fa_if_b FM_EQ, jim_ride_obj_id, $40, anim_submarine_air_digit_2
                 fa_set_b submarine_hud_spawned, $0
                 fa_delete
-off_1B5A58:     dc.w off_3394           ; DATA XREF: ROM:0000C600   o
+anim_submarine_air_digit_3: dc.w frame_submarine_air_digit_3           ; DATA XREF: ROM:0000C600   o
                                         ; ROM:001B5A60   o
-                fa_if_b FM_EQ, jim_ride_obj_id, $40, off_1B5A58
+                fa_if_b FM_EQ, jim_ride_obj_id, $40, anim_submarine_air_digit_3
                 fa_set_b submarine_hud_spawned, $0
                 fa_delete
-off_1B5A6C:     dc.w off_3398           ; DATA XREF: ROM:0000C604   o
+anim_submarine_air_digit_4: dc.w frame_submarine_air_digit_4           ; DATA XREF: ROM:0000C604   o
                                         ; ROM:001B5A74   o
-                fa_if_b FM_EQ, jim_ride_obj_id, $40, off_1B5A6C
+                fa_if_b FM_EQ, jim_ride_obj_id, $40, anim_submarine_air_digit_4
                 fa_set_b submarine_hud_spawned, $0
                 fa_delete
-off_1B5A80:     dc.w off_339C           ; DATA XREF: ROM:0000C608   o
+anim_submarine_air_digit_5: dc.w frame_submarine_air_digit_5           ; DATA XREF: ROM:0000C608   o
                                         ; ROM:001B5A88   o
-                fa_if_b FM_EQ, jim_ride_obj_id, $40, off_1B5A80
+                fa_if_b FM_EQ, jim_ride_obj_id, $40, anim_submarine_air_digit_5
                 fa_set_b submarine_hud_spawned, $0
                 fa_delete
-off_1B5A94:     dc.w off_33A0           ; DATA XREF: ROM:0000C60C   o
+anim_submarine_air_digit_6: dc.w frame_submarine_air_digit_6           ; DATA XREF: ROM:0000C60C   o
                                         ; ROM:001B5A9C   o
-                fa_if_b FM_EQ, jim_ride_obj_id, $40, off_1B5A94
+                fa_if_b FM_EQ, jim_ride_obj_id, $40, anim_submarine_air_digit_6
                 fa_set_b submarine_hud_spawned, $0
                 fa_delete
-off_1B5AA8:     dc.w off_33A4           ; DATA XREF: ROM:0000C610   o
+anim_submarine_air_digit_7: dc.w frame_submarine_air_digit_7           ; DATA XREF: ROM:0000C610   o
                                         ; ROM:001B5AB0   o
-                fa_if_b FM_EQ, jim_ride_obj_id, $40, off_1B5AA8
+                fa_if_b FM_EQ, jim_ride_obj_id, $40, anim_submarine_air_digit_7
                 fa_set_b submarine_hud_spawned, $0
                 fa_delete
-off_1B5ABC:     dc.w off_33A8           ; DATA XREF: ROM:0000C614   o
+anim_submarine_air_digit_8: dc.w frame_submarine_air_digit_8           ; DATA XREF: ROM:0000C614   o
                                         ; ROM:001B5AC4   o
-                fa_if_b FM_EQ, jim_ride_obj_id, $40, off_1B5ABC
+                fa_if_b FM_EQ, jim_ride_obj_id, $40, anim_submarine_air_digit_8
                 fa_set_b submarine_hud_spawned, $0
                 fa_delete
-off_1B5AD0:     dc.w off_33AC           ; DATA XREF: ROM:0000C618   o
+anim_submarine_air_digit_9: dc.w frame_submarine_air_digit_9           ; DATA XREF: ROM:0000C618   o
                                         ; ROM:001B5AD8   o
-                fa_if_b FM_EQ, jim_ride_obj_id, $40, off_1B5AD0
+                fa_if_b FM_EQ, jim_ride_obj_id, $40, anim_submarine_air_digit_9
                 fa_set_b submarine_hud_spawned, $0
                 fa_delete
 anim_princess:     dc.w frame_princess_0           ; DATA XREF: ROM:object_princess   o
@@ -31950,7 +31949,7 @@ wth_evl_level_init:                             ; DATA XREF: ROM:0025BCAC   o
                 move.b  #4,(palette2_index).l
                 jsr     find_free_obj_slot_ad66(pc)
                 bne.w   loc_24FEAC
-                lea     (stru_25AE44).l,a6
+                lea     (obj_evilcat_pillar).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 move.w  #$146,2(a5)
                 move.w  #$1C6,4(a5)
@@ -32436,7 +32435,7 @@ psy_level_init:                             ; DATA XREF: ROM:0025C2EC   o
                 move.w  #$140,4(a5)
                 movea.l (level_order_ptr).l,a6
                 move.w  2(a6),d7
-                lea     (byte_C9FE).l,a6
+                lea     (psycrow_hp_by_next_level).l,a6
                 move.b  (a6,d7.w),d0
                 move.b  d0,1(a5)
                 move.w  #5,d7
@@ -33283,7 +33282,7 @@ spawn_submarine:                             ; DATA XREF: ROM:00005514   o
                 clr.b   (submarine_turbines_angle_prev).l
                 move.w  #$1E,(submarine_air_seconds_left).l
                 move.b  #$41,(submarine_air_tick_timer).l ; 'A'
-                lea     (stru_25B1A4).l,a6
+                lea     (obj_submarine).l,a6
                 jsr     spawn_object(pc)
                 bne.w   loc_250DA4
                 clr.b   $50(a5)
@@ -33292,7 +33291,7 @@ spawn_submarine:                             ; DATA XREF: ROM:00005514   o
                 movea.l a5,a1
                 jsr     find_free_obj_slot_ad36(pc)  ; При отключении не рисует огонь, и нет звука стрельбы
                 bne.w   loc_250DA2
-                lea     (stru_25B1D4).l,a6
+                lea     (obj_submarine_air).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 move.l  a5,(submarine_air_left_ptr).l
                 move.w  2(a1),d7
@@ -33303,7 +33302,7 @@ spawn_submarine:                             ; DATA XREF: ROM:00005514   o
                 move.w  d7,4(a5)
                 jsr     find_free_obj_slot_ad36(pc)  ; При отключении не рисует огонь, и нет звука стрельбы
                 bne.w   loc_250DA2
-                lea     (stru_25B1D4).l,a6
+                lea     (obj_submarine_air).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 move.l  a5,(submarine_air_right_ptr).l
                 move.w  2(a1),d7
@@ -33315,7 +33314,7 @@ spawn_submarine:                             ; DATA XREF: ROM:00005514   o
                 st      9(a5)
                 jsr     find_free_obj_slot_ad36(pc)  ; При отключении не рисует огонь, и нет звука стрельбы
                 bne.w   loc_250DA2
-                lea     (stru_25B1BC).l,a6
+                lea     (obj_submarine_turbine).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 move.l  a5,(submarine_turbine_left_ptr).l
                 move.b  #$96,(a5)
@@ -33327,7 +33326,7 @@ spawn_submarine:                             ; DATA XREF: ROM:00005514   o
                 move.w  d7,4(a5)
                 jsr     find_free_obj_slot_ad36(pc)  ; При отключении не рисует огонь, и нет звука стрельбы
                 bne.w   loc_250DA2
-                lea     (stru_25B1BC).l,a6
+                lea     (obj_submarine_turbine).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 move.l  a5,(submarine_turbine_right_ptr).l
                 move.b  #$97,(a5)
@@ -34955,7 +34954,7 @@ loc_252236:                             ; CODE XREF: dog_try_start_run+32   j
                                         ; dog_try_start_run+3A   j
                 lea     (off_1B3682).l,a2
                 clr.b   $37(a1)
-                move.l  #byte_1A2D74,$A(a1)
+                move.l  #dog_run_accelerate,$A(a1)
                 clr.b   $36(a1)
                 rts
 ; ---------------------------------------------------------------------------
@@ -35143,7 +35142,7 @@ loc_25242E:                             ; CODE XREF: knock_jim_up_and_back+C   j
 
 update_frog_anim:                             ; DATA XREF: ROM:object_frog   o
                 move.w  (frog_anim_pos).l,d7
-                lea     (off_C61C).l,a6
+                lea     (frog_phase_anims).l,a6
                 move.l  (a6,d7.w),d7
                 move.l  d7,$20(a1)
                 rts
@@ -35152,7 +35151,7 @@ update_frog_anim:                             ; DATA XREF: ROM:object_frog   o
 
 update_frog2_anim:                             ; DATA XREF: spawn_frog_2+C   o
                 move.w  (frog2_anim_pos).l,d7
-                lea     (off_C724).l,a6
+                lea     (frog2_phase_anims).l,a6
                 move.l  (a6,d7.w),d7
                 move.l  d7,$20(a1)
                 rts
@@ -36414,14 +36413,14 @@ loc_253374:                             ; CODE XREF: collision_with_submarine+60
                 bne.s   loc_2533D2
                 jsr     (find_free_obj_slot_ad06).l
                 bne.s   loc_2533D2
-                lea     (stru_25B69C).l,a6
+                lea     (obj_submarine_air_digit).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 move.l  #update_submarine_air_tens,$42(a5)
                 move.w  #$1D7,2(a5)
                 move.w  #$D3,4(a5)
                 jsr     (find_free_obj_slot_ad06).l
                 bne.s   loc_2533D2
-                lea     (stru_25B69C).l,a6
+                lea     (obj_submarine_air_digit).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 move.l  #update_submarine_air_units,$42(a5)
                 move.w  #$1FA,2(a5)
@@ -36438,7 +36437,7 @@ loc_2533D2:                             ; CODE XREF: collision_with_submarine+80
                 bne.s   loc_253406
                 subq.w  #1,(submarine_air_seconds_left).l
                 bne.s   loc_253406
-                move.l  #dword_1ADA32,$20(a1)
+                move.l  #anim_submarine_death,$20(a1)
                 clr.b   $37(a1)
 loc_253406:                             ; CODE XREF: collision_with_submarine+DE   j
                                         ; collision_with_submarine+E6   j ...
@@ -36571,7 +36570,7 @@ submarine_update_turbines:                             ; CODE XREF: spawn_submar
                 add.w   d7,d7
                 add.w   d7,d7
                 movem.l d6/a2-a3,-(sp)
-                lea     (off_C120).l,a2
+                lea     (submarine_turbine_anims).l,a2
                 move.l  (a2,d7.w),d6
                 movea.l (submarine_turbine_left_ptr).l,a3
                 move.l  d6,$20(a3)
@@ -36604,7 +36603,7 @@ submarine_show_air:                             ; CODE XREF: spawn_submarine+11E
                 add.w   d7,d7
                 add.w   d7,d7
                 movem.l d6/a2-a3,-(sp)
-                lea     (off_C220).l,a2
+                lea     (submarine_air_anims).l,a2
                 move.l  (a2,d7.w),d6
                 movea.l (submarine_air_left_ptr).l,a3
                 move.l  d6,$20(a3)
@@ -36711,7 +36710,7 @@ loc_25375E:                             ; CODE XREF: collision_with_diamond+54  
                 add.w   d7,(jim_collider_x).l
                 tst.w   (jim_y_speed).l
                 beq.s   locret_253778
-                move.l  #byte_1A2D94,$A(a1)
+                move.l  #diamond_platform_bounce,$A(a1)
                 clr.b   $36(a1)
 locret_253778:                          ; CODE XREF: collision_with_diamond+64   j
                 rts
@@ -36868,7 +36867,7 @@ loc_25395E:                             ; CODE XREF: collision_with_diamond+254 
                 add.w   d7,(jim_collider_x).l
                 tst.w   (jim_y_speed).l
                 beq.s   locret_253978
-                move.l  #byte_1A2D94,$A(a1)
+                move.l  #diamond_platform_bounce,$A(a1)
                 clr.b   $36(a1)
 locret_253978:                          ; CODE XREF: collision_with_diamond+264   j
                 rts
@@ -38187,7 +38186,7 @@ loc_25491C:                             ; CODE XREF: fire_to_chicken_fly_boss+A 
                 bne.s   loc_2549AC
                 lea     (object_gun).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.l  #byte_1A2DB4,$A(a5)
+                move.l  #chicken_boss_pickup_hover,$A(a5)
                 bra.s   loc_2549A0
 ; ---------------------------------------------------------------------------
 loc_25495C:                             ; CODE XREF: fire_to_chicken_fly_boss+16   j
@@ -38207,7 +38206,7 @@ loc_25497E:                             ; CODE XREF: fire_to_chicken_fly_boss+54
                 lea     (object_bomb).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 bset    #1,$3C(a5)
-                move.l  #byte_1A2DB4,$A(a5)
+                move.l  #chicken_boss_pickup_hover,$A(a5)
 loc_2549A0:                             ; CODE XREF: fire_to_chicken_fly_boss+4C   j
                                         ; fire_to_chicken_fly_boss+6E   j
                 move.w  2(a2),2(a5)
@@ -42952,7 +42951,7 @@ advance_submarine_damage_anim:                             ; CODE XREF: collisio
                 add.w   d6,d6
                 add.w   d6,d6
                 move.l  a0,-(sp)
-                lea     (off_C93A).l,a0
+                lea     (submarine_damage_anims).l,a0
                 move.l  (a0,d6.w),d6
                 bne.s   loc_258396
                 tst.b   (sound_fx_enable).l
@@ -43769,7 +43768,7 @@ loc_258CBC:                             ; CODE XREF: update_jim_rocket_flame+26 
 update_submarine_air_tens:                             ; DATA XREF: collision_with_submarine+96   o
                 move.w  d6,-(sp)
                 lea     (byte_C52C).l,a5
-                lea     (funchars_0_9).l,a6
+                lea     (submarine_air_digit_anims).l,a6
                 move.w  (submarine_air_seconds_left).l,d7
                 add.w   d7,d7
                 clr.w   d6
@@ -43798,7 +43797,7 @@ loc_258D14:                             ; CODE XREF: update_submarine_air_tens+3
 update_submarine_air_units:                             ; DATA XREF: collision_with_submarine+BE   o
                 move.w  d6,-(sp)
                 lea     (byte_C52D).l,a5
-                lea     (funchars_0_9).l,a6
+                lea     (submarine_air_digit_anims).l,a6
                 bclr    #5,7(a1)
                 move.w  (submarine_air_seconds_left).l,d7
                 cmpi.w  #$14,d7
@@ -44059,14 +44058,14 @@ evil_cat_soul_follow_jim:                             ; DATA XREF: collision_wit
 ; End of function evil_cat_soul_follow_jim
 
 
-update_evil_cat_health:                             ; DATA XREF: ROM:stru_25AE44   o
+update_evil_cat_health:                             ; DATA XREF: ROM:obj_evilcat_pillar   o
                 clr.w   d0
                 move.b  (evil_cat_hp).l,d0
                 cmp.b   (evil_cat_hp_shown).l,d0
                 beq.w   locret_259104
                 move.b  d0,(evil_cat_hp_shown).l
                 bne.w   loc_2590E4
-                move.l  #off_1B3BC6,$20(a1)
+                move.l  #anim_evilcat_pillar_break,$20(a1)
                 clr.b   $37(a1)
                 st      (is_evil_cat_defeated).l
                 st      (evil_cat_map_update_pending).l
@@ -44080,7 +44079,7 @@ loc_2590E4:                             ; CODE XREF: update_evil_cat_health+18  
                 lsr.w   #2,d0
                 lsl.w   #2,d0
                 move.l  a6,-(sp)
-                lea     (off_C926).l,a6
+                lea     (evilcat_pillar_damage_anims).l,a6
                 move.l  (a6,d0.w),$20(a1)
                 clr.b   $37(a1)
                 movea.l (sp)+,a6
@@ -44159,7 +44158,7 @@ loc_2591D2:                             ; CODE XREF: fire_to_evil_cat_soul_boss+
                 move.b  (evil_cat_souls_killed).l,d0
                 subq.w  #1,d0
                 lsl.w   #2,d0
-                lea     (off_C902).l,a6
+                lea     (evilcat_soul_digit_anims).l,a6
                 move.l  (a6,d0.w),$20(a5)
                 cmpi.b  #9,(evil_cat_souls_killed).l
                 bne.s   loc_259252
@@ -44292,7 +44291,7 @@ loc_2593BA:                             ; CODE XREF: update_psycrow+9E   j
                 bne.s   loc_2593EA
                 move.b  d5,(psycrow_state).l
                 lsl.w   #2,d5
-                lea     (off_C9D6).l,a2
+                lea     (psycrow_aim_anims).l,a2
                 move.l  (a2,d5.w),$20(a1)
                 clr.b   $37(a1)
                 move.b  #$1E,(psycrow_anim_lock_timer).l
@@ -44301,7 +44300,7 @@ loc_2593EA:                             ; CODE XREF: update_psycrow+D4   j
                 move.b  (frame_counter).l,d0
                 andi.b  #7,d0
                 bne.w   loc_2594C8
-                lea     (dword_C9BE).l,a2
+                lea     (psycrow_attack_targets).l,a2
                 clr.l   d0
                 move.b  (psycrow_target_slot).l,d0
                 lsl.l   #2,d0
@@ -44335,7 +44334,7 @@ loc_259432:                             ; CODE XREF: update_psycrow+132   j
                 bmi.w   loc_2594C8
                 subi.w  #$22,d2 ; '"'
                 bpl.w   loc_2594C8
-                lea     (off_C9E6).l,a2
+                lea     (psycrow_attack_anims).l,a2
                 move.b  (psycrow_target_slot).l,d0
                 lsl.l   #2,d0
                 move.l  (a2,d0.w),$20(a1)
@@ -45610,8 +45609,8 @@ loc_25A324:                             ; CODE XREF: run_title_and_options_menu+
                 movea.l (cur_joy_cfg_ptr).l,a0
                 jsr     (joypad_reconfig).l ; Вызывается в options (связана с joypad настройкой)
                 jsr     (draw_joypad_button_labels).l
-                move.l  #off_1ADBE8,(obj_01_anim_ptr).l
-                move.l  #off_1ADBB2,(dword_FFA79E).l
+                move.l  #anim_joystick_buttons,(obj_01_anim_ptr).l
+                move.l  #anim_joystick_cable,(obj_02_anim_ptr).l
                 bra.w   loc_25A26E
 ; ---------------------------------------------------------------------------
 loc_25A354:                             ; CODE XREF: run_title_and_options_menu+482   j

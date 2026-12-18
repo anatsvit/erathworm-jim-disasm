@@ -1235,7 +1235,7 @@ stru_25ADB4:    dc.b $5A                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A2EE4        ; move_script
+                dc.l emerald_lift_wait        ; move_script
                 dc.w 0                  ; sprite_attr
                 dc.l anim_diamond_waiting; anim_address
                 dc.b 7                  ; vram_blocks
@@ -1320,7 +1320,7 @@ stru_25AE2C:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l blink_evil_cat_soul         ; update_proc
-stru_25AE44:    dc.b $86                ; obj_id
+obj_evilcat_pillar: dc.b $86                ; obj_id
                                         ; DATA XREF: wth_evl_level_init+24   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
@@ -1329,7 +1329,7 @@ stru_25AE44:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w $2000              ; sprite_attr
-                dc.l anim_evilcat_pillar; anim_address
+                dc.l anim_evilcat_pillar_0 ; anim_address
                 dc.b $C                 ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
@@ -1873,7 +1873,7 @@ stru_25B18C:    dc.b $7F                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B1A4:    dc.b $40                ; obj_id
+obj_submarine: dc.b $40                ; obj_id
                                         ; DATA XREF: spawn_submarine+2E   o
                 dc.b 0                  ; health
                 dc.b $30                ; obj_flags
@@ -1882,13 +1882,13 @@ stru_25B1A4:    dc.b $40                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w $2000              ; sprite_attr
-                dc.l anim_submarine     ; anim_address
+                dc.l anim_submarine_damage_0     ; anim_address
                 dc.b $1C                ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b $C0                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B1BC:    dc.b $96                ; obj_id
+obj_submarine_turbine: dc.b $96                ; obj_id
                                         ; DATA XREF: spawn_submarine+B6   o
                                         ; spawn_submarine+EA   o
                 dc.b 0                  ; health
@@ -1898,13 +1898,13 @@ stru_25B1BC:    dc.b $96                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w $2000              ; sprite_attr
-                dc.l anim_unknown_9     ; anim_address
+                dc.l anim_submarine_turbine_0F     ; anim_address
                 dc.b 2                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b $C0                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B1D4:    dc.b $86                ; obj_id
+obj_submarine_air: dc.b $86                ; obj_id
                                         ; DATA XREF: spawn_submarine+52   o
                                         ; spawn_submarine+82   o
                 dc.b 0                  ; health
@@ -1914,7 +1914,7 @@ stru_25B1D4:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w $2000              ; sprite_attr
-                dc.l anim_submarine_air ; anim_address
+                dc.l anim_submarine_air_00 ; anim_address
                 dc.b 1                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b $C0                ; behavior_flags
@@ -2418,7 +2418,7 @@ object_green_goose:    dc.b $1A                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A2E7E        ; move_script
+                dc.l green_goose_hover        ; move_script
                 dc.w $4000              ; sprite_attr
                 dc.l anim_green_goose         ; anim_address
                 dc.b 6                  ; vram_blocks
@@ -2686,7 +2686,7 @@ object_sponge:    dc.b $43                ; obj_id
                 dc.b $80                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B69C:    dc.b $86                ; obj_id
+obj_submarine_air_digit: dc.b $86                ; obj_id
                                         ; DATA XREF: collision_with_submarine+8A   o
                                         ; collision_with_submarine+B2   o
                 dc.b 0                  ; health
@@ -2696,7 +2696,7 @@ stru_25B69C:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l submarine_hud_move        ; move_script
                 dc.w $E000              ; sprite_attr
-                dc.l off_1B5A1C         ; anim_address
+                dc.l anim_submarine_air_digit_0         ; anim_address
                 dc.b 3                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b $80                ; behavior_flags
@@ -3407,7 +3407,7 @@ object_psyq_boss:    dc.b $25                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l psycrow_flight_script ; move_script
                 dc.w $6000              ; sprite_attr
-                dc.l anim_psyq_boss         ; anim_address
+                dc.l anim_psycrow_aim_neutral         ; anim_address
                 dc.b $B                 ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b $82                ; behavior_flags
@@ -3423,7 +3423,7 @@ object_psyq_hook:    dc.b $26                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l psycrow_hook_script ; move_script
                 dc.w $6000              ; sprite_attr
-                dc.l anim_psyq_hook         ; anim_address
+                dc.l anim_psycrow_hook_down         ; anim_address
                 dc.b 1                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b $80                ; behavior_flags
@@ -3499,7 +3499,7 @@ object_joystick_buttons:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w 0                  ; sprite_attr
-                dc.l off_1ADC08         ; anim_address
+                dc.l anim_joystick_buttons_idle         ; anim_address
                 dc.b 7                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
@@ -3514,7 +3514,7 @@ object_joystick_cable:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w 0                  ; sprite_attr
-                dc.l off_1ADBE4         ; anim_address
+                dc.l anim_joystick_cable_idle         ; anim_address
                 dc.b 4                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags

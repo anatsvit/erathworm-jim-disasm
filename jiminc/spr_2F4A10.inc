@@ -48,8 +48,8 @@ byte_2F4A10:    dc.b   0,  7,$6A,$6A,$9F,$93,$83,$7D,$83,$7D
                 dc.w $9600 ! (((grp_F3C00 / 2) >> 8) & $00FF)
                 dc.w $9700 ! ((grp_F3C00 / 2) >> 16)
                 dc.w 1
-psy_crow:       dc.b   0,  9,$66,$68,$90,$8D,$82,$7A,$83,$7A
-                                        ; DATA XREF: ROM:frame_psyq_boss_0   o
+spr_psycrow_aim_neutral_0: dc.b   0,  9,$66,$68,$90,$8D,$82,$7A,$83,$7A
+                                        ; DATA XREF: ROM:frame_psycrow_aim_neutral_0   o
                 dc.w sprite_32_32
                 dc.w $7163
                 dc.w $9500 ! ((grp_3C000 / 2) & $00FF)

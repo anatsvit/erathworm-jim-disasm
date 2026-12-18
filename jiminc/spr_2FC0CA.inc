@@ -1,5 +1,5 @@
-byte_2FC0CA:    dc.b   0,  0,$7C,$8F,$82,$A0,$7F,$97,$80,$97
-                                        ; DATA XREF: ROM:off_3094   o
+spr_submarine_air_0F_1: dc.b   0,  0,$7C,$8F,$82,$A0,$7F,$97,$80,$97
+                                        ; DATA XREF: ROM:frame_submarine_air_0F_1   o
                 dc.w sprite_16_24
                 dc.w $778D
                 dc.w $9500 ! ((grp_1810C0 / 2) & $00FF)

@@ -1,4 +1,4 @@
-byte_2D3496:    dc.b   0,  0,$82,$83,$81,$85,$81,$84,$82,$84
+spr_evilcat_soul_digit_8_unused: dc.b   0,  0,$82,$83,$81,$85,$81,$84,$82,$84
                                         ; DATA XREF: ROM:00000FEC   o
                 dc.w sprite_8_8
                 dc.w $7C81

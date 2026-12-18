@@ -926,86 +926,86 @@ off_F54:        dc.l byte_2D30B6
 
 off_F58:        dc.l byte_2D3114
 
-off_F5C:        dc.l char_1     
+frame_evilcat_soul_digit_1_0: dc.l spr_evilcat_soul_digit_1_0
 
-                dc.l byte_2D3194
-off_F64:        dc.l byte_2D31AA
+frame_evilcat_soul_digit_1_unused: dc.l spr_evilcat_soul_digit_1_unused
+frame_evilcat_soul_digit_1_1: dc.l spr_evilcat_soul_digit_1_1
 
-off_F68:        dc.l byte_2D31C0
+frame_evilcat_soul_digit_1_2: dc.l spr_evilcat_soul_digit_1_2
 
-off_F6C:        dc.l byte_2D31D6
+frame_evilcat_soul_digit_1_3: dc.l spr_evilcat_soul_digit_1_3
 
-off_F70:        dc.l byte_2D31EC
+frame_evilcat_soul_digit_2_0: dc.l spr_evilcat_soul_digit_2_0
 
-                dc.l byte_2D3202
-off_F78:        dc.l byte_2D3218
+frame_evilcat_soul_digit_2_unused: dc.l spr_evilcat_soul_digit_2_unused
+frame_evilcat_soul_digit_2_1: dc.l spr_evilcat_soul_digit_2_1
 
-off_F7C:        dc.l byte_2D322E
+frame_evilcat_soul_digit_2_2: dc.l spr_evilcat_soul_digit_2_2
 
-off_F80:        dc.l byte_2D3244
+frame_evilcat_soul_digit_2_3: dc.l spr_evilcat_soul_digit_2_3
 
-off_F84:        dc.l byte_2D325A
+frame_evilcat_soul_digit_3_0: dc.l spr_evilcat_soul_digit_3_0
 
-                dc.l byte_2D3270
-off_F8C:        dc.l byte_2D3286
+frame_evilcat_soul_digit_3_unused: dc.l spr_evilcat_soul_digit_3_unused
+frame_evilcat_soul_digit_3_1: dc.l spr_evilcat_soul_digit_3_1
 
-off_F90:        dc.l byte_2D329C
+frame_evilcat_soul_digit_3_2: dc.l spr_evilcat_soul_digit_3_2
 
-off_F94:        dc.l byte_2D32B2
+frame_evilcat_soul_digit_3_3: dc.l spr_evilcat_soul_digit_3_3
 
-off_F98:        dc.l byte_2D32C8
+frame_evilcat_soul_digit_4_0: dc.l spr_evilcat_soul_digit_4_0
 
-                dc.l byte_2D32DE
-off_FA0:        dc.l byte_2D32F4
+frame_evilcat_soul_digit_4_unused: dc.l spr_evilcat_soul_digit_4_unused
+frame_evilcat_soul_digit_4_1: dc.l spr_evilcat_soul_digit_4_1
 
-off_FA4:        dc.l byte_2D330A
+frame_evilcat_soul_digit_4_2: dc.l spr_evilcat_soul_digit_4_2
 
-off_FA8:        dc.l byte_2D3320
+frame_evilcat_soul_digit_4_3: dc.l spr_evilcat_soul_digit_4_3
 
-off_FAC:        dc.l byte_2D3336
+frame_evilcat_soul_digit_5_0: dc.l spr_evilcat_soul_digit_5_0
 
-                dc.l byte_2D334C
-off_FB4:        dc.l byte_2D3362
+frame_evilcat_soul_digit_5_unused: dc.l spr_evilcat_soul_digit_5_unused
+frame_evilcat_soul_digit_5_1: dc.l spr_evilcat_soul_digit_5_1
 
-off_FB8:        dc.l byte_2D3378
+frame_evilcat_soul_digit_5_2: dc.l spr_evilcat_soul_digit_5_2
 
-off_FBC:        dc.l byte_2D338E
+frame_evilcat_soul_digit_5_3: dc.l spr_evilcat_soul_digit_5_3
 
-off_FC0:        dc.l byte_2D33A4
+frame_evilcat_soul_digit_6_0: dc.l spr_evilcat_soul_digit_6_0
 
-                dc.l byte_2D33BA
-off_FC8:        dc.l byte_2D33D0
+frame_evilcat_soul_digit_6_unused: dc.l spr_evilcat_soul_digit_6_unused
+frame_evilcat_soul_digit_6_1: dc.l spr_evilcat_soul_digit_6_1
 
-off_FCC:        dc.l byte_2D33E6
+frame_evilcat_soul_digit_6_2: dc.l spr_evilcat_soul_digit_6_2
 
-off_FD0:        dc.l byte_2D33FC
+frame_evilcat_soul_digit_6_3: dc.l spr_evilcat_soul_digit_6_3
 
-off_FD4:        dc.l byte_2D3412
+frame_evilcat_soul_digit_7_0: dc.l spr_evilcat_soul_digit_7_0
 
-                dc.l byte_2D3428
-off_FDC:        dc.l byte_2D343E
+frame_evilcat_soul_digit_7_unused: dc.l spr_evilcat_soul_digit_7_unused
+frame_evilcat_soul_digit_7_1: dc.l spr_evilcat_soul_digit_7_1
 
-off_FE0:        dc.l byte_2D3454
+frame_evilcat_soul_digit_7_2: dc.l spr_evilcat_soul_digit_7_2
 
-off_FE4:        dc.l byte_2D346A
+frame_evilcat_soul_digit_7_3: dc.l spr_evilcat_soul_digit_7_3
 
-off_FE8:        dc.l byte_2D3480
+frame_evilcat_soul_digit_8_0: dc.l spr_evilcat_soul_digit_8_0
 
-                dc.l byte_2D3496
-off_FF0:        dc.l byte_2D34AC
+frame_evilcat_soul_digit_8_unused: dc.l spr_evilcat_soul_digit_8_unused
+frame_evilcat_soul_digit_8_1: dc.l spr_evilcat_soul_digit_8_1
 
-off_FF4:        dc.l byte_2D34C2
+frame_evilcat_soul_digit_8_2: dc.l spr_evilcat_soul_digit_8_2
 
-off_FF8:        dc.l byte_2D34D8
+frame_evilcat_soul_digit_8_3: dc.l spr_evilcat_soul_digit_8_3
 
-off_FFC:        dc.l byte_2D34EE
+frame_evilcat_soul_digit_9_0: dc.l spr_evilcat_soul_digit_9_0
 
-                dc.l byte_2D3504
-off_1004:       dc.l byte_2D351A
+frame_evilcat_soul_digit_9_unused: dc.l spr_evilcat_soul_digit_9_unused
+frame_evilcat_soul_digit_9_1: dc.l spr_evilcat_soul_digit_9_1
 
-off_1008:       dc.l byte_2D3530
+frame_evilcat_soul_digit_9_2: dc.l spr_evilcat_soul_digit_9_2
 
-off_100C:       dc.l byte_2D3546
+frame_evilcat_soul_digit_9_3: dc.l spr_evilcat_soul_digit_9_3
 
 frame_evilcat_soul_0:       dc.l spr_evilcat_soul_0
 
@@ -2990,37 +2990,37 @@ off_20DC:       dc.l byte_2EC3FA
 off_20E0:       dc.l byte_2EC41C
 off_20E4:       dc.l byte_2EC43E
 off_20E8:       dc.l byte_2EC46C
-off_20EC:       dc.l byte_2EC49A
+frame_submarine_turbine_0F: dc.l spr_submarine_turbine_0F
 
-off_20F0:       dc.l byte_2EC4B0
+frame_submarine_turbine_0E: dc.l spr_submarine_turbine_0E
 
-off_20F4:       dc.l byte_2EC4C6
+frame_submarine_turbine_0D: dc.l spr_submarine_turbine_0D
 
-off_20F8:       dc.l byte_2EC4DC
+frame_submarine_turbine_0C: dc.l spr_submarine_turbine_0C
 
-off_20FC:       dc.l byte_2EC4F2
+frame_submarine_turbine_0B: dc.l spr_submarine_turbine_0B
 
-off_2100:       dc.l byte_2EC508
+frame_submarine_turbine_0A: dc.l spr_submarine_turbine_0A
 
-off_2104:       dc.l byte_2EC51E
+frame_submarine_turbine_09: dc.l spr_submarine_turbine_09
 
-off_2108:       dc.l byte_2EC534
+frame_submarine_turbine_08: dc.l spr_submarine_turbine_08
 
-off_210C:       dc.l byte_2EC54A
+frame_submarine_turbine_07: dc.l spr_submarine_turbine_07
 
-off_2110:       dc.l byte_2EC560
+frame_submarine_turbine_06: dc.l spr_submarine_turbine_06
 
-off_2114:       dc.l byte_2EC576
+frame_submarine_turbine_05: dc.l spr_submarine_turbine_05
 
-off_2118:       dc.l byte_2EC58C
+frame_submarine_turbine_04: dc.l spr_submarine_turbine_04
 
-off_211C:       dc.l byte_2EC5A2
+frame_submarine_turbine_03: dc.l spr_submarine_turbine_03
 
-off_2120:       dc.l byte_2EC5B8
+frame_submarine_turbine_02: dc.l spr_submarine_turbine_02
 
-off_2124:       dc.l byte_2EC5CE
+frame_submarine_turbine_01: dc.l spr_submarine_turbine_01
 
-off_2128:       dc.l byte_2EC5E4
+frame_submarine_turbine_00: dc.l spr_submarine_turbine_00
 
 frame_egg_with_needles_0:       dc.l spr_egg_with_needles_0
 
@@ -3539,28 +3539,28 @@ frame_funicular_straight_0:     dc.l spr_funicular_straight_0
 
 frame_funicular_straight_1:     dc.l spr_funicular_straight_1
 frame_funicular_straight_2:     dc.l spr_funicular_straight_2
-                dc.l byte_2F0300
-                dc.l byte_2F03BE
-                dc.l byte_2F0470
-                dc.l byte_2F053A
-                dc.l byte_2F061C
-frame_submarine_0:       dc.l spr_submarine_0
+frame_submarine_death_0: dc.l spr_submarine_death_0
+frame_submarine_death_1: dc.l spr_submarine_death_1
+frame_submarine_death_2: dc.l spr_submarine_death_2
+frame_submarine_death_3: dc.l spr_submarine_death_3
+frame_submarine_death_4: dc.l spr_submarine_death_4
+frame_submarine_damage_0: dc.l spr_submarine_damage_0
 
-off_25F8:       dc.l submarine  
+frame_submarine_damage_1: dc.l spr_submarine_damage_1
 
-off_25FC:       dc.l byte_2F0886
+frame_submarine_damage_2: dc.l spr_submarine_damage_2
 
-off_2600:       dc.l byte_2F0968
+frame_submarine_damage_3: dc.l spr_submarine_damage_3
 
-off_2604:       dc.l byte_2F0A56
+frame_submarine_damage_4: dc.l spr_submarine_damage_4
 
-off_2608:       dc.l byte_2F0B38
+frame_submarine_damage_5: dc.l spr_submarine_damage_5
 
-off_260C:       dc.l byte_2F0C26
+frame_submarine_damage_6: dc.l spr_submarine_damage_6
 
-off_2610:       dc.l byte_2F0D08
+frame_submarine_damage_7: dc.l spr_submarine_damage_7
 
-off_2614:       dc.l byte_2F0DBA
+frame_submarine_damage_8: dc.l spr_submarine_damage_8
 
 off_2618:       dc.l byte_2F0E60
 
@@ -3977,26 +3977,26 @@ off_29FC:       dc.l byte_2F49CA
 
 off_2A00:       dc.l byte_2F4A10
 
-frame_psyq_boss_0:       dc.l psy_crow
-frame_psyq_boss_1:       dc.l spr_psyq_boss_1
-off_2A0C:       dc.l byte_2F4B72
-off_2A10:       dc.l byte_2F4BD0
+frame_psycrow_aim_neutral_0: dc.l spr_psycrow_aim_neutral_0
+frame_psycrow_aim_neutral_1: dc.l spr_psycrow_aim_neutral_1
+frame_psycrow_aim_down_0: dc.l spr_psycrow_aim_down_0
+frame_psycrow_aim_down_1: dc.l spr_psycrow_aim_down_1
 
-off_2A14:       dc.l byte_2F4C46
+frame_psycrow_attack_down: dc.l spr_psycrow_attack_down
 
-off_2A18:       dc.l byte_2F4CD4
-off_2A1C:       dc.l byte_2F4D4A
+frame_psycrow_aim_diagonal_0: dc.l spr_psycrow_aim_diagonal_0
+frame_psycrow_aim_diagonal_1: dc.l spr_psycrow_aim_diagonal_1
 
-off_2A20:       dc.l byte_2F4DC0
+frame_psycrow_attack_diagonal: dc.l spr_psycrow_attack_diagonal
 
-off_2A24:       dc.l byte_2F4E5A
-off_2A28:       dc.l byte_2F4EC4
+frame_psycrow_aim_horizontal_0: dc.l spr_psycrow_aim_horizontal_0
+frame_psycrow_aim_horizontal_1: dc.l spr_psycrow_aim_horizontal_1
 
-off_2A2C:       dc.l byte_2F4F22
+frame_psycrow_attack_horizontal: dc.l spr_psycrow_attack_horizontal
 
-off_2A30:       dc.l byte_2F4F98
+frame_psycrow_attack_shared_0: dc.l spr_psycrow_attack_shared_0
 
-off_2A34:       dc.l byte_2F501A
+frame_psycrow_attack_shared_1: dc.l spr_psycrow_attack_shared_1
 
 off_2A38:       dc.l byte_2F5084
 
@@ -4249,14 +4249,14 @@ frame_machine_0:       dc.l spr_machine_0
 frame_machine_1:       dc.l spr_machine_1
 frame_machine_2:       dc.l spr_machine_2
 frame_evilcat_pillar_0:       dc.l spr_evilcat_pillar_0
-off_2C8C:       dc.l byte_2F86CE
-off_2C90:       dc.l byte_2F8780
-off_2C94:       dc.l byte_2F8826
-off_2C98:       dc.l byte_2F88CC
-off_2C9C:       dc.l byte_2F892A
+frame_evilcat_pillar_1: dc.l spr_evilcat_pillar_1
+frame_evilcat_pillar_2: dc.l spr_evilcat_pillar_2
+frame_evilcat_pillar_3: dc.l spr_evilcat_pillar_3
+frame_evilcat_pillar_4: dc.l spr_evilcat_pillar_4
+frame_evilcat_pillar_break_0: dc.l spr_evilcat_pillar_break_0
 
-off_2CA0:       dc.l byte_2F8970
-off_2CA4:       dc.l byte_2F89B6
+frame_evilcat_pillar_break_1: dc.l spr_evilcat_pillar_break_1
+frame_evilcat_pillar_break_2: dc.l spr_evilcat_pillar_break_2
 frame_gears_3:       dc.l spr_gears_3
 
 frame_gears_2:       dc.l spr_gears_2
@@ -4546,35 +4546,35 @@ frame_andy_asteroid_44:       dc.l spr_andy_asteroid_44
 frame_andy_asteroid_45:       dc.l spr_andy_asteroid_45
 frame_andy_asteroid_46:       dc.l spr_andy_asteroid_46
 frame_andy_asteroid_47:       dc.l spr_andy_asteroid_47
-off_2F60:       dc.l byte_2FB39C
+frame_joystick_buttons_0: dc.l spr_joystick_buttons_0
 
-off_2F64:       dc.l byte_2FB406
+frame_joystick_buttons_1: dc.l spr_joystick_buttons_1
 
-off_2F68:       dc.l byte_2FB464
+frame_joystick_buttons_2: dc.l spr_joystick_buttons_2
 
-off_2F6C:       dc.l byte_2FB4C2
+frame_joystick_buttons_3: dc.l spr_joystick_buttons_3
 
-                dc.l byte_2FB538
-off_2F74:       dc.l byte_2FB5AE
+frame_joystick_buttons_unused: dc.l spr_joystick_buttons_unused
+frame_joystick_cable_0: dc.l spr_joystick_cable_0
 
-off_2F78:       dc.l byte_2FB5E8
+frame_joystick_cable_1: dc.l spr_joystick_cable_1
 
-off_2F7C:       dc.l byte_2FB616
+frame_joystick_cable_2: dc.l spr_joystick_cable_2
 
-off_2F80:       dc.l byte_2FB650
-off_2F84:       dc.l byte_2FB67E
-off_2F88:       dc.l byte_2FB6C4
+frame_joystick_cable_3: dc.l spr_joystick_cable_3
+frame_joystick_cable_4: dc.l spr_joystick_cable_4
+frame_joystick_cable_5: dc.l spr_joystick_cable_5
 
-off_2F8C:       dc.l byte_2FB6FE
+frame_joystick_cable_6: dc.l spr_joystick_cable_6
 
-off_2F90:       dc.l byte_2FB738
+frame_joystick_cable_7: dc.l spr_joystick_cable_7
 
-off_2F94:       dc.l byte_2FB772
+frame_joystick_cable_8: dc.l spr_joystick_cable_8
 
-off_2F98:       dc.l byte_2FB794
-off_2F9C:       dc.l byte_2FB7C2
-off_2FA0:       dc.l byte_2FB7F0
-off_2FA4:       dc.l byte_2FB82A
+frame_joystick_cable_9: dc.l spr_joystick_cable_9
+frame_joystick_cable_10: dc.l spr_joystick_cable_10
+frame_joystick_cable_11: dc.l spr_joystick_cable_11
+frame_joystick_cable_12: dc.l spr_joystick_cable_12
 
 frame_planet_0:       dc.l spr_planet_0
 frame_sphere_energy_3_0:       dc.l spr_sphere_energy_3_0
@@ -4643,69 +4643,69 @@ frame_andy_speed_bubble_03:       dc.l spr_andy_speed_bubble_03
 frame_andy_speed_bubble_02:       dc.l spr_andy_speed_bubble_02
 frame_andy_speed_bubble_01:       dc.l spr_andy_speed_bubble_01
 frame_andy_speed_bubble_00:       dc.l spr_andy_speed_bubble_00
-off_3090:       dc.l byte_2FC0A8
+frame_submarine_air_0F_0: dc.l spr_submarine_air_0F_0
 
-off_3094:       dc.l byte_2FC0CA
+frame_submarine_air_0F_1: dc.l spr_submarine_air_0F_1
 
-off_3098:       dc.l byte_2FC0E0
+frame_submarine_air_0E_0: dc.l spr_submarine_air_0E_0
 
-off_309C:       dc.l byte_2FC0F6
+frame_submarine_air_0E_1: dc.l spr_submarine_air_0E_1
 
-off_30A0:       dc.l byte_2FC10C
+frame_submarine_air_0D_0: dc.l spr_submarine_air_0D_0
 
-off_30A4:       dc.l byte_2FC122
+frame_submarine_air_0D_1: dc.l spr_submarine_air_0D_1
 
-off_30A8:       dc.l byte_2FC138
+frame_submarine_air_0C_0: dc.l spr_submarine_air_0C_0
 
-off_30AC:       dc.l byte_2FC14E
+frame_submarine_air_0C_1: dc.l spr_submarine_air_0C_1
 
-off_30B0:       dc.l byte_2FC164
+frame_submarine_air_0B_0: dc.l spr_submarine_air_0B_0
 
-off_30B4:       dc.l byte_2FC186
+frame_submarine_air_0B_1: dc.l spr_submarine_air_0B_1
 
-off_30B8:       dc.l byte_2FC1A8
+frame_submarine_air_0A_0: dc.l spr_submarine_air_0A_0
 
-off_30BC:       dc.l byte_2FC1BE
+frame_submarine_air_0A_1: dc.l spr_submarine_air_0A_1
 
-off_30C0:       dc.l byte_2FC1E0
+frame_submarine_air_09_0: dc.l spr_submarine_air_09_0
 
-off_30C4:       dc.l byte_2FC202
+frame_submarine_air_09_1: dc.l spr_submarine_air_09_1
 
-off_30C8:       dc.l byte_2FC224
+frame_submarine_air_08_0: dc.l spr_submarine_air_08_0
 
-off_30CC:       dc.l byte_2FC252
+frame_submarine_air_08_1: dc.l spr_submarine_air_08_1
 
-off_30D0:       dc.l byte_2FC274
+frame_submarine_air_07_0: dc.l spr_submarine_air_07_0
 
-off_30D4:       dc.l byte_2FC296
+frame_submarine_air_07_1: dc.l spr_submarine_air_07_1
 
-off_30D8:       dc.l byte_2FC2B8
+frame_submarine_air_06_0: dc.l spr_submarine_air_06_0
 
-off_30DC:       dc.l byte_2FC2DA
+frame_submarine_air_06_1: dc.l spr_submarine_air_06_1
 
-off_30E0:       dc.l byte_2FC2FC
+frame_submarine_air_05_0: dc.l spr_submarine_air_05_0
 
-off_30E4:       dc.l byte_2FC312
+frame_submarine_air_05_1: dc.l spr_submarine_air_05_1
 
-off_30E8:       dc.l byte_2FC334
+frame_submarine_air_04_0: dc.l spr_submarine_air_04_0
 
-off_30EC:       dc.l byte_2FC34A
+frame_submarine_air_04_1: dc.l spr_submarine_air_04_1
 
-off_30F0:       dc.l byte_2FC36C
+frame_submarine_air_03_0: dc.l spr_submarine_air_03_0
 
-off_30F4:       dc.l byte_2FC382
+frame_submarine_air_03_1: dc.l spr_submarine_air_03_1
 
-off_30F8:       dc.l byte_2FC398
+frame_submarine_air_02_0: dc.l spr_submarine_air_02_0
 
-off_30FC:       dc.l byte_2FC3AE
+frame_submarine_air_02_1: dc.l spr_submarine_air_02_1
 
-off_3100:       dc.l byte_2FC3D0
+frame_submarine_air_01_0: dc.l spr_submarine_air_01_0
 
-off_3104:       dc.l byte_2FC3E6
+frame_submarine_air_01_1: dc.l spr_submarine_air_01_1
 
-frame_submarine_air_0:       dc.l spr_submarine_air_0
+frame_submarine_air_00_0: dc.l spr_submarine_air_00_0
 
-frame_submarine_air_1:       dc.l spr_submarine_air_1
+frame_submarine_air_00_1: dc.l spr_submarine_air_00_1
 
 frame_counterpoise_0:       dc.l spr_counterpoise_0
 
@@ -4913,16 +4913,16 @@ frame_air_bubble_4:       dc.l spr_air_bubble_4
 frame_air_bubble_5:       dc.l spr_air_bubble_5
 frame_air_bubble_6:       dc.l spr_air_bubble_6
 frame_air_bubble_7:       dc.l spr_air_bubble_7
-off_3388:       dc.l funchar_0  
-off_338C:       dc.l funchar_1  
-off_3390:       dc.l byte_2FE16C
-off_3394:       dc.l byte_2FE19A
-off_3398:       dc.l byte_2FE1B0
-off_339C:       dc.l byte_2FE1C6
-off_33A0:       dc.l byte_2FE1DC
-off_33A4:       dc.l byte_2FE1F2
-off_33A8:       dc.l funchar_8  
-off_33AC:       dc.l byte_2FE236
+frame_submarine_air_digit_0: dc.l spr_submarine_air_digit_0
+frame_submarine_air_digit_1: dc.l spr_submarine_air_digit_1
+frame_submarine_air_digit_2: dc.l spr_submarine_air_digit_2
+frame_submarine_air_digit_3: dc.l spr_submarine_air_digit_3
+frame_submarine_air_digit_4: dc.l spr_submarine_air_digit_4
+frame_submarine_air_digit_5: dc.l spr_submarine_air_digit_5
+frame_submarine_air_digit_6: dc.l spr_submarine_air_digit_6
+frame_submarine_air_digit_7: dc.l spr_submarine_air_digit_7
+frame_submarine_air_digit_8: dc.l spr_submarine_air_digit_8
+frame_submarine_air_digit_9: dc.l spr_submarine_air_digit_9
 frame_sponge_0:       dc.l spr_sponge_0
 
 frame_sponge_1:       dc.l spr_sponge_1
@@ -5044,29 +5044,29 @@ frame_bomb_4:       dc.l spr_bomb_4
 
 frame_bomb_5:       dc.l spr_bomb_5
 
-off_34D0:       dc.l byte_2FECFC
+frame_psycrow_hook_horizontal_0: dc.l spr_psycrow_hook_horizontal_0
 
-off_34D4:       dc.l byte_2FED1E
+frame_psycrow_hook_horizontal_1: dc.l spr_psycrow_hook_horizontal_1
 
-off_34D8:       dc.l byte_2FED34
+frame_psycrow_hook_horizontal_2: dc.l spr_psycrow_hook_horizontal_2
 
-off_34DC:       dc.l byte_2FED56
+frame_psycrow_hook_horizontal_3: dc.l spr_psycrow_hook_horizontal_3
 
-off_34E0:       dc.l byte_2FED6C
+frame_psycrow_hook_diagonal_0: dc.l spr_psycrow_hook_diagonal_0
 
-off_34E4:       dc.l byte_2FED8E
+frame_psycrow_hook_diagonal_1: dc.l spr_psycrow_hook_diagonal_1
 
-off_34E8:       dc.l byte_2FEDB0
+frame_psycrow_hook_diagonal_2: dc.l spr_psycrow_hook_diagonal_2
 
-off_34EC:       dc.l byte_2FEDD2
+frame_psycrow_hook_diagonal_3: dc.l spr_psycrow_hook_diagonal_3
 
-frame_psyq_hook_0:       dc.l spr_psyq_hook_0
+frame_psycrow_hook_down_0: dc.l spr_psycrow_hook_down_0
 
-frame_psyq_hook_1:       dc.l spr_psyq_hook_1
+frame_psycrow_hook_down_1: dc.l spr_psycrow_hook_down_1
 
-frame_psyq_hook_2:       dc.l spr_psyq_hook_2
+frame_psycrow_hook_down_2: dc.l spr_psycrow_hook_down_2
 
-frame_psyq_hook_3:       dc.l spr_psyq_hook_3
+frame_psycrow_hook_down_3: dc.l spr_psycrow_hook_down_3
 
                 dc.l byte_2FEE64
                 dc.l byte_2FEE86

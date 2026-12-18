@@ -1,4 +1,4 @@
-byte_2D3194:    dc.b   0,  0,$82,$83,$81,$85,$81,$84,$82,$84
+spr_evilcat_soul_digit_1_unused: dc.b   0,  0,$82,$83,$81,$85,$81,$84,$82,$84
                                         ; DATA XREF: ROM:00000F60   o
                 dc.w sprite_8_8
                 dc.w $7C81

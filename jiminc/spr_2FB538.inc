@@ -1,4 +1,4 @@
-byte_2FB538:    dc.b   0,  8,$6E,$5A,$95,$7D,$81,$6B,$82,$6B
+spr_joystick_buttons_unused: dc.b   0,  8,$6E,$5A,$95,$7D,$81,$6B,$82,$6B
                                         ; DATA XREF: ROM:00002F70   o
                 dc.w sprite_24_24
                 dc.w $6C60

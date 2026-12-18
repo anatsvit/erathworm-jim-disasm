@@ -1,5 +1,5 @@
-byte_2F4F22:    dc.b   0,  8,$6E,$61,$98,$8D,$90,$74,$91,$74
-                                        ; DATA XREF: ROM:off_2A2C   o
+spr_psycrow_attack_horizontal: dc.b   0,  8,$6E,$61,$98,$8D,$90,$74,$91,$74
+                                        ; DATA XREF: ROM:frame_psycrow_attack_horizontal   o
                 dc.w sprite_32_32
                 dc.w $8D57
                 dc.w $9500 ! ((grp_3BC00 / 2) & $00FF)

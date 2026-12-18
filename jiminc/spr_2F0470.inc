@@ -1,4 +1,4 @@
-byte_2F0470:    dc.b   0, $F,$5F,$57,$9A,$96,$7F,$75,$80,$75
+spr_submarine_death_2: dc.b   0, $F,$5F,$57,$9A,$96,$7F,$75,$80,$75
                                         ; DATA XREF: ROM:000025E8   o
                 dc.w sprite_32_32
                 dc.w $6D53

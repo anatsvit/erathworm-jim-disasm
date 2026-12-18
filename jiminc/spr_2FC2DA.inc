@@ -1,5 +1,5 @@
-byte_2FC2DA:    dc.b   0,  1,$66,$8A,$74,$95,$6D,$8F,$6E,$8F
-                                        ; DATA XREF: ROM:off_30DC   o
+spr_submarine_air_06_1: dc.b   0,  1,$66,$8A,$74,$95,$6D,$8F,$6E,$8F
+                                        ; DATA XREF: ROM:frame_submarine_air_06_1   o
                 dc.w sprite_16_8
                 dc.w $6490
                 dc.w $9500 ! ((grp_DF680 / 2) & $00FF)

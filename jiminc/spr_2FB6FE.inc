@@ -1,5 +1,5 @@
-byte_2FB6FE:    dc.b   0,  3,$72,$62,$8A,$8F,$7E,$78,$7F,$78
-                                        ; DATA XREF: ROM:off_2F8C   o
+spr_joystick_cable_6: dc.b   0,  3,$72,$62,$8A,$8F,$7E,$78,$7F,$78
+                                        ; DATA XREF: ROM:frame_joystick_cable_6   o
                 dc.w sprite_32_16
                 dc.w $6E85
                 dc.w $9500 ! ((grp_57A00 / 2) & $00FF)

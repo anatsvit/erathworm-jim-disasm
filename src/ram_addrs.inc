@@ -104,7 +104,7 @@ obj_01_handler_ptr equ $FFFFA76A
 obj_01_tunnel_angle equ $FFFFA778
 obj_01_tunnel_dist equ $FFFFA77A
 obj_02 equ $FFFFA77E
-dword_FFA79E equ $FFFFA79E
+obj_02_anim_ptr equ $FFFFA79E
 obj_pool_ad06 equ $FFFFA7D4
 unk_FFA82A equ $FFFFA82A
 unk_FFA880 equ $FFFFA880
@@ -155,9 +155,9 @@ is_jim_move_left equ $FFFFFC83
 is_jim_upping equ $FFFFFC84 ; Когда нажата вверх - true
 is_jim_downing equ $FFFFFC85 ; Когда нажата вниз - true
 submarine_obj_ptr equ $FFFFFC86 ; указатель на объект подводной лодки (id $40); ставит spawn_submarine, при удалении лодки в update_objects_motion удаляются и все её части
-submarine_turbine_left_ptr equ $FFFFFC8A ; левая турбина лодки (id $96, stru_25B1BC), смещение -$2A,+$1B; кадр по submarine_turbines_angle (off_C120) в submarine_update_turbines
+submarine_turbine_left_ptr equ $FFFFFC8A ; левая турбина лодки (id $96, obj_submarine_turbine), смещение -$2A,+$1B; кадр по submarine_turbines_angle (submarine_turbine_anims) в submarine_update_turbines
 submarine_turbine_right_ptr equ $FFFFFC8E ; правая турбина лодки (id $97, отзеркалена), смещение +$2A,+$1B
-submarine_air_left_ptr equ $FFFFFC92 ; левый выход воздуха с пузырями (stru_25B1D4, anim_submarine_air): скрывается каждый кадр в submarine_hide_air, показывается в submarine_show_air при нажатии whip/fire/jump; кадр по углу (off_C220)
+submarine_air_left_ptr equ $FFFFFC92 ; левый выход воздуха с пузырями (obj_submarine_air, anim_submarine_air_00): скрывается каждый кадр в submarine_hide_air, показывается в submarine_show_air при нажатии whip/fire/jump; кадр по углу (submarine_air_anims)
 submarine_air_right_ptr equ $FFFFFC96 ; правый выход воздуха с пузырями (отзеркален), см. submarine_air_left_ptr
 pal_flash_offset equ $FFFFFC9A
 butt_bg_hscroll_base equ $FFFFFC9C
@@ -177,8 +177,8 @@ obj_prev_x equ $FFFFFCBC ; X объекта (2(a1)) до выполнения с
 obj_prev_y equ $FFFFFCBE ; Y объекта (4(a1)) до выполнения скрипта движения в update_objects_motion; в конце dY = Y - obj_prev_y пишется в $1D(a1)
 wth_bg_drift_x equ $FFFFFCC4 ; What The Heck: автосдвиг фона, +1 каждый кадр в wth_level_scroll (hscroll), прибавляется к camera_x для части слоёв параллакса - фон плывёт сам
 collision_layer equ $FFFFFCC6 ; слой карты коллизий 0/1: в jim_platform_collision прибавляется к objects_map_memory (чётный/нечётный байт). 0 - activity_set_collision_layer_0 (ROM:5680), activity_teleport_return_to_darkroom; 1 - activity_set_collision_layer_1 (ROM:5684), lvl5_lab_level_init (Level 5); переключает activity_toggle_collision_layer (ROM:5688) один раз через защёлку collision_layer_toggle_latch
-frog_anim_pos equ $FFFFFCC8 ; Buttville: общая фаза анимации лягушек object_frog, btv_sfb_level_events раз в 2 кадра +4, до $108; update_frog_anim берёт анимацию из off_C61C - все лягушки синхронны
-frog2_anim_pos equ $FFFFFCCA ; Buttville: то же для лягушек spawn_frog_2, до $F8; update_frog2_anim, таблица off_C724
+frog_anim_pos equ $FFFFFCC8 ; Buttville: общая фаза анимации лягушек object_frog, btv_sfb_level_events раз в 2 кадра +4, до $108; update_frog_anim берёт анимацию из frog_phase_anims - все лягушки синхронны
+frog2_anim_pos equ $FFFFFCCA ; Buttville: то же для лягушек spawn_frog_2, до $F8; update_frog2_anim, таблица frog2_phase_anims
 jim_walking_speed equ $FFFFFCCE
 scroll_debt_x equ $FFFFFCD0
 scroll_debt_y equ $FFFFFCD2
@@ -274,7 +274,7 @@ naked_worm_enable equ $FFFFFD4B
 rock_shower_active equ $FFFFFD4C ; For Pete's Sake: каменный дождь идёт (растёт rock_shower_intensity). Ставит activity_start_rock_shower (ROM:58B8) при pete_state<9 и intensity=0; сбрасывают pete_level_events при intensity>=$B4 и collision_with_puppy_evil
 ufo_bump_cooldown equ $FFFFFD4D ; пауза после столкновения с НЛО: анимация off_1B144A (после удара) ставит $14, collision_with_ufo уменьшает и выходит, пока не 0
 jim_at_air_refiller equ $FFFFFD4E ; Джим у станции подкачки воздуха: сбрасывается каждый кадр в sub_248C3A, ставит refill_submarine_air (ROM:38CC) - примагничивает Джима, перезапускает submarine_air_tick_timer, раз в 8 кадров +1 submarine_air_seconds_left. Пока стоит - анимации подлодки не выпускают пузыри object_air_bubble
-submarine_hud_spawned equ $FFFFFD4F ; объекты табло подлодки созданы: collision_with_submarine при посадке создаёт два stru_25B69C (цифры off_1B5A1C, update_submarine_air_tens/update_submarine_air_units) в $1D7/$D3 и $1FA/$D3 - видимо счётчик воздуха; цифры при jim_ride_obj_id != $40 сбрасывают флаг и удаляются
+submarine_hud_spawned equ $FFFFFD4F ; объекты табло подлодки созданы: collision_with_submarine при посадке создаёт два obj_submarine_air_digit (цифры anim_submarine_air_digit_0, update_submarine_air_tens/update_submarine_air_units) в $1D7/$D3 и $1FA/$D3 - видимо счётчик воздуха; цифры при jim_ride_obj_id != $40 сбрасывают флаг и удаляются
 chicken_lever_cooldown equ $FFFFFD50 ; пауза после удара по рычагу у босса-курицы: whip_to_chicken_boss_lever ставит $12 (звук $32, анимация off_1B6016, патроны), пока не 0 - удар игнорируется; уменьшается каждый кадр в lvl5_lab_level_events (ROM:25BE70)
 butt_boss_counterattack equ $FFFFFD51 ; запрос контратаки саб-босса задницы: fire_to_butt_sub_boss ставит при попадании обычным оружием под углом (shot_angle_current != 0, раз в 8 кадров). Анимация босса ждёт флаг, затем поворот к Джиму, снаряды stru_25B264/stru_25B294 (звук $43) и сброс
 monkey_head_variant equ $FFFFFD52 ; вариант головы Monkey-for-a-Head 0/1/2: ставят activity_monkey_head_variant_0/1/2 (ROM:56C4/56C8/56CC); spawn_monkey_head/_2/_3 срабатывает только свой - голова появляется в точке последнего триггера
@@ -309,19 +309,19 @@ butt_boss_debris_timer equ $FFFFFD76 ;Таймер обломков после �
 ure_the_best_state equ $FFFFFD77 ;Фаза финального экрана ure_the_best_screen. Обнуляется при входе, промежуточные значения пишут анимационные скрипты. 7 + Start -> 8 (белая палитра, очистка plane A), $D - выход
 evil_cat_phase1_active equ $FFFFFD78 ;Evil the Cat: 1 при старте первой фазы (wth_evl_level_init), 0 при переходе во вторую (wth_evl_level_events, loc_24FE66). В коде не читается, видимо читается скриптами
 evil_cat_phase2_state equ $FFFFFD79 ;Evil the Cat, начало второй фазы (wth_evl_level_events): 0 - ещё не было реплики (funchar_text_id=$27), 1 - после реплики, 2 - после таймера evil_cat_soul_spawn_timer (palette2_index=4), дальше спавн огня
-evil_cat_souls_killed equ $FFFFFD7A ;Evil the Cat: число убитых кошачьих душ во второй фазе, 0..9. +1 в whip_to_evil_cat_soul, индекс в off_C902. При 9 - конец боя (wth_evl_level_events)
+evil_cat_souls_killed equ $FFFFFD7A ;Evil the Cat: число убитых кошачьих душ во второй фазе, 0..9. +1 в whip_to_evil_cat_soul, индекс в evilcat_soul_digit_anims. При 9 - конец боя (wth_evl_level_events)
 evil_cat_invul_timer equ $FFFFFD7B ;Evil the Cat: кулдаун после попадания, $1E кадров. Пока не 0, evil_cat_hit_pending обнуляется (wth_evl_level_events)
 evil_cat_hit_pending equ $FFFFFD7C ;Evil the Cat: попадание. +1 делает скрипт evil_cat_flame_move объекта stru_25AE8C (anim_fireburn_5) командой $90 (scmd_10_add_var/loc_249970). Если не 0 и нет кулдауна - evil_cat_hp -1
 evil_cat_hp equ $FFFFFD7D ;Evil the Cat: здоровье первой фазы, $14 в wth_evl_level_init. -1 за попадание в wth_evl_level_events. При 0 - вторая фаза (update_evil_cat_health)
-evil_cat_hp_shown equ $FFFFFD7E ;Evil the Cat: последнее отображённое evil_cat_hp. update_evil_cat_health при изменении выбирает анимацию off_C926[hp/4], при 0 ставит is_evil_cat_defeated/evil_cat_map_update_pending/camera_lock_y
+evil_cat_hp_shown equ $FFFFFD7E ;Evil the Cat: последнее отображённое evil_cat_hp. update_evil_cat_health при изменении выбирает анимацию evilcat_pillar_damage_anims[hp/4], при 0 ставит is_evil_cat_defeated/evil_cat_map_update_pending/camera_lock_y
 stalactite_spawn_vel_y equ $FFFFFD80 ;Сталактиты: начальная скорость Y (8.8) для следующего сталактита, пишется в $1A объекта в spawn_stalactite. Старт серии $FE00 (подскок вверх), каждый спавн +$80; в режиме 2 сброс в 0 при смене направления. Дальше падение гравитацией ($3C/кадр)
 stalactite_spawn_x equ $FFFFFD82 ;Сталактиты: X следующего сталактита. В начале серии camera_x+$140 (режим 0, правый край) или camera_x-$14 (режим 1, левый край), затем каждый спавн -/+ stalactite_spawn_step_x
 stalactite_rain_cooldown equ $FFFFFD84 ;Сталактиты: пауза перед следующей бомбой Evil the Cat. update_evil_cat_bomber (бомбардировщик stru_25AE14) уменьшает раз в 2 кадра; при 0 и бомбардировщике в окне экрана ставит $F0 и включает анимацию off_1B3A30, которая сбрасывает бомбу stru_25ADE4. Каждый спавн сталактита (spawn_stalactite) снова ставит $F0 - пока сыплются сталактиты, новой бомбы нет
 stalactite_rain_pattern equ $FFFFFD85 ;Сталактиты: режим серии, пишет анимация бомбы anim_bomb командой $ED01 после взрыва - по очереди 0, 1, 2. 0 - 15 штук справа налево, 1 - 15 штук слева направо, 2 - зигзаг: 10 справа налево, затем 10 слева направо, по кругу
 stalactite_spawn_index equ $FFFFFD86 ;Сталактиты: номер сталактита в серии, +1 за спавн, обнуляется анимацией anim_bomb ($ED01). 0 - взять стартовый X от камеры. В режиме 2: $0A - смена направления, $14 - сброс в $FF (-> 0)
 stalactite_spawn_step_x equ $FFFFFD87 ;Сталактиты: шаг по X между соседними сталактитами. $1E в режимах 0/1, $1D в режиме 2
-psycrow_state equ $FFFFFD88 ;Состояние босса Psy-Crow (объект obj_01, ИИ update_psycrow): 0-3 - поза прицеливания (индекс в off_C9D6), 4 - разворот, 6 - атака, 7 - сбит выстрелом, 8 - удар хлыстом (только из 7), 9 - смерть. Значение 5 не используется, это порог: при >= 5 ИИ вороны отключён. Значения 0-3 и 9 записываются анимационными скриптами через опкод $ED01
-psycrow_target_slot equ $FFFFFD89 ;Слот цели/высоты Psy-Crow, 0..5. Индекс в dword_C9BE (координаты точки полёта) и в off_C9E6 (анимация атаки). При спавне выбирается случайно, после атаки меняется на +-1 в пределах 0..5
+psycrow_state equ $FFFFFD88 ;Состояние босса Psy-Crow (объект obj_01, ИИ update_psycrow): 0-3 - поза прицеливания (индекс в psycrow_aim_anims), 4 - разворот, 6 - атака, 7 - сбит выстрелом, 8 - удар хлыстом (только из 7), 9 - смерть. Значение 5 не используется, это порог: при >= 5 ИИ вороны отключён. Значения 0-3 и 9 записываются анимационными скриптами через опкод $ED01
+psycrow_target_slot equ $FFFFFD89 ;Слот цели/высоты Psy-Crow, 0..5. Индекс в psycrow_attack_targets (координаты точки полёта) и в psycrow_attack_anims (анимация атаки). При спавне выбирается случайно, после атаки меняется на +-1 в пределах 0..5
 psycrow_invul_timer equ $FFFFFD8A ;Таймер неуязвимости Psy-Crow, $3C после попадания. Пока не 0, выстрелы по вороне игнорируются
 psycrow_anim_lock_timer equ $FFFFFD8B ;Таймер блокировки смены анимации Psy-Crow, $1E. Пока не 0, ИИ не переключает позу прицеливания
 psycrow_facing equ $FFFFFD8D ;Направление взгляда Psy-Crow: 0 - вправо, $FF - влево. При изменении запускается разворот (psycrow_state = 4)
@@ -365,7 +365,7 @@ level_attack_enabled equ $FFFFFDDD ; инвертированный бит 0 п�
 left_edge_mask_enabled equ $FFFFFDDE ; поле $1B level_config (For Pete's Sake): != 0 - build_sprite_table ставит колонку из 7 priority-спрайтов 16x32 (тайл $E6BC) на x=0, маска левых 16 px экрана
 is_jim_ropejumper equ $FFFFFDDF
 continue_picked equ $FFFFFDE0 ; подобран continue: ставит pickup_continue (вместе с save_respawn_point, звук $6A), нигде не читается
-is_evil_cat_defeated equ $FFFFFDE1 ; Evil the Cat побеждён: ставит update_evil_cat_health при evil_cat_hp=0 (анимация off_1B3BC6, evil_cat_map_update_pending, camera_lock_y). wth_evl_level_events перестаёт считать попадания, wth_evl_level_init не создаёт босса, update_evil_cat_gun/update_evil_cat_spacesuit/start_evil_cat_fall_on_defeat гасят объекты боя
+is_evil_cat_defeated equ $FFFFFDE1 ; Evil the Cat побеждён: ставит update_evil_cat_health при evil_cat_hp=0 (анимация anim_evilcat_pillar_break, evil_cat_map_update_pending, camera_lock_y). wth_evl_level_events перестаёт считать попадания, wth_evl_level_init не создаёт босса, update_evil_cat_gun/update_evil_cat_spacesuit/start_evil_cat_fall_on_defeat гасят объекты боя
 options_page equ $FFFFFDE2 ; страница меню опций в run_title_and_options_menu: 0 - основной экран, 1 - настройка кнопок джойстика; нигде не читается
 game_paused equ $FFFFFDE3 ; != 0 - идёт цикл паузы в pause_handler; обнуление (чит карты в cheat_code, сброс уровня) выводит из паузы
 funchar_text_id equ $FFFFFDE4

@@ -1,5 +1,5 @@
-spr_psyq_hook_2:    dc.b   0,  1,$7C,$70,$84,$87,$80,$7B,$81,$7B
-                                        ; DATA XREF: ROM:frame_psyq_hook_2   o
+spr_psycrow_hook_down_2: dc.b   0,  1,$7C,$70,$84,$87,$80,$7B,$81,$7B
+                                        ; DATA XREF: ROM:frame_psycrow_hook_down_2   o
                 dc.w sprite_16_16
                 dc.w $797E
                 dc.w $9500 ! ((grp_96980 / 2) & $00FF)

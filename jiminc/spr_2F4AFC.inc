@@ -1,5 +1,5 @@
-spr_psyq_boss_1:    dc.b   0,  8,$65,$68,$91,$8C,$83,$7A,$84,$7A
-                                        ; DATA XREF: ROM:frame_psyq_boss_1   o
+spr_psycrow_aim_neutral_1: dc.b   0,  8,$65,$68,$91,$8C,$83,$7A,$84,$7A
+                                        ; DATA XREF: ROM:frame_psycrow_aim_neutral_1   o
                 dc.w sprite_24_32
                 dc.w $6972
                 dc.w $9500 ! ((grp_115FC0 / 2) & $00FF)

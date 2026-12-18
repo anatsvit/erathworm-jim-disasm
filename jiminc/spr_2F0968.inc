@@ -1,5 +1,5 @@
-byte_2F0968:    dc.b   0,$12,$5F,$59,$9A,$96,$7F,$6A,$80,$6A
-                                        ; DATA XREF: ROM:off_2600   o
+spr_submarine_damage_3: dc.b   0,$12,$5F,$59,$9A,$96,$7F,$6A,$80,$6A
+                                        ; DATA XREF: ROM:frame_submarine_damage_3   o
                 dc.w sprite_32_32
                 dc.w $6553
                 dc.w $9500 ! ((grp_34E00 / 2) & $00FF)

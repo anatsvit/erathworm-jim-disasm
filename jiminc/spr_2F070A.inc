@@ -1,5 +1,5 @@
-spr_submarine_0:    dc.b   0, $D,$5F,$59,$9A,$96,$7F,$81,$80,$81
-                                        ; DATA XREF: ROM:frame_submarine_0   o
+spr_submarine_damage_0: dc.b   0, $D,$5F,$59,$9A,$96,$7F,$81,$80,$81
+                                        ; DATA XREF: ROM:frame_submarine_damage_0   o
                 dc.w sprite_32_32
                 dc.w $6D4B
                 dc.w $9500 ! ((grp_34A00 / 2) & $00FF)
@@ -84,8 +84,8 @@ spr_submarine_0:    dc.b   0, $D,$5F,$59,$9A,$96,$7F,$81,$80,$81
                 dc.w $9600 ! (((grp_F1680 / 2) >> 8) & $00FF)
                 dc.w $9700 ! ((grp_F1680 / 2) >> 16)
                 dc.w 1
-submarine:      dc.b   0, $F,$5F,$59,$9A,$96,$7F,$6A,$80,$6A
-                                        ; DATA XREF: ROM:off_25F8   o
+spr_submarine_damage_1: dc.b   0, $F,$5F,$59,$9A,$96,$7F,$6A,$80,$6A
+                                        ; DATA XREF: ROM:frame_submarine_damage_1   o
                 dc.w sprite_32_32
                 dc.w $6D4B
                 dc.w $9500 ! ((grp_34A00 / 2) & $00FF)

@@ -1,5 +1,5 @@
-byte_2F89B6:    dc.b   0,  2,$66,$84,$9D,$8D,$81,$88,$82,$88
-                                        ; DATA XREF: ROM:off_2CA4   o
+spr_evilcat_pillar_break_2: dc.b   0,  2,$66,$84,$9D,$8D,$81,$88,$82,$88
+                                        ; DATA XREF: ROM:frame_evilcat_pillar_break_2   o
                 dc.w sprite_32_8
                 dc.w $6088
                 dc.w $9500 ! ((grp_9FA80 / 2) & $00FF)

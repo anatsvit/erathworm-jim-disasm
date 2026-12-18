@@ -43,7 +43,7 @@ ending_cow_move:
 ending_cow_fall:
                 fm_step 0, 6
                 fm_if_obj_w FM_LE, 4, $156, ending_cow_fall
-                fm_set_l dword_FFA79E, off_1B5B6A
+                fm_set_l obj_02_anim_ptr, off_1B5B6A
                 fm_set_b obj_02+$37, 0
                 fm_set_b ure_the_best_state, 4
 

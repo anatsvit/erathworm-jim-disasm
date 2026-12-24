@@ -1,5 +1,5 @@
-byte_2EF400:    dc.b   0,  3,$65,$68,$95,$9E,$7E,$80,$7F,$80
-                                        ; DATA XREF: ROM:off_24D8   o
+spr_continue_4:    dc.b   0,  3,$65,$68,$95,$9E,$7E,$80,$7F,$80
+                                        ; DATA XREF: ROM:frame_continue_4   o
                 dc.w sprite_16_8
                 dc.w $6E74
                 dc.w $9500 ! ((grp_D9900 / 2) & $00FF)

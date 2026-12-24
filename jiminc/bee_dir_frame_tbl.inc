@@ -1,6 +1,6 @@
 ; Кадр пчелы по направлению полёта (update_bee_direction_frame, update_proc object_bee): индекс = (dy+7)*15 + (dx+7),
 ; где dx = $1C(a1), dy = $1D(a1) - смещение объекта за кадр (update_objects_motion), обрезанное до -7..+7.
-; Значение 1..30 - номер анимации в dword_2566F8 (anim_bee, off_1B1E34..off_1B1EA4): 30 направлений по часовой
+; Значение 1..30 - номер анимации в bee_direction_anims (anim_bee_dir_01, anim_bee_dir_02..anim_bee_dir_30): 30 направлений по часовой
 ; стрелке ~12 град.: 1 - вверх, 8 - вправо, 16 - вниз, 24 - влево (и на месте, dx=dy=0).
 bee_dir_frame_tbl:
                 ; dx -7 -6 -5 -4 -3 -2 -1  0 +1 +2 +3 +4 +5 +6 +7

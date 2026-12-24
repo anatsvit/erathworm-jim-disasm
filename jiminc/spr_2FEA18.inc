@@ -1,5 +1,5 @@
-byte_2FEA18:    dc.b   0,  2,$75,$89,$8F,$8F,$82,$86,$83,$86
-                                        ; DATA XREF: ROM:off_3468   o
+spr_intestinal_boss_tear_land_3:    dc.b   0,  2,$75,$89,$8F,$8F,$82,$86,$83,$86
+                                        ; DATA XREF: ROM:frame_intestinal_boss_tear_land_3   o
                 dc.w sprite_32_8
                 dc.w $728A
                 dc.w $9500 ! ((grp_A1B00 / 2) & $00FF)

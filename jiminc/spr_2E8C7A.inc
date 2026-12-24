@@ -1,5 +1,5 @@
-byte_2E8C7A:    dc.b   0,  3,$7A,$65,$84,$8E,$81,$79,$86,$6B
-                                        ; DATA XREF: ROM:off_1DC4   o
+spr_naked_worm_walk_7:    dc.b   0,  3,$7A,$65,$84,$8E,$81,$79,$86,$6B
+                                        ; DATA XREF: ROM:frame_naked_worm_walk_7   o
                 dc.w sprite_16_16
                 dc.w $7883
                 dc.w $9500 ! ((grp_7C500 / 2) & $00FF)

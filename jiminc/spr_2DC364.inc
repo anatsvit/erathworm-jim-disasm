@@ -1,5 +1,5 @@
-byte_2DC364:    dc.b   0,  5,$71,$59,$A3,$90,$87,$60,$88,$60
-                                        ; DATA XREF: ROM:off_1610   o
+spr_jim_ride_hamster_6:    dc.b   0,  5,$71,$59,$A3,$90,$87,$60,$88,$60
+                                        ; DATA XREF: ROM:frame_jim_ride_hamster_6   o
                 dc.w sprite_32_24
                 dc.w $835D
                 dc.w $9500 ! ((grp_12F040 / 2) & $00FF)

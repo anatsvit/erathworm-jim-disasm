@@ -1,5 +1,5 @@
-byte_2ED288:    dc.b   0,  3,$96,$84,$A6,$8E,$86,$83,$87,$83
-                                        ; DATA XREF: ROM:off_2280   o
+spr_lawyer_shot_fall_1:    dc.b   0,  3,$96,$84,$A6,$8E,$86,$83,$87,$83
+                                        ; DATA XREF: ROM:frame_lawyer_shot_fall_1   o
                 dc.w sprite_32_16
                 dc.w $8981
                 dc.w $9500 ! ((grp_52400 / 2) & $00FF)

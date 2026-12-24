@@ -1,5 +1,5 @@
-byte_2F026C:    dc.b   0,  2,$79,$57,$86,$87,$87,$69,$88,$69
-                                        ; DATA XREF: ROM:off_25D0   o
+spr_zipline_tandem_pulley_fall_1:    dc.b   0,  2,$79,$57,$86,$87,$87,$69,$88,$69
+                                        ; DATA XREF: ROM:frame_zipline_tandem_pulley_fall_1   o
                 dc.w sprite_16_32
                 dc.w $7F5C
                 dc.w $9500 ! ((grp_6B400 / 2) & $00FF)

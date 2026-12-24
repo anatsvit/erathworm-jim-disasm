@@ -223,7 +223,7 @@ is_jim_hanging equ $FFFFFD0D
 is_jim_sliding equ $FFFFFD0E ;Jim на крутой поверхности лезет вверх или скользит вниз
 submarine_turbines_angle equ $FFFFFD0F ; угол двух турбин подлодки 0..$3F (влево +1, вправо -1), задаёт кадры турбин/пламени и вектор тяги из dword_253686
 submarine_turbines_angle_prev equ $FFFFFD10
-jim_ride_obj_id equ $FFFFFD11 ;ID объекта, на котором Джим едет/стоит в текущем кадре (фуникулёр $5E/$5F, подлодка $40, изумрудные лифты $56/$5A/$5B, движущаяся платформа $61 - флаг bit4 в байте 6 объекта). 0 - ни на чём. Обычная земля/тайлы сюда НЕ пишутся, для них platform_type_under_jim
+jim_ride_obj_id equ $FFFFFD11 ;ID объекта, на котором Джим едет/стоит в текущем кадре (тандем-ролик зиплайна $5E/$5F, подлодка $40, изумрудные лифты $56/$5A/$5B, движущаяся платформа $61 - флаг bit4 в байте 6 объекта). 0 - ни на чём. Обычная земля/тайлы сюда НЕ пишутся, для них platform_type_under_jim
 jim_ride_obj_id_prev equ $FFFFFD12 ;Значение jim_ride_obj_id за прошлый кадр
 is_chain_activity_under_jim equ $FFFFFD13 ;Джим пересёкся с активностью цепи в этом кадре (ставит activity_chain, сбрасывает jim_activities_collision каждый кадр)
 is_jim_on_chain equ $FFFFFD14 ;Джим реально висит/лезет по цепи (ставит и сбрасывает chain_main). Отключает гравитацию и удар хлыстом, разрешает стрельбу и прыжок без земли под ногами, включает анимацию висения. Не путать с is_jim_hanging (подтягивание на уступе)
@@ -303,7 +303,7 @@ is_snot_defeated equ $FFFFFD6E
 byte_FFFD6F equ $FFFFFD6F
 jim_bungee_health_shown equ $FFFFFD70 ;Snot a Problem: последнее отображённое здоровье Джима (две ASCII-цифры jim_health+1/+2) для индикатора stru_25AF1C (update_jim_bungee_health). $A при старте (snot_init_bungee_round). При изменении анимация из off_258112, при 0 Джим срывается (is_jim_bungee_snapped=$FF)
 snot_bungee_health_shown equ $FFFFFD71 ;Snot a Problem: последнее отображённое здоровье сопли (младший полубайт байта 1 объекта snot_obj_ptr) для индикатора stru_25AF34 (update_snot_bungee_health). $A при старте (snot_init_bungee_round). При изменении анимация из off_25813E
-rope_anim_index equ $FFFFFD72 ;Snot a Problem: анимация верёвки stru_25AF7C (anim_rope), читается в update_jim_bungee_rope. Бит 7 - зеркалирование (байт 9 объекта), биты 0-6 - индекс в off_257FB0. Записи нет ни в коде, ни в скриптах - всегда 0 (off_1B0FDC)
+rope_anim_index equ $FFFFFD72 ;Snot a Problem: анимация верёвки stru_25AF7C (anim_rope), читается в update_jim_bungee_rope. Бит 7 - зеркалирование (байт 9 объекта), биты 0-6 - индекс в jim_bungee_rope_anims. Скрипты анимации Джима задают индекс через fa_set_b, при обрыве используются $A-$D.
 camera_y_prev equ $FFFFFD74
 butt_boss_debris_timer equ $FFFFFD76 ;Таймер обломков после победы над саб-боссом Buttville. $1E в whip_to_butt_sub_boss, в btv_sfb_level_events -1 за кадр, раз в 4 кадра спавнит обломок stru_25B294 около X=$17CC
 ure_the_best_state equ $FFFFFD77 ;Фаза финального экрана ure_the_best_screen. Обнуляется при входе, промежуточные значения пишут анимационные скрипты. 7 + Start -> 8 (белая палитра, очистка plane A), $D - выход

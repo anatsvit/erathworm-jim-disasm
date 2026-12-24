@@ -1,5 +1,5 @@
-byte_2D0692:    dc.b   0,  2,$8A,$6F,$98,$86,$91,$7A,$92,$7A
-                                        ; DATA XREF: ROM:off_D5C   o
+spr_crow_dragging_jim_5:    dc.b   0,  2,$8A,$6F,$98,$86,$91,$7A,$92,$7A
+                                        ; DATA XREF: ROM:frame_crow_dragging_jim_5   o
                 dc.w sprite_8_32
                 dc.w $8B6B
                 dc.w $9500 ! ((grp_A3800 / 2) & $00FF)

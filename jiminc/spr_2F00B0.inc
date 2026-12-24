@@ -1,5 +1,5 @@
-byte_2F00B0:    dc.b   0,  8,$44,$45,$BD,$94,$80,$8D,$81,$8D
-                                        ; DATA XREF: ROM:off_25B8   o
+spr_spring_platform_6:    dc.b   0,  8,$44,$45,$BD,$94,$80,$8D,$81,$8D
+                                        ; DATA XREF: ROM:frame_spring_platform_6   o
                 dc.w sprite_32_16
                 dc.w $417C
                 dc.w $9500 ! ((grp_53900 / 2) & $00FF)

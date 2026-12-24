@@ -693,8 +693,8 @@ stru_25AA54:    dc.b $86                ; obj_id
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
 stru_25AA6C:    dc.b $5E                ; obj_id
-                                        ; DATA XREF: spawn_funicular_to_left_down   o
-                                        ; spawn_funicular_to_right_down   o ...
+                                        ; DATA XREF: spawn_zipline_tandem_pulley_to_left_down   o
+                                        ; spawn_zipline_tandem_pulley_to_right_down   o ...
                 dc.b 0                  ; health
                 dc.b $B1                ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -702,12 +702,12 @@ stru_25AA6C:    dc.b $5E                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w $6000              ; sprite_attr
-                dc.l anim_funicular     ; anim_address
+                dc.l anim_zipline_tandem_pulley     ; anim_address
                 dc.b 3                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
-                dc.l funicular_end_falling         ; update_proc
+                dc.l zipline_tandem_pulley_end_falling         ; update_proc
 stru_25AA84:    dc.b $19                ; obj_id
                                         ; DATA XREF: chuck_boss_magnet:loc_25633A   o
                 dc.b 0                  ; health
@@ -874,7 +874,7 @@ stru_25AB74:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AB8C:    dc.b $3F                ; obj_id
+object_njc_garbage:    dc.b $3F                ; obj_id
                                         ; DATA XREF: njc_level_events+FC   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
@@ -1132,7 +1132,7 @@ stru_25AD0C:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AD24:    dc.b $9B                ; obj_id
+object_lawyer_suitcase:    dc.b $9B                ; obj_id
                                         ; DATA XREF: ROM:001B09E2   o
                                         ; fire_to_whipped_lawyer+4C   o
                 dc.b 0                  ; health
@@ -1259,7 +1259,7 @@ stru_25ADCC:    dc.b $5B                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25ADE4:    dc.b $86                ; obj_id
+object_evilcat_bomb:    dc.b $86                ; obj_id
                                         ; DATA XREF: ROM:001B3A56   o
                 dc.b 0                  ; health
                 dc.b 1                  ; obj_flags
@@ -1289,7 +1289,7 @@ object_stalactite:    dc.b $76                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AE14:    dc.b $86                ; obj_id
+object_evilcat_bomber:    dc.b $86                ; obj_id
                                         ; DATA XREF: spawn_evil_cat_bomber+14   o
                 dc.b 0                  ; health
                 dc.b $20                ; obj_flags
@@ -1298,7 +1298,7 @@ stru_25AE14:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w $4000              ; sprite_attr
-                dc.l anim_unknown_3     ; anim_address
+                dc.l anim_evilcat_bomber_hide     ; anim_address
                 dc.b 7                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
@@ -1857,7 +1857,8 @@ stru_25B174:    dc.b $57                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B18C:    dc.b $7F                ; obj_id
+; Hidden marker for Pete. $48 points to the spring platform used by pete_try_land_on_platform.
+object_pete_spring_platform_marker:    dc.b $7F                ; obj_id
                                         ; DATA XREF: spawn_spring_platform+2A   o
                                         ; spawn_spring_platform_2+28   o
                 dc.b 0                  ; health
@@ -1867,7 +1868,7 @@ stru_25B18C:    dc.b $7F                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w 0                  ; sprite_attr
-                dc.l anim_unknown_8     ; anim_address
+                dc.l anim_pete_spring_platform_marker     ; anim_address
                 dc.b 0                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
@@ -2266,7 +2267,7 @@ object_bee:    dc.b $18                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l bee_move_script      ; move_script
                 dc.w $4000              ; sprite_attr
-                dc.l anim_bee           ; anim_address
+                dc.l anim_bee_dir_01           ; anim_address
                 dc.b 2                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b $82                ; behavior_flags
@@ -3256,7 +3257,7 @@ object_jim_on_rocket_win:    dc.b $86                ; obj_id
                 dc.b $FF                ; flip_x
                 dc.l jim_rocket_win_script ; move_script
                 dc.w $6000              ; sprite_attr
-                dc.l off_1AF7E8         ; anim_address
+                dc.l anim_jim_planet_descent         ; anim_address
                 dc.b $E                 ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b $82                ; behavior_flags

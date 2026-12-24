@@ -1,5 +1,5 @@
-byte_2ED598:    dc.b   0,  2,$78,$64,$88,$93,$80,$79,$81,$79
-                                        ; DATA XREF: ROM:off_22A8   o
+spr_lawyer_whipped_3:    dc.b   0,  2,$78,$64,$88,$93,$80,$79,$81,$79
+                                        ; DATA XREF: ROM:frame_lawyer_whipped_3   o
                 dc.w sprite_24_24
                 dc.w $7468
                 dc.w $9500 ! ((grp_14C1A0 / 2) & $00FF)

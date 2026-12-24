@@ -1,5 +1,5 @@
-byte_2E909A:    dc.b   0,  2,$74,$64,$86,$8E,$81,$78,$80,$72
-                                        ; DATA XREF: ROM:off_1E0C   o
+spr_naked_worm_hit_2:    dc.b   0,  2,$74,$64,$86,$8E,$81,$78,$80,$72
+                                        ; DATA XREF: ROM:frame_naked_worm_hit_2   o
                 dc.w sprite_24_32
                 dc.w $7262
                 dc.w $9500 ! ((grp_104EC0 / 2) & $00FF)

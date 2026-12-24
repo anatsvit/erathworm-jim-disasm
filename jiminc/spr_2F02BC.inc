@@ -1,5 +1,5 @@
-spr_funicular_straight_1:       dc.b   0,  1,$79,$57,$86,$87,$7F,$68,$80,$68
-                                        ; DATA XREF: ROM:frame_funicular_straight_1   o
+spr_zipline_tandem_pulley_straight_1:       dc.b   0,  1,$79,$57,$86,$87,$7F,$68,$80,$68
+                                        ; DATA XREF: ROM:frame_zipline_tandem_pulley_straight_1   o
                 dc.w sprite_32_16
                 dc.w $725C
                 dc.w $9500 ! ((grp_53E00 / 2) & $00FF)

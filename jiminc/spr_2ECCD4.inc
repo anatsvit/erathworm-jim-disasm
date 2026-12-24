@@ -1,5 +1,5 @@
-byte_2ECCD4:    dc.b   0,  2,$72,$7A,$8C,$89,$7F,$81,$80,$81
-                                        ; DATA XREF: ROM:off_2200   o
+spr_bee_death_2:    dc.b   0,  2,$72,$7A,$8C,$89,$7F,$81,$80,$81
+                                        ; DATA XREF: ROM:frame_bee_death_2   o
                 dc.w sprite_16_16
                 dc.w $8080
                 dc.w $9500 ! ((grp_88000 / 2) & $00FF)

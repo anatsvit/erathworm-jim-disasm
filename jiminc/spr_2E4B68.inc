@@ -1,5 +1,5 @@
-byte_2E4B68:    dc.b   0,  4,$70,$6B,$93,$8F,$81,$7D,$76,$73
-                                        ; DATA XREF: ROM:off_1B70   o
+spr_andy_asteroid_hit_2_6:    dc.b   0,  4,$70,$6B,$93,$8F,$81,$7D,$76,$73
+                                        ; DATA XREF: ROM:frame_andy_asteroid_hit_2_6   o
                 dc.w sprite_16_32
                 dc.w $7569
                 dc.w $9500 ! ((grp_65A00 / 2) & $00FF)

@@ -1,5 +1,5 @@
-byte_2D0620:    dc.b   0,  1,$62,$7A,$6E,$8B,$68,$82,$69,$82
-                                        ; DATA XREF: ROM:off_D50   o
+spr_crow_dragging_jim_2:    dc.b   0,  1,$62,$7A,$6E,$8B,$68,$82,$69,$82
+                                        ; DATA XREF: ROM:frame_crow_dragging_jim_2   o
                 dc.w sprite_16_16
                 dc.w $6078
                 dc.w $9500 ! ((grp_75B80 / 2) & $00FF)

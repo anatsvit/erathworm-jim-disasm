@@ -1,5 +1,5 @@
-byte_2E169A:    dc.b   0,  9,$71,$58,$93,$8F,$86,$6F,$87,$6F
-                                        ; DATA XREF: ROM:off_1954   o
+spr_jim_evilcat_soul_hit_6:    dc.b   0,  9,$71,$58,$93,$8F,$86,$6F,$87,$6F
+                                        ; DATA XREF: ROM:frame_jim_evilcat_soul_hit_6   o
                 dc.w sprite_16_24
                 dc.w $7E5B
                 dc.w $9500 ! ((grp_179A40 / 2) & $00FF)

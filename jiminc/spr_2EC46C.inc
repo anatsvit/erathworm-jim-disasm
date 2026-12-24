@@ -1,5 +1,5 @@
-byte_2EC46C:    dc.b   0,  2,$75,$73,$88,$8D,$7E,$80,$7F,$80
-                                        ; DATA XREF: ROM:off_20E8   o
+spr_njc_garbage_traffic_cone_0:    dc.b   0,  2,$75,$73,$88,$8D,$7E,$80,$7F,$80
+                                        ; DATA XREF: ROM:frame_njc_garbage_traffic_cone_0   o
                 dc.w sprite_16_24
                 dc.w $7A79
                 dc.w $9500 ! ((grp_17B240 / 2) & $00FF)

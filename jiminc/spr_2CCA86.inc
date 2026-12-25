@@ -1,5 +1,5 @@
-byte_2CCA86:    dc.b   0,  7,$45,$7D,$AE,$90,$79,$86,$7A,$86
-                                        ; DATA XREF: ROM:off_7EC   o
+spr_aquarium_shatter_4:    dc.b   0,  7,$45,$7D,$AE,$90,$79,$86,$7A,$86
+                                        ; DATA XREF: ROM:frame_aquarium_shatter_4   o
                 dc.w sprite_32_16
                 dc.w $6C83
                 dc.w $9500 ! ((grp_46200 / 2) & $00FF)

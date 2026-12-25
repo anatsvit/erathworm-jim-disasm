@@ -1,5 +1,5 @@
-byte_2D030A:    dc.b   0,  2,$70,$6E,$8C,$8C,$7E,$7D,$7F,$7D
-                                        ; DATA XREF: ROM:off_D04   o
+spr_continue_tin_can_open_14:    dc.b   0,  2,$70,$6E,$8C,$8C,$7E,$7D,$7F,$7D
+                                        ; DATA XREF: ROM:frame_continue_tin_can_open_14   o
                 dc.w sprite_24_24
                 dc.w $777C
                 dc.w $9500 ! ((grp_13E9A0 / 2) & $00FF)

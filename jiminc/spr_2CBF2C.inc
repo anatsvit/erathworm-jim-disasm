@@ -1,5 +1,5 @@
-byte_2CBF2C:    dc.b   0,  4,$66,$78,$94,$8C,$7C,$7C,$7D,$7C
-                                        ; DATA XREF: ROM:off_6B8   o
+spr_big_skyrock_impact_1:    dc.b   0,  4,$66,$78,$94,$8C,$7C,$7C,$7D,$7C
+                                        ; DATA XREF: ROM:frame_big_skyrock_impact_1   o
                 dc.w sprite_32_24
                 dc.w $7073
                 dc.w $9500 ! ((grp_11E0C0 / 2) & $00FF)

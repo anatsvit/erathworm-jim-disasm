@@ -1,5 +1,5 @@
-byte_2E9C86:    dc.b   0,  6,$68,$53,$A1,$78,$84,$65,$85,$65
-                                        ; DATA XREF: ROM:off_1EC4   o
+spr_dog_bite_jim_on_chain_2:    dc.b   0,  6,$68,$53,$A1,$78,$84,$65,$85,$65
+                                        ; DATA XREF: ROM:frame_dog_bite_jim_on_chain_2   o
                 dc.w sprite_32_24
                 dc.w $7558
                 dc.w $9500 ! ((grp_12F4C0 / 2) & $00FF)

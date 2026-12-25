@@ -1,5 +1,5 @@
-byte_2CEE12:    dc.b   0,  4,$71,$68,$8F,$82,$80,$7A,$81,$7A
-                                        ; DATA XREF: ROM:off_B2C   o
+spr_chain_mechanism_3:    dc.b   0,  4,$71,$68,$8F,$82,$80,$7A,$81,$7A
+                                        ; DATA XREF: ROM:frame_chain_mechanism_3   o
                 dc.w sprite_32_32
                 dc.w $6F6E
                 dc.w $9500 ! ((grp_12800 / 2) & $00FF)

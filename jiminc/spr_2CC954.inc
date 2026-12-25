@@ -1,5 +1,5 @@
-byte_2CC954:    dc.b   0,  4,$5C,$75,$A2,$8F,$7F,$82,$80,$82
-                                        ; DATA XREF: ROM:off_7E0   o
+spr_aquarium_shatter_1:    dc.b   0,  4,$5C,$75,$A2,$8F,$7F,$82,$80,$82
+                                        ; DATA XREF: ROM:frame_aquarium_shatter_1   o
                 dc.w sprite_32_32
                 dc.w $5E73
                 dc.w $9500 ! ((grp_10000 / 2) & $00FF) ; SET_LOWER_BYTE_OF_DMA_SRC_TO_$00

@@ -62,7 +62,7 @@ evil_cat_soul_speed_1:
                 fm_if_obj_bit_clr 7, 4, evil_cat_soul_speed_1
 
 evil_cat_soul_land:
-                fm_set_obj_l $20, off_1B3D28
+                fm_set_obj_l $20, anim_evilcat_soul_bounce
                 fm_end
 
 evil_cat_soul_jump:

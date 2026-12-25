@@ -1,5 +1,5 @@
-byte_2CFF4E:    dc.b   0,  1,$72,$17,$81,$28,$79,$1F,$7A,$1F
-                                        ; DATA XREF: ROM:off_C9C   o
+spr_continue_tin_can_drop_0:    dc.b   0,  1,$72,$17,$81,$28,$79,$1F,$7A,$1F
+                                        ; DATA XREF: ROM:frame_continue_tin_can_drop_0   o
                 dc.w sprite_16_24
                 dc.w $7015
                 dc.w $9500 ! ((grp_170BC0 / 2) & $00FF)

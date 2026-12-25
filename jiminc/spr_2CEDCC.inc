@@ -1,5 +1,5 @@
-byte_2CEDCC:    dc.b   0,  4,$71,$68,$8F,$82,$80,$7A,$81,$7A
-                                        ; DATA XREF: ROM:off_B28   o
+spr_chain_mechanism_2:    dc.b   0,  4,$71,$68,$8F,$82,$80,$7A,$81,$7A
+                                        ; DATA XREF: ROM:frame_chain_mechanism_2   o
                 dc.w sprite_32_32
                 dc.w $6F6E
                 dc.w $9500 ! ((grp_12600 / 2) & $00FF)

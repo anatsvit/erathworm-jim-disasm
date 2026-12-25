@@ -1,5 +1,5 @@
-byte_2CC8C8:    dc.b   0,  2,$76,$5E,$8C,$8E,$81,$76,$82,$76
-                                        ; DATA XREF: ROM:off_7D8   o
+spr_aquarium_flip_6:    dc.b   0,  2,$76,$5E,$8C,$8E,$81,$76,$82,$76
+                                        ; DATA XREF: ROM:frame_aquarium_flip_6   o
                 dc.w sprite_24_32
                 dc.w $7561
                 dc.w $9500 ! ((grp_F9940 / 2) & $00FF) ; SET_LOWER_BYTE_OF_DMA_SRC_TO_$A0

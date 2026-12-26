@@ -106,8 +106,8 @@ obj_01_tunnel_dist equ $FFFFA77A
 obj_02 equ $FFFFA77E
 obj_02_anim_ptr equ $FFFFA79E
 obj_pool_ad06 equ $FFFFA7D4
-unk_FFA82A equ $FFFFA82A
-unk_FFA880 equ $FFFFA880
+ending_rock_slot equ $FFFFA82A ; object_ending_rock_break in ure_the_best_screen
+ending_princess_rock_slot equ $FFFFA880
 unk_FFA8D6 equ $FFFFA8D6
 unk_FFAC32 equ $FFFFAC32
 obj_pool_ad66 equ $FFFFAE36
@@ -233,7 +233,7 @@ plasma_icon_anim_offset equ $FFFFFD17
 submarine_x_frac equ $FFFFFD18 ; дробная часть X подлодки: в update_objects_motion младший байт скорости $18(a1) (8.8) копится сюда, при переносе X (2(a1)) ±1 пиксель
 submarine_y_frac equ $FFFFFD1A ; дробная часть Y подлодки: то же для скорости $1A(a1) и Y (4(a1))
 jim_skip_idle_reset equ $FFFFFD1C
-is_jim_crouching equ $FFFFFD1E ;Джим сидит: ставится в jim_enter_crouch при нажатом «вниз» на земле (jim_state=$23, анимация anim_jim_crouch/off_1AE74A), сбрасывается при отпускании «вниз» и при прыжке. Пока стоит - анимация сидения зациклена, после сброса - вставание. Удар хлыстом сидя (off_1AED62). Не путать с is_jim_downing (кнопка «вниз»)
+is_jim_crouching equ $FFFFFD1E ;Джим сидит: ставится в jim_enter_crouch при нажатом «вниз» на земле (jim_state=$23, анимация anim_jim_crouch/anim_naked_worm_crouch), сбрасывается при отпускании «вниз» и при прыжке. Пока стоит - анимация сидения зациклена, после сброса - вставание. Удар хлыстом сидя (anim_jim_whip_crouching). Не путать с is_jim_downing (кнопка «вниз»)
 jim_dead_enable equ $FFFFFD21
 is_ufo_holding_jim equ $FFFFFD22
 is_jim_blocked_by_enemy equ $FFFFFD23
@@ -276,9 +276,9 @@ ufo_bump_cooldown equ $FFFFFD4D ; пауза после столкновения
 jim_at_air_refiller equ $FFFFFD4E ; Джим у станции подкачки воздуха: сбрасывается каждый кадр в sub_248C3A, ставит refill_submarine_air (ROM:38CC) - примагничивает Джима, перезапускает submarine_air_tick_timer, раз в 8 кадров +1 submarine_air_seconds_left. Пока стоит - анимации подлодки не выпускают пузыри object_air_bubble
 submarine_hud_spawned equ $FFFFFD4F ; объекты табло подлодки созданы: collision_with_submarine при посадке создаёт два obj_submarine_air_digit (цифры anim_submarine_air_digit_0, update_submarine_air_tens/update_submarine_air_units) в $1D7/$D3 и $1FA/$D3 - видимо счётчик воздуха; цифры при jim_ride_obj_id != $40 сбрасывают флаг и удаляются
 chicken_lever_cooldown equ $FFFFFD50 ; пауза после удара по рычагу у босса-курицы: whip_to_chicken_boss_lever ставит $12 (звук $32, анимация off_1B6016, патроны), пока не 0 - удар игнорируется; уменьшается каждый кадр в lvl5_lab_level_events (ROM:25BE70)
-butt_boss_counterattack equ $FFFFFD51 ; запрос контратаки саб-босса задницы: fire_to_butt_sub_boss ставит при попадании обычным оружием под углом (shot_angle_current != 0, раз в 8 кадров). Анимация босса ждёт флаг, затем поворот к Джиму, снаряды stru_25B264/stru_25B294 (звук $43) и сброс
+butt_boss_counterattack equ $FFFFFD51 ; запрос контратаки саб-босса задницы: fire_to_butt_sub_boss ставит при попадании обычным оружием под углом (shot_angle_current != 0, раз в 8 кадров). Анимация босса ждёт флаг, затем поворот к Джиму, снаряды object_buttville_egg/object_buttville_debris (звук $43) и сброс
 monkey_head_variant equ $FFFFFD52 ; вариант головы Monkey-for-a-Head 0/1/2: ставят activity_monkey_head_variant_0/1/2 (ROM:56C4/56C8/56CC); spawn_monkey_head/_2/_3 срабатывает только свой - голова появляется в точке последнего триггера
-rock_shower_intensity equ $FFFFFD54 ; For Pete's Sake: интенсивность каменного дождя. pete_level_events раз в 8 кадров: +1 пока стоит rock_shower_active, иначе -4 до 0; random_in_range+intensity >= $1E - камень снизу экрана (<$3C object_small_skyrock, <$5A stru_25B06C, иначе object_big_skyrock), >= $B4 - дождь выключается. activity_start_rock_shower (ROM:58B8) включает дождь только при 0; collision_with_puppy_evil сбрасывает
+rock_shower_intensity equ $FFFFFD54 ; For Pete's Sake: интенсивность каменного дождя. pete_level_events раз в 8 кадров: +1 пока стоит rock_shower_active, иначе -4 до 0; random_in_range+intensity >= $1E - камень снизу экрана (<$3C object_small_skyrock, <$5A object_pete_medium_rock, иначе object_big_skyrock), >= $B4 - дождь выключается. activity_start_rock_shower (ROM:58B8) включает дождь только при 0; collision_with_puppy_evil сбрасывает
 camera_target_x equ $FFFFFD56
 camera_target_y equ $FFFFFD58
 camera_disable_value equ $FFFFFD5A
@@ -301,22 +301,22 @@ snot_intro_bungee_phase equ $FFFFFD6C ;Snot a Problem: фаза спуска н�
 snot_hits_count equ $FFFFFD6D ; счётчик столкновений Джима с соплёй, на 12-м обнуляется и включает snot_rage_timer
 is_snot_defeated equ $FFFFFD6E
 byte_FFFD6F equ $FFFFFD6F
-jim_bungee_health_shown equ $FFFFFD70 ;Snot a Problem: последнее отображённое здоровье Джима (две ASCII-цифры jim_health+1/+2) для индикатора stru_25AF1C (update_jim_bungee_health). $A при старте (snot_init_bungee_round). При изменении анимация из off_258112, при 0 Джим срывается (is_jim_bungee_snapped=$FF)
-snot_bungee_health_shown equ $FFFFFD71 ;Snot a Problem: последнее отображённое здоровье сопли (младший полубайт байта 1 объекта snot_obj_ptr) для индикатора stru_25AF34 (update_snot_bungee_health). $A при старте (snot_init_bungee_round). При изменении анимация из off_25813E
-rope_anim_index equ $FFFFFD72 ;Snot a Problem: анимация верёвки stru_25AF7C (anim_rope), читается в update_jim_bungee_rope. Бит 7 - зеркалирование (байт 9 объекта), биты 0-6 - индекс в jim_bungee_rope_anims. Скрипты анимации Джима задают индекс через fa_set_b, при обрыве используются $A-$D.
+jim_bungee_health_shown equ $FFFFFD70 ;Snot a Problem: последнее отображённое здоровье Джима (две ASCII-цифры jim_health+1/+2) для индикатора object_jim_bungee_health_bar (update_jim_bungee_health). $A при старте (snot_init_bungee_round). При изменении анимация из jim_bungee_health_anims, при 0 Джим срывается (is_jim_bungee_snapped=$FF)
+snot_bungee_health_shown equ $FFFFFD71 ;Snot a Problem: последнее отображённое здоровье сопли (младший полубайт байта 1 объекта snot_obj_ptr) для индикатора object_snot_bungee_health_bar (update_snot_bungee_health). $A при старте (snot_init_bungee_round). При изменении анимация из snot_bungee_health_anims
+rope_anim_index equ $FFFFFD72 ;Snot a Problem: анимация верёвки object_jim_bungee_rope (anim_rope), читается в update_jim_bungee_rope. Бит 7 - зеркалирование (байт 9 объекта), биты 0-6 - индекс в jim_bungee_rope_anims. Скрипты анимации Джима задают индекс через fa_set_b, при обрыве используются $A-$D.
 camera_y_prev equ $FFFFFD74
-butt_boss_debris_timer equ $FFFFFD76 ;Таймер обломков после победы над саб-боссом Buttville. $1E в whip_to_butt_sub_boss, в btv_sfb_level_events -1 за кадр, раз в 4 кадра спавнит обломок stru_25B294 около X=$17CC
+butt_boss_debris_timer equ $FFFFFD76 ;Таймер обломков после победы над саб-боссом Buttville. $1E в whip_to_butt_sub_boss, в btv_sfb_level_events -1 за кадр, раз в 4 кадра спавнит обломок object_buttville_debris около X=$17CC
 ure_the_best_state equ $FFFFFD77 ;Фаза финального экрана ure_the_best_screen. Обнуляется при входе, промежуточные значения пишут анимационные скрипты. 7 + Start -> 8 (белая палитра, очистка plane A), $D - выход
 evil_cat_phase1_active equ $FFFFFD78 ;Evil the Cat: 1 при старте первой фазы (wth_evl_level_init), 0 при переходе во вторую (wth_evl_level_events, loc_24FE66). В коде не читается, видимо читается скриптами
 evil_cat_phase2_state equ $FFFFFD79 ;Evil the Cat, начало второй фазы (wth_evl_level_events): 0 - ещё не было реплики (funchar_text_id=$27), 1 - после реплики, 2 - после таймера evil_cat_soul_spawn_timer (palette2_index=4), дальше спавн огня
 evil_cat_souls_killed equ $FFFFFD7A ;Evil the Cat: число убитых кошачьих душ во второй фазе, 0..9. +1 в whip_to_evil_cat_soul, индекс в evilcat_soul_digit_anims. При 9 - конец боя (wth_evl_level_events)
 evil_cat_invul_timer equ $FFFFFD7B ;Evil the Cat: кулдаун после попадания, $1E кадров. Пока не 0, evil_cat_hit_pending обнуляется (wth_evl_level_events)
-evil_cat_hit_pending equ $FFFFFD7C ;Evil the Cat: попадание. +1 делает скрипт evil_cat_flame_move объекта stru_25AE8C (anim_fireburn_5) командой $90 (scmd_10_add_var/loc_249970). Если не 0 и нет кулдауна - evil_cat_hp -1
+evil_cat_hit_pending equ $FFFFFD7C ;Evil the Cat: попадание. +1 делает скрипт evil_cat_flame_move объекта object_evilcat_moving_flame (anim_fireburn_5) командой $90 (scmd_10_add_var/loc_249970). Если не 0 и нет кулдауна - evil_cat_hp -1
 evil_cat_hp equ $FFFFFD7D ;Evil the Cat: здоровье первой фазы, $14 в wth_evl_level_init. -1 за попадание в wth_evl_level_events. При 0 - вторая фаза (update_evil_cat_health)
 evil_cat_hp_shown equ $FFFFFD7E ;Evil the Cat: последнее отображённое evil_cat_hp. update_evil_cat_health при изменении выбирает анимацию evilcat_pillar_damage_anims[hp/4], при 0 ставит is_evil_cat_defeated/evil_cat_map_update_pending/camera_lock_y
 stalactite_spawn_vel_y equ $FFFFFD80 ;Сталактиты: начальная скорость Y (8.8) для следующего сталактита, пишется в $1A объекта в spawn_stalactite. Старт серии $FE00 (подскок вверх), каждый спавн +$80; в режиме 2 сброс в 0 при смене направления. Дальше падение гравитацией ($3C/кадр)
 stalactite_spawn_x equ $FFFFFD82 ;Сталактиты: X следующего сталактита. В начале серии camera_x+$140 (режим 0, правый край) или camera_x-$14 (режим 1, левый край), затем каждый спавн -/+ stalactite_spawn_step_x
-stalactite_rain_cooldown equ $FFFFFD84 ;Сталактиты: пауза перед следующей бомбой Evil the Cat. update_evil_cat_bomber (бомбардировщик stru_25AE14) уменьшает раз в 2 кадра; при 0 и бомбардировщике в окне экрана ставит $F0 и включает анимацию off_1B3A30, которая сбрасывает бомбу stru_25ADE4. Каждый спавн сталактита (spawn_stalactite) снова ставит $F0 - пока сыплются сталактиты, новой бомбы нет
+stalactite_rain_cooldown equ $FFFFFD84 ;Сталактиты: пауза перед следующей бомбой Evil the Cat. update_evil_cat_bomber (бомбардировщик object_evilcat_bomber) уменьшает раз в 2 кадра; при 0 и бомбардировщике в окне экрана ставит $F0 и включает анимацию off_1B3A30, которая сбрасывает бомбу object_evilcat_bomb. Каждый спавн сталактита (spawn_stalactite) снова ставит $F0 - пока сыплются сталактиты, новой бомбы нет
 stalactite_rain_pattern equ $FFFFFD85 ;Сталактиты: режим серии, пишет анимация бомбы anim_bomb командой $ED01 после взрыва - по очереди 0, 1, 2. 0 - 15 штук справа налево, 1 - 15 штук слева направо, 2 - зигзаг: 10 справа налево, затем 10 слева направо, по кругу
 stalactite_spawn_index equ $FFFFFD86 ;Сталактиты: номер сталактита в серии, +1 за спавн, обнуляется анимацией anim_bomb ($ED01). 0 - взять стартовый X от камеры. В режиме 2: $0A - смена направления, $14 - сброс в $FF (-> 0)
 stalactite_spawn_step_x equ $FFFFFD87 ;Сталактиты: шаг по X между соседними сталактитами. $1E в режимах 0/1, $1D в режиме 2
@@ -328,14 +328,14 @@ psycrow_facing equ $FFFFFD8D ;Направление взгляда Psy-Crow: 0 
 word_FFFD8E equ $FFFFFD8E
 evil_cat_bg_anchor_y equ $FFFFFD90
 evil_cat_soul_spawn_timer equ $FFFFFD92
-secret_continue_enabled equ $FFFFFD94 ;Флаг тайника континью. Ставится один раз в activity_enable_secret_continue (вызов из скрипта объекта): звук $3C + объект stru_25A994 у Джима. Пока не 0, spawn_continue_conditionally создаёт континью
+secret_continue_enabled equ $FFFFFD94 ;Флаг тайника континью. Ставится один раз в activity_enable_secret_continue (вызов из скрипта объекта): звук $3C + объект object_secret_continue_stars у Джима. Пока не 0, spawn_continue_conditionally создаёт континью
 secret_life_enabled equ $FFFFFD95 ;Флаг тайника жизни. Ставится один раз в activity_enable_secret_life (вызов из скрипта объекта). Пока не 0, spawn_live_conditionally создаёт жизнь
 secret_hp_atom_enabled equ $FFFFFD96 ;Флаг тайника атома здоровья. Ставится один раз в activity_enable_secret_hp_atom (вызов из скрипта объекта). Пока не 0, spawn_hp_atom_conditionally создаёт атом
 secret_hp_molecule_enabled equ $FFFFFD97 ;Флаг тайника молекулы здоровья. Ставится один раз в activity_enable_secret_hp_molecule (вызов из скрипта объекта). Пока не 0, spawn_hp_molecule_conditionally создаёт молекулу
 secret_gun_enabled equ $FFFFFD98 ;Флаг тайника патронов. Ставится один раз в activity_enable_secret_gun (вызов из скрипта объекта). Пока не 0, spawn_gun_conditionally создаёт патроны
 secret_plasma_enabled equ $FFFFFD99 ;Флаг тайника плазмы. Ставится один раз в activity_enable_secret_plasma (вызов из скрипта объекта). Пока не 0, spawn_plasma_gun_conditionally создаёт плазму (если plasma_count_ammo < 9)
 is_continue_screen equ $FFFFFD9A ;Флаг экрана континью (show_continue_screen). $FF на время экрана, сбрасывается при выходе. Пока не 0, scmd_0E_jim_default_anim держит Джима в anim_jim_idle (jim_state = 4)
-queen_boss_damage equ $FFFFFD9B ;Урон боссу-королеве, 0..$3C. Плазма +5, обычный выстрел +1 (раз в 8 кадров), jim_win_queen +3. При $3C - победа (loc_254308)
+queen_boss_damage equ $FFFFFD9B ;Урон боссу-королеве, 0..$3C. Плазма +5, обычный выстрел +1 (раз в 8 кадров), whip_to_queen_boss +3. При $3C - победа (start_queen_defeat)
 palette2_index equ $FFFFFD9C
 palette2_index_loaded equ $FFFFFD9D
 psycrow_intro_text_shown equ $FFFFFD9E

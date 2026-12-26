@@ -85,7 +85,7 @@ anim_chuck_throw_fish_data macro
                 dc.w frame_chuck_throw_fish_2
                 dc.w frame_chuck_throw_fish_2
                 dc.w frame_chuck_throw_fish_3
-                fa_spawn 0, stru_25AAE4, 62, -10, 0, 0
+                fa_spawn 0, object_chuck_fish, 62, -10, 0, 0
                 fa_add_b byte_FFFDF7, $1
                 dc.w frame_chuck_throw_fish_3
                 dc.w frame_chuck_throw_fish_3

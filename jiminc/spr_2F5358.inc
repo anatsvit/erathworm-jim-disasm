@@ -1,5 +1,5 @@
-byte_2F5358:    dc.b   0,  1,$5D,$9A,$64,$A6,$60,$A0,$61,$A0
-                                        ; DATA XREF: ROM:off_2A60   o
+spr_ending_rock_break_5:    dc.b   0,  1,$5D,$9A,$64,$A6,$60,$A0,$61,$A0
+                                        ; DATA XREF: ROM:frame_ending_rock_break_5   o
                 dc.w sprite_16_8
                 dc.w $5B99
                 dc.w $9500 ! ((grp_DC900 / 2) & $00FF)

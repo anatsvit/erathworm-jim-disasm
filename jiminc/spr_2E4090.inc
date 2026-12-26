@@ -1,5 +1,5 @@
-byte_2E4090:    dc.b   0, $A,$65,$41,$94,$68,$56,$64,$5E,$6E
-                                        ; DATA XREF: ROM:off_1B18   o
+spr_jim_hook_swing_10:    dc.b   0, $A,$65,$41,$94,$68,$56,$64,$5E,$6E
+                                        ; DATA XREF: ROM:frame_jim_hook_swing_10   o
                 dc.w sprite_32_16
                 dc.w $603D
                 dc.w $9500 ! ((grp_4AA00 / 2) & $00FF)

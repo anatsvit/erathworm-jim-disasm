@@ -1,5 +1,5 @@
-byte_2F5586:    dc.b   0,  1,$7C,$7B,$81,$84,$7E,$7F,$7F,$7F
-                                        ; DATA XREF: ROM:off_2AB4   o
+spr_ending_crown_land_1:    dc.b   0,  1,$7C,$7B,$81,$84,$7E,$7F,$7F,$7F
+                                        ; DATA XREF: ROM:frame_ending_crown_land_1   o
                 dc.w sprite_16_8
                 dc.w $7679
                 dc.w $9500 ! ((grp_DCBC0 / 2) & $00FF)

@@ -1,5 +1,5 @@
-byte_2E2362:    dc.b   0,  5,$74,$63,$88,$87,$81,$73,$88,$5D
-                                        ; DATA XREF: ROM:off_1A04   o
+spr_jim_heli_hover_4:    dc.b   0,  5,$74,$63,$88,$87,$81,$73,$88,$5D
+                                        ; DATA XREF: ROM:frame_jim_heli_hover_4   o
                 dc.w sprite_32_32
                 dc.w $6E5F
                 dc.w $9500 ! ((grp_1B400 / 2) & $00FF)

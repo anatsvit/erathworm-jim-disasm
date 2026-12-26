@@ -1,5 +1,5 @@
-byte_2F8002:    dc.b   0,  1,$7C,$77,$88,$84,$82,$7E,$83,$7E
-                                        ; DATA XREF: ROM:off_2BFC   o
+spr_liquid_splash_2:    dc.b   0,  1,$7C,$77,$88,$84,$82,$7E,$83,$7E
+                                        ; DATA XREF: ROM:frame_liquid_splash_2   o
                 dc.w sprite_16_8
                 dc.w $7D80
                 dc.w $9500 ! ((grp_DD600 / 2) & $00FF)

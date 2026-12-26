@@ -134,7 +134,7 @@ bucket_boss_fire_anvil_loop:
                 fm_bucket_pose $44, 4
                 fm_bucket_pose $45, 4
                 fm_bucket_pose $46, 4
-                fm_spawn 0, stru_25A934, 32, -27, 0, 0
+                fm_spawn 0, object_bucket_boss_anvil, 32, -27, 0, 0
                 fm_sound $45
                 fm_bucket_pose $47, 4
                 fm_bucket_pose $48, 4

@@ -1,5 +1,5 @@
-byte_2E4298:    dc.b   0,  7,$61,$5F,$92,$8F,$79,$77,$7A,$77
-                                        ; DATA XREF: ROM:off_1B28   o
+spr_jim_end_screen_lovesick_dog_transition_0:    dc.b   0,  7,$61,$5F,$92,$8F,$79,$77,$7A,$77
+                                        ; DATA XREF: ROM:frame_jim_end_screen_lovesick_dog_transition_0   o
                 dc.w sprite_24_32
                 dc.w $6762
                 dc.w $9500 ! ((grp_1072C0 / 2) & $00FF)

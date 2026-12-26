@@ -1,5 +1,5 @@
-byte_2F5876:    dc.b   0,  0,$72,$7F,$8E,$83,$80,$81,$81,$81
-                                        ; DATA XREF: ROM:off_2AEC   o
+spr_ending_waves_7:    dc.b   0,  0,$72,$7F,$8E,$83,$80,$81,$81,$81
+                                        ; DATA XREF: ROM:frame_ending_waves_7   o
                 dc.w sprite_32_8
                 dc.w $707D
                 dc.w $9500 ! ((grp_9F580 / 2) & $00FF)

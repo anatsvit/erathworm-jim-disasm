@@ -5,7 +5,7 @@ evil_cat_projectile_move:
                 fm_if_obj_w FM_GT, 2, $44, evil_cat_projectile_move
 
 evil_cat_projectile_impact:
-                fm_spawn 0, stru_25AE8C, 0, 0, 0, 0
+                fm_spawn 0, object_evilcat_moving_flame, 0, 0, 0, 0
                 fm_set_b screen_shake_phase, $10
                 fm_delete
 
@@ -19,7 +19,7 @@ evil_cat_flame_advance:
                 fm_if_obj_w FM_LE, 2, $14E, evil_cat_flame_advance
                 fm_add_b evil_cat_hit_pending, 1
                 fm_spawn 1, object_small_explode, -10, 0, 0, 0
-                fm_spawn 1, stru_25AD6C, -10, -20, 0, 0
+                fm_spawn 1, object_smoke, -10, -20, 0, 0
                 fm_delete
 
 evil_cat_fire_wait:

@@ -1,5 +1,5 @@
-byte_2F2008:    dc.b   0,  5,$78,$65,$A4,$8B,$8E,$73,$8F,$73
-                                        ; DATA XREF: ROM:off_26E0   o
+spr_pete_transform_7:    dc.b   0,  5,$78,$65,$A4,$8B,$8E,$73,$8F,$73
+                                        ; DATA XREF: ROM:frame_pete_transform_7   o
                 dc.w sprite_24_32
                 dc.w $7568
                 dc.w $9500 ! ((grp_113740 / 2) & $00FF)

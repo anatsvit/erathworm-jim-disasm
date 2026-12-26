@@ -1,4 +1,4 @@
-stru_25A634:    dc.b $85                ; obj_id
+object_jim:    dc.b $85                ; obj_id
                                         ; DATA XREF: spawn_jim_object+6   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
@@ -13,7 +13,7 @@ stru_25A634:    dc.b $85                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A64C:    dc.b $86                ; obj_id
+object_title_jim_strong:    dc.b $86                ; obj_id
                                         ; DATA XREF: run_title_and_options_menu+AE   o
                 dc.b 0                  ; health ; on sega logo
                 dc.b 8                  ; obj_flags
@@ -89,7 +89,7 @@ object_groovy:  dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-                dc.b $86                ; obj_id
+object_plasma_shot_id_86:    dc.b $86                ; obj_id
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -135,7 +135,7 @@ object_gunfire:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l apply_ropejumper_obj_delta_y         ; update_proc
-stru_25A70C:    dc.b $86                ; obj_id
+object_jim_gunfire_2:    dc.b $86                ; obj_id
                                         ; DATA XREF: jim_fire+260   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
@@ -166,8 +166,8 @@ object_shell_casing:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A73C:    dc.b $7B                ; obj_id
-                                        ; DATA XREF: jim_fire:loc_245FA6   o
+object_jim_shot_hitbox:    dc.b $7B                ; obj_id
+                                        ; DATA XREF: jim_fire:select_jim_shot_hitbox   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b $20                ; draw_flags
@@ -181,7 +181,7 @@ stru_25A73C:    dc.b $7B                ; obj_id
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l apply_ropejumper_obj_delta_y         ; update_proc
-stru_25A754:    dc.b $7B                ; obj_id
+object_jim_plasma_hitbox:    dc.b $7B                ; obj_id
                                         ; DATA XREF: jim_fire+164   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
@@ -196,7 +196,7 @@ stru_25A754:    dc.b $7B                ; obj_id
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l apply_ropejumper_obj_delta_y         ; update_proc
-stru_25A76C:    dc.b $6D                ; obj_id
+object_fire_emitter:    dc.b $6D                ; obj_id
                                         ; DATA XREF: spawn_air_part_3   o
                                         ; spawn_air_part_3_flipped   o ...
                 dc.b 0                  ; health
@@ -212,7 +212,7 @@ stru_25A76C:    dc.b $6D                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A784:    dc.b $6D                ; obj_id
+object_rising_fire_emitter:    dc.b $6D                ; obj_id
                                         ; DATA XREF: spawn_air_part_4   o
                 dc.b 0                  ; health
                 dc.b $20                ; obj_flags
@@ -227,7 +227,7 @@ stru_25A784:    dc.b $6D                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A79C:    dc.b $6D                ; obj_id
+object_moving_fire_emitter:    dc.b $6D                ; obj_id
                                         ; DATA XREF: ROM:001B0C66   o
                 dc.b 0                  ; health
                 dc.b $81                ; obj_flags
@@ -242,7 +242,7 @@ stru_25A79C:    dc.b $6D                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A7B4:    dc.b $86                ; obj_id
+object_chain_fire_emitter:    dc.b $86                ; obj_id
                                         ; DATA XREF: spawn_chain_fire_to_right   o
                                         ; spawn_chain_fire_to_left   o
                 dc.b 0                  ; health
@@ -274,7 +274,7 @@ object_hook:    dc.b $A                 ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A7E4:    dc.b $B                 ; obj_id
+object_prize_faucet:    dc.b $B                 ; obj_id
                                         ; DATA XREF: spawn_valve_gifter   o
                 dc.b 0                  ; health
                 dc.b $20                ; obj_flags
@@ -304,8 +304,8 @@ object_run_here:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A814:    dc.b $87                ; obj_id
-                                        ; DATA XREF: draw_funchar_text:loc_24C79E   o
+object_funchar:    dc.b $87                ; obj_id
+                                        ; DATA XREF: draw_funchar_text:load_funchar_object   o
                 dc.b 0                  ; health
                 dc.b 8                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -365,9 +365,9 @@ object_whip_air_fx:    dc.b $90                ; obj_id
                 dc.b $80                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A874:    dc.b $91                ; obj_id
-                                        ; DATA XREF: ROM:001B1D98   o
-                                        ; ROM:001B1DB2   o ...
+object_air_fx:    dc.b $91                ; obj_id
+                                        ; DATA XREF: anim_bee_home_break_loop+4   o
+                                        ; anim_bee_home_break_loop+1E   o ...
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -429,7 +429,7 @@ object_spiral_explode:    dc.b $8A                ; obj_id
                 dc.b $80                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A8D4:    dc.b $4E                ; obj_id
+object_explosion_sparks:    dc.b $4E                ; obj_id
                                         ; DATA XREF: ROM:001A5614   o
                                         ; ROM:001A563C   o ...
                 dc.b 0                  ; health
@@ -445,7 +445,7 @@ stru_25A8D4:    dc.b $4E                ; obj_id
                 dc.b $80                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A8EC:    dc.b $86                ; obj_id
+object_explosion_spark:    dc.b $86                ; obj_id
                                         ; DATA XREF: ROM:001B3F8E   o
                                         ; ROM:001B3F9E   o
                 dc.b 0                  ; health
@@ -461,7 +461,7 @@ stru_25A8EC:    dc.b $86                ; obj_id
                 dc.b $80                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A904:    dc.b $86                ; obj_id
+object_chemical_flask_explosion:    dc.b $86                ; obj_id
                                         ; DATA XREF: ROM:001A39B8   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
@@ -492,7 +492,7 @@ object_rock:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A934:    dc.b $4D                ; obj_id
+object_bucket_boss_anvil:    dc.b $4D                ; obj_id
                                         ; DATA XREF: ROM:001A2B7A   o
                 dc.b 0                  ; health
                 dc.b 1                  ; obj_flags
@@ -522,7 +522,7 @@ object_health_atom:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A964:    dc.b $51                ; obj_id
+object_health_atom_bobbing:    dc.b $51                ; obj_id
                                         ; DATA XREF: spawn_hp_atom_conditionally:spawn_hp_atom   o
                                         ; ROM:prize_faucet_objects_table   o ...
                 dc.b 0                  ; health
@@ -538,7 +538,7 @@ stru_25A964:    dc.b $51                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A97C:    dc.b $52                ; obj_id
+object_health_molecule:    dc.b $52                ; obj_id
                                         ; DATA XREF: spawn_hp_molecule_conditionally:spawn_hp_molecule   o
                                         ; ROM:0025562C   o
                 dc.b 0                  ; health
@@ -554,7 +554,7 @@ stru_25A97C:    dc.b $52                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A994:    dc.b $86                ; obj_id
+object_secret_continue_stars:    dc.b $86                ; obj_id
                                         ; DATA XREF: activity_enable_secret_continue+36   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
@@ -569,7 +569,7 @@ stru_25A994:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A9AC:    dc.b $50                ; obj_id
+object_extra_life:    dc.b $50                ; obj_id
                                         ; DATA XREF: spawn_live+A   o
                                         ; ROM:00255634   o
                 dc.b 0                  ; health
@@ -601,7 +601,7 @@ object_gun:    dc.b $53                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A9DC:    dc.b $54                ; obj_id
+object_plasma_gun:    dc.b $54                ; obj_id
                                         ; DATA XREF: spawn_plasma_gun_conditionally+14   o
                                         ; fire_to_whipped_lawyer+7C   o ...
                 dc.b 0                  ; health
@@ -617,7 +617,7 @@ stru_25A9DC:    dc.b $54                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A9F4:    dc.b $4F                ; obj_id
+object_continue:    dc.b $4F                ; obj_id
                                         ; DATA XREF: spawn_continue_conditionally:spawn_continue   o
                                         ; spawn_continue_actived   o
                 dc.b 0                  ; health
@@ -648,7 +648,7 @@ object_car_tire:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-                dc.b $8F                ; obj_id
+object_car_tire_2:    dc.b $8F                ; obj_id
                 dc.b 0                  ; health
                 dc.b $40                ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -677,7 +677,7 @@ object_cow:    dc.b $29                ; obj_id
                 dc.b $80                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l cow_launch         ; update_proc
-stru_25AA54:    dc.b $86                ; obj_id
+object_minicow:    dc.b $86                ; obj_id
                                         ; DATA XREF: spawn_minicow_to_right+1A   o
                 dc.b 0                  ; health
                 dc.b 8                  ; obj_flags
@@ -692,7 +692,7 @@ stru_25AA54:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AA6C:    dc.b $5E                ; obj_id
+object_zipline_tandem_pulley:    dc.b $5E                ; obj_id
                                         ; DATA XREF: spawn_zipline_tandem_pulley_to_left_down   o
                                         ; spawn_zipline_tandem_pulley_to_right_down   o ...
                 dc.b 0                  ; health
@@ -723,7 +723,7 @@ object_magnet_box:    dc.b $19                ; obj_id
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l box_on_magnet         ; update_proc
-stru_25AA9C:    dc.b $15                ; obj_id
+object_magnet_saxophone:    dc.b $15                ; obj_id
                                         ; DATA XREF: chuck_boss_magnet+3C   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
@@ -768,7 +768,7 @@ object_chuck_boss:    dc.b $86                ; obj_id
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AAE4:    dc.b $6F                ; obj_id
+object_chuck_fish:    dc.b $6F                ; obj_id
                                         ; DATA XREF: ROM:001ADB62   o
                 dc.b 0                  ; health
                 dc.b $21                ; obj_flags
@@ -783,8 +783,8 @@ stru_25AAE4:    dc.b $6F                ; obj_id
                 dc.b $82                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AAFC:    dc.b $8D                ; obj_id
-                                        ; DATA XREF: activity_start_bucket_boss:loc_24DF84   o
+object_bucket_boss_part:    dc.b $8D                ; obj_id
+                                        ; DATA XREF: activity_start_bucket_boss:bucket_boss_load_part   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -807,13 +807,13 @@ object_bucket_boss:    dc.b $14                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l bucket_boss_idle        ; move_script
                 dc.w $4000              ; sprite_attr
-                dc.l anim_unknown       ; anim_address
+                dc.l anim_bucket_boss_hitbox       ; anim_address
                 dc.b 0                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l update_bucket_boss         ; update_proc
-stru_25AB2C:    dc.b $2C                ; obj_id
+object_fridge:    dc.b $2C                ; obj_id
                                         ; DATA XREF: spawn_fridge+A   o
                 dc.b 2                  ; health
                 dc.b $20                ; obj_flags
@@ -828,7 +828,7 @@ stru_25AB2C:    dc.b $2C                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l fridge_fall         ; update_proc
-stru_25AB44:    dc.b $86                ; obj_id
+object_tree_trampoline:    dc.b $86                ; obj_id
                                         ; DATA XREF: spawn_tree_trampoline   o
                 dc.b 0                  ; health
                 dc.b $20                ; obj_flags
@@ -858,9 +858,9 @@ object_dog:    dc.b 2                  ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l dog_try_stop_run         ; update_proc
-stru_25AB74:    dc.b $86                ; obj_id
-                                        ; DATA XREF: ROM:001B35B6   o
-                                        ; ROM:001B35EC   o ...
+object_dog_debris:    dc.b $86                ; obj_id
+                                        ; DATA XREF: anim_rotate_egg+4   o
+                                        ; anim_dog_bone+4   o ...
                 dc.b 0                  ; health
                 dc.b $40                ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -889,7 +889,7 @@ object_njc_garbage:    dc.b $3F                ; obj_id
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25ABA4:    dc.b $15                ; obj_id
+object_falling_saxophone:    dc.b $15                ; obj_id
                                         ; DATA XREF: bucket_spawn_saxophone+8   o
                 dc.b 0                  ; health
                 dc.b 1                  ; obj_flags
@@ -994,7 +994,7 @@ object_hell_gates:    dc.b $E                 ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l update_hell_gates         ; update_proc
-stru_25AC4C:    dc.b $7C                ; obj_id
+object_jump_spring:    dc.b $7C                ; obj_id
                                         ; DATA XREF: spawn_jump_spring   o
                 dc.b 0                  ; health
                 dc.b $20                ; obj_flags
@@ -1003,13 +1003,13 @@ stru_25AC4C:    dc.b $7C                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w $4000              ; sprite_attr
-                dc.l anim_unknown_2     ; anim_address
+                dc.l anim_jump_spring_idle     ; anim_address
                 dc.b 2                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AC64:    dc.b $86                ; obj_id
+object_snowman_boss:    dc.b $86                ; obj_id
                                         ; DATA XREF: wth_snw_level_init+28   o
                 dc.b $96                ; health
                 dc.b 1                  ; obj_flags
@@ -1024,7 +1024,7 @@ stru_25AC64:    dc.b $86                ; obj_id
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AC7C:    dc.b $2E                ; obj_id
+object_snowman_bullet:    dc.b $2E                ; obj_id
                                         ; DATA XREF: ROM:001B586E   o
                                         ; ROM:001B588E   o ...
                 dc.b 0                  ; health
@@ -1040,7 +1040,7 @@ stru_25AC7C:    dc.b $2E                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AC94:    dc.b $86                ; obj_id
+object_snowman_burp:    dc.b $86                ; obj_id
                                         ; DATA XREF: fire_to_snowman_boss+6C   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
@@ -1055,7 +1055,7 @@ stru_25AC94:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25ACAC:    dc.b $86                ; obj_id
+object_snowman_debris:    dc.b $86                ; obj_id
                                         ; DATA XREF: wth_snw_level_events+76   o
                                         ; whip_to_snowman_boss+2A   o
                 dc.b 0                  ; health
@@ -1071,7 +1071,7 @@ stru_25ACAC:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25ACC4:    dc.b $86                ; obj_id
+object_snowman_hat:    dc.b $86                ; obj_id
                                         ; DATA XREF: fire_to_snowman_boss+D2   o
                 dc.b 0                  ; health
                 dc.b $40                ; obj_flags
@@ -1086,7 +1086,7 @@ stru_25ACC4:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25ACDC:    dc.b $2F                ; obj_id
+object_lawyer:    dc.b $2F                ; obj_id
                                         ; DATA XREF: spawn_lawyer   o
                 dc.b 3                  ; health
                 dc.b $21                ; obj_flags
@@ -1101,7 +1101,7 @@ stru_25ACDC:    dc.b $2F                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l set_lawyer_palette_index         ; update_proc
-stru_25ACF4:    dc.b $35                ; obj_id
+object_lawyer_papers:    dc.b $35                ; obj_id
                                         ; DATA XREF: ROM:001B0A46   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
@@ -1116,7 +1116,7 @@ stru_25ACF4:    dc.b $35                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AD0C:    dc.b $86                ; obj_id
+object_lawyer_paper_debris:    dc.b $86                ; obj_id
                                         ; DATA XREF: ROM:001B571C   o
                                         ; ROM:001B5738   o ...
                 dc.b 0                  ; health
@@ -1148,7 +1148,7 @@ object_lawyer_suitcase:    dc.b $9B                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AD3C:    dc.b $6E                ; obj_id
+object_vertical_fire:    dc.b $6E                ; obj_id
                                         ; DATA XREF: ROM:001B2CD0   o
                                         ; ROM:001B2D10   o ...
                 dc.b 0                  ; health
@@ -1164,7 +1164,7 @@ stru_25AD3C:    dc.b $6E                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AD54:    dc.b $6E                ; obj_id
+object_side_fire:    dc.b $6E                ; obj_id
                                         ; DATA XREF: spawn_side_left_fire   o
                                         ; spawn_side_right_fire   o
                 dc.b 0                  ; health
@@ -1180,7 +1180,7 @@ stru_25AD54:    dc.b $6E                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AD6C:    dc.b $86                ; obj_id
+object_smoke:    dc.b $86                ; obj_id
                                         ; DATA XREF: ROM:001ACEE2   o
                                         ; ROM:001B0B9A   o ...
                 dc.b 0                  ; health
@@ -1196,7 +1196,7 @@ stru_25AD6C:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AD84:    dc.b $67                ; obj_id
+object_fireburn:    dc.b $67                ; obj_id
                                         ; DATA XREF: ROM:001B0BB4   o
                                         ; ROM:001B0BEA   o ...
                 dc.b 0                  ; health
@@ -1212,7 +1212,7 @@ stru_25AD84:    dc.b $67                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AD9C:    dc.b $56                ; obj_id
+object_moving_emerald_lift:    dc.b $56                ; obj_id
                                         ; DATA XREF: spawn_run_emerald_lift_right   o
                                         ; spawn_run_emerald_lift_left   o
                 dc.b 0                  ; health
@@ -1228,7 +1228,7 @@ stru_25AD9C:    dc.b $56                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25ADB4:    dc.b $5A                ; obj_id
+object_emerald_lift:    dc.b $5A                ; obj_id
                                         ; DATA XREF: spawn_emerald_lift   o
                 dc.b 0                  ; health
                 dc.b $30                ; obj_flags
@@ -1243,7 +1243,7 @@ stru_25ADB4:    dc.b $5A                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25ADCC:    dc.b $5B                ; obj_id
+object_moving_emerald:    dc.b $5B                ; obj_id
                                         ; DATA XREF: wth_snw_level_events+1A   o
                                         ; spawn_run_emerald   o ...
                 dc.b 0                  ; health
@@ -1365,7 +1365,7 @@ object_evilcat_soul_attack:    dc.b $47                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AE8C:    dc.b $6D                ; obj_id
+object_evilcat_moving_flame:    dc.b $6D                ; obj_id
                                         ; DATA XREF: ROM:001ACEA0   o
                 dc.b 0                  ; health
                 dc.b 1                  ; obj_flags
@@ -1380,7 +1380,7 @@ stru_25AE8C:    dc.b $6D                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AEA4:    dc.b $6D                ; obj_id
+object_evilcat_delayed_flame:    dc.b $6D                ; obj_id
                                         ; DATA XREF: fire_to_evil_cat_soul_boss+CC   o
                                         ; fire_to_evil_cat_soul_boss+EC   o
                 dc.b 0                  ; health
@@ -1396,7 +1396,7 @@ stru_25AEA4:    dc.b $6D                ; obj_id
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AEBC:    dc.b $2E                ; obj_id
+object_evilcat_projectile:    dc.b $2E                ; obj_id
                                         ; DATA XREF: ROM:001B3B64   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
@@ -1411,7 +1411,7 @@ stru_25AEBC:    dc.b $2E                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AED4:    dc.b $86                ; obj_id
+object_evilcat_gun:    dc.b $86                ; obj_id
                                         ; DATA XREF: wth_evl_level_init+70   o
                 dc.b 0                  ; health
                 dc.b $20                ; obj_flags
@@ -1426,7 +1426,7 @@ stru_25AED4:    dc.b $86                ; obj_id
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l update_evil_cat_gun         ; update_proc
-stru_25AEEC:    dc.b $69                ; obj_id
+object_evilcat_spacesuit:    dc.b $69                ; obj_id
                                         ; DATA XREF: wth_evl_level_init+8E   o
                                         ; wth_evl_level_init+D8   o
                 dc.b 0                  ; health
@@ -1457,7 +1457,7 @@ object_ropejump:dc.b $85                ; obj_id
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l ropejump_control   ; update_proc
-stru_25AF1C:    dc.b $86                ; obj_id
+object_jim_bungee_health_bar:    dc.b $86                ; obj_id
                                         ; DATA XREF: snot_init_bungee_round+64   o
                 dc.b 0                  ; health
                 dc.b 8                  ; obj_flags
@@ -1472,7 +1472,7 @@ stru_25AF1C:    dc.b $86                ; obj_id
                 dc.b $80                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l update_jim_bungee_health         ; update_proc
-stru_25AF34:    dc.b $86                ; obj_id
+object_snot_bungee_health_bar:    dc.b $86                ; obj_id
                                         ; DATA XREF: snot_init_bungee_round+12C   o
                 dc.b 0                  ; health
                 dc.b 8                  ; obj_flags
@@ -1487,7 +1487,7 @@ stru_25AF34:    dc.b $86                ; obj_id
                 dc.b $80                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l update_snot_bungee_health         ; update_proc
-stru_25AF4C:    dc.b $93                ; obj_id
+object_bungee_splash:    dc.b $93                ; obj_id
                                         ; DATA XREF: ropejump_check_fall_death+16   o
                                         ; update_snot_boss+D8   o
                 dc.b 0                  ; health
@@ -1503,7 +1503,7 @@ stru_25AF4C:    dc.b $93                ; obj_id
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AF64:    dc.b $86                ; obj_id
+object_jim_legs:    dc.b $86                ; obj_id
                                         ; DATA XREF: collision_with_butt_crab_32+A6   o
                                         ; collision_with_water_monster+A0   o
                 dc.b 0                  ; health
@@ -1519,7 +1519,7 @@ stru_25AF64:    dc.b $86                ; obj_id
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l check_fall_death_if_ropejumping         ; update_proc
-stru_25AF7C:    dc.b $86                ; obj_id
+object_jim_bungee_rope:    dc.b $86                ; obj_id
                                         ; DATA XREF: snot_init_bungee_round+3E   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
@@ -1534,7 +1534,7 @@ stru_25AF7C:    dc.b $86                ; obj_id
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l update_jim_bungee_rope         ; update_proc
-stru_25AF94:    dc.b $71                ; obj_id
+object_snot_boss:    dc.b $71                ; obj_id
                                         ; DATA XREF: snot_init_bungee_round+DE   o
                 dc.b $A                 ; health
                 dc.b 0                  ; obj_flags
@@ -1549,7 +1549,7 @@ stru_25AF94:    dc.b $71                ; obj_id
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l update_snot_boss         ; update_proc
-stru_25AFAC:    dc.b $86                ; obj_id
+object_snot_rope:    dc.b $86                ; obj_id
                                         ; DATA XREF: snot_init_bungee_round+8A   o
                                         ; snot_init_bungee_round+9C   o
                 dc.b 0                  ; health
@@ -1581,7 +1581,7 @@ object_snot_part:    dc.b $94                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AFDC:    dc.b $86                ; obj_id
+object_water_monster:    dc.b $86                ; obj_id
                                         ; DATA XREF: spawn_water_monster   o
                 dc.b 0                  ; health
                 dc.b $20                ; obj_flags
@@ -1596,7 +1596,7 @@ stru_25AFDC:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25AFF4:    dc.b $83                ; obj_id
+object_pete_plant_marker:    dc.b $83                ; obj_id
                                         ; DATA XREF: spawn_plant+8   o
                 dc.b 0                  ; health
                 dc.b $20                ; obj_flags
@@ -1605,13 +1605,13 @@ stru_25AFF4:    dc.b $83                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w 0                  ; sprite_attr
-                dc.l anim_unknown_4     ; anim_address
+                dc.l anim_pete_plant_marker     ; anim_address
                 dc.b 0                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B00C:    dc.b $34                ; obj_id
+object_pete_plant:    dc.b $34                ; obj_id
                                         ; DATA XREF: spawn_plant+14   o
                                         ; spawn_plant_dead   o
                 dc.b 0                  ; health
@@ -1627,9 +1627,9 @@ stru_25B00C:    dc.b $34                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B024:    dc.b $86                ; obj_id
-                                        ; DATA XREF: ROM:001B564A   o
-                                        ; ROM:001B565A   o
+object_pete_plant_fish_1:    dc.b $86                ; obj_id
+                                        ; DATA XREF: anim_pete_plant_burst+6   o
+                                        ; anim_pete_plant_burst+16   o
                 dc.b 0                  ; health
                 dc.b $40                ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -1643,9 +1643,9 @@ stru_25B024:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B03C:    dc.b $86                ; obj_id
-                                        ; DATA XREF: ROM:001B566A   o
-                                        ; ROM:001B567A   o ...
+object_pete_plant_fish_2:    dc.b $86                ; obj_id
+                                        ; DATA XREF: anim_pete_plant_burst+26   o
+                                        ; anim_pete_plant_burst+36   o ...
                 dc.b 0                  ; health
                 dc.b $40                ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -1675,7 +1675,7 @@ object_small_skyrock:    dc.b $6B                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B06C:    dc.b $36                ; obj_id
+object_pete_medium_rock:    dc.b $36                ; obj_id
                                         ; DATA XREF: pete_level_events+5A   o
                 dc.b 0                  ; health
                 dc.b $81                ; obj_flags
@@ -1705,7 +1705,7 @@ object_big_skyrock:    dc.b $37                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B09C:    dc.b $16                ; obj_id
+object_pete:    dc.b $16                ; obj_id
                                         ; DATA XREF: sub_246D12:loc_246D64   o
                                         ; pete_level_init+4E   o
                 dc.b 0                  ; health
@@ -1721,7 +1721,7 @@ stru_25B09C:    dc.b $16                ; obj_id
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l update_pete         ; update_proc
-stru_25B0B4:    dc.b $2A                ; obj_id
+object_ufo:    dc.b $2A                ; obj_id
                                         ; DATA XREF: spawn_ufo+18   o
                 dc.b 4                  ; health
                 dc.b $20                ; obj_flags
@@ -1811,7 +1811,7 @@ object_hamster:    dc.b $9A                ; obj_id
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B144:    dc.b $59                ; obj_id
+object_counterpoise:    dc.b $59                ; obj_id
                                         ; DATA XREF: spawn_counterpoise+36   o
                 dc.b 0                  ; health
                 dc.b $30                ; obj_flags
@@ -1826,7 +1826,7 @@ stru_25B144:    dc.b $59                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B15C:    dc.b $80                ; obj_id
+object_pete_counterpoise_marker:    dc.b $80                ; obj_id
                                         ; DATA XREF: spawn_counterpoise+2A   o
                 dc.b 0                  ; health
                 dc.b $30                ; obj_flags
@@ -1835,13 +1835,13 @@ stru_25B15C:    dc.b $80                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w 0                  ; sprite_attr
-                dc.l anim_unknown_7     ; anim_address
+                dc.l anim_pete_counterpoise_marker     ; anim_address
                 dc.b 0                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B174:    dc.b $57                ; obj_id
+object_spring_platform:    dc.b $57                ; obj_id
                                         ; DATA XREF: spawn_spring_platform+36   o
                                         ; spawn_spring_platform_2+34   o
                 dc.b 0                  ; health
@@ -1921,9 +1921,9 @@ obj_submarine_air: dc.b $86                ; obj_id
                 dc.b $C0                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B1EC:    dc.b $86                ; obj_id
-                                        ; DATA XREF: ROM:001B13F0   o
-                                        ; ROM:001B1404   o
+object_ufo_fragment:    dc.b $86                ; obj_id
+                                        ; DATA XREF: anim_ufo_break+8   o
+                                        ; anim_ufo_break+1C   o
                 dc.b 0                  ; health
                 dc.b $40                ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -1931,7 +1931,7 @@ stru_25B1EC:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l ufo_fragment_move        ; move_script
                 dc.w 0                  ; sprite_attr
-                dc.l anim_unknown_10    ; anim_address
+                dc.l anim_ufo_fragment    ; anim_address
                 dc.b 6                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b $80                ; behavior_flags
@@ -1952,7 +1952,7 @@ object_ufo_signal:    dc.b $86                ; obj_id
                 dc.b $80                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B21C:    dc.b $1E                ; obj_id
+object_queen_abscess:    dc.b $1E                ; obj_id
                                         ; DATA XREF: spawn_abscess_down+8   o
                                         ; spawn_abscess_left+8   o ...
                 dc.b 0                  ; health
@@ -1968,8 +1968,8 @@ stru_25B21C:    dc.b $1E                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B234:    dc.b $86                ; obj_id
-                                        ; DATA XREF: spawn_queen_boss:loc_250AC0   o
+object_queen_boss:    dc.b $86                ; obj_id
+                                        ; DATA XREF: spawn_queen_boss:spawn_queen_boss_object   o
                 dc.b 0                  ; health
                 dc.b $20                ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -1983,7 +1983,7 @@ stru_25B234:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B24C:    dc.b $24                ; obj_id
+object_queen_tail:    dc.b $24                ; obj_id
                                         ; DATA XREF: spawn_queen_tail+8   o
                 dc.b $32                ; health
                 dc.b $20                ; obj_flags
@@ -1998,7 +1998,7 @@ stru_25B24C:    dc.b $24                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B264:    dc.b $86                ; obj_id
+object_buttville_egg:    dc.b $86                ; obj_id
                                         ; DATA XREF: ROM:001B14D4   o
                                         ; ROM:001B1764   o
                 dc.b 0                  ; health
@@ -2014,7 +2014,7 @@ stru_25B264:    dc.b $86                ; obj_id
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-                dc.b $86                ; obj_id
+object_queen_abscess_effect:    dc.b $86                ; obj_id
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -2028,8 +2028,8 @@ stru_25B264:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B294:    dc.b $74                ; obj_id
-                                        ; DATA XREF: ROM:001B14EA   o
+object_buttville_debris:    dc.b $74                ; obj_id
+                                        ; DATA XREF: anim_bee_generator_spawn_debris+2   o
                                         ; ROM:001B1776   o ...
                 dc.b 0                  ; health
                 dc.b 1                  ; obj_flags
@@ -2038,14 +2038,14 @@ stru_25B294:    dc.b $74                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l debris_scatter_script        ; move_script
                 dc.w $4000              ; sprite_attr
-                dc.l anim_unknown_11    ; anim_address
+                dc.l anim_buttville_debris    ; anim_address
                 dc.b 1                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B2AC:    dc.b $86                ; obj_id
-                                        ; DATA XREF: ROM:001AD202   o
+object_queen_explosion_debris:    dc.b $86                ; obj_id
+                                        ; DATA XREF: queen_explosion_loop+12   o
                 dc.b 0                  ; health
                 dc.b $40                ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -2053,13 +2053,13 @@ stru_25B2AC:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w $4000              ; sprite_attr
-                dc.l anim_unknown_12    ; anim_address
+                dc.l anim_queen_explosion_debris    ; anim_address
                 dc.b 0                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b $80                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B2C4:    dc.b $6C                ; obj_id
+object_butt_monster:    dc.b $6C                ; obj_id
                                         ; DATA XREF: spawn_butt_monster   o
                 dc.b 8                  ; health
                 dc.b $21                ; obj_flags
@@ -2089,7 +2089,7 @@ object_lever_chicken_boss:    dc.b $39                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B2F4:    dc.b $7D                ; obj_id
+object_chicken_lever_needle_egg:    dc.b $7D                ; obj_id
                                         ; DATA XREF: whip_to_chicken_boss_lever+9C   o
                 dc.b 0                  ; health
                 dc.b 1                  ; obj_flags
@@ -2104,7 +2104,7 @@ stru_25B2F4:    dc.b $7D                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B30C:    dc.b $28                ; obj_id
+object_chicken_boss_egg:    dc.b $28                ; obj_id
                                         ; DATA XREF: ROM:001A529E   o
                                         ; ROM:001A532A   o ...
                 dc.b 0                  ; health
@@ -2112,7 +2112,7 @@ stru_25B30C:    dc.b $28                ; obj_id
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A544A        ; move_script
+                dc.l chicken_egg_wait_for_ground        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_chicken_egg   ; anim_address
                 dc.b 2                  ; vram_blocks
@@ -2120,15 +2120,15 @@ stru_25B30C:    dc.b $28                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B324:    dc.b $28                ; obj_id
-                                        ; DATA XREF: ROM:001A53B0   o
+object_chicken_egg_rocket:    dc.b $28                ; obj_id
+                                        ; DATA XREF: chicken_boss_launch_egg_rocket+48   o
                                         ; fire_to_chicken_fly_boss+5E   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A545E        ; move_script
+                dc.l egg_rocket_move        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_egg_stay      ; anim_address
                 dc.b 2                  ; vram_blocks
@@ -2159,7 +2159,7 @@ object_chicken_boss:    dc.b $1C                ; obj_id
                 dc.b $20                ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A4A0A        ; move_script
+                dc.l chicken_boss_start        ; move_script
                 dc.w $4000              ; sprite_attr
                 dc.l anim_chicken_boss_hitbox    ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -2483,7 +2483,7 @@ object_incubator:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w $4000              ; sprite_attr
-                dc.l off_1B1C36         ; anim_address
+                dc.l anim_incubator_left_loop         ; anim_address
                 dc.b 0                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
@@ -2850,7 +2850,7 @@ object_asteroid_shard:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w $4000              ; sprite_attr
-                dc.l off_1B61C4         ; anim_address
+                dc.l anim_asteroid_shard         ; anim_address
                 dc.b 8                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 2                  ; behavior_flags
@@ -2880,7 +2880,7 @@ object_psycrow:    dc.b $F                 ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w $6000              ; sprite_attr
-                dc.l anim_psyq         ; anim_address
+                dc.l anim_psycrow_side_42         ; anim_address
                 dc.b $C                 ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 2                  ; behavior_flags
@@ -2931,7 +2931,7 @@ object_collision_explosion:    dc.b $86                ; obj_id
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l update_andy_collision_explosion         ; update_proc
-                dc.b $85                ; obj_id
+object_jim_on_rocket:    dc.b $85                ; obj_id
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -3075,7 +3075,7 @@ object_jim_end_screen:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l ending_jim_move        ; move_script
                 dc.w $6000              ; sprite_attr
-                dc.l off_1B5C9C         ; anim_address
+                dc.l anim_jim_end_screen         ; anim_address
                 dc.b $14                ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
@@ -3097,7 +3097,7 @@ object_princess:    dc.b $86                ; obj_id
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
 object_crown:    dc.b $86                ; obj_id
-                                        ; DATA XREF: ROM:001B5B6E   o
+                                        ; DATA XREF: anim_princess_cow_impact+4   o
                 dc.b 0                  ; health
                 dc.b 8                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -3105,14 +3105,14 @@ object_crown:    dc.b $86                ; obj_id
                 dc.b $FF                ; flip_x
                 dc.l ending_crown_move        ; move_script
                 dc.w $6000              ; sprite_attr
-                dc.l off_1B5BA4         ; anim_address
+                dc.l anim_ending_crown_flight_loop         ; anim_address
                 dc.b 9                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
 object_gleam:    dc.b $86                ; obj_id
-                                        ; DATA XREF: ROM:001ACC86   o
+                                        ; DATA XREF: ending_crown_land+28   o
                 dc.b 0                  ; health
                 dc.b 8                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -3120,7 +3120,7 @@ object_gleam:    dc.b $86                ; obj_id
                 dc.b $FF                ; flip_x
                 dc.l ending_crown_move        ; move_script
                 dc.w $6000              ; sprite_attr
-                dc.l off_1B5BFA         ; anim_address
+                dc.l anim_ending_crown_gleam         ; anim_address
                 dc.b 9                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b $80                ; behavior_flags
@@ -3135,7 +3135,7 @@ object_gleam_2:    dc.b $86                ; obj_id
                 dc.b $FF                ; flip_x
                 dc.l off_0              ; move_script
                 dc.w $6000              ; sprite_attr
-                dc.l off_1B5C34         ; anim_address
+                dc.l anim_ending_gleam_2         ; anim_address
                 dc.b 9                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b $80                ; behavior_flags
@@ -3156,7 +3156,7 @@ object_cow_end_screen:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-object_princess_land:    dc.b $86                ; obj_id
+object_ending_princess_rock:    dc.b $86                ; obj_id
                                         ; DATA XREF: ure_the_best_screen+15A   o
                 dc.b 0                  ; health
                 dc.b 8                  ; obj_flags
@@ -3165,13 +3165,13 @@ object_princess_land:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l ending_princess_move        ; move_script
                 dc.w $2000              ; sprite_attr
-                dc.l off_1B5ECC         ; anim_address
+                dc.l anim_ending_princess_rock         ; anim_address
                 dc.b 5                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-object_destruction_land:    dc.b $86                ; obj_id
+object_ending_rock_break:    dc.b $86                ; obj_id
                                         ; DATA XREF: ure_the_best_screen+176   o
                 dc.b 0                  ; health
                 dc.b 8                  ; obj_flags
@@ -3180,14 +3180,14 @@ object_destruction_land:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w $2000              ; sprite_attr
-                dc.l off_1B5ED0         ; anim_address
+                dc.l anim_ending_rock_break         ; anim_address
                 dc.b 1                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B9B4:    dc.b $86                ; obj_id
-                                        ; DATA XREF: ROM:001B5EF4   o
+object_ending_rock_debris_0:    dc.b $86                ; obj_id
+                                        ; DATA XREF: anim_ending_rock_break+24   o
                 dc.b 0                  ; health
                 dc.b 8                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -3195,14 +3195,14 @@ stru_25B9B4:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l ending_debris_fall        ; move_script
                 dc.w $2000              ; sprite_attr
-                dc.l off_1B5F3A         ; anim_address
+                dc.l anim_ending_rock_debris_0         ; anim_address
                 dc.b 1                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B9CC:    dc.b $86                ; obj_id
-                                        ; DATA XREF: ROM:001B5F08   o
+object_ending_rock_debris_1:    dc.b $86                ; obj_id
+                                        ; DATA XREF: anim_ending_rock_break+38   o
                 dc.b 0                  ; health
                 dc.b 8                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -3210,13 +3210,13 @@ stru_25B9CC:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l ending_debris_fall        ; move_script
                 dc.w $2000              ; sprite_attr
-                dc.l off_1B5F3E         ; anim_address
+                dc.l anim_ending_rock_debris_1         ; anim_address
                 dc.b 1                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-object_water_washes_rock:    dc.b $86                ; obj_id
+object_ending_waves:    dc.b $86                ; obj_id
                                         ; DATA XREF: ure_the_best_screen+190   o
                                         ; ure_the_best_screen+1AA   o
                 dc.b 0                  ; health
@@ -3226,7 +3226,7 @@ object_water_washes_rock:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w $2000              ; sprite_attr
-                dc.l off_1B5F42         ; anim_address
+                dc.l anim_ending_waves_loop         ; anim_address
                 dc.b 0                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
@@ -3263,16 +3263,16 @@ object_jim_on_rocket_win:    dc.b $86                ; obj_id
                 dc.b $82                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-object_jim_on_rocket_fail:    dc.b $86                ; obj_id
+object_jim_andy_race_loss:    dc.b $86                ; obj_id
                                         ; DATA XREF: andy_play_race_result_sequence+34   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b $FF                ; flip_x
-                dc.l jim_rocket_fail_script ; move_script
+                dc.l jim_andy_race_loss_script ; move_script
                 dc.w $6000              ; sprite_attr
-                dc.l jim_on_rocket_fail         ; anim_address
+                dc.l anim_jim_andy_race_loss         ; anim_address
                 dc.b 5                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b $82                ; behavior_flags
@@ -3302,7 +3302,7 @@ object_explosion_with_spiral:    dc.b $84                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w $6000              ; sprite_attr
-                dc.l off_1B37A8         ; anim_address
+                dc.l anim_explosion_with_spiral         ; anim_address
                 dc.b 6                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b $80                ; behavior_flags
@@ -3330,7 +3330,7 @@ object_chicken_boss_flying:    dc.b $27                ; obj_id
                 dc.b $20                ; draw_flags
                 dc.b 0                  ; skipped_1
                 dc.b 0                  ; flip_x
-                dc.l byte_1A4F6A        ; move_script
+                dc.l flying_chicken_boss_start        ; move_script
                 dc.w $6000              ; sprite_attr
                 dc.l anim_chicken_boss_flying_hitbox         ; anim_address
                 dc.b 0                  ; vram_blocks
@@ -3348,13 +3348,13 @@ object_prize_stars:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l prize_stars_move        ; move_script
                 dc.w $6000              ; sprite_attr
-                dc.l off_1B01BC         ; anim_address
+                dc.l anim_prize_stars         ; anim_address
                 dc.b 0                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-                dc.b $75                ; obj_id
+object_queen_butt_hazard:    dc.b $75                ; obj_id
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -3362,14 +3362,14 @@ object_prize_stars:    dc.b $86                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w 0                  ; sprite_attr
-                dc.l off_1B607A         ; anim_address
+                dc.l anim_queen_butt_hazard         ; anim_address
                 dc.b 5                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b $80                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l update_queen_butt_platform         ; update_proc
-object_platform_queen_butt:    dc.b $61                ; obj_id
-                                        ; DATA XREF: activity_init_queen_butt_arena:loc_24E72A   o
+object_queen_butt_platform:    dc.b $61                ; obj_id
+                                        ; DATA XREF: activity_init_queen_butt_arena:init_queen_butt_platform   o
                 dc.b 0                  ; health
                 dc.b $10                ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -3377,7 +3377,7 @@ object_platform_queen_butt:    dc.b $61                ; obj_id
                 dc.b 0                  ; flip_x
                 dc.l off_0              ; move_script
                 dc.w 0                  ; sprite_attr
-                dc.l off_1B61C0         ; anim_address
+                dc.l anim_queen_butt_platform         ; anim_address
                 dc.b 5                  ; vram_blocks
                 dc.b 0                  ; flip_y
                 dc.b $80                ; behavior_flags
@@ -3490,7 +3490,7 @@ object_intestinal_ball:    dc.b $77                ; obj_id
                 dc.b 0                  ; flip_y
                 dc.b 2                  ; behavior_flags
                 dc.b 0                  ; skipped_2
-                dc.l loc_2596D6         ; update_proc
+                dc.l update_intestinal_ball         ; update_proc
 object_joystick_buttons:    dc.b $86                ; obj_id
                                         ; DATA XREF: run_title_and_options_menu+3DC   o
                 dc.b 0                  ; health

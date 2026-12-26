@@ -1,5 +1,5 @@
-byte_2F205A:    dc.b   0,  7,$76,$67,$A8,$8D,$90,$78,$91,$78
-                                        ; DATA XREF: ROM:off_26E4   o
+spr_pete_transform_8:    dc.b   0,  7,$76,$67,$A8,$8D,$90,$78,$91,$78
+                                        ; DATA XREF: ROM:frame_pete_transform_8   o
                 dc.w sprite_32_32
                 dc.w $8E62
                 dc.w $9500 ! ((grp_36A00 / 2) & $00FF)

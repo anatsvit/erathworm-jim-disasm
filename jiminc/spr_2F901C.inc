@@ -1,5 +1,5 @@
-byte_2F901C:    dc.b   0,  1,$71,$41,$8E,$C0,$7F,$9F,$80,$9F
-                                        ; DATA XREF: ROM:off_2CF8   o
+spr_queen_butt_platform_0:    dc.b   0,  1,$71,$41,$8E,$C0,$7F,$9F,$80,$9F
+                                        ; DATA XREF: ROM:frame_queen_butt_platform_0   o
                 dc.w sprite_32_32
                 dc.w $7080
                 dc.w $9500 ! ((grp_40C00 / 2) & $00FF)

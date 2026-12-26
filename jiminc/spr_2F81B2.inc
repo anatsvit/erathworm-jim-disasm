@@ -1,5 +1,5 @@
-byte_2F81B2:    dc.b   0,  1,$74,$87,$89,$90,$7E,$8C,$7F,$8C
-                                        ; DATA XREF: ROM:off_2C44   o
+spr_buttville_debris_impact_2:    dc.b   0,  1,$74,$87,$89,$90,$7E,$8C,$7F,$8C
+                                        ; DATA XREF: ROM:frame_buttville_debris_impact_2   o
                 dc.w sprite_24_8
                 dc.w $7588
                 dc.w $9500 ! ((grp_18F400 / 2) & $00FF)

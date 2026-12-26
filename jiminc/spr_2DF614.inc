@@ -1,5 +1,5 @@
-byte_2DF614:    dc.b   0,  7,$73,$61,$9F,$8F,$89,$78,$8A,$78
-                                        ; DATA XREF: ROM:off_1818   o
+spr_jim_end_screen_princess_gaze_0:    dc.b   0,  7,$73,$61,$9F,$8F,$89,$78,$8A,$78
+                                        ; DATA XREF: ROM:frame_jim_end_screen_princess_gaze_0   o
                 dc.w sprite_24_32
                 dc.w $7A6A
                 dc.w $9500 ! ((grp_107140 / 2) & $00FF)

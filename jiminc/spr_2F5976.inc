@@ -1,5 +1,5 @@
-byte_2F5976:    dc.b   0,  4,$66,$84,$9F,$8E,$82,$89,$83,$89
-                                        ; DATA XREF: ROM:off_2AFC   o
+spr_princess_cow_impact_3:    dc.b   0,  4,$66,$84,$9F,$8E,$82,$89,$83,$89
+                                        ; DATA XREF: ROM:frame_princess_cow_impact_3   o
                 dc.w sprite_16_16
                 dc.w $6C81
                 dc.w $9500 ! ((grp_8EC80 / 2) & $00FF)

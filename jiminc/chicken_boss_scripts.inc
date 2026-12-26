@@ -1,15 +1,15 @@
 ; Скрипты движения курицы-босса и её снарядов/взрывов ($A(obj)), формат - src/move_script.inc.
 ; Позу пишет fm_chicken_pose (chicken_boss_pose), update_chicken_boss раскладывает её по частям.
 ; Сгенерировано chicken_scripts_to_macros.py.
-byte_1A4A0A:                            ; DATA XREF: ROM:object_chicken_boss   o
+chicken_boss_start:                            ; DATA XREF: ROM:object_chicken_boss   o
                 fm_step 0, 0
-                fm_goto byte_1A4BEC
-byte_1A4A12:                            ; DATA XREF: ROM:001A4A18   o
+                fm_goto chicken_boss_face_jim_pose_15
+chicken_boss_wait_for_odd_frame:                            ; DATA XREF: ROM:001A4A18   o
                                         ; ROM:001A4B36   o ...
                 fm_step 0, 0
-                fm_if_bit_clr frame_counter, 0, byte_1A4A12
+                fm_if_bit_clr frame_counter, 0, chicken_boss_wait_for_odd_frame
                 fm_chicken_anim $01
-byte_1A4A22:                            ; DATA XREF: ROM:001A4B18   o
+chicken_boss_walk_loop:                            ; DATA XREF: ROM:001A4B18   o
                 fm_chicken_pose $01
                 fm_step 4, 0
                 fm_step 0, 0
@@ -88,14 +88,14 @@ byte_1A4A22:                            ; DATA XREF: ROM:001A4B18   o
                 fm_step 0, 0
                 fm_if_jim_near_x $64, byte_1A4B22
                 fm_rand_goto $54, byte_1A526A
-                fm_goto byte_1A4A22
+                fm_goto chicken_boss_walk_loop
                                         ; без ссылок ($1A4B1C)
                 fm_goto byte_1A5782
 byte_1A4B22:                            ; DATA XREF: ROM:001A4B0C   o
-                fm_rand_goto $5E, byte_1A5368
+                fm_rand_goto $5E, chicken_boss_launch_egg_rocket
                 fm_rand_goto $5E, byte_1A56A0
                 fm_rand_goto $5E, byte_1A526A
-                fm_goto byte_1A4A12
+                fm_goto chicken_boss_wait_for_odd_frame
 byte_1A4B3A:                            ; DATA XREF: update_chicken_boss+15A   o
                 fm_step 0, 0
                 fm_chicken_anim $10
@@ -151,7 +151,7 @@ byte_1A4BA0:                            ; DATA XREF: ROM:001A4BE8   o
                 fm_hold 3
                 fm_step 2, 0
                 fm_goto byte_1A4BA0
-byte_1A4BEC:                            ; DATA XREF: ROM:001A4A0E   o
+chicken_boss_face_jim_pose_15:                            ; DATA XREF: ROM:001A4A0E   o
                 fm_step 0, 0
                 fm_face_jim
                 fm_chicken_anim $0E
@@ -237,7 +237,7 @@ byte_1A4CC0:                            ; DATA XREF: fire_to_chicken_fly_boss+B0
                 fm_step 0, -2
                 fm_set_obj_b $0, $27
                 fm_chase_jim 3, 32, 0
-                fm_goto byte_1A4F6A
+                fm_goto flying_chicken_boss_start
 byte_1A4D0E:                            ; DATA XREF: fire_to_chicken_boss+1E   o
                 fm_step 0, 0
                 fm_chicken_anim $13
@@ -419,12 +419,12 @@ byte_1A4D66:                            ; DATA XREF: ROM:001A4C64   o
                 fm_chicken_pose $4F
                 fm_hold 3
                 fm_step 0, 0
-                fm_goto byte_1A4A12
-byte_1A4F6A:                            ; DATA XREF: ROM:001A4D0A   o
+                fm_goto chicken_boss_wait_for_odd_frame
+flying_chicken_boss_start:                            ; DATA XREF: ROM:001A4D0A   o
                                         ; ROM:001A51F8   o ...
                 fm_step 0, 0
                 fm_chicken_anim $0A
-byte_1A4F72:                            ; DATA XREF: ROM:001A4FBC   o
+flying_chicken_boss_flight_loop:                            ; DATA XREF: ROM:001A4FBC   o
                 fm_face_jim
                 fm_hold 3
                 fm_step 0, 0
@@ -446,7 +446,7 @@ byte_1A4F72:                            ; DATA XREF: ROM:001A4FBC   o
                 fm_step 0, 0
                 fm_chicken_pose $C2
                 fm_chase_jim 1, 32, 0
-                fm_goto byte_1A4F72
+                fm_goto flying_chicken_boss_flight_loop
 byte_1A4FC0:                            ; DATA XREF: fire_to_chicken_fly_boss+116   o
                 fm_step 0, 0
                 fm_spawn 0, object_small_explode, 0, 0, 0, 0
@@ -556,7 +556,7 @@ byte_1A50CE:                            ; DATA XREF: ROM:001A4FD4   o
                 fm_step 0, 0
                 fm_chicken_pose $C7
                 fm_chase_jim 1, 32, 0
-                fm_goto byte_1A4F6A
+                fm_goto flying_chicken_boss_start
 byte_1A51FC:                            ; DATA XREF: update_chicken_boss:loc_256A22   o
                 fm_step 0, 0
                 fm_chicken_anim $0C
@@ -572,7 +572,7 @@ byte_1A51FC:                            ; DATA XREF: update_chicken_boss:loc_256
                 fm_step 0, 0
                 fm_chicken_pose $CA
                 fm_chase_jim 1, 32, 0
-                fm_goto byte_1A4F6A
+                fm_goto flying_chicken_boss_start
                                         ; без ссылок ($1A5234)
                 fm_step 0, 0
                 fm_chicken_anim $0D
@@ -588,7 +588,7 @@ byte_1A51FC:                            ; DATA XREF: update_chicken_boss:loc_256
                 fm_hold 3
                 fm_step 0, 0
                 fm_chicken_pose $CE
-                fm_goto byte_1A4F6A
+                fm_goto flying_chicken_boss_start
 byte_1A526A:                            ; DATA XREF: ROM:001A4B12   o
                                         ; ROM:001A4B30   o ...
                 fm_step 0, 0
@@ -606,7 +606,7 @@ byte_1A526A:                            ; DATA XREF: ROM:001A4B12   o
                 fm_chicken_pose $52
                 fm_hold 3
                 fm_step 0, 0
-                fm_spawn 0, stru_25B30C, 24, -50, 0, byte_1A5674
+                fm_spawn 0, object_chicken_boss_egg, 24, -50, 0, byte_1A5674
                 fm_sound $45
                 fm_set_obj_b $0, $1C
                 fm_chicken_pose $53
@@ -644,7 +644,7 @@ byte_1A52EC:                            ; DATA XREF: ROM:001A52E8   o
                 fm_chicken_pose $5B
                 fm_hold 3
                 fm_step 0, 0
-                fm_spawn 0, stru_25B30C, 24, -48, 0, byte_1A564C
+                fm_spawn 0, object_chicken_boss_egg, 24, -48, 0, byte_1A564C
                 fm_sound $45
                 fm_chicken_pose $5C
                 fm_hold 3
@@ -658,8 +658,8 @@ byte_1A52EC:                            ; DATA XREF: ROM:001A52E8   o
                 fm_chicken_pose $57
                 fm_hold 3
                 fm_step 0, 0
-                fm_goto byte_1A5368
-byte_1A5368:                            ; DATA XREF: ROM:001A4B24   o
+                fm_goto chicken_boss_launch_egg_rocket
+chicken_boss_launch_egg_rocket:                            ; DATA XREF: ROM:001A4B24   o
                                         ; ROM:001A5364   o
                 fm_step 0, 0
                 fm_chicken_anim $05
@@ -682,7 +682,7 @@ byte_1A5368:                            ; DATA XREF: ROM:001A4B24   o
                 fm_chicken_pose $64
                 fm_hold 3
                 fm_step 0, 0
-                fm_spawn 0, stru_25B324, 17, -72, 0, 0
+                fm_spawn 0, object_chicken_egg_rocket, 17, -72, 0, 0
                 fm_sound $44
                 fm_chicken_pose $65
                 fm_hold 3
@@ -702,7 +702,7 @@ byte_1A5368:                            ; DATA XREF: ROM:001A4B24   o
                 fm_chicken_pose $4F
                 fm_hold 3
                 fm_step 0, 0
-                fm_goto byte_1A4A12
+                fm_goto chicken_boss_wait_for_odd_frame
 byte_1A5402:                            ; DATA XREF: update_chicken_boss:loc_2569E2   o
                 fm_step 0, 0
                 fm_if_jim_near_x $28, byte_1A56A0
@@ -723,16 +723,16 @@ byte_1A5402:                            ; DATA XREF: update_chicken_boss:loc_256
                 fm_hold 3
                 fm_step 0, 0
                 fm_flip_x
-                fm_goto byte_1A4A12
-byte_1A544A:                            ; DATA XREF: ROM:001A5450   o
-                                        ; ROM:stru_25B30C   o
+                fm_goto chicken_boss_wait_for_odd_frame
+chicken_egg_wait_for_ground:                            ; DATA XREF: ROM:001A5450   o
+                                        ; ROM:object_chicken_boss_egg   o
                 fm_step 0, 0
-                fm_if_obj_bit_clr $7, 4, byte_1A544A
+                fm_if_obj_bit_clr $7, 4, chicken_egg_wait_for_ground
                 fm_face_jim
-byte_1A5456:                            ; DATA XREF: ROM:001A545A   o
+chicken_egg_roll_loop:                            ; DATA XREF: ROM:001A545A   o
                 fm_step 1, 0
-                fm_goto byte_1A5456
-byte_1A545E:                            ; DATA XREF: ROM:stru_25B324   o
+                fm_goto chicken_egg_roll_loop
+egg_rocket_move:                            ; DATA XREF: ROM:object_chicken_egg_rocket   o
                 fm_step 2, -6
                 fm_sub_obj_w $1A, $0200
                 fm_step 2, -4
@@ -890,6 +890,7 @@ byte_1A545E:                            ; DATA XREF: ROM:stru_25B324   o
                 fm_step 4, 3
                 fm_step 3, 2
                 fm_loop 7
+egg_rocket_chase_loop:
                 fm_step 1, -1
                 fm_step 1, -1
                 fm_step 1, -2
@@ -897,6 +898,7 @@ byte_1A545E:                            ; DATA XREF: ROM:stru_25B324   o
                 fm_step 1, -1
                 fm_chase_jim 2, 0, 0
                 fm_next
+egg_rocket_explode:
                 fm_sound $48
                 fm_spawn 0, object_spiral_explode, 0, 0, 0, 0
                 fm_spawn 0, object_small_explode, 12, 12, 0, 0
@@ -907,7 +909,7 @@ byte_1A545E:                            ; DATA XREF: ROM:stru_25B324   o
 byte_1A5608:                            ; DATA XREF: ROM:001A560E   o
                 fm_step 0, 0
                 fm_if_obj_bit_clr $7, 4, byte_1A5608
-                fm_spawn 0, stru_25A8D4, 6, 90, 0, 0
+                fm_spawn 0, object_explosion_sparks, 6, 90, 0, 0
                 fm_delete
 byte_1A5624:                            ; DATA XREF: ROM:001A562A   o
                 fm_step 0, -4
@@ -917,7 +919,7 @@ byte_1A5624:                            ; DATA XREF: ROM:001A562A   o
                 fm_if_jim_near_x $0A, byte_1A563A
                 fm_next
 byte_1A563A:                            ; DATA XREF: ROM:001A5634   o
-                fm_spawn 0, stru_25A8D4, 6, 90, 0, 0
+                fm_spawn 0, object_explosion_sparks, 6, 90, 0, 0
                 fm_delete
 byte_1A564C:                            ; DATA XREF: ROM:001A5334   o
                                         ; ROM:001A5652   o
@@ -928,7 +930,7 @@ byte_1A564C:                            ; DATA XREF: ROM:001A5334   o
                 fm_if_jim_near_x $0A, byte_1A5662
                 fm_next
 byte_1A5662:                            ; DATA XREF: ROM:001A565C   o
-                fm_spawn 0, stru_25A8D4, 6, 90, 0, 0
+                fm_spawn 0, object_explosion_sparks, 6, 90, 0, 0
                 fm_delete
 byte_1A5674:                            ; DATA XREF: ROM:001A52A8   o
                                         ; ROM:001A567A   o
@@ -941,7 +943,7 @@ byte_1A5674:                            ; DATA XREF: ROM:001A52A8   o
                 fm_if_jim_near_x $0A, byte_1A568E
                 fm_next
 byte_1A568E:                            ; DATA XREF: ROM:001A5688   o
-                fm_spawn 0, stru_25A8D4, 6, 90, 0, 0
+                fm_spawn 0, object_explosion_sparks, 6, 90, 0, 0
                 fm_delete
 byte_1A56A0:                            ; DATA XREF: ROM:001A4B2A   o
                                         ; ROM:001A5406   o
@@ -976,7 +978,7 @@ byte_1A56A0:                            ; DATA XREF: ROM:001A4B2A   o
                 fm_hold 3
                 fm_step 0, 0
                 fm_chicken_pose $71
-                fm_spawn 0, stru_25B30C, 0, -42, 0, 0
+                fm_spawn 0, object_chicken_boss_egg, 0, -42, 0, 0
                 fm_hold 5
                 fm_step 0, 0
                 fm_chicken_pose $72
@@ -1155,4 +1157,4 @@ byte_1A588C:                            ; DATA XREF: ROM:001A5892   o
                 fm_chicken_pose $A9
                 fm_hold 3
                 fm_step 0, 0
-                fm_goto byte_1A4A12
+                fm_goto chicken_boss_wait_for_odd_frame

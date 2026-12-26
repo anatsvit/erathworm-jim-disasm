@@ -1,5 +1,5 @@
-byte_2EB336:    dc.b   0,  4,$71,$77,$8A,$8C,$7E,$75,$7F,$75
-                                        ; DATA XREF: ROM:off_1FFC   o
+spr_butt_monster_death_0:    dc.b   0,  4,$71,$77,$8A,$8C,$7E,$75,$7F,$75
+                                        ; DATA XREF: ROM:frame_butt_monster_death_0   o
                 dc.w sprite_32_16
                 dc.w $6B7A
                 dc.w $9500 ! ((grp_51100 / 2) & $00FF)

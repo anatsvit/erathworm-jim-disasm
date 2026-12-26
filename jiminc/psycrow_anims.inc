@@ -1,8 +1,8 @@
 ; Andy Asteroids, тоннель: однокадровые анимации Psy-Crow по дистанции для psycrow_scale_anims_side/front.
-; NN = шаг масштаба, 00 - ближе всего (крупный кадр).
-; anim_psycrow_NN - общие для обеих таблиц, _side_NN/_front_NN - только в своей; anim_psyq - самые дальние в side.
-; Безымянные записи после anim_psycrow_00 ни откуда не используются.
-anim_psyq:                      dc.w off_28C0
+; NN = шаг масштаба, 00 - самый мелкий кадр, 42 - самый крупный.
+; anim_psycrow_NN - общие для обеих таблиц, _side_NN/_front_NN - только в своей; anim_psycrow_side_42 - самые крупные в side.
+; После anim_psycrow_00 идут 7 записей вне таблиц гонки. Сами кадры используются в anim_psycrow_defeat_fly_away.
+anim_psycrow_side_42:                      dc.w frame_psycrow_side_42
                 fa_end
 anim_psycrow_side_41:           dc.w frame_psycrow_side_41
                 fa_end
@@ -88,19 +88,19 @@ anim_psycrow_01:                dc.w frame_psycrow_01
                 fa_end
 anim_psycrow_00:                dc.w frame_psycrow_00
                 fa_end
-                dc.w off_296C
+                dc.w frame_psycrow_defeat_fly_away_0
                 fa_end
-                dc.w off_2970
+                dc.w frame_psycrow_defeat_fly_away_1
                 fa_end
-                dc.w off_2974
+                dc.w frame_psycrow_defeat_fly_away_2
                 fa_end
-                dc.w off_2978
+                dc.w frame_psycrow_defeat_fly_away_3
                 fa_end
-                dc.w off_297C
+                dc.w frame_psycrow_defeat_fly_away_4
                 fa_end
-                dc.w off_2980
+                dc.w frame_psycrow_defeat_fly_away_5
                 fa_end
-                dc.w off_2984
+                dc.w frame_psycrow_defeat_fly_away_6
                 fa_end
 anim_psycrow_front_42:          dc.w frame_psycrow_front_42
                 fa_end

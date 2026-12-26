@@ -1,5 +1,5 @@
-byte_2E25CC:    dc.b   0,  7,$64,$70,$9D,$8D,$80,$7E,$81,$7E
-                                        ; DATA XREF: ROM:off_1A28   o
+spr_jim_end_screen_crown_sneak_2:    dc.b   0,  7,$64,$70,$9D,$8D,$80,$7E,$81,$7E
+                                        ; DATA XREF: ROM:frame_jim_end_screen_crown_sneak_2   o
                 dc.w sprite_16_32
                 dc.w $7A70
                 dc.w $9500 ! ((grp_64900 / 2) & $00FF)

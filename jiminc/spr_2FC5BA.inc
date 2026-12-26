@@ -1,5 +1,5 @@
-byte_2FC5BA:    dc.b   0,  3,$41,$5A,$BF,$A2,$80,$94,$81,$94
-                                        ; DATA XREF: ROM:off_311C   o
+spr_counterpoise_3:    dc.b   0,  3,$41,$5A,$BF,$A2,$80,$94,$81,$94
+                                        ; DATA XREF: ROM:frame_counterpoise_3   o
                 dc.w sprite_32_16
                 dc.w $4287
                 dc.w $9500 ! ((grp_57C00 / 2) & $00FF)

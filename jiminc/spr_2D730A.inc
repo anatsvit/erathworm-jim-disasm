@@ -1,5 +1,5 @@
-byte_2D730A:    dc.b   0,  7,$76,$5E,$8B,$78,$82,$6C,$7B,$5A
-                                        ; DATA XREF: ROM:off_12CC   o
+spr_jim_slope_climb_3:    dc.b   0,  7,$76,$5E,$8B,$78,$82,$6C,$7B,$5A
+                                        ; DATA XREF: ROM:frame_jim_slope_climb_3   o
                 dc.w sprite_16_32
                 dc.w $7354
                 dc.w $9500 ! ((grp_64E00 / 2) & $00FF)

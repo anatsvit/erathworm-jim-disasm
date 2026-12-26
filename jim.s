@@ -2403,12 +2403,12 @@ word_70DA:      dc.w     0,$E680,    0,$E681,    0,$E682,    0,$E683,    0,$E684
     include "jiminc/andy_tracks.inc"
     include "jiminc/andy_map.inc"
     align 2,0
-ropejump_swing_anims_down:       dc.l off_1AF808         ; DATA XREF: ropejump_update_swing+34   o
-                dc.l off_1AF80C
-                dc.l off_1AF8B8
-ropejump_swing_anims_up:       dc.l off_1AF808         ; DATA XREF: ropejump_update_swing:loc_257538   o
-                dc.l off_1AF88A
-                dc.l off_1AF8DC
+ropejump_swing_anims_down:       dc.l anim_jim_bungee_swing_start         ; DATA XREF: ropejump_update_swing+34   o
+                dc.l anim_jim_bungee_swing_falling_loop
+                dc.l anim_jim_bungee_swing_falling_recover
+ropejump_swing_anims_up:       dc.l anim_jim_bungee_swing_start         ; DATA XREF: ropejump_update_swing:loc_257538   o
+                dc.l anim_jim_bungee_swing_rising_loop
+                dc.l anim_jim_bungee_swing_rising_recover
 
     include "jiminc/ropejump_swing_data.inc"
 
@@ -3677,8 +3677,8 @@ faucet_move_script:
 dust_landing_script:
                 fm_step 0, 0
                 fm_if_obj_bit_clr 7, 4, dust_landing_script
-                fm_spawn 0, stru_25A88C, 0, 0, anim_dust_2, 0
-                fm_spawn 0, stru_25A88C, 0, 0, off_1B0420, 0
+                fm_spawn 0, object_dust_2, 0, 0, anim_dust_2, 0
+                fm_spawn 0, object_dust_2, 0, 0, anim_dust_2_right, 0
                 fm_set_obj_b $3C, 0
                 fm_call obj_disable_ground_stop
                 fm_call obj_enable_gravity
@@ -3688,8 +3688,8 @@ saxophone_fall_script:
                 fm_step 0, 0
                 fm_if_obj_bit_clr 7, 4, saxophone_fall_script
                 fm_sound $1C
-                fm_spawn 0, stru_25A88C, 0, 0, anim_dust_2, 0
-                fm_spawn 0, stru_25A88C, 0, 0, off_1B0420, 0
+                fm_spawn 0, object_dust_2, 0, 0, anim_dust_2, 0
+                fm_spawn 0, object_dust_2, 0, 0, anim_dust_2_right, 0
                 fm_set_obj_b $3C, 0
                 fm_call obj_disable_ground_stop
                 fm_call obj_enable_gravity
@@ -3698,8 +3698,8 @@ saxophone_fall_script:
 prize_landing_script:
                 fm_step 0, 0
                 fm_if_obj_bit_clr 7, 4, prize_landing_script
-                fm_spawn 0, stru_25A88C, 0, 0, anim_dust_2, 0
-                fm_spawn 0, stru_25A88C, 0, 0, off_1B0420, 0
+                fm_spawn 0, object_dust_2, 0, 0, anim_dust_2, 0
+                fm_spawn 0, object_dust_2, 0, 0, anim_dust_2_right, 0
                 fm_call obj_disable_ground_stop
                 fm_end
 
@@ -3712,24 +3712,24 @@ chuck_fish_move:
                 fm_call obj_disable_ground_stop
                 fm_call obj_allow_offscreen_despawn
                 fm_call obj_enable_gravity
-                fm_spawn 0, stru_25A88C, 0, 0, anim_dust_2, 0
-                fm_spawn 0, stru_25A88C, 0, 0, off_1B0420, 0
+                fm_spawn 0, object_dust_2, 0, 0, anim_dust_2, 0
+                fm_spawn 0, object_dust_2, 0, 0, anim_dust_2_right, 0
                 fm_set_obj_l $20, off_1B3556
                 fm_end
 
 box_fall_script:
                 fm_step 0, 0
                 fm_if_obj_bit_clr 7, 4, box_fall_script
-                fm_spawn 0, stru_25A88C, 0, 0, anim_dust_2, 0
-                fm_spawn 0, stru_25A88C, 0, 0, off_1B0420, 0
+                fm_spawn 0, object_dust_2, 0, 0, anim_dust_2, 0
+                fm_spawn 0, object_dust_2, 0, 0, anim_dust_2_right, 0
                 fm_set_obj_l $20, anim_box_land
                 fm_end
 
 dust_bounce_script:
                 fm_step 0, 0
                 fm_if_obj_bit_clr 7, 4, dust_bounce_script
-                fm_spawn 0, stru_25A88C, 0, 0, anim_dust_2, 0
-                fm_spawn 0, stru_25A88C, 0, 0, off_1B0420, 0
+                fm_spawn 0, object_dust_2, 0, 0, anim_dust_2, 0
+                fm_spawn 0, object_dust_2, 0, 0, anim_dust_2_right, 0
                 fm_call obj_disable_ground_stop
                 fm_call obj_enable_gravity
                 fm_call obj_allow_offscreen_despawn
@@ -4106,8 +4106,8 @@ anvil_flight_script:
                 fm_step 5, -3
                 fm_if_obj_bit_clr 7, 4, anvil_flight_script
                 fm_sound $33
-                fm_spawn 0, stru_25A88C, 0, 0, anim_dust_2, 0
-                fm_spawn 0, stru_25A88C, 0, 0, off_1B0420, 0
+                fm_spawn 0, object_dust_2, 0, 0, anim_dust_2, 0
+                fm_spawn 0, object_dust_2, 0, 0, anim_dust_2_right, 0
                 fm_call obj_disable_ground_stop
                 fm_call obj_enable_gravity
                 fm_end
@@ -6050,107 +6050,107 @@ anim_joystick_buttons: dc.w frame_joystick_buttons_0           ; DATA XREF: run_
                 dc.w frame_joystick_buttons_3
 anim_joystick_buttons_idle: dc.w frame_joystick_buttons_0           ; DATA XREF: ROM:object_joystick_buttons   o
                 fa_end
-stru_1ADC0C:    dc.l off_1ADC9C         ; field_0
+jim_chain_climb_table:    dc.l anim_jim_chain_climb_0         ; animation
                                         ; DATA XREF: chain_move_left+E   o
                                         ; chain_move_right+E   o
-                dc.w 8                  ; field_4
-                dc.l off_1ADC9C         ; field_0
-                dc.w 0                  ; field_4
-                dc.l off_1ADC9C         ; field_0
-                dc.w 0                  ; field_4
-                dc.l off_1ADCAC         ; field_0
-                dc.w 8                  ; field_4
-                dc.l off_1ADCAC         ; field_0
-                dc.w 0                  ; field_4
-                dc.l off_1ADCAC         ; field_0
-                dc.w 0                  ; field_4
-                dc.l off_1ADCBC         ; field_0
-                dc.w 8                  ; field_4
-                dc.l off_1ADCBC         ; field_0
-                dc.w 0                  ; field_4
-                dc.l off_1ADCCC         ; field_0
-                dc.w 8                  ; field_4
-                dc.l off_1ADCDC         ; field_0
-                dc.w 8                  ; field_4
-                dc.l off_1ADCDC         ; field_0
-                dc.w 0                  ; field_4
-                dc.l off_1ADCEC         ; field_0
-                dc.w 8                  ; field_4
-                dc.l off_1ADCEC         ; field_0
-                dc.w 0                  ; field_4
-                dc.l off_1ADCEC         ; field_0
-                dc.w 0                  ; field_4
-                dc.l off_1ADCFC         ; field_0
-                dc.w 8                  ; field_4
-                dc.l off_1ADCFC         ; field_0
-                dc.w 0                  ; field_4
-                dc.l off_1ADCFC         ; field_0
-                dc.w 0                  ; field_4
-                dc.l off_1ADD0C         ; field_0
-                dc.w 8                  ; field_4
-                dc.l off_1ADD0C         ; field_0
-                dc.w 0                  ; field_4
-                dc.l off_1ADD1C         ; field_0
-                dc.w 8                  ; field_4
-                dc.l off_1ADD1C         ; field_0
-                dc.w 0                  ; field_4
-                dc.l off_1ADD2C         ; field_0
-                dc.w 8                  ; field_4
-                dc.l off_1ADD2C         ; field_0
-                dc.w 0                  ; field_4
-                dc.l off_1ADD2C         ; field_0
-                dc.w 0                  ; field_4
-off_1ADC9C:     dc.w off_12E8           ; DATA XREF: ROM:stru_1ADC0C   o
-                                        ; ROM:001ADC12   o ...
+                dc.w 8                  ; x_step
+                dc.l anim_jim_chain_climb_0         ; animation
+                dc.w 0                  ; x_step
+                dc.l anim_jim_chain_climb_0         ; animation
+                dc.w 0                  ; x_step
+                dc.l anim_jim_chain_climb_1         ; animation
+                dc.w 8                  ; x_step
+                dc.l anim_jim_chain_climb_1         ; animation
+                dc.w 0                  ; x_step
+                dc.l anim_jim_chain_climb_1         ; animation
+                dc.w 0                  ; x_step
+                dc.l anim_jim_chain_climb_2         ; animation
+                dc.w 8                  ; x_step
+                dc.l anim_jim_chain_climb_2         ; animation
+                dc.w 0                  ; x_step
+                dc.l anim_jim_chain_climb_3         ; animation
+                dc.w 8                  ; x_step
+                dc.l anim_jim_chain_climb_4         ; animation
+                dc.w 8                  ; x_step
+                dc.l anim_jim_chain_climb_4         ; animation
+                dc.w 0                  ; x_step
+                dc.l anim_jim_chain_climb_5         ; animation
+                dc.w 8                  ; x_step
+                dc.l anim_jim_chain_climb_5         ; animation
+                dc.w 0                  ; x_step
+                dc.l anim_jim_chain_climb_5         ; animation
+                dc.w 0                  ; x_step
+                dc.l anim_jim_chain_climb_6         ; animation
+                dc.w 8                  ; x_step
+                dc.l anim_jim_chain_climb_6         ; animation
+                dc.w 0                  ; x_step
+                dc.l anim_jim_chain_climb_6         ; animation
+                dc.w 0                  ; x_step
+                dc.l anim_jim_chain_climb_7         ; animation
+                dc.w 8                  ; x_step
+                dc.l anim_jim_chain_climb_7         ; animation
+                dc.w 0                  ; x_step
+                dc.l anim_jim_chain_climb_8         ; animation
+                dc.w 8                  ; x_step
+                dc.l anim_jim_chain_climb_8         ; animation
+                dc.w 0                  ; x_step
+                dc.l anim_jim_chain_climb_9         ; animation
+                dc.w 8                  ; x_step
+                dc.l anim_jim_chain_climb_9         ; animation
+                dc.w 0                  ; x_step
+                dc.l anim_jim_chain_climb_9         ; animation
+                dc.w 0                  ; x_step
+anim_jim_chain_climb_0:     dc.w frame_jim_chain_climb_0           ; DATA XREF: jim_chain_climb_table   o
+                                        ; jim_chain_climb_table+6   o ...
                 fa_set_b jim_state, $1
-                dc.w off_12E8
+                dc.w frame_jim_chain_climb_0
                 fa_goto anim_jim_chain_grab_finish
-off_1ADCAC:     dc.w off_12EC           ; DATA XREF: ROM:001ADC1E   o
-                                        ; ROM:001ADC24   o ...
+anim_jim_chain_climb_1:     dc.w frame_jim_chain_climb_1           ; DATA XREF: jim_chain_climb_table+12   o
+                                        ; jim_chain_climb_table+18   o ...
                 fa_set_b jim_state, $1
-                dc.w off_12EC
+                dc.w frame_jim_chain_climb_1
                 fa_goto anim_jim_chain_grab_finish
-off_1ADCBC:     dc.w off_12F0           ; DATA XREF: ROM:001ADC30   o
-                                        ; ROM:001ADC36   o
+anim_jim_chain_climb_2:     dc.w frame_jim_chain_climb_2           ; DATA XREF: jim_chain_climb_table+24   o
+                                        ; jim_chain_climb_table+2A   o
                 fa_set_b jim_state, $1
-                dc.w off_12F0
+                dc.w frame_jim_chain_climb_2
                 fa_goto anim_jim_chain_grab_finish
-off_1ADCCC:     dc.w off_12F4           ; DATA XREF: ROM:001ADC3C   o
+anim_jim_chain_climb_3:     dc.w frame_jim_chain_climb_3           ; DATA XREF: jim_chain_climb_table+30   o
                 fa_set_b jim_state, $1
-                dc.w off_12F4
+                dc.w frame_jim_chain_climb_3
                 fa_goto anim_jim_chain_grab_finish
-off_1ADCDC:     dc.w off_12F8           ; DATA XREF: ROM:001ADC42   o
-                                        ; ROM:001ADC48   o
+anim_jim_chain_climb_4:     dc.w frame_jim_chain_climb_4           ; DATA XREF: jim_chain_climb_table+36   o
+                                        ; jim_chain_climb_table+3C   o
                 fa_set_b jim_state, $1
-                dc.w off_12F8
+                dc.w frame_jim_chain_climb_4
                 fa_goto anim_jim_chain_grab_finish
-off_1ADCEC:     dc.w off_12FC           ; DATA XREF: ROM:001ADC4E   o
-                                        ; ROM:001ADC54   o ...
+anim_jim_chain_climb_5:     dc.w frame_jim_chain_climb_5           ; DATA XREF: jim_chain_climb_table+42   o
+                                        ; jim_chain_climb_table+48   o ...
                 fa_set_b jim_state, $1
-                dc.w off_12FC
+                dc.w frame_jim_chain_climb_5
                 fa_goto anim_jim_chain_grab_finish
-off_1ADCFC:     dc.w off_1300           ; DATA XREF: ROM:001ADC60   o
-                                        ; ROM:001ADC66   o ...
+anim_jim_chain_climb_6:     dc.w frame_jim_chain_climb_6           ; DATA XREF: jim_chain_climb_table+54   o
+                                        ; jim_chain_climb_table+5A   o ...
                 fa_set_b jim_state, $1
-                dc.w off_1300
+                dc.w frame_jim_chain_climb_6
                 fa_goto anim_jim_chain_grab_finish
-off_1ADD0C:     dc.w off_1304           ; DATA XREF: ROM:001ADC72   o
-                                        ; ROM:001ADC78   o
+anim_jim_chain_climb_7:     dc.w frame_jim_chain_climb_7           ; DATA XREF: jim_chain_climb_table+66   o
+                                        ; jim_chain_climb_table+6C   o
                 fa_set_b jim_state, $1
-                dc.w off_1304
+                dc.w frame_jim_chain_climb_7
                 fa_goto anim_jim_chain_grab_finish
-off_1ADD1C:     dc.w off_1308           ; DATA XREF: ROM:001ADC7E   o
-                                        ; ROM:001ADC84   o
+anim_jim_chain_climb_8:     dc.w frame_jim_chain_climb_8           ; DATA XREF: jim_chain_climb_table+72   o
+                                        ; jim_chain_climb_table+78   o
                 fa_set_b jim_state, $1
-                dc.w off_1308
+                dc.w frame_jim_chain_climb_8
                 fa_goto anim_jim_chain_grab_finish
-off_1ADD2C:     dc.w off_130C           ; DATA XREF: ROM:001ADC8A   o
-                                        ; ROM:001ADC90   o ...
+anim_jim_chain_climb_9:     dc.w frame_jim_chain_climb_9           ; DATA XREF: jim_chain_climb_table+7E   o
+                                        ; jim_chain_climb_table+84   o ...
                 fa_set_b jim_state, $1
-                dc.w off_130C
+                dc.w frame_jim_chain_climb_9
                 fa_goto anim_jim_chain_grab_finish
-anim_jim_chain_grab_finish:     dc.w frame_jim_hang_transition_0           ; DATA XREF: ROM:001ADCA8   o
-                                        ; ROM:001ADCB8   o ...
+anim_jim_chain_grab_finish:     dc.w frame_jim_hang_transition_0           ; DATA XREF: anim_jim_chain_climb_0+C   o
+                                        ; anim_jim_chain_climb_1+C   o ...
                 fa_set_b jim_state, $1
                 dc.w frame_jim_hang_transition_1
                 dc.w frame_jim_hang_transition_1
@@ -6231,32 +6231,32 @@ off_1ADDF6:     dc.w off_19F4           ; DATA XREF: ROM:001ADE22   o
                 fa_sound $47
                 dc.w off_1A08
                 fa_goto off_1ADDF6
-off_1ADE26:     dc.w off_16AC           ; DATA XREF: handle_jim_jump+120   o
+anim_jim_chain_drop:     dc.w frame_jim_airborne_3           ; DATA XREF: handle_jim_jump+120   o
                 fa_set_b jim_state, $E
                 fa_set_b jim_timer_in_air, $3D
-                dc.w off_16AC
-                dc.w off_16AC
-                dc.w off_16B0
-                dc.w off_16B0
-                dc.w off_16B0
-                dc.w off_16B4
-                dc.w off_16B4
-                dc.w off_16B4
-                dc.w off_16B8
-                dc.w off_16B8
-                dc.w off_16B8
+                dc.w frame_jim_airborne_3
+                dc.w frame_jim_airborne_3
+                dc.w frame_jim_airborne_4
+                dc.w frame_jim_airborne_4
+                dc.w frame_jim_airborne_4
+                dc.w frame_jim_airborne_5
+                dc.w frame_jim_airborne_5
+                dc.w frame_jim_airborne_5
+                dc.w frame_jim_airborne_6
+                dc.w frame_jim_airborne_6
+                dc.w frame_jim_airborne_6
                 fa_goto anim_jim_falling_start
-off_1ADE50:     dc.w off_1664           ; DATA XREF: scmd_0E_jim_default_anim:loc_2498AC   o
-                dc.w off_1664
-                dc.w off_1664
-                dc.w off_1668
-                dc.w off_1668
-                dc.w off_1668
-                dc.w off_166C
-                dc.w off_166C
-                dc.w off_166C
-anim_jim_falling_start:     dc.w frame_jim_falling_start_0           ; DATA XREF: ROM:001ADE4C   o
-                                        ; ROM:001AE660   o ...
+anim_jim_airborne_transition:     dc.w frame_jim_airborne_0           ; DATA XREF: scmd_0E_jim_default_anim:loc_2498AC   o
+                dc.w frame_jim_airborne_0
+                dc.w frame_jim_airborne_0
+                dc.w frame_jim_airborne_1
+                dc.w frame_jim_airborne_1
+                dc.w frame_jim_airborne_1
+                dc.w frame_jim_airborne_2
+                dc.w frame_jim_airborne_2
+                dc.w frame_jim_airborne_2
+anim_jim_falling_start:     dc.w frame_jim_falling_start_0           ; DATA XREF: anim_jim_chain_drop+26   o
+                                        ; anim_jim_falling_transition_end+20   o ...
                 fa_set_b jim_state, $3
                 fa_set_b jim_timer_in_air, $3D
 off_1ADE70:     dc.w frame_jim_falling_start_0           ; DATA XREF: ROM:001ADE84   o
@@ -6269,49 +6269,49 @@ off_1ADE70:     dc.w frame_jim_falling_start_0           ; DATA XREF: ROM:001ADE
                 dc.w frame_jim_falling_start_2
                 dc.w frame_jim_falling_start_2
                 fa_goto off_1ADE70
-off_1ADE88:     dc.w frame_jim_hit_recovery_6           ; DATA XREF: jim_object_collision+1E2   o
+anim_jim_land_hard:     dc.w frame_jim_hit_recovery_6           ; DATA XREF: select_jim_object_landing+34   o
                                         ; jim_platform_collision+258   o
                 fa_set_b jim_state, $C
                 dc.w frame_jim_hit_recovery_6
-                fa_goto byte_1ADEA0
-off_1ADE98:     dc.w frame_jim_hit_recovery_6           ; DATA XREF: jim_platform_collision+244   o
+                fa_goto anim_jim_land_effects
+anim_jim_land_hard_short:     dc.w frame_jim_hit_recovery_6           ; DATA XREF: jim_platform_collision+244   o
                 fa_set_b jim_state, $C
-byte_1ADEA0:
+anim_jim_land_effects:
                 fa_sound $3B
                 fa_set_b jim_walking_direction, $0
                 fa_set_w jim_walking_speed, $0
-                fa_if_b FM_NE, is_wall_left, $0, word_1ADED2
-                                        ; DATA XREF: ROM:001ADE94   o
-                fa_if_b FM_NE, is_wall_left_near, $0, word_1ADED2
-                fa_spawn 2, stru_25A88C, 0, 0, anim_dust_2, 0
-word_1ADED2:                            ; DATA XREF: ROM:001ADEB4   o
-                fa_if_b FM_NE, is_wall_right, $0, off_1ADEF6
-                                        ; ROM:001ADEBE   o
-                fa_if_b FM_NE, is_wall_right_near, $0, off_1ADEF6
-                fa_spawn 2, stru_25A88C, 0, 0, off_1B0420, 0
-off_1ADEF6:     dc.w frame_jim_hit_recovery_7           ; DATA XREF: ROM:001ADED8   o
-                                        ; ROM:001ADEE2   o
+                fa_if_b FM_NE, is_wall_left, $0, anim_jim_land_check_right_dust
+                                        ; DATA XREF: anim_jim_land_hard+C   o
+                fa_if_b FM_NE, is_wall_left_near, $0, anim_jim_land_check_right_dust
+                fa_spawn 2, object_dust_2, 0, 0, anim_dust_2, 0
+anim_jim_land_check_right_dust:                            ; DATA XREF: anim_jim_land_effects+14   o
+                fa_if_b FM_NE, is_wall_right, $0, anim_jim_land_recover
+                                        ; anim_jim_land_effects+1E   o
+                fa_if_b FM_NE, is_wall_right_near, $0, anim_jim_land_recover
+                fa_spawn 2, object_dust_2, 0, 0, anim_dust_2_right, 0
+anim_jim_land_recover:     dc.w frame_jim_hit_recovery_7           ; DATA XREF: anim_jim_land_check_right_dust+6   o
+                                        ; anim_jim_land_check_right_dust+10   o
                 dc.w frame_jim_hit_recovery_7
-                dc.w off_167C
-                dc.w off_167C
+                dc.w frame_jim_land_0
+                dc.w frame_jim_land_0
                 fa_jim_default_anim
-off_1ADF00:     dc.w frame_jim_hit_recovery_6           ; DATA XREF: jim_object_collision+1CE   o
-                                        ; jim_platform_collision+2D4   o
+anim_jim_land:     dc.w frame_jim_hit_recovery_6           ; DATA XREF: select_jim_object_landing+20   o
+                                        ; select_jim_platform_landing+10   o
                 fa_set_b jim_state, $C
                 fa_set_b jim_walking_direction, $0
                 fa_set_w jim_walking_speed, $0
                 dc.w frame_jim_hit_recovery_6
                 dc.w frame_jim_hit_recovery_7
                 dc.w frame_jim_hit_recovery_7
-                dc.w off_167C
-                dc.w off_167C
+                dc.w frame_jim_land_0
+                dc.w frame_jim_land_0
                 fa_jim_default_anim
-off_1ADF20:     dc.w off_16BC           ; DATA XREF: jim_platform_collision+312   o
+anim_jim_land_moving:     dc.w frame_jim_land_moving_0           ; DATA XREF: jim_land_in_motion_on_platform+8   o
                 fa_set_b jim_state, $C
-                dc.w off_16BC
+                dc.w frame_jim_land_moving_0
                 fa_set_b jim_state, $8
-                fa_goto off_1AE5BA
-anim_explosion: dc.w frame_explosion_0           ; DATA XREF: ROM:stru_25A664   o
+                fa_goto anim_jim_run_loop_tail
+anim_explosion: dc.w frame_explosion_0           ; DATA XREF: object_explosion+C   o
                 dc.w frame_explosion_0
                 dc.w frame_explosion_1
                 dc.w frame_explosion_2
@@ -6332,7 +6332,7 @@ anim_explosion: dc.w frame_explosion_0           ; DATA XREF: ROM:stru_25A664   
                 dc.w frame_explosion_9
                 dc.w frame_explosion_9
                 fa_delete
-anim_sparks:    dc.w frame_sparks_0           ; DATA XREF: ROM:stru_25A67C   o
+anim_sparks:    dc.w frame_sparks_0           ; DATA XREF: object_sparks+C   o
                 dc.w frame_sparks_0
                 dc.w frame_sparks_1
                 dc.w frame_sparks_1
@@ -6364,7 +6364,7 @@ anim_sparks:    dc.w frame_sparks_0           ; DATA XREF: ROM:stru_25A67C   o
                 dc.w frame_sparks_2
                 dc.w frame_sparks_2
                 fa_delete
-off_1ADFA0:     dc.w frame_jim_hit_recovery_2           ; DATA XREF: handle_jim_death_and_respawn+96   o
+anim_jim_death:     dc.w frame_jim_hit_recovery_2           ; DATA XREF: handle_jim_death_and_respawn+96   o
                 dc.w frame_jim_hit_recovery_3
                 dc.w frame_jim_hit_recovery_3
                 dc.w frame_jim_hit_recovery_4
@@ -6376,93 +6376,97 @@ off_1ADFA0:     dc.w frame_jim_hit_recovery_2           ; DATA XREF: handle_jim_
                 dc.w frame_jim_hit_recovery_6
                 dc.w frame_jim_hit_recovery_7
                 dc.w frame_jim_hit_recovery_7
-                dc.w off_13E0
-                dc.w off_13E0
-                fa_spawn 0, stru_25A67C, 0, 0, 0, 0
-                dc.w off_13E4
-                dc.w off_13E4
-                dc.w off_13E8
-                dc.w off_13E8
+anim_jim_death_bomb:
+                dc.w frame_jim_death_bomb_0
+                dc.w frame_jim_death_bomb_0
+                fa_spawn 0, object_sparks, 0, 0, 0, 0
+                dc.w frame_jim_death_bomb_1
+                dc.w frame_jim_death_bomb_1
+                dc.w frame_jim_death_bomb_2
+                dc.w frame_jim_death_bomb_2
                 fa_sound $30
-                dc.w off_13EC
-                dc.w off_13EC
-                dc.w off_13F0
-                dc.w off_13F0
-                dc.w off_13F4
-                dc.w off_13F4
+                dc.w frame_jim_death_bomb_3
+                dc.w frame_jim_death_bomb_3
+                dc.w frame_jim_death_bomb_4
+                dc.w frame_jim_death_bomb_4
+                dc.w frame_jim_death_bomb_5
+                dc.w frame_jim_death_bomb_5
                 fa_sound $30
-                dc.w off_13F8
-                dc.w off_13F8
-                dc.w off_13FC
-                dc.w off_13FC
-                dc.w off_1400
-                dc.w off_1400
+                dc.w frame_jim_death_bomb_6
+                dc.w frame_jim_death_bomb_6
+                dc.w frame_jim_death_bomb_7
+                dc.w frame_jim_death_bomb_7
+                dc.w frame_jim_death_bomb_8
+                dc.w frame_jim_death_bomb_8
                 fa_sound $30
-                dc.w off_1404
-                dc.w off_1404
-                dc.w off_1408
-                dc.w off_1408
-                dc.w off_1408
+                dc.w frame_jim_death_bomb_9
+                dc.w frame_jim_death_bomb_9
+                dc.w frame_jim_death_bomb_10
+                dc.w frame_jim_death_bomb_10
+                dc.w frame_jim_death_bomb_10
                 fa_sound $3B
-                dc.w off_140C
-                dc.w off_140C
-                dc.w off_140C
+                dc.w frame_jim_death_bomb_11
+                dc.w frame_jim_death_bomb_11
+                dc.w frame_jim_death_bomb_11
                 fa_sound $30
-                dc.w off_1410
-                dc.w off_1410
-                dc.w off_1410
-                dc.w off_1410
-                dc.w off_1410
-                dc.w off_1414
-                dc.w off_1414
-                fa_spawn 0, stru_25A664, 0, 0, 0, 0
-                dc.w off_1418
+                dc.w frame_jim_death_bomb_12
+                dc.w frame_jim_death_bomb_12
+                dc.w frame_jim_death_bomb_12
+                dc.w frame_jim_death_bomb_12
+                dc.w frame_jim_death_bomb_12
+anim_jim_death_explosion:
+                dc.w frame_jim_death_explosion_0
+                dc.w frame_jim_death_explosion_0
+                fa_spawn 0, object_explosion, 0, 0, 0, 0
+                dc.w frame_jim_death_explosion_1
                 fa_sound $48
-                dc.w off_1418
-                dc.w off_1418
-                dc.w off_141C
-                dc.w off_1420
-                dc.w off_1420
-                dc.w off_1424
-                dc.w off_1424
-                dc.w off_1428
-                dc.w off_1428
-                dc.w off_142C
-                dc.w off_142C
-                dc.w off_1430
-                dc.w off_1430
-                dc.w off_1434
-                dc.w off_1434
-                dc.w off_1438
-                dc.w off_1438
+                dc.w frame_jim_death_explosion_1
+                dc.w frame_jim_death_explosion_1
+                dc.w frame_jim_death_explosion_2
+                dc.w frame_jim_death_explosion_3
+                dc.w frame_jim_death_explosion_3
+                dc.w frame_jim_death_explosion_4
+                dc.w frame_jim_death_explosion_4
+                dc.w frame_jim_death_explosion_5
+                dc.w frame_jim_death_explosion_5
+                dc.w frame_jim_death_explosion_6
+                dc.w frame_jim_death_explosion_6
+                dc.w frame_jim_death_explosion_7
+                dc.w frame_jim_death_explosion_7
+                dc.w frame_jim_death_explosion_8
+                dc.w frame_jim_death_explosion_8
+                dc.w frame_jim_death_explosion_9
+                dc.w frame_jim_death_explosion_9
+anim_jim_death_aftermath:
                 fa_hold 14
-                dc.w off_143C
-                dc.w off_1440
-                dc.w off_1444
-                dc.w off_1440
-                dc.w off_143C
-                dc.w off_143C
-                dc.w off_143C
-                dc.w off_1440
-                dc.w off_1444
-                dc.w off_1444
-                dc.w off_1444
-                dc.w off_1440
+                dc.w frame_jim_death_aftermath_0
+                dc.w frame_jim_death_aftermath_1
+                dc.w frame_jim_death_aftermath_2
+                dc.w frame_jim_death_aftermath_1
+                dc.w frame_jim_death_aftermath_0
+                dc.w frame_jim_death_aftermath_0
+                dc.w frame_jim_death_aftermath_0
+                dc.w frame_jim_death_aftermath_1
+                dc.w frame_jim_death_aftermath_2
+                dc.w frame_jim_death_aftermath_2
+                dc.w frame_jim_death_aftermath_2
+                dc.w frame_jim_death_aftermath_1
                 fa_hold 10
-                dc.w off_143C
-                dc.w off_1448
-                dc.w off_1448
-                dc.w off_144C
-                dc.w off_144C
-                dc.w off_1450
-                dc.w off_1450
-                dc.w off_1454
-                dc.w off_1454
-                dc.w off_1458
-                dc.w off_1458
-                dc.w off_145C
-                dc.w off_145C
-                fa_set_b byte_FFFD39, $1
+                dc.w frame_jim_death_aftermath_0
+                dc.w frame_jim_death_aftermath_3
+                dc.w frame_jim_death_aftermath_3
+                dc.w frame_jim_death_aftermath_4
+                dc.w frame_jim_death_aftermath_4
+                dc.w frame_jim_death_aftermath_5
+                dc.w frame_jim_death_aftermath_5
+                dc.w frame_jim_death_aftermath_6
+                dc.w frame_jim_death_aftermath_6
+                dc.w frame_jim_death_aftermath_7
+                dc.w frame_jim_death_aftermath_7
+                dc.w frame_jim_death_aftermath_8
+                dc.w frame_jim_death_aftermath_8
+anim_jim_death_end:
+                fa_set_b jim_death_anim_done, $1
                 fa_end
 anim_jim_level_start:     dc.w frame_jim_level_start_0           ; DATA XREF: set_jim_level_start_anim+88   o
                 fa_set_b jim_state, $33
@@ -7038,7 +7042,7 @@ off_1AE4D2:     dc.w frame_jim_idle_121           ; DATA XREF: ROM:001AE10E   o
                 dc.w off_17E0
                 fa_set_b jim_state, $34
                 fa_jim_default_anim
-off_1AE556:     dc.w off_1A14           ; DATA XREF: scmd_0E_jim_default_anim+A0   o
+anim_jim_run:     dc.w off_1A14           ; DATA XREF: scmd_0E_jim_default_anim+A0   o
                                         ; jim_walk:loc_24BEC2   o
                 fa_set_b jim_state, $8
                 dc.w off_1A14
@@ -7046,11 +7050,11 @@ off_1AE556:     dc.w off_1A14           ; DATA XREF: scmd_0E_jim_default_anim+A0
                 dc.w off_1A18
                 dc.w off_1A1C
                 dc.w off_1A1C
-off_1AE568:     dc.w off_17E0           ; DATA XREF: ROM:001AE5C0   o
+anim_jim_run_loop:     dc.w off_17E0           ; DATA XREF: anim_jim_run_loop_tail+6   o
                 fa_set_b jim_state, $8
                 dc.w off_17E0
                 dc.w off_17E4
-                fa_spawn 2, stru_25A844, -4, 16, 0, 0
+                fa_spawn 2, object_dust, -4, 16, 0, 0
                 dc.w off_17E4
                 dc.w off_17E8
                 dc.w off_17EC
@@ -7063,7 +7067,7 @@ off_1AE568:     dc.w off_17E0           ; DATA XREF: ROM:001AE5C0   o
                 dc.w off_17FC
                 dc.w off_17FC
                 dc.w off_1800
-                fa_spawn 2, stru_25A844, -4, 16, 0, 0
+                fa_spawn 2, object_dust, -4, 16, 0, 0
                 dc.w off_1800
                 dc.w off_1804
                 dc.w off_1808
@@ -7071,102 +7075,105 @@ off_1AE568:     dc.w off_17E0           ; DATA XREF: ROM:001AE5C0   o
                 dc.w off_180C
                 dc.w off_1810
                 dc.w off_1810
-off_1AE5BA:     dc.w off_1814           ; DATA XREF: ROM:001ADF32   o
-                                        ; ROM:001AE5D2   o ...
+anim_jim_run_loop_tail:     dc.w off_1814           ; DATA XREF: anim_jim_land_moving+12   o
+                                        ; anim_jim_land_moving_on_object+E   o ...
                 dc.w off_1814
-                fa_goto off_1AE568
-off_1AE5C4:     dc.w off_16BC           ; DATA XREF: jim_object_collision+1BC   o
+                fa_goto anim_jim_run_loop
+anim_jim_land_moving_on_object:     dc.w frame_jim_land_moving_0           ; DATA XREF: select_jim_object_landing+E   o
                 fa_set_b jim_state, $C
-                fa_if_w FM_NE, jim_walking_speed, $0, off_1AE5BA
-                dc.w off_16BC
+                fa_if_w FM_NE, jim_walking_speed, $0, anim_jim_run_loop_tail
+                dc.w frame_jim_land_moving_0
                 fa_jim_default_anim
-off_1AE5DA:     dc.w off_1680           ; DATA XREF: handle_jim_jump+13E   o
+anim_jim_running_jump:     dc.w frame_jim_running_jump_0           ; DATA XREF: select_jim_jump_anim+16   o
                 fa_set_b jim_state, $5
-                dc.w off_1680
-                dc.w off_1684
-                dc.w off_1684
-                dc.w off_1688
-                dc.w off_168C
-                dc.w off_168C
+                dc.w frame_jim_running_jump_0
+                dc.w frame_jim_running_jump_1
+                dc.w frame_jim_running_jump_1
+                dc.w frame_jim_running_jump_2
+                dc.w frame_jim_running_jump_3
+                dc.w frame_jim_running_jump_3
+anim_jim_running_jump_apex:
                 fa_set_b is_jump_apex_reached, $1
-                dc.w off_1690
-                dc.w off_1690
-                dc.w off_1694
-                dc.w off_1694
-                dc.w off_1698
-                dc.w off_1698
-                dc.w off_169C
-                dc.w off_169C
-                dc.w off_16A0
-                dc.w off_16A0
-                dc.w off_16A4
-                dc.w off_16A4
-                dc.w off_16A8
-                dc.w off_16A8
-off_1AE610:     dc.w off_16AC           ; DATA XREF: ROM:001AEF42   o
+                dc.w frame_jim_running_jump_4
+                dc.w frame_jim_running_jump_4
+                dc.w frame_jim_running_jump_5
+                dc.w frame_jim_running_jump_5
+                dc.w frame_jim_running_jump_6
+                dc.w frame_jim_running_jump_6
+                dc.w frame_jim_running_jump_7
+                dc.w frame_jim_running_jump_7
+                dc.w frame_jim_running_jump_8
+                dc.w frame_jim_running_jump_8
+                dc.w frame_jim_running_jump_9
+                dc.w frame_jim_running_jump_9
+                dc.w frame_jim_running_jump_10
+                dc.w frame_jim_running_jump_10
+anim_jim_falling_transition:     dc.w frame_jim_airborne_3           ; DATA XREF: ROM:001AEF42   o
                                         ; ROM:001AF670   o
                 fa_loop 1
-                dc.w off_16AC
+anim_jim_falling_transition_loop:
+                dc.w frame_jim_airborne_3
                 fa_set_b jim_state, $3
-                dc.w off_16AC
-                dc.w off_16AC
-                dc.w off_16B0
-                dc.w off_16B0
-                dc.w off_16B0
+                dc.w frame_jim_airborne_3
+                dc.w frame_jim_airborne_3
+                dc.w frame_jim_airborne_4
+                dc.w frame_jim_airborne_4
+                dc.w frame_jim_airborne_4
                 fa_set_b jim_timer_in_air, $3D
-                dc.w off_16B4
-                dc.w off_16B4
-                dc.w off_16B4
-                dc.w off_16B8
-                dc.w off_16B8
-                dc.w off_16B8
+                dc.w frame_jim_airborne_5
+                dc.w frame_jim_airborne_5
+                dc.w frame_jim_airborne_5
+                dc.w frame_jim_airborne_6
+                dc.w frame_jim_airborne_6
+                dc.w frame_jim_airborne_6
                 fa_set_b jim_timer_in_air, $3D
                 fa_next
-                dc.w off_1664
-                dc.w off_1664
-                dc.w off_1664
+anim_jim_falling_transition_end:
+                dc.w frame_jim_airborne_0
+                dc.w frame_jim_airborne_0
+                dc.w frame_jim_airborne_0
                 fa_set_b jim_timer_in_air, $3D
-                dc.w off_1668
-                dc.w off_1668
-                dc.w off_1668
-                dc.w off_166C
-                dc.w off_166C
-                dc.w off_166C
+                dc.w frame_jim_airborne_1
+                dc.w frame_jim_airborne_1
+                dc.w frame_jim_airborne_1
+                dc.w frame_jim_airborne_2
+                dc.w frame_jim_airborne_2
+                dc.w frame_jim_airborne_2
                 fa_set_b jim_timer_in_air, $3D
                 fa_goto anim_jim_falling_start
-off_1AE664:     dc.w frame_jim_hit_recovery_7           ; DATA XREF: handle_jim_jump+130   o
-                                        ; activity_spawn_flying_car_tire:loc_24E082   o
+anim_jim_vertical_jump:     dc.w frame_jim_hit_recovery_7           ; DATA XREF: select_jim_jump_anim+8   o
+                                        ; start_jim_tire_bounce   o
                 fa_set_b jim_state, $5
-                dc.w off_1650
-                dc.w off_1650
-                dc.w off_1654
-                dc.w off_1654
-                dc.w off_1658
-                dc.w off_1658
-                dc.w off_165C
-                dc.w off_165C
-                dc.w off_165C
-                fa_if_obj_bit_clr $1A, 7, byte_1AE68C
-                dc.w off_1660
-                dc.w off_1660
-                dc.w off_1660
-byte_1AE68C:                            ; DATA XREF: ROM:001AE682   o
-                fa_if_obj_bit_clr $1A, 7, byte_1AE69A
-                dc.w off_1664
-                dc.w off_1664
-                dc.w off_1664
-byte_1AE69A:
+                dc.w frame_jim_vertical_jump_0
+                dc.w frame_jim_vertical_jump_0
+                dc.w frame_jim_vertical_jump_1
+                dc.w frame_jim_vertical_jump_1
+                dc.w frame_jim_vertical_jump_2
+                dc.w frame_jim_vertical_jump_2
+                dc.w frame_jim_vertical_jump_3
+                dc.w frame_jim_vertical_jump_3
+                dc.w frame_jim_vertical_jump_3
+                fa_if_obj_bit_clr $1A, 7, anim_jim_vertical_jump_check_rise
+                dc.w frame_jim_vertical_jump_4
+                dc.w frame_jim_vertical_jump_4
+                dc.w frame_jim_vertical_jump_4
+anim_jim_vertical_jump_check_rise:                            ; DATA XREF: anim_jim_vertical_jump+1E   o
+                fa_if_obj_bit_clr $1A, 7, anim_jim_vertical_jump_apex
+                dc.w frame_jim_airborne_0
+                dc.w frame_jim_airborne_0
+                dc.w frame_jim_airborne_0
+anim_jim_vertical_jump_apex:
                 fa_set_b is_jump_apex_reached, $1
-                                        ; DATA XREF: ROM:001AE690   o
-                dc.w off_1668
-                dc.w off_1668
-                dc.w off_1668
-                dc.w off_1668
-                dc.w off_166C
-                dc.w off_166C
-                dc.w off_166C
-                dc.w off_166C
-off_1AE6B0:     dc.w frame_jim_falling_start_0           ; DATA XREF: ROM:001AE6C4   o
+                                        ; DATA XREF: anim_jim_vertical_jump_check_rise+4   o
+                dc.w frame_jim_airborne_1
+                dc.w frame_jim_airborne_1
+                dc.w frame_jim_airborne_1
+                dc.w frame_jim_airborne_1
+                dc.w frame_jim_airborne_2
+                dc.w frame_jim_airborne_2
+                dc.w frame_jim_airborne_2
+                dc.w frame_jim_airborne_2
+anim_jim_vertical_jump_fall_loop:     dc.w frame_jim_falling_start_0           ; DATA XREF: anim_jim_vertical_jump_fall_loop+14   o
                 dc.w frame_jim_falling_start_0
                 dc.w frame_jim_falling_start_0
                 dc.w frame_jim_falling_start_1
@@ -7175,47 +7182,47 @@ off_1AE6B0:     dc.w frame_jim_falling_start_0           ; DATA XREF: ROM:001AE6
                 dc.w frame_jim_falling_start_2
                 dc.w frame_jim_falling_start_2
                 dc.w frame_jim_falling_start_2
-                fa_goto off_1AE6B0
-                dc.w off_1660
+                fa_goto anim_jim_vertical_jump_fall_loop
+                dc.w frame_jim_vertical_jump_4
                 fa_set_b jim_state, $5
                 fa_end
                 dc.w off_17E0
                 fa_set_b jim_state, $36
                 fa_jim_default_anim
-off_1AE6DC:     dc.w off_14B0           ; DATA XREF: andy_control_rocket+42E   o
+anim_jim_crouch:     dc.w frame_jim_crouch_0           ; DATA XREF: handle_jim_crouch_input+3C   o
                 fa_set_b jim_state, $23
-                dc.w off_14B0
-                fa_if_b FM_EQ, is_jim_crouching, $0, word_1AE748
-                dc.w off_14B4
-                dc.w off_14B4
-                fa_if_b FM_EQ, is_jim_crouching, $0, word_1AE744
-                dc.w off_14B8
-                dc.w off_14B8
-                fa_if_b FM_EQ, is_jim_crouching, $0, off_1AE73E
-                dc.w off_14BC
-                dc.w off_14BC
-                fa_if_b FM_EQ, is_jim_crouching, $0, off_1AE73E
+                dc.w frame_jim_crouch_0
+                fa_if_b FM_EQ, is_jim_crouching, $0, anim_jim_crouch_end
+                dc.w frame_jim_crouch_1
+                dc.w frame_jim_crouch_1
+                fa_if_b FM_EQ, is_jim_crouching, $0, anim_jim_crouch_cancel
+                dc.w frame_jim_crouch_2
+                dc.w frame_jim_crouch_2
+                fa_if_b FM_EQ, is_jim_crouching, $0, anim_jim_crouch_recover_partial
+                dc.w frame_jim_crouch_3
+                dc.w frame_jim_crouch_3
+                fa_if_b FM_EQ, is_jim_crouching, $0, anim_jim_crouch_recover_partial
                 fa_hold 3
-                dc.w off_14C0
-                fa_if_b FM_EQ, is_jim_crouching, $0, off_1AE734
-off_1AE728:     dc.w off_14C0           ; DATA XREF: ROM:001AE730   o
+                dc.w frame_jim_crouch_4
+                fa_if_b FM_EQ, is_jim_crouching, $0, anim_jim_crouch_recover
+anim_jim_crouch_loop:     dc.w frame_jim_crouch_4           ; DATA XREF: anim_jim_crouch_loop+8   o
                                         ; scmd_0E_jim_default_anim+C2   o
-                fa_if_b FM_NE, is_jim_crouching, $0, off_1AE728
-off_1AE734:     dc.w off_14C4           ; DATA XREF: ROM:001AE724   o
-                dc.w off_14C4
-                dc.w off_14C8
-                dc.w off_14C8
+                fa_if_b FM_NE, is_jim_crouching, $0, anim_jim_crouch_loop
+anim_jim_crouch_recover:     dc.w frame_jim_crouch_5           ; DATA XREF: anim_jim_crouch+48   o
+                dc.w frame_jim_crouch_5
+                dc.w frame_jim_crouch_6
+                dc.w frame_jim_crouch_6
                 fa_jim_default_anim
-off_1AE73E:     dc.w off_14C8           ; DATA XREF: ROM:001AE708   o
-                                        ; ROM:001AE716   o
-                dc.w off_14C8
+anim_jim_crouch_recover_partial:     dc.w frame_jim_crouch_6           ; DATA XREF: anim_jim_crouch+2C   o
+                                        ; anim_jim_crouch+3A   o
+                dc.w frame_jim_crouch_6
                 fa_jim_default_anim
-word_1AE744:                            ; DATA XREF: ROM:001AE6FA   o
+anim_jim_crouch_cancel:                            ; DATA XREF: anim_jim_crouch+1E   o
                 fa_hold 1
-                dc.w off_14B0
-word_1AE748:                            ; DATA XREF: ROM:001AE6EC   o
+                dc.w frame_jim_crouch_0
+anim_jim_crouch_end:                            ; DATA XREF: anim_jim_crouch+10   o
                 fa_jim_default_anim
-off_1AE74A:     dc.w off_1DF8           ; DATA XREF: andy_control_rocket+446   o
+off_1AE74A:     dc.w off_1DF8           ; DATA XREF: handle_jim_crouch_input+54   o
                 fa_set_b jim_state, $23
                 dc.w off_1DF8
                 fa_if_b FM_EQ, is_jim_crouching, $0, word_1AE79C
@@ -7241,44 +7248,45 @@ word_1AE79C:                            ; DATA XREF: ROM:001AE75A   o
                 dc.w off_17E0
                 fa_set_b is_jim_blocked_by_enemy, $0
                 fa_jim_default_anim
-off_1AE7A8:     dc.w off_118C           ; DATA XREF: jim_fire+204   o
+anim_jim_stand_plasma_horizontal:     dc.w frame_jim_stand_shoot_horizontal_0           ; DATA XREF: jim_stand_fire_horizontal+1C   o
                 fa_set_b jim_state, $1C
-                dc.w off_1190
+                dc.w frame_jim_stand_shoot_horizontal_1
                 fa_spawn 3, object_plasma_shot, 124, -21, anim_plasma_shot, 0
-                dc.w off_1190
-                dc.w off_118C
-                dc.w off_118C
-                dc.w off_1190
-                dc.w off_1190
-                dc.w off_1194
-                dc.w off_1194
-                dc.w off_1198
-                dc.w off_1198
-                dc.w off_119C
-                dc.w off_119C
-                dc.w off_11A0
-                dc.w off_11A0
+                dc.w frame_jim_stand_shoot_horizontal_1
+                dc.w frame_jim_stand_shoot_horizontal_0
+                dc.w frame_jim_stand_shoot_horizontal_0
+                dc.w frame_jim_stand_shoot_horizontal_1
+                dc.w frame_jim_stand_shoot_horizontal_1
+                dc.w frame_jim_stand_shoot_horizontal_2
+                dc.w frame_jim_stand_shoot_horizontal_2
+                dc.w frame_jim_stand_shoot_horizontal_3
+                dc.w frame_jim_stand_shoot_horizontal_3
+                dc.w frame_jim_stand_shoot_horizontal_4
+                dc.w frame_jim_stand_shoot_horizontal_4
+                dc.w frame_jim_stand_shoot_horizontal_5
+                dc.w frame_jim_stand_shoot_horizontal_5
                 fa_jim_default_anim
-off_1AE7DE:     dc.w off_118C           ; DATA XREF: jim_fire+1F2   o
+anim_jim_stand_shoot_horizontal:     dc.w frame_jim_stand_shoot_horizontal_0           ; DATA XREF: jim_stand_fire_horizontal+A   o
                 fa_set_b jim_state, $1C
-word_1AE7E6:                            ; DATA XREF: ROM:001AE820   o
+anim_jim_stand_shoot_horizontal_loop:                            ; DATA XREF: anim_jim_stand_shoot_horizontal_check_fire+8   o
                 fa_spawn 1, object_gunfire, 124, -21, anim_gunfire, 0
-                dc.w off_1190
-                fa_if_b FM_GT, active_objects_count, $10, off_1AE818
-                fa_rand_goto 174, off_1AE818
+                dc.w frame_jim_stand_shoot_horizontal_1
+                fa_if_b FM_GT, active_objects_count, $10, anim_jim_stand_shoot_horizontal_check_fire
+                fa_rand_goto 174, anim_jim_stand_shoot_horizontal_check_fire
                 fa_spawn 0, object_shell_casing, 19, -25, 0, 0
-off_1AE818:     dc.w off_118C           ; DATA XREF: ROM:001AE7FE   o
-                                        ; ROM:001AE804   o
-                fa_if_b FM_NE, is_jim_fire, $0, word_1AE7E6
-                dc.w off_1190
-                dc.w off_1194
-                dc.w off_1194
-                dc.w off_1198
-                dc.w off_1198
-                dc.w off_119C
-                dc.w off_119C
-                dc.w off_11A0
-                dc.w off_11A0
+anim_jim_stand_shoot_horizontal_check_fire:     dc.w frame_jim_stand_shoot_horizontal_0           ; DATA XREF: anim_jim_stand_shoot_horizontal_loop+18   o
+                                        ; anim_jim_stand_shoot_horizontal_loop+1E   o
+                fa_if_b FM_NE, is_jim_fire, $0, anim_jim_stand_shoot_horizontal_loop
+anim_jim_stand_shoot_horizontal_recover:
+                dc.w frame_jim_stand_shoot_horizontal_1
+                dc.w frame_jim_stand_shoot_horizontal_2
+                dc.w frame_jim_stand_shoot_horizontal_2
+                dc.w frame_jim_stand_shoot_horizontal_3
+                dc.w frame_jim_stand_shoot_horizontal_3
+                dc.w frame_jim_stand_shoot_horizontal_4
+                dc.w frame_jim_stand_shoot_horizontal_4
+                dc.w frame_jim_stand_shoot_horizontal_5
+                dc.w frame_jim_stand_shoot_horizontal_5
                 fa_jim_default_anim
 anim_jim_stand_plasma_down:     dc.w frame_jim_stand_shoot_down_0           ; DATA XREF: jim_stand_fire_down+1E   o
                 fa_set_b jim_state, $1D
@@ -7324,65 +7332,68 @@ anim_jim_stand_shoot_down_recover:
                 dc.w frame_jim_stand_shoot_down_7
                 dc.w frame_jim_stand_shoot_down_7
                 fa_jim_default_anim
-off_1AE8CE:     dc.w off_11A4           ; DATA XREF: jim_fire+2BA   o
+anim_jim_stand_plasma_up:     dc.w frame_jim_stand_shoot_up_0           ; DATA XREF: jim_stand_fire_up+1C   o
                 fa_set_b jim_state, $1B
                 fa_spawn 3, object_plasma_shot, -10, -46, anim_plasma_shot_up, 0
-                dc.w off_11A8
-                dc.w off_11A4
-                dc.w off_11A8
-                dc.w off_11AC
-                dc.w off_11AC
-                dc.w off_11B0
-                dc.w off_11B0
-                dc.w off_11B4
-                dc.w off_11B4
+                dc.w frame_jim_stand_shoot_up_1
+                dc.w frame_jim_stand_shoot_up_0
+                dc.w frame_jim_stand_shoot_up_1
+                dc.w frame_jim_stand_shoot_up_2
+                dc.w frame_jim_stand_shoot_up_2
+                dc.w frame_jim_stand_shoot_up_3
+                dc.w frame_jim_stand_shoot_up_3
+                dc.w frame_jim_stand_shoot_up_4
+                dc.w frame_jim_stand_shoot_up_4
                 fa_jim_default_anim
-off_1AE8FA:     dc.w off_11A4           ; DATA XREF: jim_fire+2A8   o
+anim_jim_stand_shoot_up:     dc.w frame_jim_stand_shoot_up_0           ; DATA XREF: jim_stand_fire_up+A   o
                 fa_set_b jim_state, $1B
-word_1AE902:                            ; DATA XREF: ROM:001AE93C   o
-                fa_spawn 1, object_gunfire, -10, -46, off_1B037E, 0
-                dc.w off_11A8
-                fa_if_b FM_GT, active_objects_count, $10, off_1AE934
-                fa_rand_goto 174, off_1AE934
+anim_jim_stand_shoot_up_loop:                            ; DATA XREF: anim_jim_stand_shoot_up_check_fire+8   o
+                fa_spawn 1, object_gunfire, -10, -46, anim_gunfire_up, 0
+                dc.w frame_jim_stand_shoot_up_1
+                fa_if_b FM_GT, active_objects_count, $10, anim_jim_stand_shoot_up_check_fire
+                fa_rand_goto 174, anim_jim_stand_shoot_up_check_fire
                 fa_spawn 0, object_shell_casing, 0, -52, 0, casing_launch_back
-off_1AE934:     dc.w off_11A4           ; DATA XREF: ROM:001AE91A   o
-                                        ; ROM:001AE920   o
-                fa_if_b FM_NE, is_jim_fire, $0, word_1AE902
-                dc.w off_11A8
-                dc.w off_11AC
-                dc.w off_11AC
-                dc.w off_11B0
-                dc.w off_11B0
-                dc.w off_11B4
-                dc.w off_11B4
+anim_jim_stand_shoot_up_check_fire:     dc.w frame_jim_stand_shoot_up_0           ; DATA XREF: anim_jim_stand_shoot_up_loop+18   o
+                                        ; anim_jim_stand_shoot_up_loop+1E   o
+                fa_if_b FM_NE, is_jim_fire, $0, anim_jim_stand_shoot_up_loop
+anim_jim_stand_shoot_up_recover:
+                dc.w frame_jim_stand_shoot_up_1
+                dc.w frame_jim_stand_shoot_up_2
+                dc.w frame_jim_stand_shoot_up_2
+                dc.w frame_jim_stand_shoot_up_3
+                dc.w frame_jim_stand_shoot_up_3
+                dc.w frame_jim_stand_shoot_up_4
+                dc.w frame_jim_stand_shoot_up_4
                 fa_jim_default_anim
-off_1AE950:     dc.w off_11B8           ; DATA XREF: jim_fire+30E   o
+anim_jim_stand_plasma_diagonal_up:     dc.w frame_jim_stand_shoot_diagonal_up_0           ; DATA XREF: jim_stand_fire_diagonal_up+1E   o
                 fa_set_b jim_state, $1A
                 fa_spawn 3, object_plasma_shot, 69, -102, anim_plasma_shot_diagonal_up, 0
-                dc.w off_11BC
-                dc.w off_11B8
-                dc.w off_11BC
-                dc.w off_11C0
-                dc.w off_11C0
-                dc.w off_11C4
-                dc.w off_11C4
-                dc.w off_11C8
-                dc.w off_11C8
+                dc.w frame_jim_stand_shoot_diagonal_up_1
+                dc.w frame_jim_stand_shoot_diagonal_up_0
+                dc.w frame_jim_stand_shoot_diagonal_up_1
+anim_jim_stand_plasma_diagonal_up_recover:
+                dc.w frame_jim_stand_shoot_diagonal_up_2
+                dc.w frame_jim_stand_shoot_diagonal_up_2
+                dc.w frame_jim_stand_shoot_diagonal_up_3
+                dc.w frame_jim_stand_shoot_diagonal_up_3
+                dc.w frame_jim_stand_shoot_diagonal_up_4
+                dc.w frame_jim_stand_shoot_diagonal_up_4
                 fa_jim_default_anim
-off_1AE97C:     dc.w off_11B8           ; DATA XREF: jim_fire+2FC   o
+anim_jim_stand_shoot_diagonal_up:     dc.w frame_jim_stand_shoot_diagonal_up_0           ; DATA XREF: jim_stand_fire_diagonal_up+C   o
                 fa_set_b jim_state, $1A
-word_1AE984:                            ; DATA XREF: ROM:001AE99E   o
+anim_jim_stand_shoot_diagonal_up_loop:                            ; DATA XREF: anim_jim_stand_shoot_diagonal_up_loop+1A   o
                 fa_spawn 1, object_gunfire, 69, -102, anim_gunfire_diagonal_up, 0
-                dc.w off_11BC
-                dc.w off_11B8
-                fa_if_b FM_NE, is_jim_fire, $0, word_1AE984
-                dc.w off_11BC
-                dc.w off_11C0
-                dc.w off_11C0
-                dc.w off_11C4
-                dc.w off_11C4
-                dc.w off_11C8
-                dc.w off_11C8
+                dc.w frame_jim_stand_shoot_diagonal_up_1
+                dc.w frame_jim_stand_shoot_diagonal_up_0
+                fa_if_b FM_NE, is_jim_fire, $0, anim_jim_stand_shoot_diagonal_up_loop
+                dc.w frame_jim_stand_shoot_diagonal_up_1
+anim_jim_stand_shoot_diagonal_up_recover:
+                dc.w frame_jim_stand_shoot_diagonal_up_2
+                dc.w frame_jim_stand_shoot_diagonal_up_2
+                dc.w frame_jim_stand_shoot_diagonal_up_3
+                dc.w frame_jim_stand_shoot_diagonal_up_3
+                dc.w frame_jim_stand_shoot_diagonal_up_4
+                dc.w frame_jim_stand_shoot_diagonal_up_4
                 fa_jim_default_anim
 anim_jim_stand_plasma_diagonal_down:     dc.w frame_jim_stand_shoot_diagonal_down_0           ; DATA XREF: jim_stand_fire_diagonal_down+1E   o
                 fa_set_b jim_state, $1E
@@ -7414,99 +7425,105 @@ anim_jim_stand_shoot_diagonal_down_recover:
                 dc.w frame_jim_stand_shoot_diagonal_down_4
                 dc.w frame_jim_stand_shoot_diagonal_down_4
                 fa_jim_default_anim
-off_1AEA14:     dc.w off_11CC           ; DATA XREF: jim_fire+438   o
+anim_jim_hang_plasma_horizontal:     dc.w frame_jim_hang_shoot_horizontal_0           ; DATA XREF: jim_hang_fire_horizontal+1E   o
                 fa_set_b jim_state, $1C
-                dc.w off_11D0
+                dc.w frame_jim_hang_shoot_horizontal_1
                 fa_spawn 3, object_plasma_shot, 127, -18, anim_plasma_shot, 0
-                dc.w off_11CC
-                dc.w off_11D0
-                dc.w off_11CC
-                dc.w off_11D0
-                dc.w off_11D4
-                dc.w off_11D4
-                dc.w off_11D8
-                dc.w off_11D8
-                dc.w off_11DC
-                dc.w off_11DC
-                dc.w off_11E0
-                dc.w off_11E0
+                dc.w frame_jim_hang_shoot_horizontal_0
+                dc.w frame_jim_hang_shoot_horizontal_1
+                dc.w frame_jim_hang_shoot_horizontal_0
+                dc.w frame_jim_hang_shoot_horizontal_1
+anim_jim_hang_plasma_horizontal_recover:
+                dc.w frame_jim_hang_shoot_horizontal_2
+                dc.w frame_jim_hang_shoot_horizontal_2
+                dc.w frame_jim_hang_shoot_horizontal_3
+                dc.w frame_jim_hang_shoot_horizontal_3
+                dc.w frame_jim_hang_shoot_horizontal_4
+                dc.w frame_jim_hang_shoot_horizontal_4
+                dc.w frame_jim_hang_shoot_horizontal_5
+                dc.w frame_jim_hang_shoot_horizontal_5
                 fa_jim_default_anim
-off_1AEA48:     dc.w off_11CC           ; DATA XREF: jim_fire+426   o
+anim_jim_hang_shoot_horizontal:     dc.w frame_jim_hang_shoot_horizontal_0           ; DATA XREF: jim_hang_fire_horizontal+C   o
                 fa_set_b jim_state, $1C
-word_1AEA50:                            ; DATA XREF: ROM:001AEA6A   o
+anim_jim_hang_shoot_horizontal_loop:                            ; DATA XREF: anim_jim_hang_shoot_horizontal_loop+1A   o
                 fa_spawn 1, object_gunfire, 127, -18, anim_gunfire, 0
-                dc.w off_11D0
-                dc.w off_11CC
-                fa_if_b FM_NE, is_jim_fire, $0, word_1AEA50
-                dc.w off_11D0
-                dc.w off_11D4
-                dc.w off_11D4
-                dc.w off_11D8
-                dc.w off_11D8
-                dc.w off_11DC
-                dc.w off_11DC
-                dc.w off_11E0
-                dc.w off_11E0
+                dc.w frame_jim_hang_shoot_horizontal_1
+                dc.w frame_jim_hang_shoot_horizontal_0
+                fa_if_b FM_NE, is_jim_fire, $0, anim_jim_hang_shoot_horizontal_loop
+                dc.w frame_jim_hang_shoot_horizontal_1
+anim_jim_hang_shoot_horizontal_recover:
+                dc.w frame_jim_hang_shoot_horizontal_2
+                dc.w frame_jim_hang_shoot_horizontal_2
+                dc.w frame_jim_hang_shoot_horizontal_3
+                dc.w frame_jim_hang_shoot_horizontal_3
+                dc.w frame_jim_hang_shoot_horizontal_4
+                dc.w frame_jim_hang_shoot_horizontal_4
+                dc.w frame_jim_hang_shoot_horizontal_5
+                dc.w frame_jim_hang_shoot_horizontal_5
                 fa_jim_default_anim
-off_1AEA82:     dc.w off_11E4           ; DATA XREF: jim_fire+496   o
+anim_jim_hang_plasma_down:     dc.w frame_jim_hang_shoot_down_0           ; DATA XREF: jim_hang_fire_down+1E   o
                 fa_set_b jim_state, $1D
-                dc.w off_11E8
+                dc.w frame_jim_hang_shoot_down_1
                 fa_spawn 3, object_plasma_shot, 4, 21, anim_plasma_shot_down, 0
-                dc.w off_11E4
-                dc.w off_11E8
-                dc.w off_11E4
-                dc.w off_11E8
-                dc.w off_11EC
-                dc.w off_11EC
-                dc.w off_11F0
-                dc.w off_11F0
-                dc.w off_11F4
-                dc.w off_11F4
+                dc.w frame_jim_hang_shoot_down_0
+                dc.w frame_jim_hang_shoot_down_1
+                dc.w frame_jim_hang_shoot_down_0
+                dc.w frame_jim_hang_shoot_down_1
+anim_jim_hang_plasma_down_recover:
+                dc.w frame_jim_hang_shoot_down_2
+                dc.w frame_jim_hang_shoot_down_2
+                dc.w frame_jim_hang_shoot_down_3
+                dc.w frame_jim_hang_shoot_down_3
+                dc.w frame_jim_hang_shoot_down_4
+                dc.w frame_jim_hang_shoot_down_4
                 dc.w frame_jim_hang_shoot_down_recover_0
                 dc.w frame_jim_hang_shoot_down_recover_0
                 fa_jim_default_anim
-off_1AEAB6:     dc.w off_11E4           ; DATA XREF: jim_fire+484   o
+anim_jim_hang_shoot_down:     dc.w frame_jim_hang_shoot_down_0           ; DATA XREF: jim_hang_fire_down+C   o
                 fa_set_b jim_state, $1D
-word_1AEABE:                            ; DATA XREF: ROM:001AEAD8   o
+anim_jim_hang_shoot_down_loop:                            ; DATA XREF: anim_jim_hang_shoot_down_loop+1A   o
                 fa_spawn 1, object_gunfire, 4, 21, anim_gunfire_down, 0
-                dc.w off_11E8
-                dc.w off_11E4
-                fa_if_b FM_NE, is_jim_fire, $0, word_1AEABE
-                dc.w off_11E8
-                dc.w off_11EC
-                dc.w off_11EC
-                dc.w off_11F0
-                dc.w off_11F0
-                dc.w off_11F4
-                dc.w off_11F4
+                dc.w frame_jim_hang_shoot_down_1
+                dc.w frame_jim_hang_shoot_down_0
+                fa_if_b FM_NE, is_jim_fire, $0, anim_jim_hang_shoot_down_loop
+                dc.w frame_jim_hang_shoot_down_1
+anim_jim_hang_shoot_down_recover:
+                dc.w frame_jim_hang_shoot_down_2
+                dc.w frame_jim_hang_shoot_down_2
+                dc.w frame_jim_hang_shoot_down_3
+                dc.w frame_jim_hang_shoot_down_3
+                dc.w frame_jim_hang_shoot_down_4
+                dc.w frame_jim_hang_shoot_down_4
                 dc.w frame_jim_hang_shoot_down_recover_0
                 dc.w frame_jim_hang_shoot_down_recover_0
                 fa_jim_default_anim
-off_1AEAF0:     dc.w off_11FC           ; DATA XREF: jim_fire+4F4   o
+anim_jim_hang_plasma_up:     dc.w frame_jim_hang_shoot_up_0           ; DATA XREF: jim_hang_fire_up+1E   o
                 fa_set_b jim_state, $1B
-                dc.w off_1200
+                dc.w frame_jim_hang_shoot_up_1
                 fa_spawn 3, object_plasma_shot, 9, -38, anim_plasma_shot_up, 0
-                dc.w off_11FC
-                dc.w off_1200
-                dc.w off_11FC
-                dc.w off_1200
-                dc.w off_1204
-                dc.w off_1204
-                dc.w off_1208
-                dc.w off_1208
+                dc.w frame_jim_hang_shoot_up_0
+                dc.w frame_jim_hang_shoot_up_1
+                dc.w frame_jim_hang_shoot_up_0
+                dc.w frame_jim_hang_shoot_up_1
+anim_jim_hang_plasma_up_recover:
+                dc.w frame_jim_hang_shoot_up_2
+                dc.w frame_jim_hang_shoot_up_2
+                dc.w frame_jim_hang_shoot_up_3
+                dc.w frame_jim_hang_shoot_up_3
                 fa_jim_default_anim
-off_1AEB1C:     dc.w off_11FC           ; DATA XREF: jim_fire+4E2   o
+anim_jim_hang_shoot_up:     dc.w frame_jim_hang_shoot_up_0           ; DATA XREF: jim_hang_fire_up+C   o
                 fa_set_b jim_state, $1B
-word_1AEB24:                            ; DATA XREF: ROM:001AEB3E   o
-                fa_spawn 1, object_gunfire, 9, -38, off_1B037E, 0
-                dc.w off_1200
-                dc.w off_11FC
-                fa_if_b FM_NE, is_jim_fire, $0, word_1AEB24
-                dc.w off_1200
-                dc.w off_1204
-                dc.w off_1204
-                dc.w off_1208
-                dc.w off_1208
+anim_jim_hang_shoot_up_loop:                            ; DATA XREF: anim_jim_hang_shoot_up_loop+1A   o
+                fa_spawn 1, object_gunfire, 9, -38, anim_gunfire_up, 0
+                dc.w frame_jim_hang_shoot_up_1
+                dc.w frame_jim_hang_shoot_up_0
+                fa_if_b FM_NE, is_jim_fire, $0, anim_jim_hang_shoot_up_loop
+                dc.w frame_jim_hang_shoot_up_1
+anim_jim_hang_shoot_up_recover:
+                dc.w frame_jim_hang_shoot_up_2
+                dc.w frame_jim_hang_shoot_up_2
+                dc.w frame_jim_hang_shoot_up_3
+                dc.w frame_jim_hang_shoot_up_3
                 fa_jim_default_anim
 anim_jim_hang_plasma_diagonal_up:     dc.w frame_jim_hang_shoot_diagonal_up_0           ; DATA XREF: jim_hang_fire_diagonal_up+1E   o
                 fa_set_b jim_state, $1A
@@ -7843,7 +7860,7 @@ off_1AEEB2:     dc.w off_1D14           ; DATA XREF: handle_jim_whip_attack+156 
                 dc.w off_1D44
                 dc.w off_1D44
                 fa_if_b FM_NE, is_chicken_boss_fight, $0, anim_jim_chicken_boss_start
-                fa_goto off_1AE610
+                fa_goto anim_jim_falling_transition
     include "jiminc/jim_rocket_anims.inc"
 anim_jim_zipline_tandem_pulley_grab:     dc.w frame_jim_hang_transition_0           ; DATA XREF: collision_with_zipline_tandem_pulley+C8   o
                                         ; collision_with_zipline_tandem_pulley+D8   o
@@ -7895,76 +7912,76 @@ anim_jim_zipline_tandem_pulley_hang_body:     dc.w frame_jim_hanging_3          
                 dc.w frame_jim_hanging_16
                 dc.w frame_jim_hanging_16
                 fa_goto anim_jim_zipline_tandem_pulley_hang
-off_1AF026:     dc.w off_1380           ; DATA XREF: ROM:001AF0A6   o
-                                        ; andy_control_rocket+4B2   o ...
+anim_jim_slope_slide:     dc.w frame_jim_slope_slide_0           ; DATA XREF: anim_jim_slope_slide_after_second_rock+1E   o
+                                        ; jim_start_slope_slide+A   o ...
                 fa_set_b jim_state, $9
-                dc.w off_1380
-                fa_if_b FM_EQ, is_jim_sliding, $0, word_1AF0AA
-                dc.w off_1384
-                dc.w off_1384
-                fa_if_b FM_NE, selectedLevelOption, $1, off_1AF058
-                fa_spawn 0, stru_25A91C, 0, 0, 0, 0
-off_1AF058:     dc.w off_1388           ; DATA XREF: ROM:001AF044   o
-                dc.w off_1388
-                fa_if_b FM_EQ, is_jim_sliding, $0, word_1AF0AA
-                dc.w off_138C
-                dc.w off_138C
-                dc.w off_1390
-                dc.w off_1390
-                fa_if_b FM_NE, selectedLevelOption, $1, word_1AF088
-                fa_spawn 0, stru_25A91C, 0, 0, 0, 0
-word_1AF088:                            ; DATA XREF: ROM:001AF074   o
-                fa_if_b FM_EQ, is_jim_sliding, $0, $1AF0AA
-                dc.w off_1394
-                dc.w off_1394
-                dc.w off_1398
-                dc.w off_1398
-                fa_if_b FM_EQ, is_jim_sliding, $0, word_1AF0AA
-                fa_goto off_1AF026
-word_1AF0AA:                            ; DATA XREF: ROM:001AF036   o
+                dc.w frame_jim_slope_slide_0
+                fa_if_b FM_EQ, is_jim_sliding, $0, anim_jim_slope_slide_end
+                dc.w frame_jim_slope_slide_1
+                dc.w frame_jim_slope_slide_1
+                fa_if_b FM_NE, selectedLevelOption, $1, anim_jim_slope_slide_after_first_rock
+                fa_spawn 0, object_rock, 0, 0, 0, 0
+anim_jim_slope_slide_after_first_rock:     dc.w frame_jim_slope_slide_2           ; DATA XREF: anim_jim_slope_slide+1E   o
+                dc.w frame_jim_slope_slide_2
+                fa_if_b FM_EQ, is_jim_sliding, $0, anim_jim_slope_slide_end
+                dc.w frame_jim_slope_slide_3
+                dc.w frame_jim_slope_slide_3
+                dc.w frame_jim_slope_slide_4
+                dc.w frame_jim_slope_slide_4
+                fa_if_b FM_NE, selectedLevelOption, $1, anim_jim_slope_slide_after_second_rock
+                fa_spawn 0, object_rock, 0, 0, 0, 0
+anim_jim_slope_slide_after_second_rock:                            ; DATA XREF: anim_jim_slope_slide_after_first_rock+1C   o
+                fa_if_b FM_EQ, is_jim_sliding, $0, anim_jim_slope_slide_end
+                dc.w frame_jim_slope_slide_5
+                dc.w frame_jim_slope_slide_5
+                dc.w frame_jim_slope_slide_6
+                dc.w frame_jim_slope_slide_6
+                fa_if_b FM_EQ, is_jim_sliding, $0, anim_jim_slope_slide_end
+                fa_goto anim_jim_slope_slide
+anim_jim_slope_slide_end:                            ; DATA XREF: anim_jim_slope_slide+10   o
                 fa_jim_default_anim
-                                        ; ROM:001AF062   o ...
-off_1AF0AC:     dc.w off_12C0           ; DATA XREF: ROM:001AF16A   o
+                                        ; anim_jim_slope_slide_after_first_rock+A   o ...
+anim_jim_slope_climb:     dc.w frame_jim_slope_climb_0           ; DATA XREF: anim_jim_slope_climb_after_second_rock+1E   o
                                         ; andy_control_rocket+488   o ...
                 fa_set_b jim_state, $A
-                dc.w off_12C0
-                fa_if_b FM_EQ, is_jim_sliding, $0, word_1AF16E
-                dc.w off_12C4
-                dc.w off_12C4
-                fa_if_b FM_EQ, is_jim_sliding, $0, word_1AF16E
-                dc.w off_12C8
-                dc.w off_12C8
-                fa_if_b FM_EQ, is_jim_sliding, $0, word_1AF16E
-                dc.w off_12CC
-                dc.w off_12CC
-                fa_if_b FM_NE, selectedLevelOption, $1, word_1AF0FA
-                fa_spawn 0, stru_25A91C, 4, 0, 0, 0
-word_1AF0FA:                            ; DATA XREF: ROM:001AF0E6   o
-                fa_if_b FM_EQ, is_jim_sliding, $0, word_1AF16E
-                dc.w off_12D0
-                dc.w off_12D0
-                fa_if_b FM_EQ, is_jim_sliding, $0, word_1AF16E
-                dc.w off_12D4
-                dc.w off_12D4
-                fa_if_b FM_EQ, is_jim_sliding, $0, word_1AF16E
-                dc.w off_12D8
-                dc.w off_12D8
-                fa_if_b FM_EQ, is_jim_sliding, $0, word_1AF16E
-                dc.w off_12DC
-                dc.w off_12DC
-                fa_if_b FM_NE, selectedLevelOption, $1, off_1AF14C
-                fa_spawn 0, stru_25A91C, -4, 0, 0, 0
-off_1AF14C:     dc.w off_12E0           ; DATA XREF: ROM:001AF138   o
-                dc.w off_12E0
-                fa_if_b FM_EQ, is_jim_sliding, $0, word_1AF16E
-                dc.w off_12E4
-                dc.w off_12E4
-                fa_if_b FM_EQ, is_jim_sliding, $0, word_1AF16E
-                fa_goto off_1AF0AC
-word_1AF16E:                            ; DATA XREF: ROM:001AF0BC   o
+                dc.w frame_jim_slope_climb_0
+                fa_if_b FM_EQ, is_jim_sliding, $0, anim_jim_slope_climb_end
+                dc.w frame_jim_slope_climb_1
+                dc.w frame_jim_slope_climb_1
+                fa_if_b FM_EQ, is_jim_sliding, $0, anim_jim_slope_climb_end
+                dc.w frame_jim_slope_climb_2
+                dc.w frame_jim_slope_climb_2
+                fa_if_b FM_EQ, is_jim_sliding, $0, anim_jim_slope_climb_end
+                dc.w frame_jim_slope_climb_3
+                dc.w frame_jim_slope_climb_3
+                fa_if_b FM_NE, selectedLevelOption, $1, anim_jim_slope_climb_after_first_rock
+                fa_spawn 0, object_rock, 4, 0, 0, 0
+anim_jim_slope_climb_after_first_rock:                            ; DATA XREF: anim_jim_slope_climb+3A   o
+                fa_if_b FM_EQ, is_jim_sliding, $0, anim_jim_slope_climb_end
+                dc.w frame_jim_slope_climb_4
+                dc.w frame_jim_slope_climb_4
+                fa_if_b FM_EQ, is_jim_sliding, $0, anim_jim_slope_climb_end
+                dc.w frame_jim_slope_climb_5
+                dc.w frame_jim_slope_climb_5
+                fa_if_b FM_EQ, is_jim_sliding, $0, anim_jim_slope_climb_end
+                dc.w frame_jim_slope_climb_6
+                dc.w frame_jim_slope_climb_6
+                fa_if_b FM_EQ, is_jim_sliding, $0, anim_jim_slope_climb_end
+                dc.w frame_jim_slope_climb_7
+                dc.w frame_jim_slope_climb_7
+                fa_if_b FM_NE, selectedLevelOption, $1, anim_jim_slope_climb_after_second_rock
+                fa_spawn 0, object_rock, -4, 0, 0, 0
+anim_jim_slope_climb_after_second_rock:     dc.w frame_jim_slope_climb_8           ; DATA XREF: anim_jim_slope_climb_after_first_rock+3E   o
+                dc.w frame_jim_slope_climb_8
+                fa_if_b FM_EQ, is_jim_sliding, $0, anim_jim_slope_climb_end
+                dc.w frame_jim_slope_climb_9
+                dc.w frame_jim_slope_climb_9
+                fa_if_b FM_EQ, is_jim_sliding, $0, anim_jim_slope_climb_end
+                fa_goto anim_jim_slope_climb
+anim_jim_slope_climb_end:                            ; DATA XREF: anim_jim_slope_climb+10   o
                 fa_jim_default_anim
-                                        ; ROM:001AF0CA   o ...
-off_1AF170:     dc.w off_16C0           ; DATA XREF: activity_climbing_from_right+4C   o
+                                        ; anim_jim_slope_climb+1E   o ...
+anim_jim_ledge_grab:     dc.w off_16C0           ; DATA XREF: activity_climbing_from_right+4C   o
                                         ; activity_climbing_from_left+48   o
                 fa_set_b jim_state, $45
                 dc.w off_16C4
@@ -7972,80 +7989,81 @@ off_1AF170:     dc.w off_16C0           ; DATA XREF: activity_climbing_from_righ
                 dc.w off_16C8
                 dc.w off_16CC
                 dc.w off_16CC
-                fa_if_b FM_EQ, is_jim_downing, $0, word_1AF1BA
-                fa_rand_goto 94, off_1AF22E
-off_1AF192:     dc.w off_16D0           ; DATA XREF: ROM:001AF1B6   o
-                                        ; ROM:001AF22A   o ...
+                fa_if_b FM_EQ, is_jim_downing, $0, anim_jim_ledge_climb
+                fa_rand_goto 94, anim_jim_ledge_hang_idle_1_scratch_butt
+anim_jim_ledge_hang_loop:     dc.w off_16D0           ; DATA XREF: anim_jim_ledge_hang_loop+24   o
+                                        ; anim_jim_ledge_hang_idle_0+26   o ...
                 dc.w off_16D0
-                fa_if_b FM_EQ, is_jim_downing, $0, word_1AF1BA
+                fa_if_b FM_EQ, is_jim_downing, $0, anim_jim_ledge_climb
                 dc.w off_16D0
                 dc.w off_16D0
-                fa_rand_goto 94, off_1AF204
-                fa_rand_goto 60, off_1AF22E
-                fa_if_b FM_NE, is_jim_downing, $0, off_1AF192
-word_1AF1BA:                            ; DATA XREF: ROM:001AF188   o
+                fa_rand_goto 94, anim_jim_ledge_hang_idle_0
+                fa_rand_goto 60, anim_jim_ledge_hang_idle_1_scratch_butt
+                fa_if_b FM_NE, is_jim_downing, $0, anim_jim_ledge_hang_loop
+anim_jim_ledge_climb:                            ; DATA XREF: anim_jim_ledge_grab+18   o
                 fa_set_obj_l $A, jim_stand_up_move
-                                        ; ROM:001AF19C   o ...
-                dc.w off_1364
-                dc.w off_1364
-                dc.w off_1364
-                dc.w off_1368
-                dc.w off_1368
-                dc.w off_136C
-                dc.w off_136C
-                dc.w off_136C
-                dc.w off_1370
-                dc.w off_1370
-                dc.w off_1370
+                                        ; anim_jim_ledge_hang_loop+A   o ...
+                dc.w frame_jim_ledge_climb_0
+                dc.w frame_jim_ledge_climb_0
+                dc.w frame_jim_ledge_climb_0
+                dc.w frame_jim_ledge_climb_1
+                dc.w frame_jim_ledge_climb_1
+                dc.w frame_jim_ledge_climb_2
+                dc.w frame_jim_ledge_climb_2
+                dc.w frame_jim_ledge_climb_2
+                dc.w frame_jim_ledge_climb_3
+                dc.w frame_jim_ledge_climb_3
+                dc.w frame_jim_ledge_climb_3
                 fa_set_b jump_hold_timer, $0
-                dc.w off_1374
-                dc.w off_1374
+                dc.w frame_jim_ledge_climb_4
+                dc.w frame_jim_ledge_climb_4
                 fa_set_b jump_hold_timer, $0
-                dc.w off_1378
-                dc.w off_1378
+                dc.w frame_jim_ledge_climb_5
+                dc.w frame_jim_ledge_climb_5
                 fa_set_b jump_hold_timer, $0
-                dc.w off_137C
-                dc.w off_137C
+                dc.w frame_jim_ledge_climb_6
+                dc.w frame_jim_ledge_climb_6
                 fa_set_b jump_hold_timer, $0
                 fa_set_b platform_type_under_jim, $FF
                 fa_jim_default_anim
-off_1AF204:     dc.w off_16D4           ; DATA XREF: ROM:001AF1A6   o
+anim_jim_ledge_hang_idle_0:     dc.w off_16D4           ; DATA XREF: anim_jim_ledge_hang_loop+14   o
                 dc.w off_16D4
-                fa_if_b FM_EQ, is_jim_downing, $0, word_1AF1BA
+                fa_if_b FM_EQ, is_jim_downing, $0, anim_jim_ledge_climb
                 dc.w off_16D8
                 dc.w off_16D8
                 dc.w off_16D8
-                fa_if_b FM_EQ, is_jim_downing, $0, word_1AF1BA
+                fa_if_b FM_EQ, is_jim_downing, $0, anim_jim_ledge_climb
                 dc.w off_16D4
                 dc.w off_16D4
                 dc.w off_16D4
-                fa_goto off_1AF192
-off_1AF22E:     dc.w off_1640           ; DATA XREF: ROM:001AF18E   o
-                                        ; ROM:001AF1AC   o
-                dc.w off_1640
-                fa_if_b FM_EQ, is_jim_downing, $0, word_1AF1BA
+                fa_goto anim_jim_ledge_hang_loop
+anim_jim_ledge_hang_idle_1_scratch_butt:     dc.w frame_jim_ledge_hang_scratch_butt_0           ; DATA XREF: anim_jim_ledge_grab+1E   o
+                                        ; anim_jim_ledge_hang_loop+1A   o
+                dc.w frame_jim_ledge_hang_scratch_butt_0
+                fa_if_b FM_EQ, is_jim_downing, $0, anim_jim_ledge_climb
                 fa_loop 1
-off_1AF23E:     dc.w off_1644           ; DATA XREF: ROM:001AF282   o
-                dc.w off_1644
-                dc.w off_1644
-                fa_if_b FM_EQ, is_jim_downing, $0, word_1AF1BA
-                dc.w off_1648
-                dc.w off_1648
-                dc.w off_1648
-                fa_if_b FM_EQ, is_jim_downing, $0, word_1AF1BA
-                dc.w off_164C
-                dc.w off_164C
-                dc.w off_164C
-                fa_if_b FM_EQ, is_jim_downing, $0, word_1AF1BA
-                dc.w off_1648
-                dc.w off_1648
-                dc.w off_1648
-                fa_if_b FM_EQ, is_jim_downing, $0, word_1AF1BA
+anim_jim_ledge_hang_idle_1_scratch_butt_loop:     dc.w frame_jim_ledge_hang_scratch_butt_1           ; DATA XREF: anim_jim_ledge_hang_idle_1_scratch_butt_loop+44   o
+                dc.w frame_jim_ledge_hang_scratch_butt_1
+                dc.w frame_jim_ledge_hang_scratch_butt_1
+                fa_if_b FM_EQ, is_jim_downing, $0, anim_jim_ledge_climb
+                dc.w frame_jim_ledge_hang_scratch_butt_2
+                dc.w frame_jim_ledge_hang_scratch_butt_2
+                dc.w frame_jim_ledge_hang_scratch_butt_2
+                fa_if_b FM_EQ, is_jim_downing, $0, anim_jim_ledge_climb
+                dc.w frame_jim_ledge_hang_scratch_butt_3
+                dc.w frame_jim_ledge_hang_scratch_butt_3
+                dc.w frame_jim_ledge_hang_scratch_butt_3
+                fa_if_b FM_EQ, is_jim_downing, $0, anim_jim_ledge_climb
+                dc.w frame_jim_ledge_hang_scratch_butt_2
+                dc.w frame_jim_ledge_hang_scratch_butt_2
+                dc.w frame_jim_ledge_hang_scratch_butt_2
+                fa_if_b FM_EQ, is_jim_downing, $0, anim_jim_ledge_climb
                 fa_next
-                fa_rand_goto 114, off_1AF23E
-                dc.w off_1640
-                dc.w off_1640
-                fa_goto off_1AF192
+                fa_rand_goto 114, anim_jim_ledge_hang_idle_1_scratch_butt_loop
+anim_jim_ledge_hang_idle_1_scratch_butt_return:
+                dc.w frame_jim_ledge_hang_scratch_butt_0
+                dc.w frame_jim_ledge_hang_scratch_butt_0
+                fa_goto anim_jim_ledge_hang_loop
 anim_jim_chicken_boss_start:     dc.w frame_jim_chicken_boss_start_0           ; DATA XREF: ROM:001AEF3C   o
                                         ; ROM:001AF2B8   o ...
                 fa_set_b jim_state, $F
@@ -8173,60 +8191,63 @@ anim_jim_chain_bite_loop:
                 dc.w frame_jim_bitten_by_dog_on_chain_6
                 fa_next
                 fa_jim_default_anim
-off_1AF39E:     dc.w off_139C           ; DATA XREF: chain_main+C8   o
+anim_jim_chain_tuck_legs:     dc.w frame_jim_chain_tuck_legs_0           ; DATA XREF: chain_tuck_legs+C   o
                 fa_set_b jim_state, $20
-                dc.w off_139C
-                dc.w off_13A0
-                dc.w off_13A0
-                dc.w off_13A4
-                dc.w off_13A4
-off_1AF3B0:     dc.w off_13A8           ; DATA XREF: ROM:001AF3BA   o
-                dc.w off_13A8
-                fa_if_b FM_NE, is_jim_upping, $0, off_1AF3B0
-                dc.w off_13A0
-                dc.w off_13A0
+                dc.w frame_jim_chain_tuck_legs_0
+                dc.w frame_jim_chain_tuck_legs_1
+                dc.w frame_jim_chain_tuck_legs_1
+                dc.w frame_jim_chain_tuck_legs_2
+                dc.w frame_jim_chain_tuck_legs_2
+anim_jim_chain_tuck_legs_loop:     dc.w frame_jim_chain_tuck_legs_3           ; DATA XREF: anim_jim_chain_tuck_legs_loop+A   o
+                dc.w frame_jim_chain_tuck_legs_3
+                fa_if_b FM_NE, is_jim_upping, $0, anim_jim_chain_tuck_legs_loop
+anim_jim_chain_tuck_legs_recover:
+                dc.w frame_jim_chain_tuck_legs_1
+                dc.w frame_jim_chain_tuck_legs_1
                 fa_jim_default_anim
-off_1AF3C4:     dc.w off_13AC           ; DATA XREF: collision_with_dragging_crow+96   o
-                                        ; collision_with_diamond+548   o
+anim_jim_grabbed:     dc.w frame_jim_grabbed_0           ; DATA XREF: collision_with_dragging_crow+96   o
+                                        ; ufo_try_grab_jim+46   o
                 fa_loop 2
-                dc.w off_13AC
+anim_jim_grabbed_loop:
+                dc.w frame_jim_grabbed_0
                 fa_set_b jim_state, $43
-                dc.w off_13AC
-                dc.w off_13AC
-                dc.w off_13B0
-                dc.w off_13B0
-                dc.w off_13B0
-                dc.w off_13B4
-                dc.w off_13B4
-                dc.w off_13B8
-                dc.w off_13B8
-                dc.w off_13BC
-                dc.w off_13BC
-                dc.w off_13BC
-                dc.w off_13C0
-                dc.w off_13C0
-                dc.w off_13C0
-                dc.w off_13C4
-                dc.w off_13C4
-                dc.w off_13C8
-                dc.w off_13C8
-                dc.w off_13AC
-                dc.w off_13AC
-                dc.w off_13B0
-                dc.w off_13B0
-                dc.w off_13B4
-                dc.w off_13B8
-                dc.w off_13BC
-                dc.w off_13BC
-                dc.w off_13C0
-                dc.w off_13C0
-                dc.w off_13C4
-                dc.w off_13C8
+                dc.w frame_jim_grabbed_0
+                dc.w frame_jim_grabbed_0
+                dc.w frame_jim_grabbed_1
+                dc.w frame_jim_grabbed_1
+                dc.w frame_jim_grabbed_1
+                dc.w frame_jim_grabbed_2
+                dc.w frame_jim_grabbed_2
+                dc.w frame_jim_grabbed_3
+                dc.w frame_jim_grabbed_3
+                dc.w frame_jim_grabbed_4
+                dc.w frame_jim_grabbed_4
+                dc.w frame_jim_grabbed_4
+                dc.w frame_jim_grabbed_5
+                dc.w frame_jim_grabbed_5
+                dc.w frame_jim_grabbed_5
+                dc.w frame_jim_grabbed_6
+                dc.w frame_jim_grabbed_6
+                dc.w frame_jim_grabbed_7
+                dc.w frame_jim_grabbed_7
+                dc.w frame_jim_grabbed_0
+                dc.w frame_jim_grabbed_0
+                dc.w frame_jim_grabbed_1
+                dc.w frame_jim_grabbed_1
+                dc.w frame_jim_grabbed_2
+                dc.w frame_jim_grabbed_3
+                dc.w frame_jim_grabbed_4
+                dc.w frame_jim_grabbed_4
+                dc.w frame_jim_grabbed_5
+                dc.w frame_jim_grabbed_5
+                dc.w frame_jim_grabbed_6
+                dc.w frame_jim_grabbed_7
                 fa_next
-                dc.w off_13B0
-                dc.w off_13B0
+anim_jim_grabbed_release:
+                dc.w frame_jim_grabbed_1
+                dc.w frame_jim_grabbed_1
                 fa_set_b is_jim_blocked_by_enemy, $0
-                fa_set_b byte_FFFD22, $0
+                fa_set_b is_ufo_holding_jim, $0
                 fa_jim_default_anim
 anim_jim_eyes_in_dark:     dc.w frame_jim_eyes_in_dark_0           ; DATA XREF: ROM:object_jim_eyes_in_dark   o
                 fa_call obj_hide_sprite
@@ -8356,7 +8377,7 @@ off_1AF57A:     dc.w off_1DDC           ; DATA XREF: ROM:001AF580   o
                 dc.w off_1DE0
                 fa_end
 off_1AF594:     dc.w off_1DD0           ; DATA XREF: jim_platform_collision+270   o
-                                        ; jim_platform_collision+2EC   o
+                                        ; select_jim_platform_landing+28   o
                 fa_set_b jim_state, $C
                 fa_set_b jim_walking_direction, $0
                 fa_set_w jim_walking_speed, $0
@@ -8366,7 +8387,7 @@ off_1AF594:     dc.w off_1DD0           ; DATA XREF: jim_platform_collision+270 
                 dc.w frame_naked_worm_walk_4
                 dc.w frame_naked_worm_walk_4
                 fa_goto off_1AF4D2
-off_1AF5B8:     dc.w off_1DD0           ; DATA XREF: jim_platform_collision+32A   o
+off_1AF5B8:     dc.w off_1DD0           ; DATA XREF: jim_land_in_motion_on_platform+20   o
                 fa_set_b jim_state, $C
                 dc.w off_1DCC
                 dc.w off_1DCC
@@ -8374,7 +8395,7 @@ off_1AF5B8:     dc.w off_1DD0           ; DATA XREF: jim_platform_collision+32A 
                 dc.w frame_naked_worm_walk_4
                 dc.w frame_naked_worm_walk_4
                 fa_goto anim_naked_worm_walk
-off_1AF5D0:     dc.w off_1DE4           ; DATA XREF: ROM:001AF6EA   o
+off_1AF5D0:     dc.w off_1DE4           ; DATA XREF: anim_naked_worm_fan_eject+1C   o
                                         ; scmd_0E_jim_default_anim+150   o
                 fa_set_b jim_state, $3
                 fa_set_b jim_timer_in_air, $3D
@@ -8385,8 +8406,8 @@ off_1AF5E0:     dc.w off_1DE8           ; DATA XREF: ROM:001AF5F2   o
                 dc.w off_1DEC
                 dc.w off_1DF0
                 dc.w off_1DF0
-                dc.w $1DF4
-                dc.w $1DF4
+                dc.w off_1DF4
+                dc.w off_1DF4
                 fa_goto off_1AF5E0
 off_1AF5F6:     dc.w off_1AF0           ; DATA XREF: whip_to_hook+36   o
                 fa_set_b jim_state, $46
@@ -8432,7 +8453,7 @@ off_1AF5F6:     dc.w off_1AF0           ; DATA XREF: whip_to_hook+36   o
                 dc.w off_1D44
                 dc.w off_1D44
                 fa_set_b jim_timer_in_air, $B
-                fa_goto off_1AE610
+                fa_goto anim_jim_falling_transition
 jim_on_rocket_fail:     dc.w off_16F8           ; DATA XREF: ROM:object_jim_on_rocket_fail   o
                 fa_hold 49
                 dc.w off_16F8
@@ -8461,23 +8482,25 @@ anim_jim_knockback:     dc.w frame_jim_knockback_0           ; DATA XREF: bucket
                 dc.w frame_jim_knockback_0
                 dc.w frame_jim_knockback_0
                 fa_goto anim_jim_hit_recovery
-off_1AF6B2:     dc.w off_1514           ; DATA XREF: collision_with_fan+12   o
+anim_naked_worm_fan_spin:     dc.w frame_naked_worm_fan_spin_3           ; DATA XREF: collision_with_fan+12   o
                 fa_set_b jim_state, $47
                 fa_set_b is_jim_left_direction, $0
                 fa_loop 3
-                dc.w off_1508
-                dc.w off_150C
-                dc.w off_1510
-                dc.w off_1514
-                dc.w off_1508
+anim_naked_worm_fan_spin_loop:
+                dc.w frame_naked_worm_fan_spin_0
+                dc.w frame_naked_worm_fan_spin_1
+                dc.w frame_naked_worm_fan_spin_2
+                dc.w frame_naked_worm_fan_spin_3
+                dc.w frame_naked_worm_fan_spin_0
                 fa_next
+anim_naked_worm_fan_eject:
                 fa_set_b is_jim_blocked_by_enemy, $0
                 fa_set_b naked_worm_enable, $1
                 fa_add_obj_w $18, $800
                 fa_hold 3
-                dc.w off_1518
+                dc.w frame_naked_worm_fan_eject_0
                 fa_hold 3
-                dc.w off_151C
+                dc.w frame_naked_worm_fan_eject_1
                 fa_goto off_1AF5D0
 anim_spacesuit: dc.w frame_spacesuit_0           ; DATA XREF: ROM:001AF6F6   o
                                         ; ROM:001AF756   o ...
@@ -8605,81 +8628,81 @@ anim_jim_planet_descent:     dc.w frame_jim_planet_descent_1           ; DATA XR
                 dc.w frame_jim_planet_descent_6
                 dc.w frame_jim_planet_descent_7
                 fa_goto anim_jim_planet_descent
-off_1AF808:     dc.w off_13CC           ; DATA XREF: ROM:ropejump_swing_anims_down   o
+anim_jim_bungee_swing_start:     dc.w frame_jim_bungee_swing_0           ; DATA XREF: ROM:ropejump_swing_anims_down   o
                                         ; ROM:ropejump_swing_anims_up   o
                 fa_end
-off_1AF80C:     dc.w off_13D0           ; DATA XREF: ROM:0000BED2   o
+anim_jim_bungee_swing_falling_loop:     dc.w frame_jim_bungee_swing_1           ; DATA XREF: ropejump_swing_anims_down+4   o
                 fa_set_b rope_anim_index, $0
-                dc.w off_13D0
-                dc.w off_13D4
+                dc.w frame_jim_bungee_swing_1
+                dc.w frame_jim_bungee_swing_2
                 fa_set_b rope_anim_index, $1
-                dc.w off_13D4
-                dc.w off_13D8
+                dc.w frame_jim_bungee_swing_2
+                dc.w frame_jim_bungee_swing_3
                 fa_set_b rope_anim_index, $80
-                dc.w off_13D8
-                dc.w off_13D0
+                dc.w frame_jim_bungee_swing_3
+                dc.w frame_jim_bungee_swing_1
                 fa_set_b rope_anim_index, $81
-                dc.w off_13D0
-                dc.w off_13D4
+                dc.w frame_jim_bungee_swing_1
+                dc.w frame_jim_bungee_swing_2
                 fa_set_b rope_anim_index, $0
-                dc.w off_13D4
-                dc.w off_13D8
+                dc.w frame_jim_bungee_swing_2
+                dc.w frame_jim_bungee_swing_3
                 fa_set_b rope_anim_index, $1
-                dc.w off_13D8
-                dc.w off_13D0
+                dc.w frame_jim_bungee_swing_3
+                dc.w frame_jim_bungee_swing_1
                 fa_set_b rope_anim_index, $80
-                dc.w off_13D0
-                dc.w off_13D4
+                dc.w frame_jim_bungee_swing_1
+                dc.w frame_jim_bungee_swing_2
                 fa_set_b rope_anim_index, $81
-                dc.w off_13D4
-                dc.w off_13D8
+                dc.w frame_jim_bungee_swing_2
+                dc.w frame_jim_bungee_swing_3
                 fa_set_b rope_anim_index, $0
-                dc.w off_13D8
-                dc.w off_13D0
+                dc.w frame_jim_bungee_swing_3
+                dc.w frame_jim_bungee_swing_1
                 fa_set_b rope_anim_index, $1
-                dc.w off_13D0
-                dc.w off_13D4
+                dc.w frame_jim_bungee_swing_1
+                dc.w frame_jim_bungee_swing_2
                 fa_set_b rope_anim_index, $80
-                dc.w off_13D4
-                dc.w off_13D8
+                dc.w frame_jim_bungee_swing_2
+                dc.w frame_jim_bungee_swing_3
                 fa_set_b rope_anim_index, $81
-                dc.w off_13D8
-                fa_goto $1AF80C
-off_1AF88A:     dc.w off_13D0           ; DATA XREF: ROM:0000BEDE   o
-                                        ; ROM:001AF8B4   o
+                dc.w frame_jim_bungee_swing_3
+                fa_goto anim_jim_bungee_swing_falling_loop
+anim_jim_bungee_swing_rising_loop:     dc.w frame_jim_bungee_swing_1           ; DATA XREF: ropejump_swing_anims_up+4   o
+                                        ; anim_jim_bungee_swing_rising_loop+2A   o
                 fa_set_b rope_anim_index, $6
-                dc.w off_13D0
-                dc.w off_13D4
+                dc.w frame_jim_bungee_swing_1
+                dc.w frame_jim_bungee_swing_2
                 fa_set_b rope_anim_index, $7
-                dc.w off_13D4
-                dc.w off_13D8
+                dc.w frame_jim_bungee_swing_2
+                dc.w frame_jim_bungee_swing_3
                 fa_set_b rope_anim_index, $8
-                dc.w off_13D8
-                dc.w off_13D0
+                dc.w frame_jim_bungee_swing_3
+                dc.w frame_jim_bungee_swing_1
                 fa_set_b rope_anim_index, $9
-                dc.w off_13D0
-                fa_goto off_1AF88A
-off_1AF8B8:     dc.w off_13DC           ; DATA XREF: ROM:0000BED6   o
-                                        ; collision_with_snot+15A   o
+                dc.w frame_jim_bungee_swing_1
+                fa_goto anim_jim_bungee_swing_rising_loop
+anim_jim_bungee_swing_falling_recover:     dc.w frame_jim_bungee_swing_4           ; DATA XREF: ropejump_swing_anims_down+8   o
+                                        ; snot_check_jim_bungee_swing+1A   o
                 fa_set_b rope_anim_index, $1
-                dc.w off_13DC
-                dc.w off_13D0
+                dc.w frame_jim_bungee_swing_4
+                dc.w frame_jim_bungee_swing_1
                 fa_set_b rope_anim_index, $80
-                dc.w off_13D0
-                dc.w off_13CC
+                dc.w frame_jim_bungee_swing_1
+                dc.w frame_jim_bungee_swing_0
                 fa_set_b rope_anim_index, $81
-                dc.w off_13CC
+                dc.w frame_jim_bungee_swing_0
                 fa_call jim_bungee_select_vertical_anim
-off_1AF8DC:     dc.w off_13DC           ; DATA XREF: ROM:0000BEE2   o
-                                        ; collision_with_snot+16C   o
+anim_jim_bungee_swing_rising_recover:     dc.w frame_jim_bungee_swing_4           ; DATA XREF: ropejump_swing_anims_up+8   o
+                                        ; snot_check_jim_bungee_swing+2C   o
                 fa_set_b rope_anim_index, $7
-                dc.w off_13DC
-                dc.w off_13D0
+                dc.w frame_jim_bungee_swing_4
+                dc.w frame_jim_bungee_swing_1
                 fa_set_b rope_anim_index, $8
-                dc.w off_13D0
-                dc.w off_13CC
+                dc.w frame_jim_bungee_swing_1
+                dc.w frame_jim_bungee_swing_0
                 fa_set_b rope_anim_index, $9
-                dc.w off_13CC
+                dc.w frame_jim_bungee_swing_0
                 fa_call jim_bungee_select_vertical_anim
 off_1AF900:     dc.w frame_jim_bungee_hit_0           ; DATA XREF: ropejump_hit_from_right_anim:loc_2575BA   o
                 fa_set_b ropejump_anim_locked, $0
@@ -9187,7 +9210,7 @@ anim_jim_beaten_by_fox:     dc.w frame_jim_beaten_by_fox_0           ; DATA XREF
                 fa_set_b jim_state, $4D
                 dc.w frame_jim_beaten_by_fox_0
                 fa_sound $2A
-                fa_spawn 2, stru_25A88C, -40, 0, off_1B0420, 0
+                fa_spawn 2, object_dust_2, -40, 0, anim_dust_2_right, 0
                 fa_sub_w health_buffer, $5
                 dc.w frame_jim_beaten_by_fox_1
                 dc.w frame_jim_beaten_by_fox_1
@@ -9203,7 +9226,7 @@ anim_jim_beaten_by_fox:     dc.w frame_jim_beaten_by_fox_0           ; DATA XREF
                 dc.w frame_jim_beaten_by_fox_0
                 fa_flip_x
                 fa_sound $23
-                fa_spawn 2, stru_25A88C, -40, 0, anim_dust_2, 0
+                fa_spawn 2, object_dust_2, -40, 0, anim_dust_2, 0
                 fa_sub_w health_buffer, $5
                 dc.w frame_jim_beaten_by_fox_0
                 dc.w frame_jim_beaten_by_fox_1
@@ -9221,7 +9244,7 @@ anim_jim_beaten_by_fox:     dc.w frame_jim_beaten_by_fox_0           ; DATA XREF
                 fa_flip_x
                 dc.w frame_jim_beaten_by_fox_0
                 fa_sound $2A
-                fa_spawn 2, stru_25A88C, -40, 0, off_1B0420, 0
+                fa_spawn 2, object_dust_2, -40, 0, anim_dust_2_right, 0
                 fa_sub_w health_buffer, $5
                 dc.w frame_jim_beaten_by_fox_1
                 dc.w frame_jim_beaten_by_fox_1
@@ -9237,7 +9260,7 @@ anim_jim_beaten_by_fox:     dc.w frame_jim_beaten_by_fox_0           ; DATA XREF
                 dc.w frame_jim_beaten_by_fox_0
                 fa_flip_x
                 fa_sound $23
-                fa_spawn 2, stru_25A88C, -40, 0, anim_dust_2, 0
+                fa_spawn 2, object_dust_2, -40, 0, anim_dust_2, 0
                 fa_sub_w health_buffer, $5
                 dc.w frame_jim_beaten_by_fox_0
                 dc.w frame_jim_beaten_by_fox_1
@@ -9255,7 +9278,7 @@ anim_jim_beaten_by_fox:     dc.w frame_jim_beaten_by_fox_0           ; DATA XREF
                 fa_flip_x
                 dc.w frame_jim_beaten_by_fox_0
                 fa_sound $2A
-                fa_spawn 2, stru_25A88C, -40, 0, off_1B0420, 0
+                fa_spawn 2, object_dust_2, -40, 0, anim_dust_2_right, 0
                 fa_sub_w health_buffer, $5
                 dc.w frame_jim_beaten_by_fox_1
                 dc.w frame_jim_beaten_by_fox_1
@@ -9520,7 +9543,7 @@ anim_jim_released_by_pete:     dc.w frame_jim_released_by_pete_0           ; DAT
                 fa_add_w jim_collider_y, $24
                 fa_set_w jim_delta_x_speed, $FE00
                 fa_set_w jim_y_speed, $1
-                dc.w off_16AC
+                dc.w frame_jim_airborne_3
                 fa_set_b is_jim_blocked_by_enemy, $0
                 fa_goto anim_jim_falling_start
 anim_live:      dc.w frame_live_0           ; DATA XREF: ROM:stru_25A9AC   o
@@ -9714,18 +9737,18 @@ anim_stars:     dc.w frame_stars_0            ; DATA XREF: ROM:001B033E   o
                 dc.w frame_stars_6
                 fa_goto anim_stars
 anim_plasma_shot_down:     dc.w frame_plasma_shot_vertical_0           ; DATA XREF: anim_jim_stand_plasma_down+10   o
-                                        ; ROM:001AEA94   o
+                                        ; anim_jim_hang_plasma_down+12   o
                 fa_sound $48
                 fa_flip_y
                 fa_goto plasma_shot_vertical_frames
 anim_gunfire_down:     dc.w frame_plasma_shot_vertical_0           ; DATA XREF: anim_jim_stand_shoot_down_loop+8   o
-                                        ; ROM:001AEAC6   o
+                                        ; anim_jim_hang_shoot_down_loop+8   o
                 fa_sound $46
                 fa_flip_y
                 dc.w frame_plasma_shot_vertical_0
                 fa_delete
-anim_plasma_shot_up:     dc.w frame_plasma_shot_vertical_0           ; DATA XREF: ROM:001AE8DE   o
-                                        ; ROM:001AEB02   o
+anim_plasma_shot_up:     dc.w frame_plasma_shot_vertical_0           ; DATA XREF: anim_jim_stand_plasma_up+10   o
+                                        ; anim_jim_hang_plasma_up+12   o
                 fa_sound $48
 plasma_shot_vertical_frames:     dc.w frame_plasma_shot_vertical_0           ; DATA XREF: ROM:001B034A   o
                 dc.w frame_plasma_shot_vertical_1
@@ -9744,8 +9767,8 @@ plasma_shot_vertical_frames:     dc.w frame_plasma_shot_vertical_0           ; D
                 dc.w frame_plasma_shot_vertical_7
                 dc.w frame_plasma_shot_vertical_7
                 fa_delete
-off_1B037E:     dc.w frame_plasma_shot_vertical_0           ; DATA XREF: ROM:001AE90A   o
-                                        ; ROM:001AEB2C   o
+anim_gunfire_up:     dc.w frame_plasma_shot_vertical_0           ; DATA XREF: anim_jim_stand_shoot_up_loop+8   o
+                                        ; anim_jim_hang_shoot_up_loop+8   o
                 fa_sound $46
                 dc.w frame_plasma_shot_vertical_0
                 fa_delete
@@ -9760,12 +9783,12 @@ anim_gunfire_diagonal_down:     dc.w frame_plasma_shot_diagonal_0           ; DA
                 fa_flip_y
                 dc.w frame_plasma_shot_diagonal_0
                 fa_delete
-anim_gunfire_diagonal_up:     dc.w frame_plasma_shot_diagonal_0           ; DATA XREF: ROM:001AE98C   o
+anim_gunfire_diagonal_up:     dc.w frame_plasma_shot_diagonal_0           ; DATA XREF: anim_jim_stand_shoot_diagonal_up_loop+8   o
                                         ; anim_jim_hang_shoot_diagonal_up_loop+8   o
                 fa_sound $46
                 dc.w frame_plasma_shot_diagonal_0
                 fa_delete
-anim_plasma_shot_diagonal_up:     dc.w frame_plasma_shot_diagonal_0           ; DATA XREF: ROM:001AE960   o
+anim_plasma_shot_diagonal_up:     dc.w frame_plasma_shot_diagonal_0           ; DATA XREF: anim_jim_stand_plasma_diagonal_up+10   o
                                         ; anim_jim_hang_plasma_diagonal_up+12   o
                 fa_sound $48
 plasma_shot_diagonal_frames:     dc.w frame_plasma_shot_diagonal_0           ; DATA XREF: ROM:001B038E   o
@@ -9790,8 +9813,8 @@ anim_gunfire_2: dc.w frame_gunfire_2_0           ; DATA XREF: ROM:stru_25A70C   
                 fa_sound $46
                 dc.w frame_gunfire_2_0
                 fa_delete
-anim_gunfire:   dc.w frame_gunfire_2_0           ; DATA XREF: ROM:001AE7EE   o
-                                        ; ROM:001AEA58   o ...
+anim_gunfire:   dc.w frame_gunfire_2_0           ; DATA XREF: anim_jim_stand_shoot_horizontal_loop+8   o
+                                        ; anim_jim_hang_shoot_horizontal_loop+8   o ...
                 fa_sound $46
                 dc.w frame_gunfire_2_0
                 fa_delete
@@ -9799,8 +9822,8 @@ off_1B03DC:     dc.w frame_gunfire_2_0           ; DATA XREF: ROM:001AE204   o
                 fa_set_obj_b $3C, $80
                 fa_flip_x
                 fa_goto word_1B03EE
-anim_plasma_shot:dc.w frame_gunfire_2_0          ; DATA XREF: ROM:001AE7BA   o
-                                        ; ROM:001AEA26   o ...
+anim_plasma_shot:dc.w frame_gunfire_2_0          ; DATA XREF: anim_jim_stand_plasma_horizontal+12   o
+                                        ; anim_jim_hang_plasma_horizontal+12   o ...
 word_1B03EE:                            ; DATA XREF: ROM:001B03E8   o
                 fa_sound $48
                 dc.w frame_gunfire_2_0
@@ -9823,11 +9846,11 @@ word_1B03EE:                            ; DATA XREF: ROM:001B03E8   o
 anim_dust_2:    dc.w frame_dust_2_0            ; DATA XREF: ROM:001A4066   o
                                         ; ROM:001A40A6   o ...
                 fa_set_obj_b $9, $FF
-                fa_goto off_1B0428
-off_1B0420:     dc.w frame_dust_2_0            ; DATA XREF: ROM:001A4076   o
+                fa_goto anim_dust_2_frames
+anim_dust_2_right:     dc.w frame_dust_2_0            ; DATA XREF: ROM:001A4076   o
                                         ; ROM:001A40B6   o ...
                 fa_set_obj_b $9, $0
-off_1B0428:     dc.w frame_dust_2_0            ; DATA XREF: ROM:001B041C   o
+anim_dust_2_frames:     dc.w frame_dust_2_0            ; DATA XREF: anim_dust_2+A   o
                 dc.w frame_dust_2_1
                 dc.w frame_dust_2_1
                 dc.w frame_dust_2_2
@@ -9848,7 +9871,7 @@ off_1B0428:     dc.w frame_dust_2_0            ; DATA XREF: ROM:001B041C   o
                 dc.w frame_dust_2_9
                 dc.w frame_dust_2_9
                 fa_delete
-anim_dust:      dc.w frame_dust_0            ; DATA XREF: ROM:stru_25A844   o
+anim_dust:      dc.w frame_dust_0            ; DATA XREF: object_dust+C   o
                 dc.w frame_dust_0
                 dc.w frame_dust_1
                 dc.w frame_dust_1
@@ -10414,7 +10437,7 @@ off_1B0A18:     dc.w frame_lawyer_10           ; DATA XREF: ROM:001B098A   o
                 dc.w frame_lawyer_13
                 dc.w frame_lawyer_13
                 fa_goto anim_lawyer
-anim_rock:      dc.w frame_rock_0            ; DATA XREF: ROM:stru_25A91C   o
+anim_rock:      dc.w frame_rock_0            ; DATA XREF: object_rock+C   o
                 fa_rand_goto 120, off_1B0A8E
 off_1B0A74:     dc.w frame_rock_0            ; DATA XREF: ROM:001B0A8A   o
                 dc.w frame_rock_0
@@ -11206,7 +11229,7 @@ off_1B13E8:     dc.w frame_ufo_4           ; DATA XREF: fire_to_ufo+2A   o
                 fa_sound $39
                 fa_end
 anim_ufo:       dc.w frame_ufo_0           ; DATA XREF: ROM:001B1446   o
-                                        ; ROM:001B148E   o ...
+                                        ; anim_ufo_release_jim+16   o ...
                 dc.w frame_ufo_0
                 dc.w frame_ufo_1
                 dc.w frame_ufo_1
@@ -11227,8 +11250,8 @@ anim_ufo:       dc.w frame_ufo_0           ; DATA XREF: ROM:001B1446   o
                 dc.w frame_ufo_9
                 dc.w frame_ufo_9
                 fa_goto anim_ufo
-off_1B144A:     dc.w frame_ufo_0           ; DATA XREF: ROM:001B1474   o
-                                        ; collision_with_diamond+55C   o
+anim_ufo_holding_jim:     dc.w frame_ufo_0           ; DATA XREF: anim_ufo_holding_jim+2A   o
+                                        ; ufo_try_grab_jim+5A   o
                 fa_set_b ufo_bump_cooldown, $14
                 dc.w frame_ufo_1
                 dc.w frame_ufo_2
@@ -11239,15 +11262,15 @@ off_1B144A:     dc.w frame_ufo_0           ; DATA XREF: ROM:001B1474   o
                 dc.w frame_ufo_7
                 dc.w frame_ufo_8
                 dc.w frame_ufo_9
-                fa_if_b FM_EQ, byte_FFFD22, $0, word_1B1478
-                fa_if_b FM_NE, is_jim_blocked_by_enemy, $0, off_1B144A
-word_1B1478:                            ; DATA XREF: ROM:001B146A   o
+                fa_if_b FM_EQ, is_ufo_holding_jim, $0, anim_ufo_release_jim
+                fa_if_b FM_NE, is_jim_blocked_by_enemy, $0, anim_ufo_holding_jim
+anim_ufo_release_jim:                            ; DATA XREF: anim_ufo_holding_jim+20   o
                 fa_sub_obj_w $1A, $800
                 fa_set_obj_b $0, $2A
                 fa_set_obj_l $A, ufo_move_script
                 fa_goto anim_ufo
-anim_ufo_signal:dc.w frame_ufo_signal_0           ; DATA XREF: ROM:001B14B4   o
-                                        ; ROM:stru_25B204   o
+anim_ufo_signal:dc.w frame_ufo_signal_0           ; DATA XREF: anim_ufo_signal+22   o
+                                        ; object_ufo_signal+C   o
                 fa_sound $20
                 dc.w frame_ufo_signal_0
                 dc.w frame_ufo_signal_1
@@ -11256,9 +11279,9 @@ anim_ufo_signal:dc.w frame_ufo_signal_0           ; DATA XREF: ROM:001B14B4   o
                 dc.w frame_ufo_signal_2
                 dc.w frame_ufo_signal_3
                 dc.w frame_ufo_signal_3
-                fa_if_b FM_EQ, byte_FFFD22, $0, word_1B14B8
+                fa_if_b FM_EQ, is_ufo_holding_jim, $0, anim_ufo_signal_end
                 fa_if_b FM_NE, is_jim_blocked_by_enemy, $0, anim_ufo_signal
-word_1B14B8:                            ; DATA XREF: ROM:001B14AA   o
+anim_ufo_signal_end:                            ; DATA XREF: anim_ufo_signal+18   o
                 fa_delete
 anim_bee_generator:dc.w frame_bee_generator_0        ; DATA XREF: ROM:001B14C0   o
                                         ; ROM:001B1506   o ...
@@ -13210,7 +13233,7 @@ anim_box_tumble_right:     dc.w frame_box_1            ; DATA XREF: fire_to_box+
                 dc.w frame_box_3
                 dc.w frame_box_2
                 dc.w frame_box_2
-                fa_spawn 0, stru_25A88C, 0, 0, anim_dust_2, 0
+                fa_spawn 0, object_dust_2, 0, 0, anim_dust_2, 0
                 dc.w frame_box_4
                 dc.w frame_box_4
                 dc.w frame_box_1
@@ -17349,31 +17372,31 @@ word_1B6238:                            ; DATA XREF: ROM:001B629A   o
 off_1B625C:     dc.w frame_intestinal_ball_1           ; DATA XREF: ROM:001B6234   o
                                         ; ROM:001B6262   o
                 fa_if_obj_bit_clr $7, 4, off_1B625C
-                fa_spawn 0, stru_25A88C, 0, 0, anim_dust_2, 0
-                fa_spawn 0, stru_25A88C, 0, 0, off_1B0420, 0
+                fa_spawn 0, object_dust_2, 0, 0, anim_dust_2, 0
+                fa_spawn 0, object_dust_2, 0, 0, anim_dust_2_right, 0
                 dc.w frame_intestinal_ball_2
                 fa_set_obj_w $18, $0
                 fa_set_obj_w $1A, $0
                 fa_stop_move
                 dc.w frame_intestinal_ball_2
                 fa_goto word_1B6238
-off_1B629E:     dc.w off_1244           ; DATA XREF: collision_with_snot+6C   o
-                dc.w off_1244
-                dc.w off_1248
-                dc.w off_1248
-                dc.w off_124C
-                dc.w off_124C
-                dc.w off_1250
-                dc.w off_1250
+anim_jim_bungee_snot_bump_falling:     dc.w frame_jim_bungee_snot_bump_falling_0           ; DATA XREF: jim_bungee_select_snot_bump_anim+10   o
+                dc.w frame_jim_bungee_snot_bump_falling_0
+                dc.w frame_jim_bungee_snot_bump_falling_1
+                dc.w frame_jim_bungee_snot_bump_falling_1
+                dc.w frame_jim_bungee_snot_bump_falling_2
+                dc.w frame_jim_bungee_snot_bump_falling_2
+                dc.w frame_jim_bungee_snot_bump_falling_3
+                dc.w frame_jim_bungee_snot_bump_falling_3
                 fa_call jim_bungee_select_vertical_anim
-off_1B62B4:     dc.w off_1254           ; DATA XREF: collision_with_snot:loc_2577C0   o
-                dc.w off_1254
-                dc.w off_1258
-                dc.w off_1258
-                dc.w off_125C
-                dc.w off_125C
-                dc.w off_1260
-                dc.w off_1260
+anim_jim_bungee_snot_bump_rising:     dc.w frame_jim_bungee_snot_bump_rising_0           ; DATA XREF: jim_bungee_set_snot_bump_rising   o
+                dc.w frame_jim_bungee_snot_bump_rising_0
+                dc.w frame_jim_bungee_snot_bump_rising_1
+                dc.w frame_jim_bungee_snot_bump_rising_1
+                dc.w frame_jim_bungee_snot_bump_rising_2
+                dc.w frame_jim_bungee_snot_bump_rising_2
+                dc.w frame_jim_bungee_snot_bump_rising_3
+                dc.w frame_jim_bungee_snot_bump_rising_3
                 fa_call jim_bungee_select_vertical_anim
                 align 2,0
                 include "jiminc/cheat_menu_texts.inc"
@@ -18397,7 +18420,7 @@ loc_245B1E:                             ; CODE XREF: handle_jim_death_and_respaw
                 jsr     (run_first_frame).l
                 lea     (jim_palette).l,a0
                 jsr     (load_palette_line3).l
-                move.l  #off_1ADFA0,(jim_anim_offset).l
+                move.l  #anim_jim_death,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 clr.l   (jim_move_script_ptr).l
                 move.w  #$6000,(jim_obj_sprite_attr).l
@@ -18697,32 +18720,33 @@ loc_245FEC:                             ; CODE XREF: jim_fire+192   j
                 subq.w  #1,(ammo_adding_buffer).l
 loc_245FF8:                             ; CODE XREF: jim_fire+19A   j
                 tst.b   (is_jim_on_chain).l
-                bne.w   loc_246256
+                bne.w   jim_hang_fire
                 cmpi.b  #$5F,(jim_ride_obj_id).l ; '_'
-                beq.w   loc_246256
+                beq.w   jim_hang_fire
                 cmpi.b  #$5E,(jim_ride_obj_id).l ; '^'
-                beq.w   loc_246256
+                beq.w   jim_hang_fire
                 tst.b   (is_chicken_boss_fight).l
                 bne.w   loc_246092
                 tst.b   (is_jim_upping).l
                 bne.w   loc_2460D4
                 tst.b   (is_jim_downing).l
                 bne.w   loc_246194
+jim_stand_fire_horizontal:
                 cmpi.b  #$1C,(jim_state).l
                 beq.s   loc_246084
-                move.l  #off_1AE7DE,(jim_anim_offset).l ; Звук также не воспроизведет если тут затереть
+                move.l  #anim_jim_stand_shoot_horizontal,(jim_anim_offset).l ; Звук также не воспроизведет если тут затереть
                 tst.b   (is_current_gun_plasma).l
                 beq.s   loc_24605E
-                move.l  #off_1AE7A8,(jim_anim_offset).l
-loc_24605E:                             ; CODE XREF: jim_fire+202   j
+                move.l  #anim_jim_stand_plasma_horizontal,(jim_anim_offset).l
+loc_24605E:                             ; CODE XREF: jim_stand_fire_horizontal+1A   j
                 move.w  #$10,(shot_angle_target).l
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #$1C,(jim_state).l
                 tst.b   (is_new_shot_started).l
                 beq.s   loc_246084
                 move.w  #$10,(shot_angle_current).l
-loc_246084:                             ; CODE XREF: jim_fire+1F0   j
-                                        ; jim_fire+22A   j ...
+loc_246084:                             ; CODE XREF: jim_stand_fire_horizontal+8   j
+                                        ; jim_stand_fire_horizontal+42   j ...
                 bsr.w   update_shot_positions
                 clr.b   (jim_walking_direction).l
 locret_24608E:                          ; CODE XREF: jim_fire+2E   j
@@ -18753,20 +18777,20 @@ loc_2460D4:                             ; CODE XREF: jim_fire+1DA   j
                 tst.b   (is_jim_left_direction).l
                 beq.s   loc_2460E6
                 tst.b   (is_jim_move_left).l
-                bne.s   loc_246140
-                bra.s   loc_2460EE
+                bne.s   jim_stand_fire_diagonal_up
+                bra.s   jim_stand_fire_up
 ; ---------------------------------------------------------------------------
 loc_2460E6:                             ; CODE XREF: jim_fire+28A   j
                 tst.b   (is_jim_move_right).l
-                bne.s   loc_246140
-loc_2460EE:                             ; CODE XREF: jim_fire+294   j
+                bne.s   jim_stand_fire_diagonal_up
+jim_stand_fire_up:                             ; CODE XREF: jim_fire+294   j
                 cmpi.b  #$1B,(jim_state).l
                 beq.s   loc_246084
-                move.l  #off_1AE8FA,(jim_anim_offset).l
+                move.l  #anim_jim_stand_shoot_up,(jim_anim_offset).l
                 tst.b   (is_current_gun_plasma).l
                 beq.s   loc_246114
-                move.l  #off_1AE8CE,(jim_anim_offset).l
-loc_246114:                             ; CODE XREF: jim_fire+2B8   j
+                move.l  #anim_jim_stand_plasma_up,(jim_anim_offset).l
+loc_246114:                             ; CODE XREF: jim_stand_fire_up+1A   j
                 move.w  #0,(shot_angle_target).l
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #$1B,(jim_state).l
@@ -18775,15 +18799,15 @@ loc_246114:                             ; CODE XREF: jim_fire+2B8   j
                 move.w  #0,(shot_angle_current).l
                 bra.w   loc_246084
 ; ---------------------------------------------------------------------------
-loc_246140:                             ; CODE XREF: jim_fire+292   j
+jim_stand_fire_diagonal_up:                             ; CODE XREF: jim_fire+292   j
                                         ; jim_fire+29C   j
                 cmpi.b  #$1A,(jim_state).l
                 beq.w   loc_246084
-                move.l  #off_1AE97C,(jim_anim_offset).l
+                move.l  #anim_jim_stand_shoot_diagonal_up,(jim_anim_offset).l
                 tst.b   (is_current_gun_plasma).l
                 beq.s   loc_246168
-                move.l  #off_1AE950,(jim_anim_offset).l
-loc_246168:                             ; CODE XREF: jim_fire+30C   j
+                move.l  #anim_jim_stand_plasma_diagonal_up,(jim_anim_offset).l
+loc_246168:                             ; CODE XREF: jim_stand_fire_diagonal_up+1C   j
                 move.w  #6,(shot_angle_target).l
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #$1A,(jim_state).l
@@ -18835,19 +18859,20 @@ jim_stand_set_diagonal_down_angle:                             ; CODE XREF: jim_
                 move.w  #$18,(shot_angle_current).l
                 bra.w   loc_246084
 ; ---------------------------------------------------------------------------
-loc_246256:                             ; CODE XREF: jim_fire+1AE   j
+jim_hang_fire:                             ; CODE XREF: jim_fire+1AE   j
                                         ; jim_fire+1BA   j ...
                 tst.b   (is_jim_downing).l
-                bne.w   loc_2462BE
+                bne.w   jim_hang_fire_select_down
                 tst.b   (is_jim_upping).l
-                bne.w   loc_24631C
+                bne.w   jim_hang_fire_select_up
+jim_hang_fire_horizontal:
                 cmpi.b  #$1C,(jim_state).l
                 beq.w   loc_246084
-                move.l  #off_1AEA48,(jim_anim_offset).l
+                move.l  #anim_jim_hang_shoot_horizontal,(jim_anim_offset).l
                 tst.b   (is_current_gun_plasma).l
                 beq.s   loc_246292
-                move.l  #off_1AEA14,(jim_anim_offset).l
-loc_246292:                             ; CODE XREF: jim_fire+436   j
+                move.l  #anim_jim_hang_plasma_horizontal,(jim_anim_offset).l
+loc_246292:                             ; CODE XREF: jim_hang_fire_horizontal+1C   j
                 move.w  #$10,(shot_angle_target).l
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #$1C,(jim_state).l
@@ -18856,16 +18881,17 @@ loc_246292:                             ; CODE XREF: jim_fire+436   j
                 move.w  #$10,(shot_angle_current).l
                 bra.w   loc_246084
 ; ---------------------------------------------------------------------------
-loc_2462BE:                             ; CODE XREF: jim_fire+40C   j
+jim_hang_fire_select_down:                             ; CODE XREF: jim_hang_fire+6   j
                 tst.w   (is_jim_move_right).l ; В данном случае двигается ли вообще вправо/влево
                 bne.w   jim_hang_fire_diagonal_down
+jim_hang_fire_down:
                 cmpi.b  #$1D,(jim_state).l
                 beq.w   loc_246084
-                move.l  #off_1AEAB6,(jim_anim_offset).l
+                move.l  #anim_jim_hang_shoot_down,(jim_anim_offset).l
                 tst.b   (is_current_gun_plasma).l
                 beq.s   loc_2462F0
-                move.l  #off_1AEA82,(jim_anim_offset).l
-loc_2462F0:                             ; CODE XREF: jim_fire+494   j
+                move.l  #anim_jim_hang_plasma_down,(jim_anim_offset).l
+loc_2462F0:                             ; CODE XREF: jim_hang_fire_down+1C   j
                 move.w  #$20,(shot_angle_target).l ; ' '
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #$1D,(jim_state).l
@@ -18874,16 +18900,17 @@ loc_2462F0:                             ; CODE XREF: jim_fire+494   j
                 move.w  #$20,(shot_angle_current).l ; ' '
                 bra.w   loc_246084
 ; ---------------------------------------------------------------------------
-loc_24631C:                             ; CODE XREF: jim_fire+416   j
+jim_hang_fire_select_up:                             ; CODE XREF: jim_hang_fire+10   j
                 tst.w   (is_jim_move_right).l ; В данном случае двигается ли вообще вправо/влево
                 bne.w   jim_hang_fire_diagonal_up
+jim_hang_fire_up:
                 cmpi.b  #$1B,(jim_state).l
                 beq.w   loc_246084
-                move.l  #off_1AEB1C,(jim_anim_offset).l
+                move.l  #anim_jim_hang_shoot_up,(jim_anim_offset).l
                 tst.b   (is_current_gun_plasma).l
                 beq.s   loc_24634E
-                move.l  #off_1AEAF0,(jim_anim_offset).l
-loc_24634E:                             ; CODE XREF: jim_fire+4F2   j
+                move.l  #anim_jim_hang_plasma_up,(jim_anim_offset).l
+loc_24634E:                             ; CODE XREF: jim_hang_fire_up+1C   j
                 move.w  #0,(shot_angle_target).l
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #$1B,(jim_state).l
@@ -18892,7 +18919,7 @@ loc_24634E:                             ; CODE XREF: jim_fire+4F2   j
                 move.w  #0,(shot_angle_current).l
                 bra.w   loc_246084
 ; ---------------------------------------------------------------------------
-jim_hang_fire_diagonal_down:                             ; CODE XREF: jim_fire+474   j
+jim_hang_fire_diagonal_down:                             ; CODE XREF: jim_hang_fire_select_down+6   j
                 cmpi.b  #$1E,(jim_state).l
                 beq.w   loc_246084
                 move.l  #anim_jim_hang_shoot_diagonal_down,(jim_anim_offset).l
@@ -18908,7 +18935,7 @@ jim_hang_set_diagonal_down_angle:                             ; CODE XREF: jim_f
                 move.w  #$18,(shot_angle_current).l
                 bra.w   loc_246084
 ; ---------------------------------------------------------------------------
-jim_hang_fire_diagonal_up:                             ; CODE XREF: jim_fire+4D2   j
+jim_hang_fire_diagonal_up:                             ; CODE XREF: jim_hang_fire_select_up+6   j
                 cmpi.b  #$1A,(jim_state).l
                 beq.w   loc_246084
                 move.l  #anim_jim_hang_shoot_diagonal_up,(jim_anim_offset).l
@@ -19179,29 +19206,29 @@ loc_24674A:                             ; CODE XREF: handle_jim_jump+A2   j
 loc_2467A0:                             ; CODE XREF: handle_jim_jump+1AA   j
                                         ; handle_jim_jump+1BE   j
                 tst.b   (is_chain_activity_under_jim).l
-                beq.s   loc_2467C6
+                beq.s   select_jim_jump_anim
                 st      (is_jim_jumping).l
                 move.w  #1,(jim_y_speed).l
                 move.b  #$E,(jim_state).l
-                move.l  #off_1ADE26,d0
-                bra.s   loc_2467E2
+                move.l  #anim_jim_chain_drop,d0
+                bra.s   apply_jim_jump_anim
 ; ---------------------------------------------------------------------------
-loc_2467C6:                             ; CODE XREF: handle_jim_jump+108   j
+select_jim_jump_anim:                             ; CODE XREF: handle_jim_jump+108   j
                 tst.b   (naked_worm_enable).l
                 bne.s   loc_2467F0
-                move.l  #off_1AE664,d0
+                move.l  #anim_jim_vertical_jump,d0
                 tst.b   (jim_walking_direction).l
-                beq.s   loc_2467E2
-                move.l  #off_1AE5DA,d0
-loc_2467E2:                             ; CODE XREF: handle_jim_jump+126   j
-                                        ; handle_jim_jump+13C   j
+                beq.s   apply_jim_jump_anim
+                move.l  #anim_jim_running_jump,d0
+apply_jim_jump_anim:                             ; CODE XREF: handle_jim_jump+126   j
+                                        ; select_jim_jump_anim+14   j
                 move.l  d0,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
 locret_2467EE:                          ; CODE XREF: handle_jim_jump+6   j
                                         ; handle_jim_jump+10   j ...
                 rts
 ; ---------------------------------------------------------------------------
-loc_2467F0:                             ; CODE XREF: handle_jim_jump+12E   j
+loc_2467F0:                             ; CODE XREF: select_jim_jump_anim+6   j
                 move.l  #off_1AF564,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 rts
@@ -19319,13 +19346,13 @@ loc_246994:                             ; CODE XREF: chain_main+7C   j
                 tst.b   (is_jim_upping).l
                 beq.w   loc_246A64
                 cmpi.b  #$1A,(jim_state).l
-                bcs.s   loc_2469C8
+                bcs.s   chain_tuck_legs
                 cmpi.b  #$1F,(jim_state).l
                 bcs.w   loc_246A64
-loc_2469C8:                             ; CODE XREF: chain_main+AE   j
+chain_tuck_legs:                             ; CODE XREF: chain_main+AE   j
                 cmpi.b  #$20,(jim_state).l ; ' '
                 beq.w   loc_246A64
-                move.l  #off_1AF39E,(jim_anim_offset).l
+                move.l  #anim_jim_chain_tuck_legs,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #$20,(jim_state).l ; ' '
                 bra.w   loc_246A64
@@ -19381,7 +19408,7 @@ chain_move_left:                        ; CODE XREF: chain_main:loc_246A60   p
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.s   locret_246AB0
                 move.w  (chain_climb_anim_offset).l,d0
-                lea     (stru_1ADC0C).l,a0
+                lea     (jim_chain_climb_table).l,a0
                 move.l  (a0,d0.w),(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 cmpi.w  #$14,(jim_collider_x).l
@@ -19400,7 +19427,7 @@ chain_move_right:                       ; CODE XREF: chain_main+26   p
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.s   locret_246AEA
                 move.w  (chain_climb_anim_offset).l,d0
-                lea     (stru_1ADC0C).l,a0
+                lea     (jim_chain_climb_table).l,a0
                 move.l  (a0,d0.w),(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 cmpi.w  #$130,(jim_collider_x).l
@@ -20096,14 +20123,14 @@ loc_2473F6:                             ; CODE XREF: andy_control_rocket+3CE   j
 loc_2473FE:                             ; CODE XREF: andy_control_rocket+29E   j
                                         ; andy_control_rocket+336   j ...
                 cmpi.b  #$22,(jim_state).l ; '"'
-                bcc.s   loc_247414
+                bcc.s   handle_jim_crouch_input
                 cmpi.b  #$19,(jim_state).l
                 bcc.w   locret_24752E
-loc_247414:                             ; CODE XREF: andy_control_rocket+3E4   j
+handle_jim_crouch_input:                             ; CODE XREF: andy_control_rocket+3E4   j
                 tst.b   (is_jim_sliding).l
                 bne.s   loc_247490
                 tst.b   (is_jim_downing).l
-                beq.w   loc_247480
+                beq.w   jim_release_crouch
                 cmpi.b  #$23,(jim_state).l ; '#'
                 beq.w   locret_24752E
                 tst.b   (platform_type_under_jim).l
@@ -20112,40 +20139,40 @@ loc_247414:                             ; CODE XREF: andy_control_rocket+3E4   j
                 bne.w   locret_24752E
                 tst.w   (jim_y_speed).l
                 bne.w   locret_24752E
-                move.l  #off_1AE6DC,(jim_anim_offset).l
+                move.l  #anim_jim_crouch,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 tst.b   (naked_worm_enable).l
-                beq.s   loc_247472
+                beq.s   jim_enter_crouch
                 move.l  #off_1AE74A,(jim_anim_offset).l
-loc_247472:                             ; CODE XREF: andy_control_rocket+444   j
+jim_enter_crouch:                             ; CODE XREF: handle_jim_crouch_input+52   j
                 st      (is_jim_crouching).l
                 clr.b   (jim_walking_direction).l
                 rts
 ; ---------------------------------------------------------------------------
-loc_247480:                             ; CODE XREF: andy_control_rocket+400   j
+jim_release_crouch:                             ; CODE XREF: handle_jim_crouch_input+E   j
                 tst.b   (is_jim_crouching).l
                 beq.w   loc_247490
                 clr.b   (is_jim_crouching).l
-loc_247490:                             ; CODE XREF: andy_control_rocket+3F8   j
-                                        ; andy_control_rocket+464   j
+loc_247490:                             ; CODE XREF: handle_jim_crouch_input+6   j
+                                        ; jim_release_crouch+6   j
                 tst.b   (is_jim_sliding).l
                 beq.s   loc_2474F4
                 tst.b   (is_jim_upping).l
-                beq.s   loc_2474CA
+                beq.s   jim_start_slope_slide
                 cmpi.b  #$A,(jim_state).l
                 beq.s   loc_2474C2
-                move.l  #off_1AF0AC,(jim_anim_offset).l
+                move.l  #anim_jim_slope_climb,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #$A,(jim_state).l
 loc_2474C2:                             ; CODE XREF: andy_control_rocket+486   j
-                                        ; andy_control_rocket+4B0   j
+                                        ; jim_start_slope_slide+8   j
                 clr.b   (jim_timer_in_air).l
                 rts
 ; ---------------------------------------------------------------------------
-loc_2474CA:                             ; CODE XREF: andy_control_rocket+47C   j
+jim_start_slope_slide:                             ; CODE XREF: andy_control_rocket+47C   j
                 cmpi.b  #9,(jim_state).l
                 beq.s   loc_2474C2
-                move.l  #off_1AF026,(jim_anim_offset).l
+                move.l  #anim_jim_slope_slide,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #9,(jim_state).l
                 clr.b   (jim_timer_in_air).l
@@ -22104,31 +22131,31 @@ loc_248DBE:                             ; CODE XREF: jim_object_collision+178   
                 bne.w   loc_248E4E
                 st      $54(a1)
                 cmpi.b  #$57,(a1) ; 'W'
-                beq.s   loc_248DE8
+                beq.s   select_jim_object_landing
                 cmpi.b  #$58,(a1) ; 'X'
-                beq.s   loc_248DE8
+                beq.s   select_jim_object_landing
                 cmpi.b  #$59,(a1) ; 'Y'
-                beq.s   loc_248DE8
+                beq.s   select_jim_object_landing
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.w   loc_248E4E
-loc_248DE8:                             ; CODE XREF: jim_object_collision+196   j
+select_jim_object_landing:                             ; CODE XREF: jim_object_collision+196   j
                                         ; jim_object_collision+19C   j ...
                 tst.w   (jim_y_speed).l
                 beq.s   loc_248E38
                 clr.b   (is_jim_jumping).l
-                move.l  #off_1AE5C4,(jim_anim_offset).l
+                move.l  #anim_jim_land_moving_on_object,(jim_anim_offset).l
                 tst.w   (jim_walking_speed).l
                 bne.s   loc_248E26
-                move.l  #off_1ADF00,(jim_anim_offset).l
+                move.l  #anim_jim_land,(jim_anim_offset).l
                 cmpi.b  #$3C,(jim_timer_in_air).l ; '<'
                 bcs.s   loc_248E26
-                move.l  #off_1ADE88,(jim_anim_offset).l
-loc_248E26:                             ; CODE XREF: jim_object_collision+1CC   j
-                                        ; jim_object_collision+1E0   j
+                move.l  #anim_jim_land_hard,(jim_anim_offset).l
+loc_248E26:                             ; CODE XREF: select_jim_object_landing+1E   j
+                                        ; select_jim_object_landing+32   j
                 clr.w   (jim_y_speed).l
                 clr.b   (jim_idle_anim_delay).l
                 clr.b   (jim_walking_direction).l
-loc_248E38:                             ; CODE XREF: jim_object_collision+1B4   j
+loc_248E38:                             ; CODE XREF: select_jim_object_landing+6   j
                 st      (platform_type_under_jim).l
                 move.b  (a1),(jim_ride_obj_id).l
                 st      (is_jim_hanging).l
@@ -23208,11 +23235,11 @@ scmd_0E_jim_default_anim:                             ; CODE XREF: apply_jim_vel
 loc_249796:                             ; CODE XREF: scmd_0E_jim_default_anim+12   j
                 tst.b   (is_jim_sliding).l
                 beq.s   loc_2497C4
-                lea     (off_1AF026).l,a2
+                lea     (anim_jim_slope_slide).l,a2
                 move.b  #9,(jim_state).l
                 tst.b   (is_jim_upping).l
                 beq.s   locret_2497C2
-                lea     (off_1AF0AC).l,a2
+                lea     (anim_jim_slope_climb).l,a2
                 move.b  #$A,(jim_state).l
 locret_2497C2:                          ; CODE XREF: scmd_0E_jim_default_anim+40   j
                 rts
@@ -23239,7 +23266,7 @@ loc_249800:                             ; CODE XREF: scmd_0E_jim_default_anim+7C
                 beq.w   loc_249892
                 tst.b   (jim_walking_direction).l
                 beq.s   loc_249822
-                lea     (off_1AE556).l,a2
+                lea     (anim_jim_run).l,a2
                 move.b  #8,(jim_state).l
                 rts
 ; ---------------------------------------------------------------------------
@@ -23248,7 +23275,7 @@ loc_249822:                             ; CODE XREF: scmd_0E_jim_default_anim+9E
                 beq.w   loc_249854
                 tst.b   (naked_worm_enable).l
                 bne.s   loc_249844
-                lea     (off_1AE728).l,a2
+                lea     (anim_jim_crouch_loop).l,a2
                 move.b  #$23,(jim_state).l ; '#'
                 rts
 ; ---------------------------------------------------------------------------
@@ -23282,7 +23309,7 @@ loc_249892:                             ; CODE XREF: scmd_0E_jim_default_anim+94
                 rts
 ; ---------------------------------------------------------------------------
 loc_2498AC:                             ; CODE XREF: scmd_0E_jim_default_anim+128   j
-                lea     (off_1ADE50).l,a2
+                lea     (anim_jim_airborne_transition).l,a2
                 move.b  #3,(jim_state).l
                 tst.b   (naked_worm_enable).l
                 beq.s   locret_2498D0
@@ -24167,10 +24194,10 @@ loc_24A292:                             ; CODE XREF: jim_platform_collision+1C2 
                 bcs.w   loc_24A330
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.s   loc_24A2E8
-                move.l  #off_1ADE98,(jim_anim_offset).l
+                move.l  #anim_jim_land_hard_short,(jim_anim_offset).l
                 cmpi.w  #$100,(jim_y_speed).l
                 bcs.s   loc_24A2E8
-                move.l  #off_1ADE88,(jim_anim_offset).l
+                move.l  #anim_jim_land_hard,(jim_anim_offset).l
 loc_24A2E8:                             ; CODE XREF: jim_platform_collision+242   j
                                         ; jim_platform_collision+256   j
                 clr.w   (jim_y_speed).l
@@ -24193,35 +24220,35 @@ loc_24A330:                             ; CODE XREF: jim_platform_collision+238 
                 clr.b   (is_jim_jumping).l
                 clr.w   (jim_y_speed).l
                 tst.w   (is_jim_move_right).l ; В данном случае двигается ли вообще вправо/влево
-                bne.s   loc_24A34A
+                bne.s   select_jim_platform_landing
                 clr.b   (jim_walking_direction).l
-loc_24A34A:                             ; CODE XREF: jim_platform_collision+2BC   j
+select_jim_platform_landing:                             ; CODE XREF: jim_platform_collision+2BC   j
                 tst.b   (jim_walking_direction).l
-                bne.s   loc_24A390
+                bne.s   jim_land_in_motion_on_platform
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.s   loc_24A37C
-                move.l  #off_1ADF00,(jim_anim_offset).l
+                move.l  #anim_jim_land,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 tst.b   (naked_worm_enable).l
                 beq.s   loc_24A37C
                 move.l  #off_1AF594,(jim_anim_offset).l
-loc_24A37C:                             ; CODE XREF: jim_platform_collision+2D2   j
-                                        ; jim_platform_collision+2EA   j
+loc_24A37C:                             ; CODE XREF: select_jim_platform_landing+E   j
+                                        ; select_jim_platform_landing+26   j
                 cmpi.b  #$46,(jim_state).l ; 'F'
                 beq.w   locret_24A46C
                 clr.b   (timer_whip_blocking).l
                 rts
 ; ---------------------------------------------------------------------------
-loc_24A390:                             ; CODE XREF: jim_platform_collision+2CA   j
+jim_land_in_motion_on_platform:                             ; CODE XREF: select_jim_platform_landing+6   j
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.s   loc_24A3BA
-                move.l  #off_1ADF20,(jim_anim_offset).l
+                move.l  #anim_jim_land_moving,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 tst.b   (naked_worm_enable).l
                 beq.s   loc_24A3BA
                 move.l  #off_1AF5B8,(jim_anim_offset).l
-loc_24A3BA:                             ; CODE XREF: jim_platform_collision+310   j
-                                        ; jim_platform_collision+328   j
+loc_24A3BA:                             ; CODE XREF: jim_land_in_motion_on_platform+6   j
+                                        ; jim_land_in_motion_on_platform+1E   j
                 cmpi.b  #$46,(jim_state).l ; 'F'
                 beq.w   locret_24A46C
                 clr.b   (timer_whip_blocking).l
@@ -26045,7 +26072,7 @@ use_continue:                             ; CODE XREF: show_continue_screen+122 
                 move.l  #anim_continue_tin_can_open,$20(a1)
                 clr.b   $37(a1)
                 lea     (obj_01).l,a5
-                move.l  #off_1AE5BA,obj_01_anim_ptr-obj_01(a5)
+                move.l  #anim_jim_run_loop_tail,obj_01_anim_ptr-obj_01(a5)
                 clr.b   $37(a5)
                 move.l  #continue_jim_run,$A(a5)
                 clr.b   $36(a5)
@@ -26585,7 +26612,7 @@ jim_walk:
                 rts
 ; ---------------------------------------------------------------------------
 loc_24BEC2:
-                move.l  #off_1AE556,(jim_anim_offset).l
+                move.l  #anim_jim_run,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 move.w  #3,(jim_walking_speed).l ; Скорость ходьбы Джима в костюме = 3 
                 rts
@@ -27871,10 +27898,10 @@ loc_24CD06:                             ; CODE XREF: fade_palettes_to+60   j
 run_jim_death_anim:                             ; CODE XREF: handle_jim_death_and_respawn+B4   p
                 movem.l d0-d7/a0-a6,-(sp)
                 bsr.w   clear_plane_a
-loc_24CD20:                             ; CODE XREF: run_jim_death_anim+12   j
+jim_death_anim_wait_loop:                             ; CODE XREF: jim_death_anim_wait_loop+A   j
                 bsr.w   run_one_frame
-                tst.b   (byte_FFFD39).l
-                beq.s   loc_24CD20
+                tst.b   (jim_death_anim_done).l
+                beq.s   jim_death_anim_wait_loop
                 movem.l (sp)+,d0-d7/a0-a6
                 rts
 ; End of function run_jim_death_anim
@@ -29658,15 +29685,15 @@ loc_24E05A:                             ; CODE XREF: activity_spawn_flying_car_t
                                         ; activity_spawn_flying_car_tire+52   j ...
                 st      (is_jim_jumping).l
                 tst.b   (sound_fx_enable).l
-                beq.s   loc_24E082
+                beq.s   start_jim_tire_bounce
                 movem.l d0-d1/a0-a1/a6,-(sp)
                 pea     ($31).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
-loc_24E082:                             ; CODE XREF: activity_spawn_flying_car_tire+7E   j
-                move.l  #off_1AE664,(jim_anim_offset).l
+start_jim_tire_bounce:                             ; CODE XREF: activity_spawn_flying_car_tire+7E   j
+                move.l  #anim_jim_vertical_jump,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 clr.b   (is_jim_crouching).l
                 st      (is_jim_jumping).l ; Прыжок от шин
@@ -29985,7 +30012,7 @@ activity_climbing_from_right:                             ; DATA XREF: ROM:00005
                 bmi.w   locret_24E4E4
                 tst.b   (is_jim_left_direction).l
                 beq.w   locret_24E4E4
-                move.l  #off_1AF170,(jim_anim_offset).l
+                move.l  #anim_jim_ledge_grab,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #$45,(jim_state).l ; 'E'
                 move.w  (jim_x).l,d7
@@ -30031,7 +30058,7 @@ activity_climbing_from_left:                             ; DATA XREF: ROM:000057
                 bmi.w   locret_24E5A4
                 tst.b   (is_jim_left_direction).l
                 bne.w   locret_24E5A4
-                move.l  #off_1AF170,(jim_anim_offset).l
+                move.l  #anim_jim_ledge_grab,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #$45,(jim_state).l ; 'E'
                 move.w  (jim_x).l,d7
@@ -30724,7 +30751,7 @@ loc_24EECC:                             ; CODE XREF: activity_dust+10   j
                 bne.s   locret_24EF04
                 jsr     find_free_obj_slot_ad66(pc)
                 bne.s   locret_24EF04
-                lea     (stru_25A844).l,a6
+                lea     (object_dust).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 move.w  (jim_x).l,d0
                 addi.w  #-4,d0
@@ -30783,20 +30810,21 @@ activity_rising:                             ; CODE XREF: activity_rising_main:l
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.s   locret_24EFBA
                 tst.b   (is_jim_upping).l
-                bne.s   loc_24EFBC
+                bne.s   activity_jim_slope_climb
+activity_jim_slope_slide:
                 tst.w   (jim_y_speed).l
                 beq.s   locret_24EFBA
                 bmi.s   locret_24EFBA
                 cmpi.b  #9,(jim_state).l
                 beq.s   locret_24EFBA
-                move.l  #off_1AF026,(jim_anim_offset).l
+                move.l  #anim_jim_slope_slide,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #9,(jim_state).l
 locret_24EFBA:                          ; CODE XREF: activity_rising_main+70   j
                                         ; activity_rising_main+7E   j ...
                 rts
 ; ---------------------------------------------------------------------------
-loc_24EFBC:                             ; CODE XREF: activity_rising_main+86   j
+activity_jim_slope_climb:                             ; CODE XREF: activity_rising_main+86   j
                 tst.w   (jim_y_speed).l
                 bmi.s   locret_24EFBA
                 cmpi.b  #$16,(activity_id_under_jim).l
@@ -30808,11 +30836,11 @@ loc_24EFBC:                             ; CODE XREF: activity_rising_main+86   j
                 subq.w  #2,(jim_collider_y).l
                 cmpi.b  #$A,(jim_state).l
                 beq.s   locret_24EFBA
-                move.l  #off_1AF0AC,(jim_anim_offset).l
+                move.l  #anim_jim_slope_climb,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #$A,(jim_state).l
-locret_24F00A:                          ; CODE XREF: activity_rising_main+C6   j
-                                        ; activity_rising_main+D0   j ...
+locret_24F00A:                          ; CODE XREF: activity_jim_slope_climb+E   j
+                                        ; activity_jim_slope_climb+18   j ...
                 rts
 ; End of function activity_rising_main
 
@@ -35691,7 +35719,7 @@ collision_with_fan:                             ; DATA XREF: ROM:00003784   o
                 cmpi.b  #$47,(jim_state).l ; 'G'
                 beq.w   locret_252AD2
                 st      (is_jim_blocked_by_enemy).l
-                move.l  #off_1AF6B2,(jim_anim_offset).l
+                move.l  #anim_naked_worm_fan_spin,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #$47,(jim_state).l ; 'G'
                 clr.l   (jim_move_script_ptr).l
@@ -35709,14 +35737,14 @@ collision_with_fan:                             ; DATA XREF: ROM:00003784   o
                 bne.s   locret_252AD2
                 st      (naked_worm_enable).l
                 tst.b   (sound_fx_enable).l
-                beq.s   loc_252AA4
+                beq.s   fan_spawn_jim_spacesuit
                 movem.l d0-d1/a0-a1/a6,-(sp)
                 pea     ($54).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
-loc_252AA4:                             ; CODE XREF: collision_with_fan+7C   j
+fan_spawn_jim_spacesuit:                             ; CODE XREF: collision_with_fan+7C   j
                 jsr     find_free_obj_slot_ad4e(pc)
                 bne.s   locret_252AD2
                 lea     (object_spacesuit).l,a6
@@ -36061,7 +36089,7 @@ loc_252E5A:                             ; CODE XREF: collision_with_dragging_cro
                 addi.w  #$10,d7
                 cmp.w   2(a1),d7
                 bcs.s   loc_252EDE
-                move.l  #off_1AF3C4,(jim_anim_offset).l
+                move.l  #anim_jim_grabbed,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #$86,(a1)
                 move.l  #anim_crow_dragging_jim,$20(a1)
@@ -37057,11 +37085,11 @@ collision_with_ufo:                             ; DATA XREF: ROM:0000368C   o
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.w   locret_253CF4
                 tst.b   (ufo_bump_cooldown).l
-                beq.s   loc_253C08
+                beq.s   ufo_try_grab_jim
                 subq.b  #1,(ufo_bump_cooldown).l
                 bra.w   locret_253CF4
 ; ---------------------------------------------------------------------------
-loc_253C08:                             ; CODE XREF: collision_with_diamond+4F6   j
+ufo_try_grab_jim:                             ; CODE XREF: collision_with_ufo+1C   j
                 tst.b   (platform_type_under_jim).l
                 beq.w   locret_253CF4
                 tst.w   (jim_y_speed).l
@@ -37076,10 +37104,10 @@ loc_253C08:                             ; CODE XREF: collision_with_diamond+4F6 
                 bne.w   locret_253CF4
                 jsr     (damage_jim_10).l
                 jsr     (damage_jim_10).l
-                move.l  #off_1AF3C4,(jim_anim_offset).l
+                move.l  #anim_jim_grabbed,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #$86,(a1)
-                move.l  #off_1B144A,$20(a1)
+                move.l  #anim_ufo_holding_jim,$20(a1)
                 clr.b   $37(a1)
                 clr.w   $18(a1)
                 clr.w   $1A(a1)
@@ -37090,7 +37118,7 @@ loc_253C08:                             ; CODE XREF: collision_with_diamond+4F6 
                 move.w  d7,4(a1)
                 jsr     (find_free_obj_slot_ad06).l
                 bne.s   locret_253CF4
-                lea     (stru_25B204).l,a6
+                lea     (object_ufo_signal).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 move.w  (jim_x).l,d7
                 move.w  d7,2(a5)
@@ -37101,14 +37129,14 @@ loc_253C08:                             ; CODE XREF: collision_with_diamond+4F6 
                 clr.l   $A(a1)
                 clr.b   $36(a1)
                 st      (is_jim_blocked_by_enemy).l ; UFO вертит Джимом (For petes sake)
-                st      (byte_FFFD22).l
+                st      (is_ufo_holding_jim).l
                 clr.w   (jim_delta_x_speed).l
                 clr.w   (jim_y_speed).l
                 clr.b   (is_jim_jumping).l
                 clr.b   (is_jim_fire).l
                 clr.b   (timer_whip_blocking).l
-locret_253CF4:                          ; CODE XREF: collision_with_diamond+4E2   j
-                                        ; collision_with_diamond+4EC   j ...
+locret_253CF4:                          ; CODE XREF: collision_with_ufo+8   j
+                                        ; collision_with_ufo+12   j ...
                 rts
 ; ---------------------------------------------------------------------------
 loc_253CF6:                             ; CODE XREF: collision_with_zipline_tandem_pulley+6   j
@@ -42002,32 +42030,32 @@ collision_with_snot:                             ; DATA XREF: ROM:000037A8   o
 loc_25777A:                             ; CODE XREF: collision_with_snot+28   j
                 move.w  #8,(snot_bump_cooldown).l
                 tst.b   (sound_fx_enable).l
-                beq.s   loc_2577A4
+                beq.s   jim_bungee_select_snot_bump_anim
                 movem.l d0-d1/a0-a1/a6,-(sp)
                 pea     ($38).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
-loc_2577A4:                             ; CODE XREF: collision_with_snot+40   j
+jim_bungee_select_snot_bump_anim:                             ; CODE XREF: collision_with_snot+40   j
                 tst.b   (ropejump_anim_locked).l
                 bne.s   loc_2577CA
                 tst.w   (jim_bungee_going_up).l
-                bne.s   loc_2577C0
-                move.l  #off_1B629E,(jim_anim_offset).l
+                bne.s   jim_bungee_set_snot_bump_rising
+                move.l  #anim_jim_bungee_snot_bump_falling,(jim_anim_offset).l
                 bra.s   loc_2577CA
 ; ---------------------------------------------------------------------------
-loc_2577C0:                             ; CODE XREF: collision_with_snot+6A   j
-                move.l  #off_1B62B4,(jim_anim_offset).l
-loc_2577CA:                             ; CODE XREF: collision_with_snot+62   j
-                                        ; collision_with_snot+76   j
+jim_bungee_set_snot_bump_rising:                             ; CODE XREF: jim_bungee_select_snot_bump_anim+E   j
+                move.l  #anim_jim_bungee_snot_bump_rising,(jim_anim_offset).l
+loc_2577CA:                             ; CODE XREF: jim_bungee_select_snot_bump_anim+6   j
+                                        ; jim_bungee_select_snot_bump_anim+1A   j
                 move.w  (snot_state).l,d7
                 cmpi.w  #4,d7
                 beq.s   loc_25780E
                 addq.b  #1,(snot_hits_count).l
                 move.b  (snot_hits_count).l,d7
                 cmpi.b  #$C,d7
-                bne.w   loc_257888
+                bne.w   snot_check_jim_bungee_swing
                 clr.b   (snot_hits_count).l
                 move.w  #$168,(snot_rage_timer).l
                 move.w  #4,(snot_state).l
@@ -42072,32 +42100,32 @@ loc_257882:                             ; CODE XREF: collision_with_snot+132   j
                 jsr     ropejump_hit_from_right_anim(pc)
                 rts
 ; ---------------------------------------------------------------------------
-loc_257888:                             ; CODE XREF: collision_with_snot+9E   j
+snot_check_jim_bungee_swing:                             ; CODE XREF: collision_with_snot+9E   j
                 tst.w   (ropejump_swing_pos).l
                 bmi.s   loc_2578EA
                 move.w  #$FFFF,(ropejump_swing_pos).l
                 tst.b   (ropejump_anim_locked).l
-                bne.w   loc_2578C4
-                move.l  #off_1AF8B8,(jim_anim_offset).l
+                bne.w   snot_apply_swing_knockback
+                move.l  #anim_jim_bungee_swing_falling_recover,(jim_anim_offset).l
                 tst.w   (jim_bungee_going_up).l
                 beq.s   loc_2578BE
-                move.l  #off_1AF8DC,(jim_anim_offset).l
-loc_2578BE:                             ; CODE XREF: collision_with_snot+16A   j
+                move.l  #anim_jim_bungee_swing_rising_recover,(jim_anim_offset).l
+loc_2578BE:                             ; CODE XREF: snot_check_jim_bungee_swing+2A   j
                 clr.b   (jim_idle_anim_delay).l
-loc_2578C4:                             ; CODE XREF: collision_with_snot+156   j
+snot_apply_swing_knockback:                             ; CODE XREF: snot_check_jim_bungee_swing+16   j
                 move.w  d2,-(sp)
                 move.w  (snot_knockback_speed_x).l,d2
                 move.w  (jim_obj_x).l,d7
                 cmp.w   2(a1),d7
                 bcs.s   loc_2578DA
                 neg.w   d2
-loc_2578DA:                             ; CODE XREF: collision_with_snot+18E   j
+loc_2578DA:                             ; CODE XREF: snot_apply_swing_knockback+12   j
                 move.w  d2,$18(a1)
                 clr.w   (jim_delta_x_speed).l
                 move.w  (sp)+,d2
                 bra.w   loc_257958
 ; ---------------------------------------------------------------------------
-loc_2578EA:                             ; CODE XREF: collision_with_snot+146   j
+loc_2578EA:                             ; CODE XREF: snot_check_jim_bungee_swing+6   j
                 move.w  (jim_obj_x).l,d7
                 cmp.w   2(a1),d7
                 bcc.s   loc_25790C
@@ -42126,7 +42154,7 @@ loc_257920:                             ; CODE XREF: collision_with_snot+1C0   j
 loc_257952:                             ; CODE XREF: collision_with_snot+202   j
                 move.w  d2,$1A(a1)
                 move.w  (sp)+,d2
-loc_257958:                             ; CODE XREF: collision_with_snot+19E   j
+loc_257958:                             ; CODE XREF: snot_apply_swing_knockback+22   j
                 tst.b   (sound_fx_enable).l
                 beq.s   loc_25797A
                 movem.l d0-d1/a0-a1/a6,-(sp)
@@ -42856,8 +42884,8 @@ loc_25824E:                             ; CODE XREF: collision_with_water_monste
 ; End of function collision_with_water_monster
 
 
-jim_bungee_select_vertical_anim:                           ; DATA XREF: ROM:001AF8D8   o
-                                        ; ROM:001AF8FC   o ...
+jim_bungee_select_vertical_anim:                           ; DATA XREF: anim_jim_bungee_swing_falling_recover+20   o
+                                        ; anim_jim_bungee_swing_rising_recover+20   o ...
                 tst.w   (jim_bungee_going_up).l
                 bne.s   loc_258264
                 lea     (anim_jim_ropejumper).l,a2

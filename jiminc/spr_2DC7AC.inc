@@ -1,5 +1,5 @@
-byte_2DC7AC:    dc.b   0,  6,$6F,$6A,$90,$8D,$7F,$75,$7F,$6F
-                                        ; DATA XREF: ROM:00001638   o
+spr_jim_head_hidden_0:    dc.b   0,  6,$6F,$6A,$90,$8D,$7F,$75,$7F,$6F
+                                        ; DATA XREF: ROM:frame_jim_head_hidden_0   o
                 dc.w sprite_24_32
                 dc.w $7568
                 dc.w $9500 ! ((grp_104A40 / 2) & $00FF)

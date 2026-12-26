@@ -1174,69 +1174,69 @@ frame_jim_stand_shoot_down_6:       dc.l spr_jim_stand_shoot_down_6
 
 frame_jim_stand_shoot_down_7:       dc.l spr_jim_stand_shoot_down_7
 
-off_118C:       dc.l byte_2D5442
+frame_jim_stand_shoot_horizontal_0:       dc.l spr_jim_stand_shoot_horizontal_0
 
-off_1190:       dc.l byte_2D54A0
+frame_jim_stand_shoot_horizontal_1:       dc.l spr_jim_stand_shoot_horizontal_1
 
-off_1194:       dc.l byte_2D54FE
+frame_jim_stand_shoot_horizontal_2:       dc.l spr_jim_stand_shoot_horizontal_2
 
-off_1198:       dc.l byte_2D555C
+frame_jim_stand_shoot_horizontal_3:       dc.l spr_jim_stand_shoot_horizontal_3
 
-off_119C:       dc.l byte_2D55AE
+frame_jim_stand_shoot_horizontal_4:       dc.l spr_jim_stand_shoot_horizontal_4
 
-off_11A0:       dc.l byte_2D5600
+frame_jim_stand_shoot_horizontal_5:       dc.l spr_jim_stand_shoot_horizontal_5
 
-off_11A4:       dc.l byte_2D566A
+frame_jim_stand_shoot_up_0:       dc.l spr_jim_stand_shoot_up_0
 
-off_11A8:       dc.l byte_2D56D4
+frame_jim_stand_shoot_up_1:       dc.l spr_jim_stand_shoot_up_1
 
-off_11AC:       dc.l byte_2D573E
+frame_jim_stand_shoot_up_2:       dc.l spr_jim_stand_shoot_up_2
 
-off_11B0:       dc.l byte_2D57B4
+frame_jim_stand_shoot_up_3:       dc.l spr_jim_stand_shoot_up_3
 
-off_11B4:       dc.l byte_2D5812
+frame_jim_stand_shoot_up_4:       dc.l spr_jim_stand_shoot_up_4
 
-off_11B8:       dc.l byte_2D587C
+frame_jim_stand_shoot_diagonal_up_0:       dc.l spr_jim_stand_shoot_diagonal_up_0
 
-off_11BC:       dc.l byte_2D58DA
+frame_jim_stand_shoot_diagonal_up_1:       dc.l spr_jim_stand_shoot_diagonal_up_1
 
-off_11C0:       dc.l byte_2D5938
+frame_jim_stand_shoot_diagonal_up_2:       dc.l spr_jim_stand_shoot_diagonal_up_2
 
-off_11C4:       dc.l byte_2D59AE
+frame_jim_stand_shoot_diagonal_up_3:       dc.l spr_jim_stand_shoot_diagonal_up_3
 
-off_11C8:       dc.l byte_2D5A00
+frame_jim_stand_shoot_diagonal_up_4:       dc.l spr_jim_stand_shoot_diagonal_up_4
 
-off_11CC:       dc.l byte_2D5A6A
+frame_jim_hang_shoot_horizontal_0:       dc.l spr_jim_hang_shoot_horizontal_0
 
-off_11D0:       dc.l byte_2D5AC8
+frame_jim_hang_shoot_horizontal_1:       dc.l spr_jim_hang_shoot_horizontal_1
 
-off_11D4:       dc.l byte_2D5B26
+frame_jim_hang_shoot_horizontal_2:       dc.l spr_jim_hang_shoot_horizontal_2
 
-off_11D8:       dc.l byte_2D5B84
+frame_jim_hang_shoot_horizontal_3:       dc.l spr_jim_hang_shoot_horizontal_3
 
-off_11DC:       dc.l byte_2D5BD6
+frame_jim_hang_shoot_horizontal_4:       dc.l spr_jim_hang_shoot_horizontal_4
 
-off_11E0:       dc.l byte_2D5C34
+frame_jim_hang_shoot_horizontal_5:       dc.l spr_jim_hang_shoot_horizontal_5
 
-off_11E4:       dc.l byte_2D5C9E
+frame_jim_hang_shoot_down_0:       dc.l spr_jim_hang_shoot_down_0
 
-off_11E8:       dc.l byte_2D5CFC
+frame_jim_hang_shoot_down_1:       dc.l spr_jim_hang_shoot_down_1
 
-off_11EC:       dc.l byte_2D5D5A
+frame_jim_hang_shoot_down_2:       dc.l spr_jim_hang_shoot_down_2
 
-off_11F0:       dc.l byte_2D5DAC
+frame_jim_hang_shoot_down_3:       dc.l spr_jim_hang_shoot_down_3
 
-off_11F4:       dc.l byte_2D5E0A
+frame_jim_hang_shoot_down_4:       dc.l spr_jim_hang_shoot_down_4
 
 frame_jim_hang_shoot_down_recover_0:       dc.l spr_jim_hang_shoot_down_recover_0
 
-off_11FC:       dc.l byte_2D5EAE
+frame_jim_hang_shoot_up_0:       dc.l spr_jim_hang_shoot_up_0
 
-off_1200:       dc.l byte_2D5F00
+frame_jim_hang_shoot_up_1:       dc.l spr_jim_hang_shoot_up_1
 
-off_1204:       dc.l byte_2D5F52
+frame_jim_hang_shoot_up_2:       dc.l spr_jim_hang_shoot_up_2
 
-off_1208:       dc.l byte_2D5FBC
+frame_jim_hang_shoot_up_3:       dc.l spr_jim_hang_shoot_up_3
 
 frame_jim_idle_83:       dc.l spr_jim_idle_83
 
@@ -1266,21 +1266,21 @@ frame_jim_idle_95:       dc.l spr_jim_idle_95
 
 frame_jim_idle_96:       dc.l spr_jim_idle_96
 
-off_1244:       dc.l byte_2D6616
+frame_jim_bungee_snot_bump_falling_0:       dc.l spr_jim_bungee_snot_bump_falling_0
 
-off_1248:       dc.l byte_2D665C
+frame_jim_bungee_snot_bump_falling_1:       dc.l spr_jim_bungee_snot_bump_falling_1
 
-off_124C:       dc.l byte_2D66A2
+frame_jim_bungee_snot_bump_falling_2:       dc.l spr_jim_bungee_snot_bump_falling_2
 
-off_1250:       dc.l byte_2D66DC
+frame_jim_bungee_snot_bump_falling_3:       dc.l spr_jim_bungee_snot_bump_falling_3
 
-off_1254:       dc.l byte_2D673A
+frame_jim_bungee_snot_bump_rising_0:       dc.l spr_jim_bungee_snot_bump_rising_0
 
-off_1258:       dc.l byte_2D6774
+frame_jim_bungee_snot_bump_rising_1:       dc.l spr_jim_bungee_snot_bump_rising_1
 
-off_125C:       dc.l byte_2D67C6
+frame_jim_bungee_snot_bump_rising_2:       dc.l spr_jim_bungee_snot_bump_rising_2
 
-off_1260:       dc.l byte_2D6830
+frame_jim_bungee_snot_bump_rising_3:       dc.l spr_jim_bungee_snot_bump_rising_3
 
 frame_jim_ropejumper_0:       dc.l spr_jim_ropejumper_0
 
@@ -1328,45 +1328,45 @@ frame_jim_bungee_top_1:       dc.l spr_jim_bungee_top_1
 
 frame_jim_bungee_top_2:       dc.l spr_jim_bungee_top_2
 
-off_12C0:       dc.l byte_2D7220
+frame_jim_slope_climb_0:       dc.l spr_jim_slope_climb_0
 
-off_12C4:       dc.l byte_2D7266
+frame_jim_slope_climb_1:       dc.l spr_jim_slope_climb_1
 
-off_12C8:       dc.l byte_2D72B8
+frame_jim_slope_climb_2:       dc.l spr_jim_slope_climb_2
 
-off_12CC:       dc.l byte_2D730A
+frame_jim_slope_climb_3:       dc.l spr_jim_slope_climb_3
 
-off_12D0:       dc.l byte_2D7374
+frame_jim_slope_climb_4:       dc.l spr_jim_slope_climb_4
 
-off_12D4:       dc.l byte_2D7402
+frame_jim_slope_climb_5:       dc.l spr_jim_slope_climb_5
 
-off_12D8:       dc.l byte_2D746C
+frame_jim_slope_climb_6:       dc.l spr_jim_slope_climb_6
 
-off_12DC:       dc.l byte_2D74CA
+frame_jim_slope_climb_7:       dc.l spr_jim_slope_climb_7
 
-off_12E0:       dc.l byte_2D751C
+frame_jim_slope_climb_8:       dc.l spr_jim_slope_climb_8
 
-off_12E4:       dc.l byte_2D7562
+frame_jim_slope_climb_9:       dc.l spr_jim_slope_climb_9
 
-off_12E8:       dc.l byte_2D75B4
+frame_jim_chain_climb_0:       dc.l spr_jim_chain_climb_0
 
-off_12EC:       dc.l byte_2D761E
+frame_jim_chain_climb_1:       dc.l spr_jim_chain_climb_1
 
-off_12F0:       dc.l byte_2D7670
+frame_jim_chain_climb_2:       dc.l spr_jim_chain_climb_2
 
-off_12F4:       dc.l byte_2D76C2
+frame_jim_chain_climb_3:       dc.l spr_jim_chain_climb_3
 
-off_12F8:       dc.l byte_2D7714
+frame_jim_chain_climb_4:       dc.l spr_jim_chain_climb_4
 
-off_12FC:       dc.l byte_2D777E
+frame_jim_chain_climb_5:       dc.l spr_jim_chain_climb_5
 
-off_1300:       dc.l byte_2D77DC
+frame_jim_chain_climb_6:       dc.l spr_jim_chain_climb_6
 
-off_1304:       dc.l byte_2D7846
+frame_jim_chain_climb_7:       dc.l spr_jim_chain_climb_7
 
-off_1308:       dc.l byte_2D7898
+frame_jim_chain_climb_8:       dc.l spr_jim_chain_climb_8
 
-off_130C:       dc.l byte_2D7902
+frame_jim_chain_climb_9:       dc.l spr_jim_chain_climb_9
 
 frame_jim_hanging_1:       dc.l spr_jim_hanging_1
 
@@ -1400,7 +1400,7 @@ frame_jim_hanging_15:       dc.l spr_jim_hanging_15
 
 frame_jim_hanging_16:       dc.l spr_jim_hanging_16
 
-                dc.l byte_2D7F4C
+frame_jim_hanging_17:       dc.l spr_jim_hanging_17
 frame_jim_hang_transition_0:       dc.l spr_jim_hang_transition_0
 
 frame_jim_hang_transition_1:       dc.l spr_jim_hang_transition_1
@@ -1409,130 +1409,130 @@ frame_jim_hang_transition_2:       dc.l spr_jim_hang_transition_2
 
 frame_jim_hang_transition_3:       dc.l spr_jim_hang_transition_3
 
-off_1364:       dc.l byte_2D810A
+frame_jim_ledge_climb_0:       dc.l spr_jim_ledge_climb_0
 
-off_1368:       dc.l byte_2D8168
+frame_jim_ledge_climb_1:       dc.l spr_jim_ledge_climb_1
 
-off_136C:       dc.l byte_2D81BA
+frame_jim_ledge_climb_2:       dc.l spr_jim_ledge_climb_2
 
-off_1370:       dc.l byte_2D8218
+frame_jim_ledge_climb_3:       dc.l spr_jim_ledge_climb_3
 
-off_1374:       dc.l byte_2D825E
+frame_jim_ledge_climb_4:       dc.l spr_jim_ledge_climb_4
 
-off_1378:       dc.l byte_2D8298
+frame_jim_ledge_climb_5:       dc.l spr_jim_ledge_climb_5
 
-off_137C:       dc.l byte_2D82DE
+frame_jim_ledge_climb_6:       dc.l spr_jim_ledge_climb_6
 
-off_1380:       dc.l byte_2D8330
+frame_jim_slope_slide_0:       dc.l spr_jim_slope_slide_0
 
-off_1384:       dc.l byte_2D83A6
+frame_jim_slope_slide_1:       dc.l spr_jim_slope_slide_1
 
-off_1388:       dc.l byte_2D8404
+frame_jim_slope_slide_2:       dc.l spr_jim_slope_slide_2
 
-off_138C:       dc.l byte_2D847A
+frame_jim_slope_slide_3:       dc.l spr_jim_slope_slide_3
 
-off_1390:       dc.l byte_2D84D8
+frame_jim_slope_slide_4:       dc.l spr_jim_slope_slide_4
 
-off_1394:       dc.l byte_2D8536
+frame_jim_slope_slide_5:       dc.l spr_jim_slope_slide_5
 
-off_1398:       dc.l byte_2D85A0
+frame_jim_slope_slide_6:       dc.l spr_jim_slope_slide_6
 
-off_139C:       dc.l byte_2D860A
+frame_jim_chain_tuck_legs_0:       dc.l spr_jim_chain_tuck_legs_0
 
-off_13A0:       dc.l byte_2D8674
+frame_jim_chain_tuck_legs_1:       dc.l spr_jim_chain_tuck_legs_1
 
-off_13A4:       dc.l byte_2D86EA
+frame_jim_chain_tuck_legs_2:       dc.l spr_jim_chain_tuck_legs_2
 
-off_13A8:       dc.l byte_2D873C
+frame_jim_chain_tuck_legs_3:       dc.l spr_jim_chain_tuck_legs_3
 
-off_13AC:       dc.l byte_2D8782
+frame_jim_grabbed_0:       dc.l spr_jim_grabbed_0
 
-off_13B0:       dc.l byte_2D87D4
+frame_jim_grabbed_1:       dc.l spr_jim_grabbed_1
 
-off_13B4:       dc.l byte_2D883E
+frame_jim_grabbed_2:       dc.l spr_jim_grabbed_2
 
-off_13B8:       dc.l byte_2D88C0
+frame_jim_grabbed_3:       dc.l spr_jim_grabbed_3
 
-off_13BC:       dc.l byte_2D891E
+frame_jim_grabbed_4:       dc.l spr_jim_grabbed_4
 
-off_13C0:       dc.l byte_2D8988
+frame_jim_grabbed_5:       dc.l spr_jim_grabbed_5
 
-off_13C4:       dc.l byte_2D89F2
+frame_jim_grabbed_6:       dc.l spr_jim_grabbed_6
 
-off_13C8:       dc.l byte_2D8A74
+frame_jim_grabbed_7:       dc.l spr_jim_grabbed_7
 
-off_13CC:       dc.l byte_2D8AD2
+frame_jim_bungee_swing_0:       dc.l spr_jim_bungee_swing_0
 
-off_13D0:       dc.l byte_2D8B3C
+frame_jim_bungee_swing_1:       dc.l spr_jim_bungee_swing_1
 
-off_13D4:       dc.l byte_2D8BBE
+frame_jim_bungee_swing_2:       dc.l spr_jim_bungee_swing_2
 
-off_13D8:       dc.l byte_2D8C40
+frame_jim_bungee_swing_3:       dc.l spr_jim_bungee_swing_3
 
-off_13DC:       dc.l byte_2D8CC2
+frame_jim_bungee_swing_4:       dc.l spr_jim_bungee_swing_4
 
-off_13E0:       dc.l byte_2D8D20
+frame_jim_death_bomb_0:       dc.l spr_jim_death_bomb_0
 
-off_13E4:       dc.l byte_2D8D72
+frame_jim_death_bomb_1:       dc.l spr_jim_death_bomb_1
 
-off_13E8:       dc.l byte_2D8DAC
+frame_jim_death_bomb_2:       dc.l spr_jim_death_bomb_2
 
-off_13EC:       dc.l byte_2D8E22
+frame_jim_death_bomb_3:       dc.l spr_jim_death_bomb_3
 
-off_13F0:       dc.l byte_2D8E80
+frame_jim_death_bomb_4:       dc.l spr_jim_death_bomb_4
 
-off_13F4:       dc.l byte_2D8EEA
+frame_jim_death_bomb_5:       dc.l spr_jim_death_bomb_5
 
-off_13F8:       dc.l byte_2D8F54
+frame_jim_death_bomb_6:       dc.l spr_jim_death_bomb_6
 
-off_13FC:       dc.l byte_2D8FBE
+frame_jim_death_bomb_7:       dc.l spr_jim_death_bomb_7
 
-off_1400:       dc.l byte_2D9028
+frame_jim_death_bomb_8:       dc.l spr_jim_death_bomb_8
 
-off_1404:       dc.l byte_2D9092
+frame_jim_death_bomb_9:       dc.l spr_jim_death_bomb_9
 
-off_1408:       dc.l byte_2D9108
+frame_jim_death_bomb_10:       dc.l spr_jim_death_bomb_10
 
-off_140C:       dc.l byte_2D917E
+frame_jim_death_bomb_11:       dc.l spr_jim_death_bomb_11
 
-off_1410:       dc.l byte_2D9200
+frame_jim_death_bomb_12:       dc.l spr_jim_death_bomb_12
 
-off_1414:       dc.l byte_2D9282
+frame_jim_death_explosion_0:       dc.l spr_jim_death_explosion_0
 
-off_1418:       dc.l byte_2D92D4
+frame_jim_death_explosion_1:       dc.l spr_jim_death_explosion_1
 
-off_141C:       dc.l byte_2D934A
-off_1420:       dc.l byte_2D93F0
+frame_jim_death_explosion_2:       dc.l spr_jim_death_explosion_2
+frame_jim_death_explosion_3:       dc.l spr_jim_death_explosion_3
 
-off_1424:       dc.l byte_2D945A
+frame_jim_death_explosion_4:       dc.l spr_jim_death_explosion_4
 
-off_1428:       dc.l byte_2D94F4
+frame_jim_death_explosion_5:       dc.l spr_jim_death_explosion_5
 
-off_142C:       dc.l byte_2D9582
+frame_jim_death_explosion_6:       dc.l spr_jim_death_explosion_6
 
-off_1430:       dc.l byte_2D95F8
+frame_jim_death_explosion_7:       dc.l spr_jim_death_explosion_7
 
-off_1434:       dc.l byte_2D963E
+frame_jim_death_explosion_8:       dc.l spr_jim_death_explosion_8
 
-off_1438:       dc.l byte_2D9690
+frame_jim_death_explosion_9:       dc.l spr_jim_death_explosion_9
 
-off_143C:       dc.l byte_2D96CA
+frame_jim_death_aftermath_0:       dc.l spr_jim_death_aftermath_0
 
-off_1440:       dc.l byte_2D9740
+frame_jim_death_aftermath_1:       dc.l spr_jim_death_aftermath_1
 
-off_1444:       dc.l byte_2D97B6
+frame_jim_death_aftermath_2:       dc.l spr_jim_death_aftermath_2
 
-off_1448:       dc.l byte_2D982C
+frame_jim_death_aftermath_3:       dc.l spr_jim_death_aftermath_3
 
-off_144C:       dc.l byte_2D98A2
+frame_jim_death_aftermath_4:       dc.l spr_jim_death_aftermath_4
 
-off_1450:       dc.l byte_2D9918
+frame_jim_death_aftermath_5:       dc.l spr_jim_death_aftermath_5
 
-off_1454:       dc.l byte_2D9982
+frame_jim_death_aftermath_6:       dc.l spr_jim_death_aftermath_6
 
-off_1458:       dc.l byte_2D99EC
+frame_jim_death_aftermath_7:       dc.l spr_jim_death_aftermath_7
 
-off_145C:       dc.l byte_2D9A56
+frame_jim_death_aftermath_8:       dc.l spr_jim_death_aftermath_8
 
 frame_jim_exit_door_0:       dc.l spr_jim_exit_door_0
 frame_jim_exit_door_1:       dc.l spr_jim_exit_door_1
@@ -1573,19 +1573,19 @@ frame_jim_open_door_5:       dc.l spr_jim_open_door_5
 
 frame_jim_open_door_6:       dc.l spr_jim_open_door_6
 
-off_14B0:       dc.l byte_2DA758
+frame_jim_crouch_0:       dc.l spr_jim_crouch_0
 
-off_14B4:       dc.l byte_2DA7C2
+frame_jim_crouch_1:       dc.l spr_jim_crouch_1
 
-off_14B8:       dc.l byte_2DA814
+frame_jim_crouch_2:       dc.l spr_jim_crouch_2
 
-off_14BC:       dc.l byte_2DA84E
+frame_jim_crouch_3:       dc.l spr_jim_crouch_3
 
-off_14C0:       dc.l byte_2DA894
+frame_jim_crouch_4:       dc.l spr_jim_crouch_4
 
-off_14C4:       dc.l byte_2DA8DA
+frame_jim_crouch_5:       dc.l spr_jim_crouch_5
 
-off_14C8:       dc.l byte_2DA908
+frame_jim_crouch_6:       dc.l spr_jim_crouch_6
 
 frame_jim_eyes_in_dark_0:       dc.l spr_jim_eyes_in_dark_0
 
@@ -1616,14 +1616,14 @@ frame_jim_chicken_boss_hit_spin_5:       dc.l spr_jim_chicken_boss_hit_spin_5
 
 frame_jim_chicken_boss_hit_spin_6:       dc.l spr_jim_chicken_boss_hit_spin_6
 
-off_1508:       dc.l byte_2DAD98
+frame_naked_worm_fan_spin_0:       dc.l spr_naked_worm_fan_spin_0
 
-off_150C:       dc.l byte_2DADBA
-off_1510:       dc.l byte_2DADE8
-off_1514:       dc.l byte_2DAE0A
+frame_naked_worm_fan_spin_1:       dc.l spr_naked_worm_fan_spin_1
+frame_naked_worm_fan_spin_2:       dc.l spr_naked_worm_fan_spin_2
+frame_naked_worm_fan_spin_3:       dc.l spr_naked_worm_fan_spin_3
 
-off_1518:       dc.l byte_2DAE44
-off_151C:       dc.l byte_2DAE7E
+frame_naked_worm_fan_eject_0:       dc.l spr_naked_worm_fan_eject_0
+frame_naked_worm_fan_eject_1:       dc.l spr_naked_worm_fan_eject_1
 frame_jim_strong_0:       dc.l spr_jim_strong_0
 
 frame_jim_strong_1:       dc.l spr_jim_strong_1
@@ -1712,37 +1712,37 @@ frame_jim_ride_hamster_6:       dc.l spr_jim_ride_hamster_6
 frame_jim_ride_hamster_7:       dc.l spr_jim_ride_hamster_7
 frame_jim_ride_hamster_8:       dc.l spr_jim_ride_hamster_8
 frame_jim_ride_hamster_9:       dc.l spr_jim_ride_hamster_9
-                dc.l byte_2DC488
-                dc.l byte_2DC4E6
-                dc.l byte_2DC574
-                dc.l byte_2DC602
-                dc.l byte_2DC690
-                dc.l byte_2DC71E
-                dc.l byte_2DC7AC
-                dc.l byte_2DC80A
-off_1640:       dc.l byte_2DC85C
+frame_jim_head_tucked_0:       dc.l spr_jim_head_tucked_0
+frame_jim_glasses_0:       dc.l spr_jim_glasses_0
+frame_jim_glasses_1:       dc.l spr_jim_glasses_1
+frame_jim_glasses_2:       dc.l spr_jim_glasses_2
+frame_jim_glasses_3:       dc.l spr_jim_glasses_3
+frame_jim_glasses_4:       dc.l spr_jim_glasses_4
+frame_jim_head_hidden_0:       dc.l spr_jim_head_hidden_0
+frame_jim_without_glasses_0:       dc.l spr_jim_without_glasses_0
+frame_jim_ledge_hang_scratch_butt_0:       dc.l spr_jim_ledge_hang_scratch_butt_0
 
-off_1644:       dc.l byte_2DC8C6
+frame_jim_ledge_hang_scratch_butt_1:       dc.l spr_jim_ledge_hang_scratch_butt_1
 
-off_1648:       dc.l byte_2DC918
+frame_jim_ledge_hang_scratch_butt_2:       dc.l spr_jim_ledge_hang_scratch_butt_2
 
-off_164C:       dc.l byte_2DC96A
+frame_jim_ledge_hang_scratch_butt_3:       dc.l spr_jim_ledge_hang_scratch_butt_3
 
-off_1650:       dc.l byte_2DC9BC
+frame_jim_vertical_jump_0:       dc.l spr_jim_vertical_jump_0
 
-off_1654:       dc.l byte_2DCA26
+frame_jim_vertical_jump_1:       dc.l spr_jim_vertical_jump_1
 
-off_1658:       dc.l byte_2DCA6C
+frame_jim_vertical_jump_2:       dc.l spr_jim_vertical_jump_2
 
-off_165C:       dc.l byte_2DCAD6
+frame_jim_vertical_jump_3:       dc.l spr_jim_vertical_jump_3
 
-off_1660:       dc.l byte_2DCB34
+frame_jim_vertical_jump_4:       dc.l spr_jim_vertical_jump_4
 
-off_1664:       dc.l byte_2DCB86
+frame_jim_airborne_0:       dc.l spr_jim_airborne_0
 
-off_1668:       dc.l byte_2DCC08
+frame_jim_airborne_1:       dc.l spr_jim_airborne_1
 
-off_166C:       dc.l byte_2DCC8A
+frame_jim_airborne_2:       dc.l spr_jim_airborne_2
 
 frame_jim_falling_start_0:       dc.l spr_jim_falling_start_0
 
@@ -1750,38 +1750,38 @@ frame_jim_falling_start_1:       dc.l spr_jim_falling_start_1
 
 frame_jim_falling_start_2:       dc.l spr_jim_falling_start_2
 
-off_167C:       dc.l byte_2DCEB6
+frame_jim_land_0:       dc.l spr_jim_land_0
 
-off_1680:       dc.l byte_2DCEFC
+frame_jim_running_jump_0:       dc.l spr_jim_running_jump_0
 
-off_1684:       dc.l byte_2DCF5A
+frame_jim_running_jump_1:       dc.l spr_jim_running_jump_1
 
-off_1688:       dc.l byte_2DCFE8
-off_168C:       dc.l byte_2DD05E
+frame_jim_running_jump_2:       dc.l spr_jim_running_jump_2
+frame_jim_running_jump_3:       dc.l spr_jim_running_jump_3
 
-off_1690:       dc.l byte_2DD0B0
+frame_jim_running_jump_4:       dc.l spr_jim_running_jump_4
 
-off_1694:       dc.l byte_2DD10E
+frame_jim_running_jump_5:       dc.l spr_jim_running_jump_5
 
-off_1698:       dc.l byte_2DD178
+frame_jim_running_jump_6:       dc.l spr_jim_running_jump_6
 
-off_169C:       dc.l byte_2DD1D6
+frame_jim_running_jump_7:       dc.l spr_jim_running_jump_7
 
-off_16A0:       dc.l byte_2DD210
+frame_jim_running_jump_8:       dc.l spr_jim_running_jump_8
 
-off_16A4:       dc.l byte_2DD256
+frame_jim_running_jump_9:       dc.l spr_jim_running_jump_9
 
-off_16A8:       dc.l byte_2DD29C
+frame_jim_running_jump_10:       dc.l spr_jim_running_jump_10
 
-off_16AC:       dc.l byte_2DD2EE
+frame_jim_airborne_3:       dc.l spr_jim_airborne_3
 
-off_16B0:       dc.l byte_2DD34C
+frame_jim_airborne_4:       dc.l spr_jim_airborne_4
 
-off_16B4:       dc.l byte_2DD3B6
+frame_jim_airborne_5:       dc.l spr_jim_airborne_5
 
-off_16B8:       dc.l byte_2DD408
+frame_jim_airborne_6:       dc.l spr_jim_airborne_6
 
-off_16BC:       dc.l byte_2DD44E
+frame_jim_land_moving_0:       dc.l spr_jim_land_moving_0
 
 off_16C0:       dc.l byte_2DD4A0
 off_16C4:       dc.l byte_2DD4F2
@@ -1824,9 +1824,9 @@ off_1714:       dc.l byte_2DDCAA
 off_1718:       dc.l byte_2DDCF0
 
 off_171C:       dc.l byte_2DDD4E
-                dc.l byte_2DDD88
-                dc.l byte_2DDDC2
-                dc.l byte_2DDDFC
+off_1720:       dc.l byte_2DDD88
+off_1724:       dc.l byte_2DDDC2
+off_1728:       dc.l byte_2DDDFC
 frame_jim_idle_97:       dc.l spr_jim_idle_97
 
 frame_jim_idle_98:       dc.l spr_jim_idle_98
@@ -2639,7 +2639,7 @@ off_1DEC:       dc.l byte_2E8ED6
 
 off_1DF0:       dc.l byte_2E8F04
 
-                dc.l byte_2E8F3E
+off_1DF4:       dc.l byte_2E8F3E
 off_1DF8:       dc.l byte_2E8F84
 
 off_1DFC:       dc.l byte_2E8FCA
@@ -2684,7 +2684,7 @@ frame_dark_enemy_0:       dc.l spr_dark_enemy_0
 
 frame_dark_enemy_1:       dc.l spr_dark_enemy_1
 
-                dc.l byte_2E9318
+off_1E50:       dc.l byte_2E9318
 frame_dark_monster_0:       dc.l spr_dark_monster_0
 
 frame_dark_monster_1:       dc.l spr_dark_monster_1
@@ -2895,7 +2895,7 @@ frame_butt_monster_16:       dc.l spr_butt_monster_16
 
 frame_butt_monster_15:       dc.l spr_butt_monster_15
 
-                dc.l byte_2EB458
+off_2010:       dc.l byte_2EB458
 frame_butt_monster_0:       dc.l spr_butt_monster_0
 
 frame_butt_monster_1:       dc.l spr_butt_monster_1
@@ -2962,9 +2962,9 @@ off_2094:       dc.l byte_2EBFE6
 
 off_2098:       dc.l byte_2EC008
 
-                dc.l byte_2EC02A
-                dc.l byte_2EC058
-                dc.l byte_2EC09E
+off_209C:       dc.l byte_2EC02A
+off_20A0:       dc.l byte_2EC058
+off_20A4:       dc.l byte_2EC09E
 frame_intestinal_ball_1:       dc.l spr_intestinal_ball_1
 frame_intestinal_ball_0:       dc.l spr_intestinal_ball_0
 
@@ -3527,7 +3527,7 @@ frame_spring_platform_5:       dc.l spr_spring_platform_5
 
 frame_spring_platform_6:       dc.l spr_spring_platform_6
 
-                dc.l byte_2F0126
+off_25BC:       dc.l byte_2F0126
 frame_zipline_tandem_pulley_0:       dc.l spr_zipline_tandem_pulley_0
 
 frame_zipline_tandem_pulley_1:       dc.l spr_zipline_tandem_pulley_1
@@ -3640,7 +3640,7 @@ off_26B0:       dc.l byte_2F1B64
 off_26B4:       dc.l byte_2F1BAA
 
 frame_pete_12:       dc.l spr_pete_12
-                dc.l byte_2F1C5A
+off_26BC:       dc.l byte_2F1C5A
 off_26C0:       dc.l byte_2F1CB8
 off_26C4:       dc.l byte_2F1CFE
 
@@ -3696,8 +3696,8 @@ frame_pete_11:       dc.l spr_pete_11
 
 frame_pete_0:       dc.l spr_pete_0
 
-                dc.l byte_2F279C
-                dc.l byte_2F27BE
+off_2730:       dc.l byte_2F279C
+off_2734:       dc.l byte_2F27BE
 frame_pete_release_jim_0:       dc.l spr_pete_release_jim_0
 
 frame_pete_release_jim_1:       dc.l spr_pete_release_jim_1
@@ -4193,10 +4193,10 @@ frame_bee_generator_8:       dc.l spr_bee_generator_8
 
 frame_bee_generator_9:       dc.l spr_bee_generator_9
 
-                dc.l byte_2F7FD6
-                dc.l byte_2F7FEC
-                dc.l byte_2F8002
-                dc.l byte_2F8024
+off_2BF4:       dc.l byte_2F7FD6
+off_2BF8:       dc.l byte_2F7FEC
+off_2BFC:       dc.l byte_2F8002
+off_2C00:       dc.l byte_2F8024
 off_2C04:       dc.l byte_2F8046
 
 off_2C08:       dc.l byte_2F805C
@@ -4713,12 +4713,12 @@ off_3114:       dc.l byte_2FC4E6
 
 off_3118:       dc.l byte_2FC550
 
-                dc.l byte_2FC5BA
+off_311C:       dc.l byte_2FC5BA
 off_3120:       dc.l byte_2FC5F4
 
 off_3124:       dc.l byte_2FC62E
 
-                dc.l byte_2FC668
+off_3128:       dc.l byte_2FC668
 off_312C:       dc.l byte_2FC6C6
 
 off_3130:       dc.l byte_2FC73C
@@ -4971,11 +4971,11 @@ frame_snowman_bullet_5:       dc.l spr_snowman_bullet_5
 
 frame_snowman_bullet_6:       dc.l spr_snowman_bullet_6
 
-                dc.l byte_2FE710
+off_3418:       dc.l byte_2FE710
 frame_chips_0:       dc.l spr_chips_0
 
-                dc.l byte_2FE76C
-                dc.l byte_2FE78E
+off_3420:       dc.l byte_2FE76C
+off_3424:       dc.l byte_2FE78E
 frame_chips_4:       dc.l spr_chips_4
 
 frame_chips_1:       dc.l spr_chips_1
@@ -5031,7 +5031,7 @@ off_34A4:       dc.l byte_2FEB92
 off_34A8:       dc.l byte_2FEBA8
 off_34AC:       dc.l byte_2FEBBE
 off_34B0:       dc.l byte_2FEBD4
-                dc.l byte_2FEBF6
+off_34B4:       dc.l byte_2FEBF6
 frame_bomb_0:       dc.l spr_bomb_0
 
 frame_bomb_1:       dc.l spr_bomb_1
@@ -5068,9 +5068,9 @@ frame_psycrow_hook_down_2: dc.l spr_psycrow_hook_down_2
 
 frame_psycrow_hook_down_3: dc.l spr_psycrow_hook_down_3
 
-                dc.l byte_2FEE64
-                dc.l byte_2FEE86
-                dc.l byte_2FEEC0
+off_3500:       dc.l byte_2FEE64
+off_3504:       dc.l byte_2FEE86
+off_3508:       dc.l byte_2FEEC0
 frame_lawyer_papers_0:       dc.l spr_lawyer_papers_0
 frame_lawyer_papers_1:       dc.l spr_lawyer_papers_1
 frame_lawyer_papers_2:       dc.l spr_lawyer_papers_2

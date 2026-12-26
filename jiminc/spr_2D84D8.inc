@@ -1,5 +1,5 @@
-byte_2D84D8:    dc.b   0,  6,$78,$61,$8E,$7B,$82,$6F,$86,$62
-                                        ; DATA XREF: ROM:off_1390   o
+spr_jim_slope_slide_4:    dc.b   0,  6,$78,$61,$8E,$7B,$82,$6F,$86,$62
+                                        ; DATA XREF: ROM:frame_jim_slope_slide_4   o
                 dc.w sprite_24_24
                 dc.w $745C
                 dc.w $9500 ! ((grp_141FA0 / 2) & $00FF)

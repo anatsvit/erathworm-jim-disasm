@@ -28,8 +28,8 @@ stru_25A64C:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A664:    dc.b $86                ; obj_id
-                                        ; DATA XREF: ROM:001AE01A   o
+object_explosion:    dc.b $86                ; obj_id
+                                        ; DATA XREF: anim_jim_death_explosion+6   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -43,8 +43,8 @@ stru_25A664:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A67C:    dc.b $86                ; obj_id
-                                        ; DATA XREF: ROM:001ADFC2   o
+object_sparks:    dc.b $86                ; obj_id
+                                        ; DATA XREF: anim_jim_death_bomb+6   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -60,7 +60,7 @@ stru_25A67C:    dc.b $86                ; obj_id
                 dc.l off_0              ; update_proc
 object_spacesuit:    dc.b $69                ; obj_id
                                         ; DATA XREF: spawn_spacesuit   o
-                                        ; collision_with_fan+9E   o
+                                        ; fan_spawn_jim_spacesuit+6   o
                 dc.b 0                  ; health
                 dc.b 1                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -105,7 +105,7 @@ object_groovy:  dc.b $86                ; obj_id
                 dc.l apply_ropejumper_obj_delta_y         ; update_proc
 object_plasma_shot:    dc.b $95                ; obj_id
                                         ; DATA XREF: ROM:001AE1FE   o
-                                        ; ROM:001AE7B4   o ...
+                                        ; anim_jim_stand_plasma_horizontal+C   o ...
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -120,7 +120,7 @@ object_plasma_shot:    dc.b $95                ; obj_id
                 dc.b 0                  ; skipped_2
                 dc.l apply_ropejumper_obj_delta_y         ; update_proc
 object_gunfire:    dc.b $86                ; obj_id
-                                        ; DATA XREF: ROM:001AE7E8   o
+                                        ; DATA XREF: anim_jim_stand_shoot_horizontal_loop+2   o
                                         ; ROM:001AE878   o ...
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
@@ -151,7 +151,7 @@ stru_25A70C:    dc.b $86                ; obj_id
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
 object_shell_casing:    dc.b $86                ; obj_id
-                                        ; DATA XREF: ROM:001AE80A   o
+                                        ; DATA XREF: anim_jim_stand_shoot_horizontal_loop+24   o
                                         ; anim_jim_stand_shoot_down_loop+24   o ...
                 dc.b 0                  ; health
                 dc.b 1                  ; obj_flags
@@ -333,9 +333,9 @@ stru_25A814:    dc.b $87                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A844:    dc.b $86                ; obj_id
-                                        ; DATA XREF: ROM:001AE576   o
-                                        ; ROM:001AE59E   o ...
+object_dust:    dc.b $86                ; obj_id
+                                        ; DATA XREF: anim_jim_run_loop+E   o
+                                        ; anim_jim_run_loop+36   o ...
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -381,7 +381,7 @@ stru_25A874:    dc.b $91                ; obj_id
                 dc.b $80                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A88C:    dc.b $86                ; obj_id
+object_dust_2:    dc.b $86                ; obj_id
                                         ; DATA XREF: ROM:001A4060   o
                                         ; ROM:001A4070   o ...
                 dc.b 0                  ; health
@@ -476,9 +476,9 @@ stru_25A904:    dc.b $86                ; obj_id
                 dc.b 0                  ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25A91C:    dc.b $86                ; obj_id
-                                        ; DATA XREF: ROM:001AF04A   o
-                                        ; ROM:001AF07A   o ...
+object_rock:    dc.b $86                ; obj_id
+                                        ; DATA XREF: anim_jim_slope_slide+24   o
+                                        ; anim_jim_slope_slide_after_first_rock+22   o ...
                 dc.b 0                  ; health
                 dc.b 1                  ; obj_flags
                 dc.b 0                  ; draw_flags
@@ -1937,8 +1937,8 @@ stru_25B1EC:    dc.b $86                ; obj_id
                 dc.b $80                ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc
-stru_25B204:    dc.b $86                ; obj_id
-                                        ; DATA XREF: collision_with_diamond+590   o
+object_ufo_signal:    dc.b $86                ; obj_id
+                                        ; DATA XREF: ufo_try_grab_jim+8E   o
                 dc.b 0                  ; health
                 dc.b 0                  ; obj_flags
                 dc.b 0                  ; draw_flags

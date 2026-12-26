@@ -1,5 +1,5 @@
-byte_2D8674:    dc.b   0,  8,$6E,$5F,$96,$85,$81,$7A,$85,$6E
-                                        ; DATA XREF: ROM:off_13A0   o
+spr_jim_chain_tuck_legs_1:    dc.b   0,  8,$6E,$5F,$96,$85,$81,$7A,$85,$6E
+                                        ; DATA XREF: ROM:frame_jim_chain_tuck_legs_1   o
                 dc.w sprite_32_32
                 dc.w $6865
                 dc.w $9500 ! ((grp_19600 / 2) & $00FF)

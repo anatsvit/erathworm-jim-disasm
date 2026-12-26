@@ -1,5 +1,5 @@
-byte_2DCA6C:    dc.b   0,  7,$6F,$53,$8E,$8F,$80,$6E,$7F,$52
-                                        ; DATA XREF: ROM:off_1658   o
+spr_jim_vertical_jump_2:    dc.b   0,  7,$6F,$53,$8E,$8F,$80,$6E,$7F,$52
+                                        ; DATA XREF: ROM:frame_jim_vertical_jump_2   o
                 dc.w sprite_16_32
                 dc.w $714E
                 dc.w $9500 ! ((grp_65B00 / 2) & $00FF)

@@ -1,5 +1,5 @@
-byte_2DADBA:    dc.b   0,  2,$71,$7F,$9A,$8D,$85,$86,$8E,$83
-                                        ; DATA XREF: ROM:off_150C   o
+spr_naked_worm_fan_spin_1:    dc.b   0,  2,$71,$7F,$9A,$8D,$85,$86,$8E,$83
+                                        ; DATA XREF: ROM:frame_naked_worm_fan_spin_1   o
                 dc.w sprite_32_16
                 dc.w $7F7D
                 dc.w $9500 ! ((grp_4BC00 / 2) & $00FF)

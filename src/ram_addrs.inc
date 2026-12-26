@@ -233,9 +233,9 @@ plasma_icon_anim_offset equ $FFFFFD17
 submarine_x_frac equ $FFFFFD18 ; дробная часть X подлодки: в update_objects_motion младший байт скорости $18(a1) (8.8) копится сюда, при переносе X (2(a1)) ±1 пиксель
 submarine_y_frac equ $FFFFFD1A ; дробная часть Y подлодки: то же для скорости $1A(a1) и Y (4(a1))
 jim_skip_idle_reset equ $FFFFFD1C
-is_jim_crouching equ $FFFFFD1E ;Джим сидит: ставится в loc_247210 при нажатом «вниз» на земле (jim_state=$23, анимация off_1AE6DC/off_1AE74A), сбрасывается при отпускании «вниз» и при прыжке. Пока стоит - анимация сидения зациклена, после сброса - вставание. Удар хлыстом сидя (off_1AED62). Не путать с is_jim_downing (кнопка «вниз»)
+is_jim_crouching equ $FFFFFD1E ;Джим сидит: ставится в jim_enter_crouch при нажатом «вниз» на земле (jim_state=$23, анимация anim_jim_crouch/off_1AE74A), сбрасывается при отпускании «вниз» и при прыжке. Пока стоит - анимация сидения зациклена, после сброса - вставание. Удар хлыстом сидя (off_1AED62). Не путать с is_jim_downing (кнопка «вниз»)
 jim_dead_enable equ $FFFFFD21
-byte_FFFD22 equ $FFFFFD22
+is_ufo_holding_jim equ $FFFFFD22
 is_jim_blocked_by_enemy equ $FFFFFD23
 level_end_timer equ $FFFFFD24
 jim_timer_in_air equ $FFFFFD25
@@ -254,7 +254,7 @@ magnet_move_state equ $FFFFFD35
 magnet_cargo_type equ $FFFFFD36
 magnet_box_spawned equ $FFFFFD37
 hell_gate_motion equ $FFFFFD38 ; Ворота ада. $FF закрываются, 1 и 2 задают шаг подъёма, 0 останавливает
-byte_FFFD39 equ $FFFFFD39
+jim_death_anim_done equ $FFFFFD39
 screen_shake_phase equ $FFFFFD3A
 active_objects_count equ $FFFFFD3D ; число занятых слотов объектов, считается в update_objects_motion; скрипты проверяют $F441,$FD3D,$10 (лимит выстрелов)
 eyes_generator_valve_state equ $FFFFFD3E ; состояние вентиля Monkey Head / генератора глаз: spawn_eyes_generator_closed ставит 1, anim_monkey_head_2 пишет 1/5/6 через $ED01
@@ -272,7 +272,7 @@ teleport_request_from_snowman equ $FFFFFD49 ; флаг от объекта $5C, 
 teleport_request_to_evilcat equ $FFFFFD4A ; флаг от объекта $5D, обрабатывается в wth_level_events (byte_25C3B8)
 naked_worm_enable equ $FFFFFD4B
 rock_shower_active equ $FFFFFD4C ; For Pete's Sake: каменный дождь идёт (растёт rock_shower_intensity). Ставит activity_start_rock_shower (ROM:58B8) при pete_state<9 и intensity=0; сбрасывают pete_level_events при intensity>=$B4 и collision_with_puppy_evil
-ufo_bump_cooldown equ $FFFFFD4D ; пауза после столкновения с НЛО: анимация off_1B144A (после удара) ставит $14, collision_with_ufo уменьшает и выходит, пока не 0
+ufo_bump_cooldown equ $FFFFFD4D ; пауза после столкновения с НЛО: анимация anim_ufo_holding_jim (после удара) ставит $14, collision_with_ufo уменьшает и выходит, пока не 0
 jim_at_air_refiller equ $FFFFFD4E ; Джим у станции подкачки воздуха: сбрасывается каждый кадр в sub_248C3A, ставит refill_submarine_air (ROM:38CC) - примагничивает Джима, перезапускает submarine_air_tick_timer, раз в 8 кадров +1 submarine_air_seconds_left. Пока стоит - анимации подлодки не выпускают пузыри object_air_bubble
 submarine_hud_spawned equ $FFFFFD4F ; объекты табло подлодки созданы: collision_with_submarine при посадке создаёт два obj_submarine_air_digit (цифры anim_submarine_air_digit_0, update_submarine_air_tens/update_submarine_air_units) в $1D7/$D3 и $1FA/$D3 - видимо счётчик воздуха; цифры при jim_ride_obj_id != $40 сбрасывают флаг и удаляются
 chicken_lever_cooldown equ $FFFFFD50 ; пауза после удара по рычагу у босса-курицы: whip_to_chicken_boss_lever ставит $12 (звук $32, анимация off_1B6016, патроны), пока не 0 - удар игнорируется; уменьшается каждый кадр в lvl5_lab_level_events (ROM:25BE70)
@@ -347,7 +347,7 @@ queen_butt_platform_base_y equ $FFFFFDAE
 andy_jim_progress_y equ $FFFFFDB0 ; Andy Asteroids: оставшийся путь Джима 0..$A0, Y-смещение значка Джима на HUD-индикаторе гонки (Y=$9C+знач, X=$A0), andy_update_jim_progress
 andy_psycrow_progress_y equ $FFFFFDB2 ; Andy Asteroids: оставшийся путь Psy-Crow 0..$A0 (с поправкой на obj_01_tunnel_dist), Y-смещение его значка на HUD-индикаторе (X=$89), andy_update_psycrow_progress
 menu_idle_timer equ $FFFFFDB4
-chain_climb_anim_offset equ $FFFFFDB6 ; фаза лазания по цепи: смещение в stru_1ADC0C (24 записи по 6 байт - анимация + шаг по X), шаг +6, сброс на $90
+chain_climb_anim_offset equ $FFFFFDB6 ; фаза лазания по цепи: смещение в jim_chain_climb_table (24 записи по 6 байт - анимация + шаг по X), шаг +6, сброс на $90
 bg_anim_data_ptr equ $FFFFFDB8 ; поле $14 level_config: кадры фоновой анимации для background_anim (конвейер NJC, кот, эскалатор), 0 - нет анимации
 bg_anim_data_size equ $FFFFFDC0 ; поле $18 level_config: размер данных bg_anim_data_ptr (кадр 14 байт), при достижении bg_anim_offset сбрасывается в 0
 bg_anim_offset equ $FFFFFDC4 ; смещение текущего кадра в bg_anim_data_ptr, +14 каждый 2-й кадр в background_anim

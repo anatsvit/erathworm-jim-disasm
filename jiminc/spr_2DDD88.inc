@@ -1,5 +1,5 @@
 byte_2DDD88:    dc.b   0,  3,$76,$66,$8F,$90,$82,$7B,$83,$7B
-                                        ; DATA XREF: ROM:00001720   o
+                                        ; DATA XREF: ROM:off_1720   o
                 dc.w sprite_24_32
                 dc.w $746B
                 dc.w $9500 ! ((grp_107440 / 2) & $00FF)

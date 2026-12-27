@@ -1497,11 +1497,11 @@ activity_handler_table: dc.l nullsub_11 ; DATA XREF: dispatch_first_object_activ
                 dc.l nullsub_11
                 dc.l nullsub_11
                 dc.l activity_teleport_toilet
-                dc.l loc_24E8FA
-                dc.l loc_24E908
-                dc.l loc_24E916
-                dc.l loc_24E924
-                dc.l loc_24E932
+                dc.l activity_teleport_unused_wth_0B
+                dc.l activity_teleport_unused_wth_0C
+                dc.l activity_teleport_unused_evilcat_0D
+                dc.l activity_teleport_unused_wth_0E
+                dc.l activity_teleport_unused_wth_0F
                 dc.l nullsub_11
                 dc.l nullsub_11
                 dc.l nullsub_11
@@ -1513,9 +1513,9 @@ activity_handler_table: dc.l nullsub_11 ; DATA XREF: dispatch_first_object_activ
                 dc.l activity_rising_2
                 dc.l activity_dust
                 dc.l activity_dust_2
-                dc.l loc_24E940
-                dc.l loc_24E94E
-                dc.l loc_24E95C
+                dc.l activity_teleport_unused_wth_1B
+                dc.l activity_teleport_unused_wth_1C
+                dc.l activity_teleport_unused_wth_1D
                 dc.l activity_teleport_return_to_darkroom
                 dc.l activity_teleport_return_from_darkroom
                 dc.l activity_jim_dead
@@ -1529,10 +1529,10 @@ activity_handler_table: dc.l nullsub_11 ; DATA XREF: dispatch_first_object_activ
                 dc.l nullsub_11
                 dc.l nullsub_11
                 dc.l nullsub_11
-                dc.l loc_24E9AA
-                dc.l loc_24E9B8
-                dc.l loc_24E9C6
-                dc.l loc_24E9D4
+                dc.l activity_teleport_unused_lab_2B
+                dc.l activity_teleport_unused_lab_2C
+                dc.l activity_teleport_lab_to_naked_worm
+                dc.l activity_teleport_naked_worm_to_lab
                 dc.l activity_teleport_to_slug_for_butt
                 dc.l activity_tire_2
                 dc.l activity_tire
@@ -30432,36 +30432,36 @@ activity_teleport_toilet:                             ; DATA XREF: ROM:000055A0 
                 move.l  #teleport_toilet_data,(teleport_data_offset).l ; Унитазный телепорт
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
-loc_24E8FA:                             ; DATA XREF: ROM:000055A4   o
-                move.l  #byte_25C30E,(teleport_data_offset).l
+activity_teleport_unused_wth_0B:                             ; DATA XREF: ROM:000055A4   o
+                move.l  #teleport_unused_wth_0B_data,(teleport_data_offset).l
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
-loc_24E908:                             ; DATA XREF: ROM:000055A8   o
-                move.l  #byte_25C318,(teleport_data_offset).l
+activity_teleport_unused_wth_0C:                             ; DATA XREF: ROM:000055A8   o
+                move.l  #teleport_unused_wth_0C_data,(teleport_data_offset).l
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
-loc_24E916:                             ; DATA XREF: ROM:000055AC   o
-                move.l  #byte_25C322,(teleport_data_offset).l
+activity_teleport_unused_evilcat_0D:                             ; DATA XREF: ROM:000055AC   o
+                move.l  #teleport_unused_evilcat_0D_data,(teleport_data_offset).l
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
-loc_24E924:                             ; DATA XREF: ROM:000055B0   o
-                move.l  #byte_25C32C,(teleport_data_offset).l
+activity_teleport_unused_wth_0E:                             ; DATA XREF: ROM:000055B0   o
+                move.l  #teleport_unused_wth_0E_data,(teleport_data_offset).l
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
-loc_24E932:                             ; DATA XREF: ROM:000055B4   o
-                move.l  #byte_25C336,(teleport_data_offset).l
+activity_teleport_unused_wth_0F:                             ; DATA XREF: ROM:000055B4   o
+                move.l  #teleport_unused_wth_0F_data,(teleport_data_offset).l
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
-loc_24E940:                             ; DATA XREF: ROM:000055E4   o
-                move.l  #byte_25C340,(teleport_data_offset).l
+activity_teleport_unused_wth_1B:                             ; DATA XREF: ROM:000055E4   o
+                move.l  #teleport_unused_wth_1B_data,(teleport_data_offset).l
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
-loc_24E94E:                             ; DATA XREF: ROM:000055E8   o
-                move.l  #byte_25C34A,(teleport_data_offset).l
+activity_teleport_unused_wth_1C:                             ; DATA XREF: ROM:000055E8   o
+                move.l  #teleport_unused_wth_1C_data,(teleport_data_offset).l
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
-loc_24E95C:                             ; DATA XREF: ROM:000055EC   o
-                move.l  #byte_25C354,(teleport_data_offset).l
+activity_teleport_unused_wth_1D:                             ; DATA XREF: ROM:000055EC   o
+                move.l  #teleport_unused_wth_1D_data,(teleport_data_offset).l
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
 activity_teleport_return_to_darkroom:                             ; DATA XREF: ROM:000055F0   o
@@ -30470,7 +30470,7 @@ activity_teleport_return_to_darkroom:                             ; DATA XREF: R
                 clr.b   (palette2_index_loaded).l
                 clr.b   (palette2_index).l
                 st      (darkroom_return_used).l
-                move.l  #byte_25C35E,(teleport_data_offset).l
+                move.l  #teleport_to_darkroom_data,(teleport_data_offset).l
                 move.w  #0,(collision_layer).l
                 bra.w   loc_24EADC
 ; ---------------------------------------------------------------------------
@@ -30481,20 +30481,20 @@ activity_teleport_return_from_darkroom:                             ; DATA XREF:
                 move.l  #teleport_return_from_darkroom_data,(teleport_data_offset).l
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
-loc_24E9AA:                             ; DATA XREF: ROM:00005624   o
-                move.l  #byte_25C372,(teleport_data_offset).l
+activity_teleport_unused_lab_2B:                             ; DATA XREF: ROM:00005624   o
+                move.l  #teleport_unused_lab_2B_data,(teleport_data_offset).l
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
-loc_24E9B8:                             ; DATA XREF: ROM:00005628   o
-                move.l  #byte_25C37C,(teleport_data_offset).l
+activity_teleport_unused_lab_2C:                             ; DATA XREF: ROM:00005628   o
+                move.l  #teleport_unused_lab_2C_data,(teleport_data_offset).l
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
-loc_24E9C6:                             ; DATA XREF: ROM:0000562C   o
-                move.l  #byte_25C386,(teleport_data_offset).l
+activity_teleport_lab_to_naked_worm:                             ; DATA XREF: ROM:0000562C   o
+                move.l  #teleport_lab_to_naked_worm_data,(teleport_data_offset).l
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
-loc_24E9D4:                             ; DATA XREF: ROM:00005630   o
-                move.l  #byte_25C390,(teleport_data_offset).l
+activity_teleport_naked_worm_to_lab:                             ; DATA XREF: ROM:00005630   o
+                move.l  #teleport_naked_worm_to_lab_data,(teleport_data_offset).l
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
 activity_teleport_to_slug_for_butt:                             ; DATA XREF: ROM:00005634   o
@@ -31041,16 +31041,16 @@ locret_24F1D6:                          ; CODE XREF: njc_level_events+14A   j
 
 wth_level_events:                             ; DATA XREF: ROM:0025BC30   o
                 tst.b   (teleport_request_to_snowman).l
-                beq.s   loc_24F1F4
+                beq.s   wth_check_teleport_to_evilcat
                 clr.b   (teleport_request_to_snowman).l
-                move.l  #byte_25C3A4,(teleport_data_offset).l
+                move.l  #teleport_wth_to_snowman_data,(teleport_data_offset).l
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
-loc_24F1F4:                             ; CODE XREF: wth_level_events+6   j
+wth_check_teleport_to_evilcat:                             ; CODE XREF: wth_level_events+6   j
                 tst.b   (teleport_request_to_evilcat).l
                 beq.s   locret_24F210
                 clr.b   (teleport_request_to_evilcat).l
-                move.l  #byte_25C3B8,(teleport_data_offset).l
+                move.l  #teleport_wth_to_evilcat_data,(teleport_data_offset).l
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
 locret_24F210:                          ; CODE XREF: wth_level_events+22   j
@@ -31086,9 +31086,9 @@ nullsub_45:
 
 wth_snw_level_events:                             ; DATA XREF: ROM:0025BC70   o
                 tst.w   (snowman_death_timer).l
-                beq.w   loc_24F318
+                beq.w   snowman_check_teleport_to_wth
                 jsr     find_free_obj_slot_ad4e(pc)
-                bne.w   loc_24F318
+                bne.w   snowman_check_teleport_to_wth
                 subq.w  #1,(snowman_death_timer).l
                 bne.s   loc_24F28A
                 lea     (object_moving_emerald).l,a6
@@ -31104,11 +31104,11 @@ wth_snw_level_events:                             ; DATA XREF: ROM:0025BC70   o
 loc_24F28A:                             ; CODE XREF: wth_snw_level_events+18   j
                 move.w  (snowman_death_timer).l,d7
                 cmpi.w  #$20,d7 ; ' '
-                bcs.w   loc_24F318
+                bcs.w   snowman_check_teleport_to_wth
                 andi.w  #3,d7
-                bne.s   loc_24F318
+                bne.s   snowman_check_teleport_to_wth
                 jsr     find_free_obj_slot_ad06(pc)
-                bne.s   loc_24F318
+                bne.s   snowman_check_teleport_to_wth
                 lea     (object_spiral_explode).l,a6
                 jsr     random_function(pc)
                 cmpi.b  #$50,d7 ; 'P'
@@ -31131,19 +31131,19 @@ loc_24F2C6:                             ; CODE XREF: wth_snw_level_events+74   j
                 add.w   (snowman_death_y).l,d7
                 move.w  d7,4(a5)
                 tst.b   (sound_fx_enable).l
-                beq.s   loc_24F318
+                beq.s   snowman_check_teleport_to_wth
                 movem.l d0-d1/a0-a1/a6,-(sp)
                 pea     ($38).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
-loc_24F318:                             ; CODE XREF: wth_snw_level_events+6   j
+snowman_check_teleport_to_wth:                             ; CODE XREF: wth_snw_level_events+6   j
                                         ; wth_snw_level_events+E   j ...
                 tst.b   (teleport_request_from_snowman).l
                 beq.s   locret_24F334
                 clr.b   (teleport_request_from_snowman).l
-                move.l  #byte_25C3AE,(teleport_data_offset).l
+                move.l  #teleport_snowman_to_wth_data,(teleport_data_offset).l
                 bra.w   teleport
 ; ---------------------------------------------------------------------------
 locret_24F334:                          ; CODE XREF: wth_snw_level_events+E0   j
@@ -31497,13 +31497,13 @@ locret_24F806:                          ; CODE XREF: btv_sfb_level_events+11C   
 
 lvl5_lab_level_events:                             ; DATA XREF: ROM:0025BE70   o
                 tst.b   (chicken_lever_cooldown).l
-                beq.s   loc_24F816
+                beq.s   lab_check_teleport_to_chicken_boss
                 subq.b  #1,(chicken_lever_cooldown).l
-loc_24F816:                             ; CODE XREF: lvl5_lab_level_events+6   j
+lab_check_teleport_to_chicken_boss:                             ; CODE XREF: lvl5_lab_level_events+6   j
                 tst.b   (teleport_request_after_chicken_boss).l
                 beq.s   loc_24F838
                 clr.b   (teleport_request_after_chicken_boss).l
-                move.l  #byte_25C3C2,(teleport_data_offset).l
+                move.l  #teleport_lab_to_chicken_boss_data,(teleport_data_offset).l
                 bsr.w   teleport
                 bsr.w   set_jim_level_start_anim
                 rts

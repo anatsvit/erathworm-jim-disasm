@@ -267,9 +267,9 @@ intestinal_boss_started equ $FFFFFD44 ; intestinal boss заспавнен (acti
 chicken_fly_boss_invul_timer equ $FFFFFD45 ; неуязвимость летающего chicken boss после попадания, $3C кадров, уменьшается в lvl5_chi_level_events
 fall_long_wrap_flag equ $FFFFFD46 ; уровень с падением: следующий перескок камеры по порогу $8AF вместо $6CF, взводится случайно 1/9 (lvl5_chi_level_events)
 chicken_fly_boss_death_timer equ $FFFFFD47 ; после победы над летающим chicken boss = $25, -1 каждые 8 кадров, на 0 -> level_end_timer; пока !=0 collision_with_flying_bomb игнорируется
-teleport_request_to_snowman equ $FFFFFD48 ; флаг от объекта $5B, обрабатывается в wth_level_events (byte_25C3A4)
-teleport_request_from_snowman equ $FFFFFD49 ; флаг от объекта $5C, обрабатывается в wth_snw_level_events (byte_25C3AE)
-teleport_request_to_evilcat equ $FFFFFD4A ; флаг от объекта $5D, обрабатывается в wth_level_events (byte_25C3B8)
+teleport_request_to_snowman equ $FFFFFD48 ; флаг от объекта $5B, обрабатывается в wth_level_events (teleport_wth_to_snowman_data)
+teleport_request_from_snowman equ $FFFFFD49 ; флаг от объекта $5C, обрабатывается в wth_snw_level_events (teleport_snowman_to_wth_data)
+teleport_request_to_evilcat equ $FFFFFD4A ; флаг от объекта $5D, обрабатывается в wth_level_events (teleport_wth_to_evilcat_data)
 naked_worm_enable equ $FFFFFD4B
 rock_shower_active equ $FFFFFD4C ; For Pete's Sake: каменный дождь идёт (растёт rock_shower_intensity). Ставит activity_start_rock_shower (ROM:58B8) при pete_state<9 и intensity=0; сбрасывают pete_level_events при intensity>=$B4 и collision_with_puppy_evil
 ufo_bump_cooldown equ $FFFFFD4D ; пауза после столкновения с НЛО: анимация anim_ufo_holding_jim (после удара) ставит $14, collision_with_ufo уменьшает и выходит, пока не 0

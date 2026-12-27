@@ -16,7 +16,7 @@ monkey_head_advance:
                 fm_goto monkey_head_check_direction
 
 monkey_head_turn:
-                fm_set_obj_l $20, off_1B2170
+                fm_set_obj_l $20, anim_monkey_head_stop_to_throw
                 fm_end
 
 monkey_head_2_move:
@@ -30,7 +30,7 @@ monkey_head_2_check_left:
                 fm_goto monkey_head_2_move
 
 monkey_head_2_turn:
-                fm_set_obj_l $20, off_1B2214
+                fm_set_obj_l $20, anim_monkey_head_move_loop
                 fm_goto monkey_head_2_accelerate
 
 monkey_head_2_accelerate:

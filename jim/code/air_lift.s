@@ -1,6 +1,6 @@
 activity_air_up:                             ; DATA XREF: ROM:000056D8   o
                 subq.w  #2,(jim_collider_y).l
-                move.w  #$F800,(jim_y_speed).l
+                move.w  #AIR_LIFT_SPEED_Y,(jim_y_speed).l
                 clr.b   (jim_walking_direction).l
                 move.w  (jim_x).l,d7
                 andi.w  #$FFF0,d7
@@ -13,7 +13,7 @@ activity_air_up:                             ; DATA XREF: ROM:000056D8   o
 
 activity_tube_air_up:                             ; DATA XREF: ROM:000056DC   o
                 subq.w  #2,(jim_collider_y).l
-                move.w  #$F800,(jim_y_speed).l
+                move.w  #AIR_LIFT_SPEED_Y,(jim_y_speed).l
                 clr.b   (jim_walking_direction).l
                 move.w  (jim_x).l,d7
                 andi.w  #$FFF0,d7

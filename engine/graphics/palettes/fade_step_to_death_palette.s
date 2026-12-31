@@ -1,6 +1,6 @@
 fade_step_to_death_palette:
                 movem.l d0-d7/a0-a6,-(sp)
-                move.l  #$20,(VDP_CTRL).l ; ' '
+                move.l  #VDP_CRAM_READ_0,(VDP_CTRL).l ; ' '
                 lea     (cram_work_buf).l,a1
                 move.w  #$3F,d0 ; '?'
 fade_step_to_death_palette_loop_write_a1_mem:  ; CODE XREF: fade_step_to_death_palette+1E   j

@@ -5,10 +5,10 @@ spawn_small_explosion_at_a2:                             ; CODE XREF: whip_to_be
                 move.b  #$8A,d0
                 jsr     (find_obj_slot_by_id).l
                 bne.s   spawn_small_explosion_at_a2_call_find_free_obj_slot_ad36
-                move.l  #anim_bullet_explode,$20(a5)
-                clr.b   $37(a5)
-                move.w  2(a2),2(a5)
-                move.w  4(a2),4(a5)
+                move.l  #anim_bullet_explode,OBJ_ANIM_PTR_OFFSET(a5)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a5)
+                move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
                 movem.w (sp)+,d0-d1
                 rts
 ; ---------------------------------------------------------------------------
@@ -17,8 +17,8 @@ spawn_small_explosion_at_a2_call_find_free_obj_slot_ad36:  ; CODE XREF: spawn_sm
                 bne.s   spawn_small_explosion_at_a2_restore_registers
                 lea     (object_small_explode).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a2),2(a5)
-                move.w  4(a2),4(a5)
+                move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
 spawn_small_explosion_at_a2_restore_registers:  ; CODE XREF: spawn_small_explosion_at_a2+34   j
                 movem.w (sp)+,d0-d1
                 rts

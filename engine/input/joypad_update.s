@@ -1,5 +1,5 @@
 joypad_update_state:                             ; CODE XREF: VBLANK+20   p
-                move.w  #$100,(IO_Z80BUS).l
+                move.w  #Z80_BUS_CMD_REQUEST,(IO_Z80BUS).l
                 nop
                 nop
 joypad_update_state_loop_test_bit_8_in_io_z80bus:  ; CODE XREF: joypad_update_state+14   j
@@ -15,7 +15,7 @@ joypad_update_state_loop_test_bit_8_in_io_z80bus:  ; CODE XREF: joypad_update_st
 joypad_update_state_write_a1_mem:       ; CODE XREF: joypad_update_state+2C   j
                 move.b  d0,(a1)
                 eori.b  #$FF,(a1)
-                move.w  #0,(IO_Z80BUS).l
+                move.w  #Z80_BUS_CMD_RELEASE,(IO_Z80BUS).l
                 rts
 ; End of function joypad_update_state
 

@@ -13,7 +13,7 @@ find_obj_slot_by_id_loop_compare_d0_with_a5_mem:  ; CODE XREF: find_obj_slot_by_
                                         ; find_obj_slot_by_id+12   j
                 cmp.b   (a5),d0
                 beq.s   locret_24ADD0
-                adda.w  #$56,a5 ; 'V'
+                adda.w  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d1,find_obj_slot_by_id_loop_compare_d0_with_a5_mem
 locret_24ADD0:                          ; CODE XREF: find_obj_slot_by_id+C   j
                 rts
@@ -32,7 +32,7 @@ count_obj_slots_by_id_compare_d0_with_a5_mem:  ; CODE XREF: count_obj_slots_by_i
                 bne.s   count_obj_slots_by_id_add_hex56_a5
                 addq.w  #1,d7
 count_obj_slots_by_id_add_hex56_a5:     ; CODE XREF: count_obj_slots_by_id+12   j
-                adda.w  #$56,a5 ; 'V'
+                adda.w  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d1,count_obj_slots_by_id_compare_d0_with_a5_mem
                 move.w  (sp)+,d1
                 movea.l (sp)+,a5

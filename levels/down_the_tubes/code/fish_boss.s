@@ -1,14 +1,14 @@
 collision_with_fish_boss:                             ; CODE XREF: fire_to_fish_boss+4   p
                                         ; DATA XREF: ROM:000036FC   o
-                move.b  #$86,(a1)
-                move.l  #anim_aquarium_flip,$20(a1)
-                clr.b   $37(a1)
-                move.w  #$F600,$1A(a1)
-                move.w  #$200,$18(a1)
+                move.b  #OBJ_ID_GENERIC,(a1)
+                move.l  #anim_aquarium_flip,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
+                move.w  #$F600,OBJ_SPEED_Y_OFFSET(a1)
+                move.w  #$200,OBJ_SPEED_X_OFFSET(a1)
                 jsr     (obj_enable_ground_stop).l
                 st      (level_finish_enable).l
-                move.l  #fish_boss_move,$A(a1)
-                clr.b   $36(a2)
+                move.l  #fish_boss_move,OBJ_MOVE_PTR_OFFSET(a1)
+                clr.b   OBJ_MOVE_DELAY_OFFSET(a2)
                 rts
 ; End of function collision_with_fish_boss
 

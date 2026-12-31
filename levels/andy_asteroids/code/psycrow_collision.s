@@ -8,9 +8,9 @@ psycrow_hit_object:                             ; CODE XREF: andy_check_tunnel_c
                 rts
 ; ---------------------------------------------------------------------------
 psycrow_hit_object_test_hex52_a1_mem:   ; CODE XREF: psycrow_hit_object+4   j
-                tst.w   $52(a1)
+                tst.w   OBJ_TUNNEL_DIST_OFFSET(a1)
                 bmi.s   locret_258AC2
-                cmpi.w  #$100,$52(a1)
+                cmpi.w  #$100,OBJ_TUNNEL_DIST_OFFSET(a1)
                 bcs.s   locret_258AC2
                 move.w  (psycrow_cruise_speed).l,d7
                 cmp.w   (psycrow_speed).l,d7

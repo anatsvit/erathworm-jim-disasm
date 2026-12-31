@@ -115,7 +115,7 @@ update_teleport_frame:                  ; CODE XREF: activity_teleport_toilet:ac
 
 load_teleport_destination:              ; CODE XREF: activity_teleport_toilet+1A8   p
                                         ; activity_teleport_toilet+276   p
-                move.w  #$8B00,(VDP_CTRL).l ; SET_HSCROLL_TYPE_AS_FULLSCREEN
+                move.w  #VDP_SCROLL_FULL,(VDP_CTRL).l ; SET_HSCROLL_TYPE_AS_FULLSCREEN
                                         ; FULLSCREEN_VSCROLL_MODE
                                         ; DISABLE_EXT_INTERRUPT
                 jsr     destroy_objects_except_jim(pc)
@@ -124,7 +124,7 @@ load_teleport_destination:              ; CODE XREF: activity_teleport_toilet+1A
                 clr.w   (scroll_debt_y).l
                 clr.l   d1
                 move.b  (selectedLevelOption).l,d1
-                mulu.w  #$40,d1 ; '@'
+                mulu.w  #LEVEL_CFG_SIZE,d1 ; '@'
                 lea     (level_config).l,a6 ; Jim start X
                 adda.l  d1,a6
                 movea.l (teleport_data_offset).l,a4
@@ -139,35 +139,35 @@ load_teleport_destination:              ; CODE XREF: activity_teleport_toilet+1A
                 move.w  2(a4),(view_map_y).l
                 move.w  6(a4),(jim_collider_y).l
                 move.w  #$190,(camera_anchor_y).l
-                move.b  $3C(a6),(level_map_on_plane_b).l
-                tst.l   $1C(a6)
+                move.b  LEVEL_CFG_PLANE_B(a6),(level_map_on_plane_b).l
+                tst.l   LEVEL_CFG_BACKMAP_RNC(a6)
                 beq.s   load_teleport_destination_test_hex10_a6_mem
-                movea.l $1C(a6),a0
-                lea     ($E000).l,a1
+                movea.l LEVEL_CFG_BACKMAP_RNC(a6),a0
+                lea     (VRAM_PLANE_B_BASE).l,a1
                 tst.b   (level_map_on_plane_b).l
                 beq.s   load_teleport_destination_call_pre_unpack_rnc
-                lea     ($C000).l,a1
+                lea     (VRAM_PLANE_A_BASE).l,a1
 load_teleport_destination_call_pre_unpack_rnc:  ; CODE XREF: load_teleport_destination+96   j
                 jsr     pre_unpack_rnc(pc)
 load_teleport_destination_test_hex10_a6_mem:  ; CODE XREF: load_teleport_destination+84   j
-                tst.l   $10(a6)
+                tst.l   LEVEL_CFG_MAP_RNC(a6)
                 beq.s   load_teleport_destination_write_bg_anim_data_ptr
-                movea.l $10(a6),a0
+                movea.l LEVEL_CFG_MAP_RNC(a6),a0
                 lea     (M68K_RAM).l,a1
                 jsr     (unpack_rnc_v2).l
 load_teleport_destination_write_bg_anim_data_ptr:  ; CODE XREF: load_teleport_destination+A6   j
-                move.l  $14(a6),(bg_anim_data_ptr).l
-                move.w  $18(a6),(bg_anim_data_size).l
-                move.l  $2C(a6),(level_events_proc).l
-                move.l  $34(a6),(level_scroll_proc).l
-                move.b  $1B(a6),(left_edge_mask_enabled).l
-                move.w  $30(a6),d0
+                move.l  LEVEL_CFG_BG_ANIM_PTR(a6),(bg_anim_data_ptr).l
+                move.w  LEVEL_CFG_BG_ANIM_SIZE(a6),(bg_anim_data_size).l
+                move.l  LEVEL_CFG_EVENTS_PROC(a6),(level_events_proc).l
+                move.l  LEVEL_CFG_SCROLL_PROC(a6),(level_scroll_proc).l
+                move.b  LEVEL_CFG_LEFT_MASK(a6),(left_edge_mask_enabled).l
+                move.w  LEVEL_CFG_WIDTH(a6),d0
                 move.w  d0,(map_width).l
                 lsl.w   #1,d0
                 move.w  d0,(map_width_x2).l
                 lsl.w   #3,d0
                 move.w  d0,(map_width_x16).l
-                move.w  $32(a6),d0
+                move.w  LEVEL_CFG_HEIGHT(a6),d0
                 move.w  d0,(map_height).l
                 lsl.w   #4,d0
                 move.w  d0,(map_height_x16).l
@@ -177,7 +177,7 @@ load_teleport_destination_write_bg_anim_data_ptr:  ; CODE XREF: load_teleport_de
                 jsr     build_map_row_pointers(pc)
                 st      (is_jim_fire).l
                 st      (jump_hold_timer).l
-                move.l  $28(a6),-(sp)
+                move.l  LEVEL_CFG_INIT_PROC(a6),-(sp)
                 jsr     save_respawn_point(pc)
                 jsr     prefill_level_view(pc)
                 jsr     draw_map_column_right(pc)

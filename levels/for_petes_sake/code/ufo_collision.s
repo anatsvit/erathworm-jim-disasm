@@ -1,5 +1,5 @@
 collision_with_ufo:                             ; DATA XREF: ROM:0000368C   o
-                cmpi.b  #$3E,(jim_state).l ; '>'
+                cmpi.b  #JIM_STATE_HIT,(jim_state).l ; '>'
                 beq.w   locret_253CF4
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.w   locret_253CF4
@@ -13,7 +13,7 @@ ufo_try_grab_jim:                             ; CODE XREF: collision_with_ufo+1C
                 beq.w   locret_253CF4
                 tst.w   (jim_y_speed).l
                 bne.w   locret_253CF4
-                tst.w   $1A(a1)
+                tst.w   OBJ_SPEED_Y_OFFSET(a1)
                 bmi.w   locret_253CF4
                 tst.l   (jim_move_script_ptr).l
                 bne.w   locret_253CF4
@@ -25,28 +25,28 @@ ufo_try_grab_jim:                             ; CODE XREF: collision_with_ufo+1C
                 jsr     (damage_jim_10).l
                 move.l  #anim_jim_grabbed,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$86,(a1)
-                move.l  #anim_ufo_holding_jim,$20(a1)
-                clr.b   $37(a1)
-                clr.w   $18(a1)
-                clr.w   $1A(a1)
+                move.b  #OBJ_ID_GENERIC,(a1)
+                move.l  #anim_ufo_holding_jim,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
+                clr.w   OBJ_SPEED_X_OFFSET(a1)
+                clr.w   OBJ_SPEED_Y_OFFSET(a1)
                 move.w  (jim_x).l,d7
-                move.w  d7,2(a1)
+                move.w  d7,OBJ_X_OFFSET(a1)
                 move.w  (jim_y).l,d7
                 subi.w  #$28,d7 ; '('
-                move.w  d7,4(a1)
+                move.w  d7,OBJ_Y_OFFSET(a1)
                 jsr     (find_free_obj_slot_ad06).l
                 bne.s   locret_253CF4
                 lea     (object_ufo_signal).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 move.w  (jim_x).l,d7
-                move.w  d7,2(a5)
+                move.w  d7,OBJ_X_OFFSET(a5)
                 move.w  (jim_y).l,d7
                 subi.w  #$28,d7 ; '('
-                move.w  d7,4(a5)
-                move.b  #$3E,(jim_state).l ; '>'
-                clr.l   $A(a1)
-                clr.b   $36(a1)
+                move.w  d7,OBJ_Y_OFFSET(a5)
+                move.b  #JIM_STATE_HIT,(jim_state).l ; '>'
+                clr.l   OBJ_MOVE_PTR_OFFSET(a1)
+                clr.b   OBJ_MOVE_DELAY_OFFSET(a1)
                 st      (is_jim_blocked_by_enemy).l ; UFO вертит Джимом (For petes sake)
                 st      (is_ufo_holding_jim).l
                 clr.w   (jim_delta_x_speed).l

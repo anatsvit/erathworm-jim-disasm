@@ -17,14 +17,14 @@ handle_jim_heli_hover:                             ; CODE XREF: game_main+260   
                 tst.b   (heli_hover_used).l
                 bne.s   check_jim_heli_hover_timer
                 st      (heli_hover_used).l
-                cmpi.b  #2,(jim_state).l
+                cmpi.b  #JIM_STATE_HELI,(jim_state).l
                 beq.s   reset_jim_heli_hover_timer
                 clr.w   (jim_delta_x_speed).l
                 clr.w   (jim_y_speed).l
                 move.l  #anim_jim_heli_hover,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
 reset_jim_heli_hover_timer:                             ; CODE XREF: handle_jim_heli_hover+5C   j
-                move.b  #8,(heli_hover_frames).l
+                move.b  #HELI_HOVER_DURATION,(heli_hover_frames).l
                 bra.s   apply_jim_heli_hover
 ; ---------------------------------------------------------------------------
 clear_jim_heli_hover_latch:                             ; CODE XREF: handle_jim_heli_hover+42   j
@@ -33,9 +33,9 @@ check_jim_heli_hover_timer:                             ; CODE XREF: handle_jim_
                 tst.b   (heli_hover_frames).l
                 beq.s   locret_24690A
 apply_jim_heli_hover:                             ; CODE XREF: handle_jim_heli_hover+82   j
-                move.b  #$34,(jim_timer_in_air).l ; '4'
+                move.b  #HELI_AIR_TIMER,(jim_timer_in_air).l ; '4'
                 subq.b  #1,(heli_hover_frames).l
-                move.w  #$200,(jim_y_speed).l
+                move.w  #HELI_SPEED_Y,(jim_y_speed).l
                 rts
 ; ---------------------------------------------------------------------------
 locret_24690A:                          ; CODE XREF: handle_jim_heli_hover+6   j

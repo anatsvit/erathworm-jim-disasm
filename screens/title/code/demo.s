@@ -8,11 +8,11 @@ run_title_and_options_menu_call_fade_palettes_to_black:  ; CODE XREF: run_title_
                 jsr     (clear_level_vars).l
                 jsr     (clear_vram_alloc_and_vars).l
                 clr.b   (frame_counter).l
-                move.l  #$BC614E,(random_seed).l
-                move.b  #1,(demo_mode).l
+                move.l  #DEMO_SEED,(random_seed).l
+                move.b  #DEMO_PLAY,(demo_mode).l
                 clr.w   d7
                 move.w  (demo_index).l,d7
-                mulu.w  #6,d7
+                mulu.w  #DEMO_ENTRY_SIZE,d7
                 lea     (demo_table).l,a0
                 move.l  (a0,d7.w),(demo_stream_ptr).l
                 move.b  4(a0,d7.w),(selectedLevelOption).l
@@ -25,10 +25,10 @@ run_title_and_options_menu_call_fade_palettes_to_black:  ; CODE XREF: run_title_
                 move.l  a0,(demo_stream_ptr).l
                 jsr     (enable_skip).l
                 addq.w  #1,(demo_index).l
-                cmpi.w  #8,(demo_index).l
+                cmpi.w  #DEMO_COUNT,(demo_index).l
                 bne.w   run_title_and_options_menu_call_fill_palettes_white
                 clr.w   (demo_index).l
-                move.b  #0,(demo_mode).l
+                move.b  #DEMO_OFF,(demo_mode).l
                 jsr     (show_end_credits).l
                 jsr     (enable_skip).l
                 bra.w   run_title_and_options_menu_call_fill_palettes_white

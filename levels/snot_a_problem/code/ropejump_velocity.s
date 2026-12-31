@@ -3,12 +3,12 @@ ropejump_apply_velocity_and_drag:                             ; CODE XREF: ropej
                 tst.w   d0
                 beq.w   ropejump_apply_velocity_and_drag_load_jim_y_speed_into_d0
                 bmi.s   ropejump_apply_velocity_and_drag_negate_d0
-                cmpi.w  #$50,d0 ; 'P'
+                cmpi.w  #ROPE_DRAG_X,d0 ; 'P'
                 bcs.s   ropejump_apply_velocity_and_drag_clear_jim_delta_x_speed
                 move.b  (jim_delta_x_speed).l,d0
                 ext.w   d0
                 add.w   d0,(jim_collider_x).l
-                subi.w  #$50,(jim_delta_x_speed).l ; 'P'
+                subi.w  #ROPE_DRAG_X,(jim_delta_x_speed).l ; 'P'
                 bra.s   ropejump_apply_velocity_and_drag_load_jim_y_speed_into_d0
 ; ---------------------------------------------------------------------------
 ropejump_apply_velocity_and_drag_clear_jim_delta_x_speed:  ; CODE XREF: ropejump_apply_velocity_and_drag+12   j
@@ -18,35 +18,35 @@ ropejump_apply_velocity_and_drag_clear_jim_delta_x_speed:  ; CODE XREF: ropejump
 ; ---------------------------------------------------------------------------
 ropejump_apply_velocity_and_drag_negate_d0:  ; CODE XREF: ropejump_apply_velocity_and_drag+C   j
                 neg.w   d0
-                cmpi.w  #$50,d0 ; 'P'
+                cmpi.w  #ROPE_DRAG_X,d0 ; 'P'
                 bcs.s   ropejump_apply_velocity_and_drag_clear_jim_delta_x_speed
                 move.b  (jim_delta_x_speed).l,d0
                 addq.b  #1,d0
                 ext.w   d0
                 add.w   d0,(jim_collider_x).l
-                addi.w  #$50,(jim_delta_x_speed).l ; 'P'
+                addi.w  #ROPE_DRAG_X,(jim_delta_x_speed).l ; 'P'
 ropejump_apply_velocity_and_drag_load_jim_y_speed_into_d0:  ; CODE XREF: ropejump_apply_velocity_and_drag+8   j
                                         ; ropejump_apply_velocity_and_drag+2A   j ...
                 move.w  (jim_y_speed).l,d0
                 beq.w   locret_246EB2
                 bmi.s   ropejump_apply_velocity_and_drag_negate_d0_2
-                cmpi.w  #$3C,d0 ; '<'
+                cmpi.w  #ROPE_DRAG_Y,d0 ; '<'
                 bcs.w   ropejump_apply_velocity_and_drag_clear_jim_y_speed
                 move.b  (jim_y_speed).l,d0
                 ext.w   d0
                 add.w   d0,(jim_collider_y).l
-                subi.w  #$3C,(jim_y_speed).l ; '<'
+                subi.w  #ROPE_DRAG_Y,(jim_y_speed).l ; '<'
                 bra.s   locret_246EB2
 ; ---------------------------------------------------------------------------
 ropejump_apply_velocity_and_drag_negate_d0_2:  ; CODE XREF: ropejump_apply_velocity_and_drag+5E   j
                 neg.w   d0
-                cmpi.w  #$3C,d0 ; '<'
+                cmpi.w  #ROPE_DRAG_Y,d0 ; '<'
                 bcs.s   ropejump_apply_velocity_and_drag_clear_jim_y_speed
                 move.b  (jim_y_speed).l,d0
                 addq.b  #1,d0
                 ext.w   d0
                 add.w   d0,(jim_collider_y).l
-                addi.w  #$3C,(jim_y_speed).l ; '<'
+                addi.w  #ROPE_DRAG_Y,(jim_y_speed).l ; '<'
                 bra.s   locret_246EB2
 ; ---------------------------------------------------------------------------
 ropejump_apply_velocity_and_drag_clear_jim_y_speed:  ; CODE XREF: ropejump_apply_velocity_and_drag+64   j

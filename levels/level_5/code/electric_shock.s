@@ -2,7 +2,7 @@ apply_electric_shock_to_jim:                             ; CODE XREF: collision_
                                         ; collision_with_electrical_charge+1A   p ...
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.w   locret_24B1E8
-                cmpi.b  #$3E,(jim_state).l ; '>'
+                cmpi.b  #JIM_STATE_HIT,(jim_state).l ; '>'
                 beq.w   locret_24B1E8
                 tst.b   (jim_dead_enable).l
                 bne.w   locret_24B1E8
@@ -34,11 +34,11 @@ apply_electric_shock_to_jim_clear_is_jim_fire:  ; CODE XREF: apply_electric_shoc
                 clr.b   (is_jim_fire).l
                 bsr.w   damage_jim_10_invul
                 bsr.w   damage_jim_10_invul
-                cmpi.b  #0,(difficulty_level).l
+                cmpi.b  #DIFF_PRACTICE,(difficulty_level).l
                 beq.w   locret_24B1E8
                 bsr.w   damage_jim_10_invul
                 bsr.w   damage_jim_10_invul
-                cmpi.b  #1,(difficulty_level).l
+                cmpi.b  #DIFF_NORMAL,(difficulty_level).l
                 beq.w   locret_24B1E8
                 bsr.w   damage_jim_10_invul
                 bsr.w   damage_jim_10_invul

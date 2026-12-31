@@ -63,21 +63,21 @@ draw_funchar_text_add_d2_d2:            ; CODE XREF: draw_funchar_text+56   j
 funchar_find_slot_loop:                             ; CODE XREF: draw_funchar_text+88   j
                 tst.b   (a5)
                 beq.s   load_funchar_object
-                adda.l  #$56,a5 ; 'V'
+                adda.l  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d4,funchar_find_slot_loop
                 bra.s   draw_funchar_text_restore_registers
 ; ---------------------------------------------------------------------------
 load_funchar_object:                             ; CODE XREF: draw_funchar_text+80   j
                 lea     (object_funchar).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.l  d2,$20(a5)
-                move.l  a4,$A(a5)
-                move.w  d0,2(a5)
-                move.w  d3,$1E(a5)
+                move.l  d2,OBJ_ANIM_PTR_OFFSET(a5)
+                move.l  a4,OBJ_MOVE_PTR_OFFSET(a5)
+                move.w  d0,OBJ_X_OFFSET(a5)
+                move.w  d3,OBJ_SPRITE_ATTR_OFFSET(a5)
                 bsr.w   random_function
                 andi.w  #7,d7
                 add.w   d1,d7
-                move.w  d7,4(a5)
+                move.w  d7,OBJ_Y_OFFSET(a5)
 draw_funchar_text_load_d2_into_a1:      ; CODE XREF: draw_funchar_text+72   j
                 movea.l d2,a1
                 clr.l   d2

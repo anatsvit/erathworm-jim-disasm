@@ -15,3 +15,4 @@
 
     include "sound/gems.inc"
     include "engine/memory/ram_addrs.inc"
+    include "engine/game/constants.inc"

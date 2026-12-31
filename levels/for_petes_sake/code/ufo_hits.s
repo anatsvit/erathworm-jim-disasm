@@ -12,11 +12,11 @@ fire_to_ufo_return:                          ; CODE XREF: fire_to_ufo+4   j
 ufo_regular_shot_hit:                             ; CODE XREF: fire_to_ufo+C   j
                 jsr     spawn_air_fx_at_a1(pc)
 whip_to_ufo:                             ; DATA XREF: whip_to_table+A8   o
-                move.b  #$86,(a2)
-                move.b  #$40,6(a2) ; '@'
-                move.l  #anim_ufo_break,$20(a2)
-                clr.b   $37(a2)
-                clr.l   $A(a2)
-                move.w  #$FC00,$1A(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                move.b  #OBJ_GRAVITY_MASK,OBJ_FLAGS_OFFSET(a2) ; '@'
+                move.l  #anim_ufo_break,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
+                clr.l   OBJ_MOVE_PTR_OFFSET(a2)
+                move.w  #$FC00,OBJ_SPEED_Y_OFFSET(a2)
                 rts
 ; End of function fire_to_ufo

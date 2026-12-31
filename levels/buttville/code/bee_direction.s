@@ -3,9 +3,9 @@ update_bee_direction_frame:                             ; DATA XREF: ROM:object_
                 bne.w   locret_2566F6
                 movem.l d5-d7/a0,-(sp)
                 clr.w   d7
-                move.b  $1C(a1),d7
+                move.b  OBJ_DELTA_X_OFFSET(a1),d7
                 clr.w   d6
-                move.b  $1D(a1),d6
+                move.b  OBJ_DELTA_Y_OFFSET(a1),d6
                 tst.b   d7
                 bpl.s   update_bee_direction_frame_compare_d7_with_7
                 neg.b   d7
@@ -50,7 +50,7 @@ update_bee_direction_frame_add_7_d7:    ; CODE XREF: update_bee_direction_frame+
                 add.w   d7,d7
                 lea     (bee_direction_anims).l,a0
                 move.l  (a0,d7.w),d6
-                move.l  d6,$20(a1)
+                move.l  d6,OBJ_ANIM_PTR_OFFSET(a1)
                 movem.l (sp)+,d5-d7/a0
 locret_2566F6:                          ; CODE XREF: update_bee_direction_frame+8   j
                 rts

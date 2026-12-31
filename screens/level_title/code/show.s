@@ -18,12 +18,12 @@ show_level_title_screen:                             ; CODE XREF: game_main+10E 
                 lea     (0).w,a1
                 jsr     pre_unpack_rnc(pc)
                 lea     (level_title_map_rnc).l,a0
-                lea     ($C000).l,a1
+                lea     (VRAM_PLANE_A_BASE).l,a1
                 jsr     pre_unpack_rnc(pc)
                 lea     (level_title_backmap_rnc).l,a0
-                lea     ($E000).l,a1
+                lea     (VRAM_PLANE_B_BASE).l,a1
                 jsr     pre_unpack_rnc(pc)
-                move.w  #$8B00,(VDP_CTRL).l ; SET_HSCROLL_TYPE_AS_FULLSCREEN
+                move.w  #VDP_SCROLL_FULL,(VDP_CTRL).l ; SET_HSCROLL_TYPE_AS_FULLSCREEN
                                         ; FULLSCREEN_VSCROLL_MODE
                                         ; DISABLE_EXT_INTERRUPT
                 jsr     run_first_frame(pc)
@@ -63,7 +63,7 @@ show_level_title_screen_test_is_jim_fire:  ; CODE XREF: show_level_title_screen+
                 movem.l d0-d1/a0-a1/a6,-(sp)
                 jsr     (gems_stop_all).l
                 movem.l (sp)+,d0-d1/a0-a1/a6
-                cmpi.b  #1,(demo_mode).l
+                cmpi.b  #DEMO_PLAY,(demo_mode).l
                 bne.w   show_level_title_screen_call_fade_palettes_to_black
                 move.l  (sp)+,d0
                 bra.w   play_demo_input_frame_call_destroy_all_objects

@@ -6,7 +6,7 @@ prefill_level_view:                             ; CODE XREF: game_main+13C   p
                 bne.w   draw_view_map_direct
                 tst.b   (is_jim_ropejumper).l
                 bne.w   draw_view_map_direct
-                cmpi.b  #3,(selectedLevelOption).l
+                cmpi.b  #LEVEL_ID_EVIL_CAT,(selectedLevelOption).l
                 beq.w   draw_view_map_direct
                 tst.b   (is_chicken_boss_fight).l
                 bne.w   draw_view_map_direct
@@ -81,7 +81,7 @@ draw_view_map_direct:                             ; CODE XREF: prefill_level_vie
                 move.w  d1,d5
                 lea     (level_map_pointers).l,a0
                 move.w  (view_map_y).l,d6
-                andi.w  #$FFF0,d6
+                andi.w  #MAP_BLOCK_ALIGN_MASK,d6
                 lsr.w   #2,d6
                 movea.l (a0,d6.w),a0
                 move.w  (view_map_x).l,d0

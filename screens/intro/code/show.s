@@ -6,7 +6,7 @@ cycle_sega_logo_palette:                ; CODE XREF: run_title_and_options_menu+
                 move.w  (title_palette_cycle_offset).l,d0
                 lea     (sega_logo_palette_cycle).l,a0
                 adda.w  d0,a0
-                move.l  #$C0020000,(VDP_CTRL).l
+                move.l  #VDP_CRAM_WRITE_BYTE_02,(VDP_CTRL).l
                 move.w  #$E,d0
 cycle_sega_logo_palette_loop_write_vdp_data:  ; CODE XREF: cycle_sega_logo_palette+2C   j
                 move.w  (a0)+,(VDP_DATA).l
@@ -30,8 +30,8 @@ run_title_and_options_menu:                             ; CODE XREF: game_main+D
                 st      (joypad_state).l
                 jsr     (enable_skip).l
                 jsr     (fill_palettes_black).l
-                move.w  #$8B00,(VDP_CTRL).l
-                move.w  #$8C81,(VDP_CTRL).l
+                move.w  #VDP_SCROLL_FULL,(VDP_CTRL).l
+                move.w  #VDP_MODE4_H40,(VDP_CTRL).l
                 jsr     (reset_vscroll).l
                 jsr     (clear_vram_alloc_and_vars).l
                 move.w  #0,d2
@@ -44,10 +44,10 @@ run_title_and_options_menu:                             ; CODE XREF: game_main+D
                 jsr     (load_ascii_font).l
                 clr.b   (invincibility_timer).l
                 lea     (sega_logo_plane_a_map_rnc).l,a0
-                lea     ($C000).l,a1
+                lea     (VRAM_PLANE_A_BASE).l,a1
                 jsr     (pre_unpack_rnc).l
                 lea     (sega_logo_plane_b_map_rnc).l,a0
-                lea     ($E000).l,a1
+                lea     (VRAM_PLANE_B_BASE).l,a1
                 jsr     (pre_unpack_rnc).l
                 lea     (title_logos_tiles_rnc).l,a0
                 lea     (0).w,a1
@@ -57,8 +57,8 @@ run_title_and_options_menu:                             ; CODE XREF: game_main+D
                 lea     (object_title_jim_strong).l,a6
                 lea     (obj_01).l,a5
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$120,2(a5)
-                move.w  #$1B8,4(a5)
+                move.w  #$120,OBJ_X_OFFSET(a5)
+                move.w  #$1B8,OBJ_Y_OFFSET(a5)
                 jsr     (run_first_frame).l
                 lea     (sega_logo_palette).l,a0
                 jsr     (fade_palettes_to).l
@@ -111,7 +111,7 @@ run_title_and_options_menu_set_skip_title_music_restart:  ; CODE XREF: run_title
                 jsr     (clear_obj_array).l
                 jsr     (clear_plane_a).l
                 lea     (intro_logos_backmap_rnc).l,a0
-                lea     ($E000).l,a1
+                lea     (VRAM_PLANE_B_BASE).l,a1
                 jsr     (pre_unpack_rnc).l
                 lea     (intro_logos_palette).l,a0
                 jsr     (fade_palettes_to).l

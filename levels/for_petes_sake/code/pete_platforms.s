@@ -1,6 +1,6 @@
 pete_try_land_on_platform:                             ; CODE XREF: update_pete:update_pete_call_pete_try_land_on_platform   p
                 move.l  d0,-(sp)
-                subq.b  #1,1(a5)
+                subq.b  #1,OBJ_HEALTH_OFFSET(a5)
                 cmpi.b  #$59,(a5) ; 'Y'
                 bne.s   pete_try_land_on_platform_clear_d7
                 bsr.w   pete_calc_balance_platform_response
@@ -10,36 +10,36 @@ pete_try_land_on_platform_clear_d7:     ; CODE XREF: pete_try_land_on_platform+A
                 clr.w   d7
                 move.b  $47(a5),d7
                 neg.w   d7
-                add.w   4(a5),d7
+                add.w   OBJ_Y_OFFSET(a5),d7
 pete_try_land_on_platform_load_4_a1_mem_into_d0:  ; CODE XREF: pete_try_land_on_platform+10   j
-                move.w  4(a1),d0
+                move.w  OBJ_Y_OFFSET(a1),d0
                 sub.w   d7,d0
                 cmpi.w  #$14,d0
                 bgt.s   pete_try_land_on_platform_pop_d0_2
                 cmpi.w  #$FFEC,d0
                 blt.s   pete_try_land_on_platform_pop_d0_2
-                tst.w   $1A(a1)
+                tst.w   OBJ_SPEED_Y_OFFSET(a1)
                 bmi.s   pete_try_land_on_platform_pop_d0_2
                 tst.w   d0
                 beq.s   pete_apply_platform_launch
                 bmi.s   pete_try_land_on_platform_add_1_4_a1_mem
-                subq.w  #1,4(a1)
+                subq.w  #1,OBJ_Y_OFFSET(a1)
                 bra.s   pete_apply_platform_launch
 ; ---------------------------------------------------------------------------
 pete_try_land_on_platform_add_1_4_a1_mem:  ; CODE XREF: pete_try_land_on_platform+3A   j
-                addq.w  #1,4(a1)
+                addq.w  #1,OBJ_Y_OFFSET(a1)
 pete_apply_platform_launch:                             ; CODE XREF: pete_try_land_on_platform+38   j
                                         ; pete_try_land_on_platform+40   j
                 tst.l   $48(a5)
                 beq.s   pete_try_land_on_platform_clear_bit_0_in_6_a1_mem
-                move.w  $48(a5),$18(a1)
-                move.w  $4A(a5),$1A(a1)
+                move.w  $48(a5),OBJ_SPEED_X_OFFSET(a1)
+                move.w  $4A(a5),OBJ_SPEED_Y_OFFSET(a1)
                 bra.s   pete_try_land_on_platform_pop_d0
 ; ---------------------------------------------------------------------------
 pete_try_land_on_platform_clear_bit_0_in_6_a1_mem:  ; CODE XREF: pete_try_land_on_platform+4A   j
-                bclr    #0,6(a1)
-                bset    #4,7(a1)
-                clr.w   $1A(a1)
+                bclr    #OBJ_FLAG_BIT_GROUND_STOP,OBJ_FLAGS_OFFSET(a1)
+                bset    #4,OBJ_DRAW_FLAGS_OFFSET(a1)
+                clr.w   OBJ_SPEED_Y_OFFSET(a1)
                 cmpi.b  #2,(pete_state).l
                 bne.s   pete_try_land_on_platform_pop_d0
                 move.b  #3,(pete_state).l
@@ -67,8 +67,8 @@ pete_calc_balance_platform_response:                             ; CODE XREF: pe
                 movea.l #balance_platform_height_tbl,a2
                 adda.l  d6,a2
                 clr.w   d7
-                move.w  2(a1),d6
-                sub.w   2(a5),d6
+                move.w  OBJ_X_OFFSET(a1),d6
+                sub.w   OBJ_X_OFFSET(a5),d6
                 subi.w  #$FFBE,d6
                 bmi.w   pete_counterpoise_return
                 cmpi.w  #$80,d6
@@ -76,12 +76,12 @@ pete_calc_balance_platform_response:                             ; CODE XREF: pe
                 lsr.w   #2,d6
                 clr.w   d7
                 move.b  (a2,d6.w),d7
-                add.w   4(a5),d7
+                add.w   OBJ_Y_OFFSET(a5),d7
                 subi.w  #$80,d7
                 tst.w   $48(a5)
                 beq.w   pete_counterpoise_return
-                move.w  2(a1),d6
-                sub.w   2(a5),d6
+                move.w  OBJ_X_OFFSET(a1),d6
+                sub.w   OBJ_X_OFFSET(a5),d6
                 bcc.s   pete_counterpoise_right_side
                 tst.w   $48(a5)
                 bmi.s   pete_counterpoise_cancel_launch

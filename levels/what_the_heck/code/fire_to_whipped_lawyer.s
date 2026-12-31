@@ -20,18 +20,18 @@ fire_to_whipped_lawyer_set_d0_to_hex9b:  ; CODE XREF: fire_to_whipped_lawyer+1C 
                 bne.s   locret_254D6E
                 lea     (object_lawyer_suitcase).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a2),2(a5)
-                move.w  4(a2),4(a5)
-                move.w  #$FA00,$1A(a5)
-                clr.l   $A(a5)
-                move.b  #$40,6(a5) ; '@'
+                move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
+                move.w  #$FA00,OBJ_SPEED_Y_OFFSET(a5)
+                clr.l   OBJ_MOVE_PTR_OFFSET(a5)
+                move.b  #OBJ_GRAVITY_MASK,OBJ_FLAGS_OFFSET(a5) ; '@'
 fire_to_whipped_lawyer_call_find_free_obj_slot_ad06:  ; CODE XREF: fire_to_whipped_lawyer+42   j
                 jsr     (find_free_obj_slot_ad06).l
                 bne.s   locret_254D6E
                 lea     (object_plasma_gun).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a2),2(a5)
-                move.w  4(a2),4(a5)
+                move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
                 jsr     drop_health_atom_from_a2(pc)
                 jsr     (spawn_paper_ad66).l
                 jsr     (spawn_paper_ad66).l

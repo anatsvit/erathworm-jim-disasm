@@ -1,5 +1,5 @@
 jim_activities_collision:                             ; CODE XREF: game_main+24E   p
-                cmpi.b  #$49,(jim_state).l ; 'I'
+                cmpi.b  #JIM_STATE_BITTEN_IN_HALF,(jim_state).l ; 'I'
                 beq.w   locret_24BDA6
                 tst.b   (level_finish_enable).l
                 bne.w   locret_24BDA6
@@ -7,7 +7,7 @@ jim_activities_collision:                             ; CODE XREF: game_main+24E
                 beq.w   locret_24BDA6
                 clr.b   (is_chain_activity_under_jim).l
                 clr.b   (is_jim_sliding).l
-                cmpi.b  #$60,(jim_ride_obj_id).l ; '`'
+                cmpi.b  #RIDE_ID_CAGE,(jim_ride_obj_id).l ; '`'
                 beq.w   locret_24BDA6
                 move.w  (jim_collider_y).l,d6
                 add.w   (camera_y).l,d6

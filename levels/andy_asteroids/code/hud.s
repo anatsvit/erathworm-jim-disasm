@@ -1,6 +1,6 @@
-                cmpi.b  #$10,(selectedLevelOption).l
+                cmpi.b  #LEVEL_ID_ANDY_FIRST,(selectedLevelOption).l
                 bcs.w   build_sprite_table_mask_f0ff_d1
-                cmpi.b  #$17,(selectedLevelOption).l
+                cmpi.b  #LEVEL_ID_DARKNESS_FIRST,(selectedLevelOption).l
                 bcc.w   build_sprite_table_mask_f0ff_d1
                 andi.w  #$F0FF,d1
                 ori.w   #$500,d1

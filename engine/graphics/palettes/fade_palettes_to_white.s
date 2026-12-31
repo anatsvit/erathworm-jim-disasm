@@ -1,5 +1,5 @@
 fade_palettes_to_white:
-                move.l  #$20,(VDP_CTRL).l ; ' '
+                move.l  #VDP_CRAM_READ_0,(VDP_CTRL).l ; ' '
                 lea     (cram_work_buf).l,a1
                 move.w  #$3F,d0 ; '?'
 fade_palettes_to_white_loop_write_a1_mem:  ; CODE XREF: fade_palettes_to_white+1A   j
@@ -9,7 +9,7 @@ fade_palettes_to_white_loop_write_a1_mem:  ; CODE XREF: fade_palettes_to_white+1
 fade_palettes_to_white_set_d0_to_hex3f:  ; CODE XREF: fade_palettes_to_white+78   j
                 move.w  #$3F,d0 ; '?'
                 lea     (cram_work_buf).l,a0
-                move.l  #$C0000000,(VDP_CTRL).l
+                move.l  #VDP_CRAM_WRITE_0,(VDP_CTRL).l
                 bsr.w   wait_for_vblank
 fade_palettes_to_white_load_a0_mem_into_d2:  ; CODE XREF: fade_palettes_to_white+74   j
                 move.w  (a0),d2

@@ -9,8 +9,8 @@ collision_with_plant:                             ; DATA XREF: ROM:000036B4   o
                 st      (sound_fx_enable).l
                 move.w  (sp)+,(sound_fx_enable).l
                 move.b  #2,$47(a1)
-                move.l  #anim_pete_plant_attack_jim,$20(a1)
-                clr.b   $37(a1)
+                move.l  #anim_pete_plant_attack_jim,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
 plant_collision_return:                          ; CODE XREF: collision_with_plant+6   j
                                         ; collision_with_plant+E   j
                 rts

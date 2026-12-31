@@ -1,11 +1,11 @@
 show_level_zero_splash:
-                cmpi.b  #0,(selectedLevelOption).l
+                cmpi.b  #LEVEL_ID_NEW_JUNK_CITY,(selectedLevelOption).l
                 bne.w   locret_2513F6
                 jsr     fill_palettes_black(pc)
                 jsr     destroy_all_objects(pc)
                 jsr     clear_sprite_table(pc)
                 jsr     clear_obj_array(pc)
-                move.w  #$8B00,(VDP_CTRL).l
+                move.w  #VDP_SCROLL_FULL,(VDP_CTRL).l
                 clr.l   (bg_anim_data_ptr).l
                 clr.w   (bg_anim_data_size).l
                 jsr     reset_vscroll(pc)
@@ -13,10 +13,10 @@ show_level_zero_splash:
                 move.w  #0,d3
                 jsr     set_hscroll(pc)
                 lea     (level_zero_splash_map_rnc).l,a0
-                lea     ($E000).l,a1
+                lea     (VRAM_PLANE_B_BASE).l,a1
                 jsr     pre_unpack_rnc(pc)
                 lea     (level_zero_splash_map_rnc).l,a0
-                lea     ($C000).l,a1
+                lea     (VRAM_PLANE_A_BASE).l,a1
                 jsr     pre_unpack_rnc(pc)
                 lea     (splash_options_tiles_rnc).l,a0
                 lea     (0).w,a1
@@ -33,7 +33,7 @@ show_level_zero_splash_loop_push_d4:    ; CODE XREF: show_level_zero_splash+8A  
                 lea     (black_palette).l,a0
                 jsr     fade_cram_step_1_line(pc)
                 lea     (level_zero_splash_map_rnc).l,a0
-                lea     ($C000).l,a1
+                lea     (VRAM_PLANE_A_BASE).l,a1
                 jsr     pre_unpack_rnc(pc)
                 move.w  #$3C,d4 ; '<'
 show_level_zero_splash_loop_push_d4_2:  ; CODE XREF: show_level_zero_splash+BA   j
@@ -53,7 +53,7 @@ show_level_zero_splash_loop_push_d4_3:  ; CODE XREF: show_level_zero_splash+D6  
                 dbf     d4,show_level_zero_splash_loop_push_d4_3
 show_level_zero_splash_call_fade_palettes_to_black:  ; CODE XREF: show_level_zero_splash+D4   j
                 jsr     fade_palettes_to_black(pc)
-                cmpi.b  #1,(demo_mode).l
+                cmpi.b  #DEMO_PLAY,(demo_mode).l
                 bne.w   locret_2513F6
                 move.l  (sp)+,d0
                 bra.w   play_demo_input_frame_call_destroy_all_objects

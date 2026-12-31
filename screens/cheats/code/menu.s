@@ -11,7 +11,7 @@ write_cheat_menu_cursor:
 
 cheat_menu:                             ; CODE XREF: cheat_code+28C   p
                 bsr.w   disable_skip
-                move.w  #$8C81,(VDP_CTRL).l ; SET_32_TILES_WIDTH_MODE
+                move.w  #VDP_MODE4_H40,(VDP_CTRL).l ; SET_32_TILES_WIDTH_MODE
                                         ; DISABLE_SHADOW_HIGHLIGHT_MODE
                                         ; NO_INTERLACE_MODE
                                         ; DISABLE_EXTERNAL_PIXEL_BUS
@@ -122,7 +122,7 @@ cheat_menu_call_wait_for_vblank:        ; CODE XREF: cheat_menu+236   j
                 beq.s   cheat_menu_set_vdp_ctrl_to_c06a0000
                 move.w  #$C0,d1
 cheat_menu_set_vdp_ctrl_to_c06a0000:    ; CODE XREF: cheat_menu+1C4   j
-                move.l  #$C06A0000,(VDP_CTRL).l
+                move.l  #VDP_CRAM_WRITE_BYTE_6A,(VDP_CTRL).l
                 move.w  d1,(VDP_DATA).l
 cheat_menu_call_is_joypad_button_up:    ; CODE XREF: cheat_menu+1B4   j
                 bsr.w   is_joypad_button_up

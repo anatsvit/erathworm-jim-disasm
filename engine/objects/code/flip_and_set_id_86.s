@@ -1,5 +1,5 @@
 flip_obj_and_set_id_86:
-                eori.b  #$FF,9(a1)
-                move.b  #$86,(a1)
+                eori.b  #$FF,OBJ_FLIP_X_OFFSET(a1)
+                move.b  #OBJ_ID_GENERIC,(a1)
                 rts
 ; End of function flip_obj_and_set_id_86

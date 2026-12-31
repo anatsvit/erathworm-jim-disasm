@@ -8,11 +8,11 @@ fire_to_egg_with_needles:                             ; DATA XREF: ROM:000037EC 
 ; ---------------------------------------------------------------------------
 whip_to_prickly_egg:                             ; CODE XREF: fire_to_egg_with_needles+A   j
                                         ; DATA XREF: ROM:00003928   o
-                move.b  #$86,(a2)
-                move.l  #anim_needle_egg_explode,$20(a2)
-                clr.l   $A(a2)
-                clr.b   6(a2)
-                clr.w   $18(a2)
-                clr.w   $1A(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                move.l  #anim_needle_egg_explode,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.l   OBJ_MOVE_PTR_OFFSET(a2)
+                clr.b   OBJ_FLAGS_OFFSET(a2)
+                clr.w   OBJ_SPEED_X_OFFSET(a2)
+                clr.w   OBJ_SPEED_Y_OFFSET(a2)
                 rts
 ; End of function fire_to_egg_with_needles

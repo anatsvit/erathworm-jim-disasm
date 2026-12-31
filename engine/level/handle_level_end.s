@@ -1,7 +1,7 @@
 handle_level_end:                           ; CODE XREF: game_main+290   p
                 tst.b   (level_end_timer).l
                 beq.w   locret_245ADA
-                cmpi.b  #$FF,(level_end_timer).l
+                cmpi.b  #LEVEL_END_IMMEDIATE,(level_end_timer).l
                 beq.s   handle_level_end_test_is_chicken_boss_fight
                 subq.b  #1,(level_end_timer).l
                 bne.w   locret_245ADA
@@ -13,11 +13,11 @@ handle_level_end_test_is_chicken_boss_fight:  ; CODE XREF: handle_level_end+12  
 handle_level_end_set_andy_asteroids_race_result_to_1:  ; CODE XREF: handle_level_end+24   j
                 move.b  #1,(andy_asteroids_race_result).l
 handle_level_end_compare_selectedleveloption_with_4:  ; CODE XREF: handle_level_end+2C   j
-                cmpi.b  #4,(selectedLevelOption).l
+                cmpi.b  #LEVEL_ID_SNOT_1,(selectedLevelOption).l
                 beq.w   handle_level_end_call_fade_palettes_to_black
-                cmpi.b  #5,(selectedLevelOption).l
+                cmpi.b  #LEVEL_ID_SNOT_2,(selectedLevelOption).l
                 beq.w   handle_level_end_call_fade_palettes_to_black
-                cmpi.b  #$1C,(selectedLevelOption).l
+                cmpi.b  #LEVEL_ID_PSYCROW,(selectedLevelOption).l
                 beq.w   handle_level_end_call_fade_palettes_to_black
                 bsr.w   show_groovy_screen
 handle_level_end_call_fade_palettes_to_black:  ; CODE XREF: handle_level_end+3E   j

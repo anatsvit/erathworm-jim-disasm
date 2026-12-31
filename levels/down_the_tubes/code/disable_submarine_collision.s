@@ -4,7 +4,7 @@ activity_disable_submarine_collision:   ; DATA XREF: ROM:000056C0   o
                 movea.l (submarine_obj_ptr).l,a5
                 cmpi.b  #$40,(a5) ; '@'
                 bne.s   locret_24E85A
-                move.b  #$86,(a5)
+                move.b  #OBJ_ID_GENERIC,(a5)
 locret_24E85A:                          ; CODE XREF: activity_disable_submarine_collision+18   j
                 rts
 ; End of function activity_disable_submarine_collision

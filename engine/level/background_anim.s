@@ -5,7 +5,7 @@ background_anim:                        ; CODE XREF: game_main+17E   p
                                         ; game_main+2B4   p ...
                 tst.b   (conveyor_stop_timer).l
                 bne.w   locret_24AC2A
-                cmpi.b  #2,(demo_mode).l
+                cmpi.b  #DEMO_RECORD,(demo_mode).l
                 beq.w   locret_24AC2A
                 btst    #0,(frame_counter).l
                 bne.w   locret_24AC2A
@@ -23,7 +23,7 @@ background_anim_load_bg_anim_data_ptr_into_a0:  ; CODE XREF: lvl5_lab_level_init
 background_anim_write_bg_anim_offset:   ; CODE XREF: background_anim+44   j
                 move.w  d0,(bg_anim_offset).l
                 adda.l  d0,a0
-                move.w  #$8174,(VDP_CTRL).l ; GENESIS_DISPLAY_MODE_BIT2
+                move.w  #VDP_MODE2_DMA_ON,(VDP_CTRL).l ; GENESIS_DISPLAY_MODE_BIT2
                                         ; SET_NTSC_MODE
                                         ; ENABLE_DMA
                                         ; ENABLE_VBLANK
@@ -31,7 +31,7 @@ background_anim_write_bg_anim_offset:   ; CODE XREF: background_anim+44   j
                                         ; GENESIS_DISPLAY_MODE_BIT7
                 move    sr,-(sp)
                 ori     #$700,sr
-                move.w  #$100,(IO_Z80BUS).l
+                move.w  #Z80_BUS_CMD_REQUEST,(IO_Z80BUS).l
 background_anim_loop_test_bit_0_in_io_z80bus:  ; CODE XREF: background_anim+6E   j
                 btst    #0,(IO_Z80BUS).l
                 bne.s   background_anim_loop_test_bit_0_in_io_z80bus
@@ -44,7 +44,7 @@ background_anim_loop_test_bit_0_in_io_z80bus:  ; CODE XREF: background_anim+6E  
                 move.w  (a0)+,(VDP_CTRL).l
                 move.w  (a0)+,(VDP_CTRL).l
                 move.l  (vdp_dma_cmd_temp).l,(VDP_CTRL).l
-                move.w  #$8164,(VDP_CTRL).l ; GENESIS_DISPLAY_MODE_BIT2
+                move.w  #VDP_MODE2_DMA_OFF,(VDP_CTRL).l ; GENESIS_DISPLAY_MODE_BIT2
                                         ; SET_NTSC_MODE
                                         ; DISABLE_DMA
                                         ; ENABLE_VBLANK
@@ -58,7 +58,7 @@ background_anim_loop_load_vdp_ctrl_into_d0:  ; CODE XREF: background_anim+BA   j
                 move.w  (sp)+,d0
                 move    sr,-(sp)
                 ori     #$700,sr
-                move.w  #0,(IO_Z80BUS).l
+                move.w  #Z80_BUS_CMD_RELEASE,(IO_Z80BUS).l
                 move    (sp)+,sr
 locret_24AC2A:                          ; CODE XREF: background_anim+6   j
                                         ; background_anim+12   j ...

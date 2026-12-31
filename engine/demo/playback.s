@@ -1,5 +1,5 @@
 play_demo_input_frame:                             ; CODE XREF: game_main+2A2   p
-                cmpi.b  #1,(demo_mode).l
+                cmpi.b  #DEMO_PLAY,(demo_mode).l
                 bne.s   locret_24D608
                 tst.b   (demo_repeat_count).l
                 bne.s   play_demo_input_frame_write_joypad_state
@@ -24,10 +24,10 @@ play_demo_input_frame_clear_demo_repeat_count:  ; CODE XREF: play_demo_input_fra
                 bsr.w   destroy_all_objects
                 bsr.w   fade_palettes_to_black
                 bsr.w   clear_sprite_table
-                move.b  #0,(selectedLevelOption).l
+                move.b  #LEVEL_ID_NEW_JUNK_CITY,(selectedLevelOption).l
                 clr.w   d7
                 move.w  (demo_index).l,d7
-                mulu.w  #6,d7
+                mulu.w  #DEMO_ENTRY_SIZE,d7
                 lea     (demo_table).l,a0
                 move.l  (a0,d7.w),(demo_stream_ptr).l
                 move.b  4(a0,d7.w),(selectedLevelOption).l
@@ -39,7 +39,7 @@ play_demo_input_frame_clear_demo_repeat_count:  ; CODE XREF: play_demo_input_fra
                 move.w  (a0)+,(demo_start_camera_y).l
                 move.l  a0,(demo_stream_ptr).l
                 addq.w  #1,(demo_index).l
-                cmpi.w  #8,(demo_index).l
+                cmpi.w  #DEMO_COUNT,(demo_index).l
                 bne.w   play_demo_input_frame_call_enable_skip
                 clr.w   (demo_index).l
 play_demo_input_frame_call_enable_skip:  ; CODE XREF: play_demo_input_frame+CA   j

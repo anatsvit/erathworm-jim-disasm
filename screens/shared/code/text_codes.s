@@ -194,8 +194,8 @@ txtcode_0F_spawn_object:                             ; DATA XREF: ROM:00005A08  
                 bne.s   txtcode_0f_spawn_object_restore_registers
                 movea.l d2,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  d3,2(a5)
-                move.w  d1,4(a5)
+                move.w  d3,OBJ_X_OFFSET(a5)
+                move.w  d1,OBJ_Y_OFFSET(a5)
 txtcode_0f_spawn_object_restore_registers:  ; CODE XREF: txtcode_0F_spawn_object+26   j
                 movem.l (sp)+,d0-d7/a1-a6
                 rts

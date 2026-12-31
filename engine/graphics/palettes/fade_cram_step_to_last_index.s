@@ -1,7 +1,7 @@
 fade_cram_step_to_last_index:                             ; CODE XREF: fade_palettes_progressively_with_shake+7C   p
                 move.w  (palette_fade_last_index).l,d0
                 lea     (cram_work_buf).l,a1
-                move.l  #$C0000000,(VDP_CTRL).l
+                move.l  #VDP_CRAM_WRITE_0,(VDP_CTRL).l
 fade_cram_step_to_last_index_load_a0_mem_into_d2:  ; CODE XREF: fade_cram_step_to_last_index+70   j
                 move.w  (a0),d2
                 move.w  (a1),d3

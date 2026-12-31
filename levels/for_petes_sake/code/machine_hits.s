@@ -24,15 +24,15 @@ fire_to_machine_load_frame_counter_into_d7:  ; CODE XREF: fire_to_machine+C   j
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 fire_to_machine_test_1_a2_mem:          ; CODE XREF: fire_to_machine+32   j
-                tst.b   1(a2)
+                tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   fire_to_machine_call_free_obj_vram_a2
-                subq.b  #1,1(a2)
+                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
                 rts
 ; ---------------------------------------------------------------------------
 whip_to_machine:                             ; DATA XREF: ROM:000039E8   o
-                cmpi.b  #6,1(a2)
+                cmpi.b  #MACHINE_WHIP_DAMAGE,OBJ_HEALTH_OFFSET(a2)
                 bcs.s   fire_to_machine_call_free_obj_vram_a2
-                subq.b  #6,1(a2)
+                subq.b  #MACHINE_WHIP_DAMAGE,OBJ_HEALTH_OFFSET(a2)
                 rts
 ; ---------------------------------------------------------------------------
 fire_to_machine_call_free_obj_vram_a2:  ; CODE XREF: fire_to_machine+52   j

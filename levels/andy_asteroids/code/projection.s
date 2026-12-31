@@ -4,7 +4,7 @@
 project_tunnel_obj:                             ; CODE XREF: andy_control_rocket+174   p
                                         ; update_andy_super_bubble+10   p ...
                 movem.l d0-d7/a0-a6,-(sp)
-                move.w  $50(a1),d0      ; угол объекта
+                move.w  OBJ_TUNNEL_ANGLE_OFFSET(a1),d0      ; угол объекта
                 addi.w  #$4000,d0       ; +90 градусов
                 lsr.w   #5,d0
                 andi.w  #$3FE,d0        ; индекс в таблице (слова)
@@ -12,7 +12,7 @@ project_tunnel_obj:                             ; CODE XREF: andy_control_rocket
                 move.w  (a0,d0.w),d1    ; синус, амплитуда $7F
                 lea     (cos_tbl).l,a0
                 move.w  (a0,d0.w),d2    ; косинус (та же таблица, сдвиг на четверть)
-                move.w  $52(a1),d0      ; дистанция
+                move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d0      ; дистанция
                 bpl.s   project_tunnel_obj_compare_d0_with_hex7ff
                 clr.w   d0              ; отрицательную считаем нулём
 project_tunnel_obj_compare_d0_with_hex7ff:  ; CODE XREF: project_tunnel_obj+2A   j
@@ -35,7 +35,7 @@ project_tunnel_obj_mulu_d4_d1:          ; CODE XREF: project_tunnel_obj+48   j
 project_tunnel_obj_shift_right_8_d1:    ; CODE XREF: project_tunnel_obj+50   j
                 lsr.l   #8,d1           ; sin * радиус / 256
                 add.w   (vanish_point_x).l,d1
-                move.w  d1,2(a1)        ; экранный X = точка схода + смещение
+                move.w  d1,OBJ_X_OFFSET(a1)        ; экранный X = точка схода + смещение
                 tst.w   d2
                 bpl.s   project_tunnel_obj_mulu_d4_d2
                 neg.w   d2
@@ -48,8 +48,8 @@ project_tunnel_obj_mulu_d4_d2:          ; CODE XREF: project_tunnel_obj+62   j
 project_tunnel_obj_shift_right_8_d2:    ; CODE XREF: project_tunnel_obj+6A   j
                 lsr.l   #8,d2           ; cos * радиус / 256
                 add.w   (vanish_point_y).l,d2
-                move.w  d2,4(a1)        ; экранный Y = точка схода + смещение
-                move.w  $52(a1),d0      ; мёртвый код: d7 затирается movem в конце
+                move.w  d2,OBJ_Y_OFFSET(a1)        ; экранный Y = точка схода + смещение
+                move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d0      ; мёртвый код: d7 затирается movem в конце
                 bmi.s   project_tunnel_obj_clear_bit_5_in_7_a1_mem
                 cmpi.w  #$800,d0
                 bcc.s   project_tunnel_obj_clear_bit_5_in_7_a1_mem
@@ -59,10 +59,10 @@ project_tunnel_obj_shift_right_8_d2:    ; CODE XREF: project_tunnel_obj+6A   j
                 move.w  (a0,d0.w),d7
 project_tunnel_obj_clear_bit_5_in_7_a1_mem:  ; CODE XREF: project_tunnel_obj+7E   j
                                         ; project_tunnel_obj+84   j
-                bclr    #5,7(a1)        ; по умолчанию объект рисуется
-                cmpi.w  #$6A0,$52(a1)
+                bclr    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a1)        ; по умолчанию объект рисуется
+                cmpi.w  #$6A0,OBJ_TUNNEL_DIST_OFFSET(a1)
                 bcs.s   project_tunnel_obj_restore_registers
-                bset    #5,7(a1)        ; пролетел мимо - скрыть (см. build_sprite_table)
+                bset    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a1)        ; пролетел мимо - скрыть (см. build_sprite_table)
 project_tunnel_obj_restore_registers:   ; CODE XREF: project_tunnel_obj+9E   j
                 movem.l (sp)+,d0-d7/a0-a6
                 rts

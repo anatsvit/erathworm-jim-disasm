@@ -3,7 +3,7 @@ lvl5_chi_level_events:                             ; DATA XREF: ROM:0025BEB0   o
                 lea     (obj_01).l,a5
 lvl5_chi_level_events_loop_add_hexe_obj_01_y:  ; CODE XREF: lvl5_chi_level_events+16   j
                 addi.w  #$E,obj_01_y-obj_01(a5)
-                adda.l  #$56,a5 ; 'V'
+                adda.l  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d4,lvl5_chi_level_events_loop_add_hexe_obj_01_y
                 cmpi.b  #$27,(obj_pool_ad4e).l ; '''
                 beq.s   lvl5_chi_level_events_test_chicken_fly_boss_invul_timer
@@ -59,7 +59,7 @@ lvl5_chi_level_events_sub_d6_jim_obj_y:  ; CODE XREF: lvl5_chi_level_events+6C  
                 lea     (obj_01).l,a5
 lvl5_chi_level_events_loop_sub_d6_obj_01_y:  ; CODE XREF: lvl5_chi_level_events+E8   j
                 sub.w   d6,obj_01_y-obj_01(a5)
-                adda.l  #$56,a5 ; 'V'
+                adda.l  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d4,lvl5_chi_level_events_loop_sub_d6_obj_01_y
 locret_24F95A:                          ; CODE XREF: lvl5_chi_level_events+5E   j
                                         ; lvl5_chi_level_events+7E   j ...

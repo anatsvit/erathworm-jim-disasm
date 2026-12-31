@@ -12,8 +12,8 @@ andy_spawn_bubble_call_find_free_obj_slot_ad66:  ; CODE XREF: andy_spawn_bubble+
                 bne.s   locret_24FCCC
                 lea     (object_andy_bubble).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  d1,$50(a5)
-                clr.w   $52(a5)
+                move.w  d1,OBJ_TUNNEL_ANGLE_OFFSET(a5)
+                clr.w   OBJ_TUNNEL_DIST_OFFSET(a5)
 locret_24FCCC:                          ; CODE XREF: andy_spawn_bubble+16   j
                                         ; andy_spawn_bubble+1C   j
                 rts
@@ -25,7 +25,7 @@ andy_spawn_asteroid:                             ; CODE XREF: andy_parse_map_row
                 bne.s   locret_24FCE2
                 lea     (object_andy_asteroid).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  d1,$50(a5)
+                move.w  d1,OBJ_TUNNEL_ANGLE_OFFSET(a5)
 locret_24FCE2:                          ; CODE XREF: andy_spawn_asteroid+4   j
                 rts
 ; End of function andy_spawn_asteroid
@@ -36,7 +36,7 @@ andy_spawn_super_bubble:                             ; CODE XREF: andy_parse_map
                 bne.s   locret_24FCF8
                 lea     (object_andy_super_bubble).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  d1,$50(a5)
+                move.w  d1,OBJ_TUNNEL_ANGLE_OFFSET(a5)
 locret_24FCF8:                          ; CODE XREF: andy_spawn_super_bubble+4   j
                 rts
 ; End of function andy_spawn_super_bubble
@@ -56,7 +56,7 @@ andy_spawn_speed_bubble_call_find_free_obj_slot_ad66:  ; CODE XREF: andy_spawn_s
                 bne.s   locret_24FD26
                 lea     (object_andy_speed_bubble).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  d1,$50(a5)
+                move.w  d1,OBJ_TUNNEL_ANGLE_OFFSET(a5)
 locret_24FD26:                          ; CODE XREF: andy_spawn_speed_bubble+16   j
                                         ; andy_spawn_speed_bubble+1C   j
                 rts

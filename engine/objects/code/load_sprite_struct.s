@@ -21,34 +21,34 @@
 load_sprite_struct:                     ; CODE XREF: jim_fire:load_jim_shot_hitbox   p
                                         ; jim_fire+266   p ...
                 move.b  (a6)+,(a5)      ; obj_id
-                move.b  (a6)+,1(a5)     ; health
-                move.b  (a6)+,6(a5)     ; obj_flags
-                move.b  (a6)+,7(a5)     ; draw_flags
+                move.b  (a6)+,OBJ_HEALTH_OFFSET(a5)     ; health
+                move.b  (a6)+,OBJ_FLAGS_OFFSET(a5)     ; obj_flags
+                move.b  (a6)+,OBJ_DRAW_FLAGS_OFFSET(a5)     ; draw_flags
                 clr.b   8(a5)
                 addq.l  #1,a6           ; skipped_1
-                move.b  (a6)+,9(a5)     ; flip_x
-                move.l  (a6)+,10(a5)    ; move_script
+                move.b  (a6)+,OBJ_FLIP_X_OFFSET(a5)     ; flip_x
+                move.l  (a6)+,OBJ_MOVE_PTR_OFFSET(a5)    ; move_script
                 clr.b   19(a5)
-                clr.l   20(a5)
-                clr.w   24(a5)
-                clr.w   26(a5)
-                clr.b   28(a5)
-                clr.b   29(a5)
-                move.w  (a6)+,30(a5)    ; sprite_attr
-                move.l  (a6)+,32(a5)    ; anim_address
-                move.b  (a6)+,41(a5)    ; vram_blocks
-                clr.l   42(a5)
-                clr.l   46(a5)
-                clr.w   50(a5)
-                clr.b   52(a5)
-                move.b  (a6)+,53(a5)    ; flip_y
-                clr.b   54(a5)
-                clr.b   55(a5)
-                move.b  (a6)+,60(a5)    ; behavior_flags
-                clr.b   61(a5)
-                clr.l   62(a5)
+                clr.l   OBJ_FRAME_PTR_OFFSET(a5)
+                clr.w   OBJ_SPEED_X_OFFSET(a5)
+                clr.w   OBJ_SPEED_Y_OFFSET(a5)
+                clr.b   OBJ_DELTA_X_OFFSET(a5)
+                clr.b   OBJ_DELTA_Y_OFFSET(a5)
+                move.w  (a6)+,OBJ_SPRITE_ATTR_OFFSET(a5)    ; sprite_attr
+                move.l  (a6)+,OBJ_ANIM_PTR_OFFSET(a5)    ; anim_address
+                move.b  (a6)+,OBJ_VRAM_BLOCKS_MINUS_ONE_OFFSET(a5)    ; vram_blocks
+                clr.l   OBJ_VRAM_ALLOC_PTR_OFFSET(a5)
+                clr.l   OBJ_VRAM_ADDR_OFFSET(a5)
+                clr.w   OBJ_SPAWNER_INDEX_OFFSET(a5)
+                clr.b   OBJ_SPAWNER_ID_OFFSET(a5)
+                move.b  (a6)+,OBJ_FLIP_Y_OFFSET(a5)    ; flip_y
+                clr.b   OBJ_MOVE_DELAY_OFFSET(a5)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a5)
+                move.b  (a6)+,OBJ_BEHAVIOR_OFFSET(a5)    ; behavior_flags
+                clr.b   OBJ_ACTIVITY_OFFSET(a5)
+                clr.l   OBJ_LINK_PTR_OFFSET(a5)
                 addq.l  #1,a6           ; skipped_2
-                move.l  (a6)+,66(a5)    ; update_proc
+                move.l  (a6)+,OBJ_UPDATE_PROC_OFFSET(a5)    ; update_proc
                 clr.b   70(a5)
                 clr.l   72(a5)
                 clr.w   80(a5)

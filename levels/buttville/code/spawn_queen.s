@@ -14,8 +14,8 @@ spawn_queen_boss_object:                             ; CODE XREF: spawn_queen_bo
                 lea     (object_queen_boss).l,a6
                 jsr     spawn_object(pc)
                 bne.s   spawn_queen_boss_return
-                addi.w  #$F,2(a5)
-                addi.w  #$1D,4(a5)
+                addi.w  #$F,OBJ_X_OFFSET(a5)
+                addi.w  #$1D,OBJ_Y_OFFSET(a5)
                 move.b  #6,(palette2_index).l
 spawn_queen_boss_return:                          ; CODE XREF: spawn_queen_boss+3A   j
                 rts

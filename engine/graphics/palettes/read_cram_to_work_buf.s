@@ -1,5 +1,5 @@
 read_cram_to_work_buf:                             ; CODE XREF: run_title_and_options_menu+38A   p
-                move.l  #$20,(VDP_CTRL).l ; ' '
+                move.l  #VDP_CRAM_READ_0,(VDP_CTRL).l ; ' '
                 lea     (cram_work_buf).l,a1
                 move.w  #$3F,d0 ; '?'
 read_cram_to_work_buf_loop_write_a1_mem:  ; CODE XREF: read_cram_to_work_buf+1A   j

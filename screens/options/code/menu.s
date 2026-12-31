@@ -5,7 +5,7 @@ run_title_and_options_menu_set_menu_selected_item_to_hexff:  ; CODE XREF: run_ti
                 jsr     (destroy_all_objects).l
                 jsr     (clear_sprite_table).l
                 lea     (options_backmap_rnc).l,a0
-                lea     ($E000).l,a1
+                lea     (VRAM_PLANE_B_BASE).l,a1
                 jsr     (pre_unpack_rnc).l
                 lea     (splash_options_tiles_rnc).l,a0
                 lea     (0).w,a1
@@ -16,13 +16,13 @@ run_title_and_options_menu_set_menu_selected_item_to_hexff:  ; CODE XREF: run_ti
                 lea     (obj_01).l,a5
                 lea     (object_joystick_buttons).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$144,2(a5)
-                move.w  #$168,4(a5)
+                move.w  #$144,OBJ_X_OFFSET(a5)
+                move.w  #$168,OBJ_Y_OFFSET(a5)
                 lea     (obj_02).l,a5
                 lea     (object_joystick_cable).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$11D,2(a5)
-                move.w  #$123,4(a5)
+                move.w  #$11D,OBJ_X_OFFSET(a5)
+                move.w  #$123,OBJ_Y_OFFSET(a5)
                 move.b  #$22,(funchar_text_id).l ; '"'
                 jsr     (draw_funchar_text).l
                 jsr     (draw_difficulty_label).l

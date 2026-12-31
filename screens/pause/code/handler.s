@@ -11,7 +11,7 @@ pause_handler:                           ; CODE XREF: game_main:game_main_call_p
                 jsr     (gems_pause_all).l
                 st      (game_paused).l
                 st      (start_btn_latch).l
-                move.l  #$20,(VDP_CTRL).l ; ' '
+                move.l  #VDP_CRAM_READ_0,(VDP_CTRL).l ; ' '
                 lea     (cram_work_buf).l,a1
                 move.w  #$3F,d0 ; '?'
 pause_handler_loop_write_a1_mem:        ; CODE XREF: pause_handler+4A   j

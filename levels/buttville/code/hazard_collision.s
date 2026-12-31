@@ -2,7 +2,7 @@ collision_with_butt_boss_hazard:                             ; DATA XREF: ROM:00
                 jsr     (do_damage_from_enemy).l
                 move.w  #$FC00,(jim_y_speed).l
                 st      (is_jim_jumping).l
-                move.b  #$C,(jump_hold_timer).l
+                move.b  #JUMP_HOLD_LIMIT,(jump_hold_timer).l
                 rts
 ; End of function collision_with_butt_boss_hazard
 

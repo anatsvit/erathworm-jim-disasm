@@ -16,8 +16,8 @@ collision_with_flying_bomb:                             ; DATA XREF: ROM:0000368
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 offset_flying_bomb_explosion:                             ; CODE XREF: collision_with_flying_bomb+28   j
-                addq.w  #6,2(a5)
-                addi.w  #$5A,4(a5) ; 'Z'
+                addq.w  #6,OBJ_X_OFFSET(a5)
+                addi.w  #$5A,OBJ_Y_OFFSET(a5) ; 'Z'
                 bra.s   flying_bomb_damage_jim
 ; ---------------------------------------------------------------------------
 flying_bomb_spiral_explosion:                             ; CODE XREF: collision_with_flying_bomb+14   j

@@ -2,9 +2,9 @@ update_andy_collision_explosion:                             ; DATA XREF: ROM:ob
                 movem.l d0-d7/a0-a6,-(sp)
                 clr.w   d0
                 move.b  (andy_flight_speed).l,d0
-                add.w   d0,$52(a1)
+                add.w   d0,OBJ_TUNNEL_DIST_OFFSET(a1)
                 jsr     (project_tunnel_obj).l
-                move.w  $52(a1),d0
+                move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d0
                 cmpi.w  #$6A0,d0
                 bcs.s   update_andy_collision_explosion_restore_registers
                 clr.b   (a1)

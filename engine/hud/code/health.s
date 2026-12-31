@@ -43,7 +43,7 @@ build_sprite_table_add_neg_hex196e_d3:  ; CODE XREF: build_sprite_table+39E   j
                 addq.w  #1,a2
                 clr.w   d3
                 move.b  (a2)+,d3
-                subi.b  #$30,d3 ; '0'
+                subi.b  #ASCII_DIGIT_0,d3 ; '0'
                 tst.b   d2
                 bne.s   build_sprite_table_set_a1_mem_to_hex9d
                 tst.b   d3
@@ -60,7 +60,7 @@ build_sprite_table_set_a1_mem_to_hex9d:  ; CODE XREF: build_sprite_table+3D0   j
 build_sprite_table_clear_d3_5:          ; CODE XREF: build_sprite_table+3D4   j
                 clr.w   d3
                 move.b  (a2)+,d3
-                subi.b  #$30,d3 ; '0'
+                subi.b  #ASCII_DIGIT_0,d3 ; '0'
                 tst.b   d2
                 bne.s   build_sprite_table_set_a1_mem_to_hex9d_2
                 tst.b   d3
@@ -77,7 +77,7 @@ build_sprite_table_set_a1_mem_to_hex9d_2:  ; CODE XREF: build_sprite_table+3F4  
 build_sprite_table_clear_d3_6:          ; CODE XREF: build_sprite_table+3F8   j
                 clr.w   d3
                 move.b  (a2)+,d3
-                subi.b  #$30,d3 ; '0'
+                subi.b  #ASCII_DIGIT_0,d3 ; '0'
                 move.w  #$9D,(a1)+
                 move.w  d1,(a1)+
                 addi.w  #-$1980,d3

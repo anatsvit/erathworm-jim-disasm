@@ -23,8 +23,8 @@ andy_play_race_result_sequence_pop_a1:  ; CODE XREF: andy_play_race_result_seque
                 lea     (object_jim_andy_race_loss).l,a6
 andy_play_race_result_sequence_call_load_sprite_struct:  ; CODE XREF: andy_play_race_result_sequence+32   j
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  (jim_x).l,2(a5)
-                move.w  (jim_y).l,4(a5)
+                move.w  (jim_x).l,OBJ_X_OFFSET(a5)
+                move.w  (jim_y).l,OBJ_Y_OFFSET(a5)
                 lea     (jim_obj_id).l,a1
                 clr.b   (a1)
                 jsr     free_obj_vram_a1(pc)

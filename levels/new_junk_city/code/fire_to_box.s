@@ -7,7 +7,7 @@ fire_to_box:                             ; DATA XREF: ROM:00003830   o
                 clr.b   (a2)
                 jsr     (free_obj_vram_a2).l
                 clr.b   (magnet_box_spawned).l
-                btst    #4,7(a2)
+                btst    #4,OBJ_DRAW_FLAGS_OFFSET(a2)
                 bne.s   locret_2559E6
                 clr.b   (magnet_cargo_type).l
 locret_2559E6:                          ; CODE XREF: fire_to_box+28   j
@@ -15,38 +15,38 @@ locret_2559E6:                          ; CODE XREF: fire_to_box+28   j
 ; ---------------------------------------------------------------------------
 whip_to_box:                             ; CODE XREF: fire_to_box+E   j
                                         ; DATA XREF: ROM:0000396C   o
-                btst    #4,7(a2)
+                btst    #4,OBJ_DRAW_FLAGS_OFFSET(a2)
                 beq.s   locret_255A2A
-                move.b  #$86,(a2)
-                clr.l   $A(a2)
-                clr.b   $37(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                clr.l   OBJ_MOVE_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 move.w  (jim_x).l,d7
-                cmp.w   2(a2),d7
+                cmp.w   OBJ_X_OFFSET(a2),d7
                 bcs.s   fire_to_box_add_hex400_hex18_a2_mem
-                move.b  #$86,(a2)
-                move.b  #$40,6(a2) ; '@'
-                subi.w  #$400,$18(a2)
-                move.l  #anim_box_spin_loop,$20(a2)
-                clr.b   $37(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                move.b  #OBJ_GRAVITY_MASK,OBJ_FLAGS_OFFSET(a2) ; '@'
+                subi.w  #$400,OBJ_SPEED_X_OFFSET(a2)
+                move.l  #anim_box_spin_loop,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 clr.b   (magnet_box_spawned).l
 locret_255A2A:                          ; CODE XREF: fire_to_box+38   j
                 rts
 ; ---------------------------------------------------------------------------
 fire_to_box_add_hex400_hex18_a2_mem:    ; CODE XREF: fire_to_box+50   j
-                addi.w  #$400,$18(a2)
-                move.l  #anim_box_tumble_right,$20(a2)
-                clr.b   $37(a2)
+                addi.w  #$400,OBJ_SPEED_X_OFFSET(a2)
+                move.l  #anim_box_tumble_right,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 rts
 ; ---------------------------------------------------------------------------
 launch_box_from_jump_spring:                             ; CODE XREF: fire_to_box+4   j
-                move.l  #anim_jump_spring_bounce,$20(a1)
-                clr.b   $37(a1)
+                move.l  #anim_jump_spring_bounce,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
                 movem.l d4/a1-a2,-(sp)
                 move.b  #$7E,(a2) ; '~'
-                move.l  #anim_box_spin_loop,$20(a2)
-                move.w  #$F000,$1A(a2)
-                move.b  #$40,6(a2) ; '@'
-                bclr    #1,$3C(a2)
+                move.l  #anim_box_spin_loop,OBJ_ANIM_PTR_OFFSET(a2)
+                move.w  #$F000,OBJ_SPEED_Y_OFFSET(a2)
+                move.b  #OBJ_GRAVITY_MASK,OBJ_FLAGS_OFFSET(a2) ; '@'
+                bclr    #OBJ_BEHAVIOR_BIT_KEEP_OFFSCREEN,OBJ_BEHAVIOR_OFFSET(a2)
                 lea     (unk_FFB2EA).l,a1
                 tst.b   (a1)
                 beq.s   fire_to_box_set_d4_to_hex2a

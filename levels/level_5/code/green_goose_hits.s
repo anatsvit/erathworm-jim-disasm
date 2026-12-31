@@ -8,9 +8,9 @@ fire_to_green_goose:                             ; DATA XREF: ROM:00003834   o
 ; ---------------------------------------------------------------------------
 whip_to_green_goose:                             ; CODE XREF: fire_to_green_goose+6   j
                                         ; DATA XREF: ROM:00003970   o
-                move.b  #$86,(a2)
-                move.l  #anim_green_goose_death,$20(a2)
-                clr.b   $37(a2)
-                clr.l   $A(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                move.l  #anim_green_goose_death,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
+                clr.l   OBJ_MOVE_PTR_OFFSET(a2)
                 rts
 ; End of function fire_to_green_goose

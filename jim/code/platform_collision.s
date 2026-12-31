@@ -6,15 +6,15 @@ jim_platform_collision:                             ; CODE XREF: game_main+1E4  
                 bne.s   ropejump_apply_gravity
                 tst.b   (is_jim_on_rocket).l
                 bne.w   jim_platform_collision_clear_platform_type_under_jim_2
-                cmpi.b  #$4F,(jim_state).l ; Если в зубах у щенка
+                cmpi.b  #JIM_STATE_PETE_CARRY,(jim_state).l ; Если в зубах у щенка
                 beq.w   jim_platform_collision_set_platform_type_under_jim
-                cmpi.b  #$46,(jim_state).l ; Если кнут на крючке
+                cmpi.b  #JIM_STATE_HOOK_SWING,(jim_state).l ; Если кнут на крючке
                 beq.w   jim_platform_collision_clear_platform_type_under_jim_2
-                cmpi.b  #$48,(jim_state).l ; Если в конце уровня садится на ракету
+                cmpi.b  #JIM_STATE_EXIT_ROCKET,(jim_state).l ; Если в конце уровня садится на ракету
                 beq.w   jim_platform_collision_clear_platform_type_under_jim_2
-                cmpi.b  #$47,(jim_state).l ; Если голый червяк вертится на вентиляторе
+                cmpi.b  #JIM_STATE_FAN_SPIN,(jim_state).l ; Если голый червяк вертится на вентиляторе
                 beq.w   jim_platform_collision_clear_platform_type_under_jim_2
-                cmpi.b  #$49,(jim_state).l ; Если смерть в результате перекуса пополам
+                cmpi.b  #JIM_STATE_BITTEN_IN_HALF,(jim_state).l ; Если смерть в результате перекуса пополам
                 beq.w   jim_platform_collision_load_jim_y_speed_into_d0
                 tst.b   (is_jim_hanging).l
                 bne.w   locret_24A46C
@@ -162,7 +162,7 @@ jim_platform_collision_clear_jim_y_speed:  ; CODE XREF: jim_platform_collision+2
                 beq.s   jim_platform_collision_compare_jim_state_with_hex48
                 move.l  #anim_naked_worm_land,(jim_anim_offset).l
 jim_platform_collision_compare_jim_state_with_hex48:  ; CODE XREF: jim_platform_collision+26E   j
-                cmpi.b  #$48,(jim_state).l ; 'H'
+                cmpi.b  #JIM_STATE_EXIT_ROCKET,(jim_state).l ; 'H'
                 beq.w   locret_24A46C
                 clr.b   (jim_idle_anim_delay).l
                 clr.b   (jim_walking_direction).l
@@ -191,7 +191,7 @@ select_jim_platform_landing:                             ; CODE XREF: jim_platfo
                 move.l  #anim_naked_worm_land,(jim_anim_offset).l
 jim_platform_collision_compare_jim_state_with_hex46:  ; CODE XREF: select_jim_platform_landing+E   j
                                         ; select_jim_platform_landing+26   j
-                cmpi.b  #$46,(jim_state).l ; 'F'
+                cmpi.b  #JIM_STATE_HOOK_SWING,(jim_state).l ; 'F'
                 beq.w   locret_24A46C
                 clr.b   (timer_whip_blocking).l
                 rts
@@ -206,7 +206,7 @@ jim_land_in_motion_on_platform:                             ; CODE XREF: select_
                 move.l  #anim_naked_worm_land_moving,(jim_anim_offset).l
 jim_platform_collision_compare_jim_state_with_hex46_2:  ; CODE XREF: jim_land_in_motion_on_platform+6   j
                                         ; jim_land_in_motion_on_platform+1E   j
-                cmpi.b  #$46,(jim_state).l ; 'F'
+                cmpi.b  #JIM_STATE_HOOK_SWING,(jim_state).l ; 'F'
                 beq.w   locret_24A46C
                 clr.b   (timer_whip_blocking).l
                 rts
@@ -235,15 +235,15 @@ jim_platform_collision_test_is_jim_on_chain:  ; CODE XREF: jim_platform_collisio
 jim_platform_collision_test_is_jim_sliding_2:  ; CODE XREF: jim_platform_collision+38A   j
                 tst.b   (is_jim_sliding).l
                 bne.s   jim_platform_collision_clear_platform_type_under_jim_2
-                cmpi.b  #$FF,(jim_timer_in_air).l
+                cmpi.b  #JIM_AIR_TIMER_MAX,(jim_timer_in_air).l
                 beq.s   jim_platform_collision_compare_jim_timer_in_air_with_hex3c
                 addq.b  #1,(jim_timer_in_air).l
 jim_platform_collision_compare_jim_timer_in_air_with_hex3c:  ; CODE XREF: jim_platform_collision+3A8   j
-                cmpi.b  #$3C,(jim_timer_in_air).l ; '<'
+                cmpi.b  #JIM_AIR_FALL_THRESHOLD,(jim_timer_in_air).l ; '<'
                 bne.w   locret_24A46C
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.s   locret_24A464
-                cmpi.b  #$D,(jim_state).l
+                cmpi.b  #JIM_STATE_AIR_WHIP,(jim_state).l
                 beq.s   locret_24A464
                 move.l  #anim_jim_falling_start,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l

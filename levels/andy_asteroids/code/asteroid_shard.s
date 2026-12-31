@@ -3,11 +3,11 @@ update_asteroid_shard:                             ; DATA XREF: ROM:object_aster
                 clr.w   d0
                 move.b  (andy_flight_speed).l,d0
                 addq.w  #8,d0
-                add.w   d0,$52(a1)
-                move.w  $18(a1),d0
-                add.w   d0,$50(a1)
+                add.w   d0,OBJ_TUNNEL_DIST_OFFSET(a1)
+                move.w  OBJ_SPEED_X_OFFSET(a1),d0
+                add.w   d0,OBJ_TUNNEL_ANGLE_OFFSET(a1)
                 jsr     project_tunnel_obj(pc)
-                move.w  $52(a1),d0
+                move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d0
                 cmpi.w  #$6A0,d0
                 bcs.s   update_asteroid_shard_restore_registers
                 clr.b   (a1)

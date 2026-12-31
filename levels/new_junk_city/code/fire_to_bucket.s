@@ -45,9 +45,9 @@ locret_255256:                          ; CODE XREF: fire_to_bucket_boss+80   j
 ; ---------------------------------------------------------------------------
 fire_to_bucket_boss_load_jim_x_into_d7:  ; CODE XREF: fire_to_bucket_boss+2C   j
                 move.w  (jim_x).l,d7
-                tst.b   9(a2)
+                tst.b   OBJ_FLIP_X_OFFSET(a2)
                 beq.s   fire_to_bucket_boss_compare_d7_with_2_a2_mem
-                cmp.w   2(a2),d7
+                cmp.w   OBJ_X_OFFSET(a2),d7
                 bcs.s   fire_to_bucket_boss_test_1_a2_mem
 fire_to_bucket_boss_load_frame_counter_into_d7:  ; CODE XREF: fire_to_bucket_boss+EE   j
                 move.b  (frame_counter).l,d7
@@ -67,10 +67,10 @@ fire_to_bucket_boss_jump_spawn_whip_air_fx_at_a1:  ; CODE XREF: fire_to_bucket_b
                 bra.w   spawn_whip_air_fx_at_a1
 ; ---------------------------------------------------------------------------
 fire_to_bucket_boss_compare_d7_with_2_a2_mem:  ; CODE XREF: fire_to_bucket_boss+A8   j
-                cmp.w   2(a2),d7
+                cmp.w   OBJ_X_OFFSET(a2),d7
                 bcs.s   fire_to_bucket_boss_load_frame_counter_into_d7
 fire_to_bucket_boss_test_1_a2_mem:      ; CODE XREF: fire_to_bucket_boss+AE   j
-                tst.b   1(a2)
+                tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.w   fire_to_bucket_boss_set_is_bucket_boss_destroyed
 fire_to_bucket_boss_push_d0:            ; CODE XREF: fire_to_bucket_boss+136   j
                                         ; fire_to_bucket_boss+17E   j ...
@@ -79,7 +79,7 @@ fire_to_bucket_boss_push_d0:            ; CODE XREF: fire_to_bucket_boss+136   j
                 move.b  (difficulty_level).l,d0
                 subq.w  #3,d0
                 clr.w   d7
-                move.b  1(a2),d7
+                move.b  OBJ_HEALTH_OFFSET(a2),d7
                 add.w   d0,d7
                 tst.b   (is_whip_attack).l
                 beq.w   fire_to_bucket_boss_test_d7
@@ -92,20 +92,20 @@ fire_to_bucket_boss_test_d7:            ; CODE XREF: fire_to_bucket_boss+112   j
                 bgt.w   fire_to_bucket_boss_write_1_a2_mem
                 clr.w   d7
 fire_to_bucket_boss_write_1_a2_mem:     ; CODE XREF: fire_to_bucket_boss+120   j
-                move.b  d7,1(a2)
+                move.b  d7,OBJ_HEALTH_OFFSET(a2)
                 move.l  (sp)+,d0
                 bra.w   fire_to_bucket_boss_test_is_whip_attack
 ; ---------------------------------------------------------------------------
 fire_to_bucket_boss_test_1_a2_mem_2:    ; CODE XREF: fire_to_bucket_boss+20   j
-                tst.b   1(a2)
+                tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   fire_to_bucket_boss_set_hexa_a2_mem_to_bucket_boss_drive
                 bra.s   fire_to_bucket_boss_push_d0
 ; ---------------------------------------------------------------------------
 fire_to_bucket_boss_set_hexa_a2_mem_to_bucket_boss_drive:  ; CODE XREF: fire_to_bucket_boss+134   j
-                move.l  #bucket_boss_drive,$A(a2)
+                move.l  #bucket_boss_drive,OBJ_MOVE_PTR_OFFSET(a2)
                 move.b  #3,(bucket_boss_phase).l
-                clr.b   $36(a2)
-                move.b  #$FA,1(a2)
+                clr.b   OBJ_MOVE_DELAY_OFFSET(a2)
+                move.b  #BUCKET_PHASE_3_HP,OBJ_HEALTH_OFFSET(a2)
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_25532E
                 movem.l d0-d1/a0-a1/a6,-(sp)
@@ -118,15 +118,15 @@ locret_25532E:                          ; CODE XREF: fire_to_bucket_boss+158   j
                 rts
 ; ---------------------------------------------------------------------------
 fire_to_bucket_boss_test_1_a2_mem_3:    ; CODE XREF: fire_to_bucket_boss+14   j
-                tst.b   1(a2)
+                tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.w   fire_to_bucket_boss_set_hexa_a2_mem_to_bucket_boss_transform
                 bra.w   fire_to_bucket_boss_push_d0
 ; ---------------------------------------------------------------------------
 fire_to_bucket_boss_set_hexa_a2_mem_to_bucket_boss_transform:  ; CODE XREF: fire_to_bucket_boss+17A   j
-                move.l  #bucket_boss_transform,$A(a2)
+                move.l  #bucket_boss_transform,OBJ_MOVE_PTR_OFFSET(a2)
                 move.b  #5,(bucket_boss_phase).l
-                clr.b   $36(a2)
-                move.b  #$FA,1(a2)
+                clr.b   OBJ_MOVE_DELAY_OFFSET(a2)
+                move.b  #BUCKET_PHASE_5_HP,OBJ_HEALTH_OFFSET(a2)
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_255378
                 movem.l d0-d1/a0-a1/a6,-(sp)
@@ -139,15 +139,15 @@ locret_255378:                          ; CODE XREF: fire_to_bucket_boss+1A2   j
                 rts
 ; ---------------------------------------------------------------------------
 fire_to_bucket_boss_test_1_a2_mem_4:    ; CODE XREF: fire_to_bucket_boss+8   j
-                tst.b   1(a2)
+                tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   fire_to_bucket_boss_set_hexa_a2_mem_to_bucket_boss_guard
                 bra.w   fire_to_bucket_boss_push_d0
 ; ---------------------------------------------------------------------------
 fire_to_bucket_boss_set_hexa_a2_mem_to_bucket_boss_guard:  ; CODE XREF: fire_to_bucket_boss+1C4   j
-                move.l  #bucket_boss_guard,$A(a2)
+                move.l  #bucket_boss_guard,OBJ_MOVE_PTR_OFFSET(a2)
                 move.b  #2,(bucket_boss_phase).l
-                clr.b   $36(a2)
-                move.b  #$96,1(a2)
+                clr.b   OBJ_MOVE_DELAY_OFFSET(a2)
+                move.b  #BUCKET_PHASE_2_HP,OBJ_HEALTH_OFFSET(a2)
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_2553C0
                 movem.l d0-d1/a0-a1/a6,-(sp)

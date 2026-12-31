@@ -23,13 +23,13 @@ activity_start_chicken_boss_set_camera_target_x_to_f90:  ; CODE XREF: activity_s
                 lea     (obj_pool_ad4e).l,a5
                 lea     (object_lever_chicken_boss).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$1052,2(a5)
-                move.w  #$3F0,4(a5)
+                move.w  #$1052,OBJ_X_OFFSET(a5)
+                move.w  #$3F0,OBJ_Y_OFFSET(a5)
                 lea     (unk_FFAF38).l,a5
                 lea     (object_small_explode).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$1052,2(a5)
-                move.w  #$3F0,4(a5)
+                move.w  #$1052,OBJ_X_OFFSET(a5)
+                move.w  #$3F0,OBJ_Y_OFFSET(a5)
                 move.b  #5,(palette2_index).l
                 lea     (chicken_boss_pose_01).l,a0
                 clr.w   d4
@@ -41,8 +41,8 @@ activity_start_chicken_boss_set_camera_target_x_to_f90:  ; CODE XREF: activity_s
                 bne.w   locret_24DE7A
                 lea     (object_chicken_boss).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$10B9,2(a5)
-                move.w  #$46F,4(a5)
+                move.w  #$10B9,OBJ_X_OFFSET(a5)
+                move.w  #$46F,OBJ_Y_OFFSET(a5)
                 movea.l a5,a2
                 lea     (chicken_boss_pose_01).l,a0
                 lea     (chicken_boss_part_anims).l,a1
@@ -62,33 +62,33 @@ activity_start_chicken_boss_address_of_object_chicken_boss_part:  ; CODE XREF: a
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 clr.w   d7
                 move.b  (a0)+,d7
-                add.w   2(a2),d7
+                add.w   OBJ_X_OFFSET(a2),d7
                 subi.w  #$80,d7
-                move.w  d7,2(a5)
+                move.w  d7,OBJ_X_OFFSET(a5)
                 clr.w   d7
                 move.b  (a0)+,d7
-                add.w   4(a2),d7
+                add.w   OBJ_Y_OFFSET(a2),d7
                 subi.w  #$80,d7
-                move.w  d7,4(a5)
+                move.w  d7,OBJ_Y_OFFSET(a5)
                 clr.w   d7
                 move.b  (a0)+,d7
                 beq.s   activity_start_chicken_boss_load_a0_mem_into_d7
                 add.w   d7,d7
                 add.w   d7,d7
-                move.l  (a1,d7.w),$20(a5)
+                move.l  (a1,d7.w),OBJ_ANIM_PTR_OFFSET(a5)
 activity_start_chicken_boss_load_a0_mem_into_d7:  ; CODE XREF: activity_start_chicken_boss+12E   j
                 move.b  (a0)+,d7
-                clr.b   9(a5)
+                clr.b   OBJ_FLIP_X_OFFSET(a5)
                 btst    #0,d7
                 beq.s   activity_start_chicken_boss_clear_hex35_a5_mem
-                st      9(a5)
+                st      OBJ_FLIP_X_OFFSET(a5)
 activity_start_chicken_boss_clear_hex35_a5_mem:  ; CODE XREF: activity_start_chicken_boss+144   j
-                clr.b   $35(a5)
+                clr.b   OBJ_FLIP_Y_OFFSET(a5)
                 btst    #1,d7
                 beq.s   activity_start_chicken_boss_add_hex56_a5
-                st      $35(a5)
+                st      OBJ_FLIP_Y_OFFSET(a5)
 activity_start_chicken_boss_add_hex56_a5:  ; CODE XREF: activity_start_chicken_boss+152   j
-                adda.l  #$56,a5 ; 'V'
+                adda.l  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d4,activity_start_chicken_boss_test_a5_mem
 locret_24DE7A:                          ; CODE XREF: activity_start_chicken_boss+6   j
                                         ; activity_start_chicken_boss+BE   j

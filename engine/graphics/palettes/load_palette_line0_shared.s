@@ -5,7 +5,7 @@ load_palette_line0_shared:                             ; CODE XREF: show_continu
                 move.w  #$F,d0
 load_palette_line0_shared_set_vdp_ctrl_to_c0000000:  ; CODE XREF: load_palette_4lines+2C   j
                                         ; load_palette+22   j ...
-                move.l  #$C0000000,(VDP_CTRL).l ; DO_WRITE_TO_CRAM_AT_$0000_ADDR
+                move.l  #VDP_CRAM_WRITE_0,(VDP_CTRL).l ; DO_WRITE_TO_CRAM_AT_$0000_ADDR
                                         ; DO_OPERATION_WITHOUT_DMA
 load_palette_line0_shared_loop_write_vdp_data:  ; CODE XREF: load_palette_line0_shared+1C   j
                 move.w  (a0)+,(VDP_DATA).l

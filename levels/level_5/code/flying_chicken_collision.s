@@ -1,16 +1,16 @@
 collision_with_chicken_boss_flying:                             ; DATA XREF: ROM:00003680   o
-                movea.l $14(a1),a4
+                movea.l OBJ_FRAME_PTR_OFFSET(a1),a4
                 clr.l   d7
-                move.b  2(a4),d7
+                move.b  FRAME_LEFT_OFFSET(a4),d7
                 clr.w   d5
-                move.b  4(a4),d5
+                move.b  FRAME_RIGHT_OFFSET(a4),d5
                 add.w   d5,d7
                 lsr.w   #1,d7
-                add.w   2(a1),d7
+                add.w   OBJ_X_OFFSET(a1),d7
                 clr.w   d6
-                move.b  2(a3),d6
+                move.b  FRAME_LEFT_OFFSET(a3),d6
                 clr.w   d5
-                move.b  4(a3),d5
+                move.b  FRAME_RIGHT_OFFSET(a3),d5
                 add.w   d5,d6
                 lsr.w   #1,d6
                 add.w   (jim_x).l,d6
@@ -18,7 +18,7 @@ collision_with_chicken_boss_flying:                             ; DATA XREF: ROM
                 beq.s   collision_with_chicken_boss_flying_clear_d7
                 bmi.s   collision_with_chicken_boss_flying_negate_d7
                 mulu.w  #$28,d7 ; '('
-                move.w  d7,$18(a1)
+                move.w  d7,OBJ_SPEED_X_OFFSET(a1)
                 neg.w   d7
                 move.w  d7,(jim_delta_x_speed).l
                 bra.s   collision_with_chicken_boss_flying_clear_d7
@@ -28,20 +28,20 @@ collision_with_chicken_boss_flying_negate_d7:  ; CODE XREF: collision_with_chick
                 mulu.w  #$28,d7 ; '('
                 move.w  d7,(jim_delta_x_speed).l
                 neg.w   d7
-                move.w  d7,$18(a1)
+                move.w  d7,OBJ_SPEED_X_OFFSET(a1)
 collision_with_chicken_boss_flying_clear_d7:  ; CODE XREF: collision_with_chicken_boss_flying+30   j
                                         ; collision_with_chicken_boss_flying+44   j
                 clr.l   d7
-                move.b  5(a4),d7
+                move.b  FRAME_BOTTOM_OFFSET(a4),d7
                 clr.w   d5
-                move.b  3(a4),d5
+                move.b  FRAME_TOP_OFFSET(a4),d5
                 add.w   d5,d7
                 lsr.w   #1,d7
-                add.w   4(a1),d7
+                add.w   OBJ_Y_OFFSET(a1),d7
                 clr.w   d6
-                move.b  5(a3),d6
+                move.b  FRAME_BOTTOM_OFFSET(a3),d6
                 clr.w   d5
-                move.b  3(a3),d5
+                move.b  FRAME_TOP_OFFSET(a3),d5
                 add.w   d5,d6
                 lsr.w   #1,d6
                 add.w   (jim_y).l,d6
@@ -49,7 +49,7 @@ collision_with_chicken_boss_flying_clear_d7:  ; CODE XREF: collision_with_chicke
                 beq.s   collision_with_chicken_boss_flying_set_d0_to_5
                 bmi.s   collision_with_chicken_boss_flying_negate_d7_2
                 mulu.w  #$1E,d7
-                move.w  d7,$1A(a1)
+                move.w  d7,OBJ_SPEED_Y_OFFSET(a1)
                 neg.w   d7
                 move.w  d7,(jim_y_speed).l
                 bra.s   collision_with_chicken_boss_flying_set_d0_to_5
@@ -59,7 +59,7 @@ collision_with_chicken_boss_flying_negate_d7_2:  ; CODE XREF: collision_with_chi
                 mulu.w  #$1E,d7
                 move.w  d7,(jim_y_speed).l
                 neg.w   d7
-                move.w  d7,$1A(a1)
+                move.w  d7,OBJ_SPEED_Y_OFFSET(a1)
 collision_with_chicken_boss_flying_set_d0_to_5:  ; CODE XREF: collision_with_chicken_boss_flying+84   j
                                         ; collision_with_chicken_boss_flying+98   j
                 move.w  #5,d0

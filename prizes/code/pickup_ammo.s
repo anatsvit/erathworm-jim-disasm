@@ -1,12 +1,12 @@
 pickup_ammo:                             ; DATA XREF: ROM:00003730   o
-                addi.w  #$FA,(ammo_adding_buffer).l
-                move.b  #$86,(a1)
-                move.l  #anim_pickup_stars,$20(a1)
-                clr.b   $37(a1)
+                addi.w  #AMMO_PICKUP_AMOUNT,(ammo_adding_buffer).l
+                move.b  #OBJ_ID_GENERIC,(a1)
+                move.l  #anim_pickup_stars,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_252F96
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($64).w
+                pea     (SFX_PICKUP_AMMO).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

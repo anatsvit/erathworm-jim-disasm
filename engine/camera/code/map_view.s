@@ -3,11 +3,11 @@ handle_map_view_mode:                             ; CODE XREF: andy_control_rock
                 clr.b   (jim_obj_id).l
                 bsr.w   is_joypad_button_a
                 bne.w   handle_map_view_mode_test_is_jim_move_right
-                move.b  #$85,(jim_obj_id).l
+                move.b  #OBJ_ID_JIM,(jim_obj_id).l
                 clr.b   (map_view_mode).l
                 clr.b   (is_jim_blocked_by_enemy).l
                 bsr.w   save_respawn_point
-                cmpi.b  #7,(selectedLevelOption).l
+                cmpi.b  #LEVEL_ID_FOR_PETES_SAKE,(selectedLevelOption).l
                 bne.s   locret_246D8E
                 move.b  #$16,d0
                 bsr.w   find_obj_slot_by_id
@@ -23,8 +23,8 @@ handle_map_view_mode_address_of_object_pete:  ; CODE XREF: handle_map_view_mode+
                 lea     (object_pete).l,a6
                 lea     (obj_01).l,a5
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  (jim_x).l,2(a5)
-                move.w  (jim_y).l,4(a5)
+                move.w  (jim_x).l,OBJ_X_OFFSET(a5)
+                move.w  (jim_y).l,OBJ_Y_OFFSET(a5)
                 move.w  (jim_x).l,(pete_return_x).l
 locret_246D8E:                          ; CODE XREF: handle_map_view_mode+34   j
                 rts

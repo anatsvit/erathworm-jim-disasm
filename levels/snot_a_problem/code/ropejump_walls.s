@@ -5,7 +5,7 @@ ropejump_check_wall_collisions:                             ; CODE XREF: ropejum
                 move.w  #$B7,d7
                 sub.w   (camera_x).l,d7
                 move.w  d7,(jim_collider_x).l
-                move.w  #$800,$18(a1)
+                move.w  #$800,OBJ_SPEED_X_OFFSET(a1)
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.w   locret_2574A2
                 tst.b   (level_end_timer).l
@@ -27,7 +27,7 @@ ropejump_check_wall_collisions_load_jim_x_into_d7:  ; CODE XREF: ropejump_check_
                 move.w  #$1EF,d7
                 sub.w   (camera_x).l,d7
                 move.w  d7,(jim_collider_x).l
-                move.w  #$F800,$18(a1)
+                move.w  #$F800,OBJ_SPEED_X_OFFSET(a1)
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.w   locret_2574A2
                 tst.b   (level_end_timer).l

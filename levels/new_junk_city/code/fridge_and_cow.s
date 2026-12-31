@@ -1,5 +1,5 @@
 fridge_fall:                             ; DATA XREF: ROM:object_fridge   o
-                move.w  4(a1),d7
+                move.w  OBJ_Y_OFFSET(a1),d7
                 cmpi.w  #$41C,d7
                 bcs.s   fridge_check_cow_scene
                 cmpi.b  #6,(cow_scene_state).l
@@ -41,8 +41,8 @@ fridge_check_bounce_height:                             ; CODE XREF: fridge_fall
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 fridge_bounce:                             ; CODE XREF: fridge_fall+8C   j
-                move.w  #$FD00,$18(a1)
-                move.w  #$FB00,$1A(a1)
+                move.w  #$FD00,OBJ_SPEED_X_OFFSET(a1)
+                move.w  #$FB00,OBJ_SPEED_Y_OFFSET(a1)
                 move.b  #5,(cow_scene_state).l
 fridge_fall_return:                          ; CODE XREF: fridge_fall+12   j
                                         ; fridge_fall+5C   j ...
@@ -54,11 +54,11 @@ cow_launch:                             ; DATA XREF: ROM:object_cow   o
                 cmpi.b  #3,(cow_scene_state).l
                 bne.s   locret_258502
                 move.b  #4,(cow_scene_state).l
-                move.l  #anim_cow_launch,$20(a1)
-                move.w  #$400,$18(a1)
-                move.w  #$F000,$1A(a1)
-                clr.b   6(a1)
-                move.b  #$86,(a1)
+                move.l  #anim_cow_launch,OBJ_ANIM_PTR_OFFSET(a1)
+                move.w  #$400,OBJ_SPEED_X_OFFSET(a1)
+                move.w  #$F000,OBJ_SPEED_Y_OFFSET(a1)
+                clr.b   OBJ_FLAGS_OFFSET(a1)
+                move.b  #OBJ_ID_GENERIC,(a1)
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_258502
                 movem.l d0-d1/a0-a1/a6,-(sp)

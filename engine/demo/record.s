@@ -1,5 +1,5 @@
 record_demo_input_frame:
-                cmpi.b  #2,(demo_mode).l
+                cmpi.b  #DEMO_RECORD,(demo_mode).l
                 bne.w   locret_24D560
                 tst.b   (map_view_mode).l
                 bne.w   locret_24D560
@@ -7,7 +7,7 @@ record_demo_input_frame:
                 move.b  (joypad_state).l,d0
                 cmp.b   (demo_pad_state).l,d0
                 bne.s   record_demo_input_frame_test_demo_pad_state
-                cmpi.b  #$FF,(demo_repeat_count).l
+                cmpi.b  #DEMO_REPEAT_MAX,(demo_repeat_count).l
                 beq.s   record_demo_input_frame_test_demo_pad_state
                 addq.b  #1,(demo_repeat_count).l
                 rts
@@ -38,7 +38,7 @@ record_demo_input_frame_test_demo_pad_state:  ; CODE XREF: record_demo_input_fra
                 move.w  d0,(VDP_DATA).l
                 addq.w  #2,d2
                 addq.w  #2,(demo_record_size).l
-                cmpi.w  #$A8C,(demo_record_frame_count).l
+                cmpi.w  #DEMO_FRAME_LIMIT,(demo_record_frame_count).l
                 bcc.s   record_demo_input_frame_address_of_m68k_ram
                 move.l  d2,(demo_stream_ptr).l
 record_demo_input_frame_write_demo_pad_state:  ; CODE XREF: record_demo_input_frame+42   j

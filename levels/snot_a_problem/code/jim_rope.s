@@ -11,7 +11,7 @@ jim_bungee_rope_select_flip:                             ; CODE XREF: update_jim
                 bpl.s   jim_bungee_rope_apply_flip
                 move.b  #$FF,d7
 jim_bungee_rope_apply_flip:                             ; CODE XREF: update_jim_bungee_rope+1E   j
-                move.b  d7,9(a1)
+                move.b  d7,OBJ_FLIP_X_OFFSET(a1)
                 move.b  (rope_anim_index).l,d7
                 andi.w  #$7F,d7
                 add.w   d7,d7
@@ -19,8 +19,8 @@ jim_bungee_rope_apply_flip:                             ; CODE XREF: update_jim_
                 move.l  a0,-(sp)
                 lea     (jim_bungee_rope_anims).l,a0
                 move.l  (a0,d7.w),d7
-                move.l  d7,$20(a1)
-                clr.b   $37(a1)
+                move.l  d7,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
                 movea.l (sp)+,a0
                 rts
 ; End of function update_jim_bungee_rope

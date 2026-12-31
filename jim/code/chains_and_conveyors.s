@@ -1,7 +1,7 @@
 activity_chain:                             ; DATA XREF: ROM:00005604   o
                 tst.b   (is_jim_hanging).l
                 bne.s   locret_24E8A6
-                cmpi.b  #$E,(jim_state).l
+                cmpi.b  #JIM_STATE_CHAIN_DROP,(jim_state).l
                 beq.s   locret_24E8A6
                 st      (is_chain_activity_under_jim).l
 locret_24E8A6:                          ; CODE XREF: activity_chain+6   j

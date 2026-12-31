@@ -6,26 +6,26 @@ ropejump_handle_horizontal_input:                             ; CODE XREF: ropej
 ropejump_handle_horizontal_input_test_is_jim_move_left:  ; CODE XREF: ropejump_handle_horizontal_input+6   j
                 tst.b   (is_jim_move_left).l
                 beq.w   ropejump_handle_horizontal_input_test_is_jim_move_right
-                move.b  #$FF,9(a1)
-                move.w  $18(a1),d7
+                move.b  #$FF,OBJ_FLIP_X_OFFSET(a1)
+                move.w  OBJ_SPEED_X_OFFSET(a1),d7
                 bpl.s   ropejump_handle_horizontal_input_sub_hexb4_d7
                 cmpi.w  #$FA00,d7
                 bcs.s   ropejump_handle_horizontal_input_test_is_jim_move_right
 ropejump_handle_horizontal_input_sub_hexb4_d7:  ; CODE XREF: ropejump_handle_horizontal_input+20   j
                 subi.w  #$B4,d7
-                move.w  d7,$18(a1)
+                move.w  d7,OBJ_SPEED_X_OFFSET(a1)
 ropejump_handle_horizontal_input_test_is_jim_move_right:  ; CODE XREF: ropejump_handle_horizontal_input+12   j
                                         ; ropejump_handle_horizontal_input+26   j
                 tst.b   (is_jim_move_right).l
                 beq.w   locret_2574F6
-                clr.b   9(a1)
-                move.w  $18(a1),d7
+                clr.b   OBJ_FLIP_X_OFFSET(a1)
+                move.w  OBJ_SPEED_X_OFFSET(a1),d7
                 bmi.s   ropejump_handle_horizontal_input_add_hexb4_d7
                 cmpi.w  #$600,d7
                 bcc.s   locret_2574F6
 ropejump_handle_horizontal_input_add_hexb4_d7:  ; CODE XREF: ropejump_handle_horizontal_input+42   j
                 addi.w  #$B4,d7
-                move.w  d7,$18(a1)
+                move.w  d7,OBJ_SPEED_X_OFFSET(a1)
 locret_2574F6:                          ; CODE XREF: ropejump_handle_horizontal_input+8   j
                                         ; ropejump_handle_horizontal_input+36   j ...
                 rts
@@ -55,7 +55,7 @@ ropejump_update_swing_address_of_ropejump_swing_anims_up:  ; CODE XREF: ropejump
                 lea     (ropejump_swing_anims_up).l,a0
                 move.l  (a0,d1.w),d1
 ropejump_update_swing_write_hex20_a1_mem:  ; CODE XREF: ropejump_update_swing+3E   j
-                move.l  d1,$20(a1)
+                move.l  d1,OBJ_ANIM_PTR_OFFSET(a1)
 ropejump_update_swing_add_2_d0:         ; CODE XREF: ropejump_update_swing+20   j
                 addq.w  #2,d0
                 bra.s   ropejump_update_swing_address_of_ropejump_swing_data
@@ -65,7 +65,7 @@ ropejump_update_swing_compare_d7_with_hex80:  ; CODE XREF: ropejump_update_swing
                 beq.w   ropejump_update_swing_set_ropejump_swing_pos_to_ffff
                 addq.w  #2,d0
                 move.w  d0,(ropejump_swing_pos).l
-                tst.b   9(a1)
+                tst.b   OBJ_FLIP_X_OFFSET(a1)
                 bne.w   ropejump_update_swing_sub_d7_jim_collider_x
                 add.w   d7,(jim_collider_x).l
                 bra.w   locret_257572

@@ -30,13 +30,13 @@ whip_to_psycrow_hook:                             ; CODE XREF: fire_to_psycrow_h
                 beq.s   fire_to_psycrow_hook_write_hex18_a2_mem
                 neg.w   d7
 fire_to_psycrow_hook_write_hex18_a2_mem:  ; CODE XREF: fire_to_psycrow_hook+42   j
-                move.w  d7,$18(a2)
-                move.w  #$F800,$1A(a2)
-                move.b  #$86,(a2)
-                move.b  #$40,6(a2) ; '@'
-                clr.l   $A(a2)
-                st      $35(a2)
-                clr.l   $42(a2)
-                bclr    #1,$3C(a2)
+                move.w  d7,OBJ_SPEED_X_OFFSET(a2)
+                move.w  #$F800,OBJ_SPEED_Y_OFFSET(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                move.b  #OBJ_GRAVITY_MASK,OBJ_FLAGS_OFFSET(a2) ; '@'
+                clr.l   OBJ_MOVE_PTR_OFFSET(a2)
+                st      OBJ_FLIP_Y_OFFSET(a2)
+                clr.l   OBJ_UPDATE_PROC_OFFSET(a2)
+                bclr    #OBJ_BEHAVIOR_BIT_KEEP_OFFSCREEN,OBJ_BEHAVIOR_OFFSET(a2)
                 rts
 ; End of function fire_to_psycrow_hook

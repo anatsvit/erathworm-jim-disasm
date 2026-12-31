@@ -18,11 +18,11 @@ fire_to_daemon_load_frame_counter_into_d7:  ; CODE XREF: fire_to_daemon+6   j
                 andi.b  #7,d7
                 bne.s   locret_25406A
                 jsr     (spawn_hit_effect).l
-                tst.b   1(a2)
+                tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   whip_to_daemon
-                subq.b  #1,1(a2)
-                clr.w   $18(a2)
-                clr.w   $1A(a2)
+                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
+                clr.w   OBJ_SPEED_X_OFFSET(a2)
+                clr.w   OBJ_SPEED_Y_OFFSET(a2)
                 rts
 ; ---------------------------------------------------------------------------
 whip_to_daemon:                             ; CODE XREF: fire_to_daemon+2E   j

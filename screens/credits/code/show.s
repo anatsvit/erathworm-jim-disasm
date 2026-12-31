@@ -55,7 +55,7 @@ show_end_credits_loop_add_1_frame_counter:  ; CODE XREF: show_end_credits+100   
                 movem.l (sp)+,d0-d5/a0
                 tst.b   (skip_requested).l
                 bne.s   show_end_credits_save_registers
-                move.l  #$40000010,(VDP_CTRL).l
+                move.l  #VDP_VSCROLL_A,(VDP_CTRL).l
                 move.w  d5,(VDP_DATA).l
                 addq.w  #1,d5
                 andi.w  #$FF,d5

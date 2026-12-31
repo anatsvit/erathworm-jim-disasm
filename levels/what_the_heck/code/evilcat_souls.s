@@ -1,6 +1,6 @@
 evil_cat_soul_follow_jim:                             ; DATA XREF: collision_with_evil_cat_soul+20   o
-                move.w  (jim_x).l,2(a1)
-                move.w  (jim_y).l,4(a1)
+                move.w  (jim_x).l,OBJ_X_OFFSET(a1)
+                move.w  (jim_y).l,OBJ_Y_OFFSET(a1)
                 rts
 ; End of function evil_cat_soul_follow_jim
 
@@ -12,8 +12,8 @@ update_evil_cat_health:                             ; DATA XREF: ROM:obj_evilcat
                 beq.w   locret_259104
                 move.b  d0,(evil_cat_hp_shown).l
                 bne.w   update_evil_cat_health_clear_d0
-                move.l  #anim_evilcat_pillar_break,$20(a1)
-                clr.b   $37(a1)
+                move.l  #anim_evilcat_pillar_break,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
                 st      (is_evil_cat_defeated).l
                 st      (evil_cat_map_update_pending).l
                 st      (camera_lock_y).l
@@ -27,8 +27,8 @@ update_evil_cat_health_clear_d0:        ; CODE XREF: update_evil_cat_health+18  
                 lsl.w   #2,d0
                 move.l  a6,-(sp)
                 lea     (evilcat_pillar_damage_anims).l,a6
-                move.l  (a6,d0.w),$20(a1)
-                clr.b   $37(a1)
+                move.l  (a6,d0.w),OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
                 movea.l (sp)+,a6
 locret_259104:                          ; CODE XREF: update_evil_cat_health+E   j
                                         ; update_evil_cat_health+40   j
@@ -37,18 +37,18 @@ locret_259104:                          ; CODE XREF: update_evil_cat_health+E   
 
 
 collision_with_evil_cat_soul:                             ; DATA XREF: ROM:00003700   o
-                clr.b   6(a1)
-                clr.w   $18(a1)
-                clr.w   $1A(a1)
-                clr.l   $A(a1)
-                clr.b   $36(a1)
-                move.l  #anim_evilcat_soul_orbit_jim,$20(a1)
-                clr.b   $37(a1)
-                move.l  #evil_cat_soul_follow_jim,$42(a1)
-                move.b  (is_jim_left_direction).l,9(a1)
-                move.w  (jim_x).l,2(a1)
-                move.w  (jim_y).l,4(a1)
-                move.b  #$86,(a1)
+                clr.b   OBJ_FLAGS_OFFSET(a1)
+                clr.w   OBJ_SPEED_X_OFFSET(a1)
+                clr.w   OBJ_SPEED_Y_OFFSET(a1)
+                clr.l   OBJ_MOVE_PTR_OFFSET(a1)
+                clr.b   OBJ_MOVE_DELAY_OFFSET(a1)
+                move.l  #anim_evilcat_soul_orbit_jim,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
+                move.l  #evil_cat_soul_follow_jim,OBJ_UPDATE_PROC_OFFSET(a1)
+                move.b  (is_jim_left_direction).l,OBJ_FLIP_X_OFFSET(a1)
+                move.w  (jim_x).l,OBJ_X_OFFSET(a1)
+                move.w  (jim_y).l,OBJ_Y_OFFSET(a1)
+                move.b  #OBJ_ID_GENERIC,(a1)
                 tst.b   (naked_worm_enable).l
                 beq.w   collision_with_evil_cat_soul_use_anim_jim_evilcat_soul_hit
                 move.l  #anim_naked_worm_hit,(jim_anim_offset).l
@@ -59,7 +59,7 @@ collision_with_evil_cat_soul_use_anim_jim_evilcat_soul_hit:  ; CODE XREF: collis
                 st      (is_jim_blocked_by_enemy).l
 collision_with_evil_cat_soul_clear_jim_idle_anim_delay:  ; CODE XREF: collision_with_evil_cat_soul+58   j
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$50,(jim_state).l ; 'P'
+                move.b  #JIM_STATE_EVILCAT_SOUL_HIT,(jim_state).l ; 'P'
                 jsr     (damage_jim_10_invul).l
                 clr.b   (is_jim_fire).l
                 rts
@@ -69,9 +69,9 @@ collision_with_evil_cat_soul_clear_jim_idle_anim_delay:  ; CODE XREF: collision_
 fire_to_evil_cat_soul_boss:                             ; DATA XREF: ROM:000038E8   o
                 jsr     spawn_hit_effect(pc)
 whip_to_evil_cat_soul:                             ; DATA XREF: ROM:00003A24   o
-                tst.b   1(a2)
+                tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.w   locret_259298
-                subq.b  #1,1(a2)
+                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
                 bne.w   locret_259298
                 addq.b  #1,(evil_cat_souls_killed).l
                 clr.b   (a2)
@@ -89,24 +89,24 @@ fire_to_evil_cat_soul_boss_call_find_free_obj_slot_ad06:  ; CODE XREF: fire_to_e
                 bne.w   locret_259298
                 lea     (object_evilcat_soul).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a2),2(a5)
-                move.w  4(a2),4(a5)
-                move.b  9(a1),9(a5)
-                bclr    #7,$3C(a5)
+                move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
+                move.b  OBJ_FLIP_X_OFFSET(a1),OBJ_FLIP_X_OFFSET(a5)
+                bclr    #OBJ_BEHAVIOR_BIT_FIRST_PASS,OBJ_BEHAVIOR_OFFSET(a5)
                 jsr     (find_free_obj_slot_ad06).l
                 bne.w   locret_259298
                 lea     (object_evilcat_soul).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a2),2(a5)
-                move.w  4(a2),4(a5)
-                move.b  9(a1),9(a5)
-                bset    #7,$3C(a5)
+                move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
+                move.b  OBJ_FLIP_X_OFFSET(a1),OBJ_FLIP_X_OFFSET(a5)
+                bset    #OBJ_BEHAVIOR_BIT_FIRST_PASS,OBJ_BEHAVIOR_OFFSET(a5)
                 clr.w   d0
                 move.b  (evil_cat_souls_killed).l,d0
                 subq.w  #1,d0
                 lsl.w   #2,d0
                 lea     (evilcat_soul_digit_anims).l,a6
-                move.l  (a6,d0.w),$20(a5)
+                move.l  (a6,d0.w),OBJ_ANIM_PTR_OFFSET(a5)
                 cmpi.b  #9,(evil_cat_souls_killed).l
                 bne.s   fire_to_evil_cat_soul_boss_call_find_free_obj_slot_ad06_2
                 rts
@@ -116,15 +116,15 @@ fire_to_evil_cat_soul_boss_call_find_free_obj_slot_ad06_2:  ; CODE XREF: fire_to
                 bne.s   locret_259298
                 lea     (object_evilcat_delayed_flame).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$180,2(a5)
-                move.w  #$1A0,4(a5)
+                move.w  #$180,OBJ_X_OFFSET(a5)
+                move.w  #$1A0,OBJ_Y_OFFSET(a5)
                 jsr     (find_free_obj_slot_ad06).l
                 bne.s   locret_259298
                 lea     (object_evilcat_delayed_flame).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$300,2(a5)
-                move.b  #$FF,9(a5)
-                move.w  #$1A0,4(a5)
+                move.w  #$300,OBJ_X_OFFSET(a5)
+                move.b  #$FF,OBJ_FLIP_X_OFFSET(a5)
+                move.w  #$1A0,OBJ_Y_OFFSET(a5)
 locret_259298:                          ; CODE XREF: fire_to_evil_cat_soul_boss+8   j
                                         ; fire_to_evil_cat_soul_boss+10   j ...
                 rts
@@ -132,11 +132,11 @@ locret_259298:                          ; CODE XREF: fire_to_evil_cat_soul_boss+
 
 
 blink_evil_cat_soul:                             ; DATA XREF: ROM:object_evilcat_soul   o
-                bclr    #5,7(a1)
+                bclr    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a1)
                 move.b  (frame_counter).l,d7
                 andi.w  #2,d7
                 bne.w   locret_2592B4
-                bset    #5,7(a1)
+                bset    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a1)
 locret_2592B4:                          ; CODE XREF: blink_evil_cat_soul+10   j
                 rts
 ; End of function blink_evil_cat_soul

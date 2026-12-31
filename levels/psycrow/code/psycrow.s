@@ -11,7 +11,7 @@ update_psycrow_compare_psycrow_state_with_5:  ; CODE XREF: update_psycrow+18   j
                 cmpi.b  #5,(psycrow_state).l
                 bcc.w   update_psycrow_restore_registers
                 clr.w   d3
-                move.b  $1C(a1),d3
+                move.b  OBJ_DELTA_X_OFFSET(a1),d3
                 addq.w  #3,d3
                 bmi.s   update_psycrow_set_d5_to_0
                 cmpi.w  #7,d3
@@ -21,7 +21,7 @@ update_psycrow_set_d5_to_0:             ; CODE XREF: update_psycrow+34   j
                 bra.s   update_psycrow_set_d4_to_0
 ; ---------------------------------------------------------------------------
 update_psycrow_load_2_a1_mem_into_d3:   ; CODE XREF: update_psycrow+3A   j
-                move.w  2(a1),d3
+                move.w  OBJ_X_OFFSET(a1),d3
                 sub.w   (jim_x).l,d3
                 bpl.s   update_psycrow_compare_d3_with_hex1e
                 neg.w   d3
@@ -32,7 +32,7 @@ update_psycrow_compare_d3_with_hex1e:   ; CODE XREF: update_psycrow+4C   j
                 bra.s   update_psycrow_set_d4_to_0
 ; ---------------------------------------------------------------------------
 update_psycrow_load_4_a1_mem_into_d3:   ; CODE XREF: update_psycrow+54   j
-                move.w  4(a1),d3
+                move.w  OBJ_Y_OFFSET(a1),d3
                 sub.w   (jim_y).l,d3
                 bmi.s   update_psycrow_add_hex28_d3
                 cmpi.w  #$28,d3 ; '('
@@ -52,19 +52,19 @@ update_psycrow_set_d5_to_2:             ; CODE XREF: update_psycrow+78   j
 update_psycrow_set_d4_to_0:             ; CODE XREF: update_psycrow+40   j
                                         ; update_psycrow+5A   j ...
                 move.b  #0,d4
-                move.w  2(a1),d3
+                move.w  OBJ_X_OFFSET(a1),d3
                 sub.w   (jim_x).l,d3
                 bmi.s   check_psycrow_turn
                 move.b  #$FF,d4
 check_psycrow_turn:                             ; CODE XREF: update_psycrow+92   j
                 cmp.b   (psycrow_facing).l,d4
                 beq.s   update_psycrow_compare_d5_with_psycrow_state
-                move.b  (psycrow_facing).l,9(a1)
+                move.b  (psycrow_facing).l,OBJ_FLIP_X_OFFSET(a1)
                 move.b  d4,(psycrow_facing).l
-                move.l  #anim_psycrow_turn,$20(a1)
-                clr.b   $37(a1)
+                move.l  #anim_psycrow_turn,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
                 move.b  #4,(psycrow_state).l
-                move.b  #$1E,(psycrow_anim_lock_timer).l
+                move.b  #PSYCROW_ANIM_LOCK_DURATION,(psycrow_anim_lock_timer).l
                 bra.w   update_psycrow_restore_registers
 ; ---------------------------------------------------------------------------
 update_psycrow_compare_d5_with_psycrow_state:  ; CODE XREF: update_psycrow+9E   j
@@ -75,9 +75,9 @@ update_psycrow_compare_d5_with_psycrow_state:  ; CODE XREF: update_psycrow+9E   
                 move.b  d5,(psycrow_state).l
                 lsl.w   #2,d5
                 lea     (psycrow_aim_anims).l,a2
-                move.l  (a2,d5.w),$20(a1)
-                clr.b   $37(a1)
-                move.b  #$1E,(psycrow_anim_lock_timer).l
+                move.l  (a2,d5.w),OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
+                move.b  #PSYCROW_ANIM_LOCK_DURATION,(psycrow_anim_lock_timer).l
 update_psycrow_load_frame_counter_into_d0:  ; CODE XREF: update_psycrow+D4   j
                                         ; update_psycrow+DC   j
                 move.b  (frame_counter).l,d0
@@ -90,7 +90,7 @@ update_psycrow_load_frame_counter_into_d0:  ; CODE XREF: update_psycrow+D4   j
                 adda.l  d0,a2
                 jsr     (scmd_0F_chase_jim).l
                 subq.l  #2,a2
-                move.b  1(a2),d3
+                move.b  OBJ_HEALTH_OFFSET(a2),d3
                 ext.w   d3
                 add.w   (jim_x).l,d3
                 bpl.w   update_psycrow_load_2_a1_mem_into_d1
@@ -99,11 +99,11 @@ update_psycrow_load_frame_counter_into_d0:  ; CODE XREF: update_psycrow+D4   j
                 addq.b  #3,(psycrow_target_slot).l
 update_psycrow_load_2_a1_mem_into_d1:   ; CODE XREF: update_psycrow+132   j
                                         ; update_psycrow+13E   j
-                move.w  2(a1),d1
+                move.w  OBJ_X_OFFSET(a1),d1
                 sub.w   (jim_x).l,d1
-                move.w  4(a1),d2
+                move.w  OBJ_Y_OFFSET(a1),d2
                 sub.w   (jim_y).l,d2
-                move.b  1(a2),d3
+                move.b  OBJ_HEALTH_OFFSET(a2),d3
                 ext.w   d3
                 sub.w   d3,d1
                 addi.w  #$11,d1
@@ -120,8 +120,8 @@ update_psycrow_load_2_a1_mem_into_d1:   ; CODE XREF: update_psycrow+132   j
                 lea     (psycrow_attack_anims).l,a2
                 move.b  (psycrow_target_slot).l,d0
                 lsl.l   #2,d0
-                move.l  (a2,d0.w),$20(a1)
-                clr.b   $37(a1)
+                move.l  (a2,d0.w),OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
                 move.b  #6,(psycrow_state).l
                 clr.b   (psycrow_anim_lock_timer).l
                 tst.b   (psycrow_target_slot).l
@@ -161,9 +161,9 @@ fire_to_psycrow:                             ; DATA XREF: ROM:00003860   o
                 bne.s   locret_259518
                 cmpi.b  #7,(psycrow_state).l
                 bcc.s   locret_259518
-                move.l  #anim_psycrow_stunned,$20(a2)
-                clr.b   $37(a2)
-                move.w  #$FF00,$1A(a2)
+                move.l  #anim_psycrow_stunned,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
+                move.w  #$FF00,OBJ_SPEED_Y_OFFSET(a2)
                 clr.w   (dword_18).w
                 move.b  #7,(psycrow_state).l
 locret_259518:                          ; CODE XREF: fire_to_psycrow+A   j
@@ -187,12 +187,12 @@ whip_to_psycrow:                             ; DATA XREF: ROM:0000399C   o
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 apply_psycrow_whip_damage:                             ; CODE XREF: whip_to_psycrow+10   j
-                move.l  #anim_psycrow_whip_hit,$20(a2)
-                clr.b   $37(a2)
+                move.l  #anim_psycrow_whip_hit,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 move.b  #8,(psycrow_state).l
-                tst.b   1(a2)
+                tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   locret_259574
-                subq.b  #1,1(a2)
+                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
 locret_259574:                          ; CODE XREF: whip_to_psycrow+8   j
                                         ; whip_to_psycrow+54   j
                 rts

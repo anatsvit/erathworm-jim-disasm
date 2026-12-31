@@ -6,8 +6,8 @@ show_cheat_menu_splash:                             ; CODE XREF: cheat_code:chea
                 bsr.w   destroy_all_objects
                 bsr.w   clear_sprite_table
                 bsr.w   clear_obj_array
-                move.w  #$8B00,(VDP_CTRL).l
-                move.w  #$8C81,(VDP_CTRL).l
+                move.w  #VDP_SCROLL_FULL,(VDP_CTRL).l
+                move.w  #VDP_MODE4_H40,(VDP_CTRL).l
                 bsr.w   reset_vscroll
                 bsr.w   load_ascii_font
                 move.w  #0,d2
@@ -15,7 +15,7 @@ show_cheat_menu_splash:                             ; CODE XREF: cheat_code:chea
                 bsr.s   set_hscroll
                 bsr.w   clear_plane_a
                 lea     (cheat_photo_rnc).l,a0
-                lea     ($E000).l,a1
+                lea     (VRAM_PLANE_B_BASE).l,a1
                 bsr.w   pre_unpack_rnc
                 lea     (splash_options_tiles_rnc).l,a0
                 lea     (0).w,a1

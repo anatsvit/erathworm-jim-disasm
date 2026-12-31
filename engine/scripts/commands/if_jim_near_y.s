@@ -3,7 +3,7 @@ scmd_14_if_jim_near_y:                             ; DATA XREF: ROM:000059C8   o
                 clr.w   d0
                 move.b  (a2)+,d0
                 move.w  (jim_y).l,d3
-                sub.w   4(a1),d3
+                sub.w   OBJ_Y_OFFSET(a1),d3
                 bcc.w   scmd_14_if_jim_near_y_compare_d0_with_d3
                 neg.w   d3
 scmd_14_if_jim_near_y_compare_d0_with_d3:  ; CODE XREF: scmd_14_if_jim_near_y+10   j

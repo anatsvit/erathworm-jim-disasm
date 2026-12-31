@@ -36,12 +36,12 @@ pete_level_events_call_load_sprite_struct:  ; CODE XREF: pete_level_events+58   
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 move.w  (camera_y).l,d7
                 addi.w  #$100,d7
-                move.w  d7,4(a5)
+                move.w  d7,OBJ_Y_OFFSET(a5)
                 jsr     random_function(pc)
                 andi.w  #$FF,d7
                 add.w   (camera_x).l,d7
                 addi.w  #$80,d7
-                move.w  d7,2(a5)
+                move.w  d7,OBJ_X_OFFSET(a5)
 locret_24F642:                          ; CODE XREF: pete_level_events+A   j
                                         ; pete_level_events+26   j ...
                 rts

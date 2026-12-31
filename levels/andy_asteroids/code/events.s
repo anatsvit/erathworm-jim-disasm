@@ -49,23 +49,23 @@ andy_level_update_compare_d0_with_6:    ; CODE XREF: andy_level_update+6C   j
                 move.w  (a0)+,d0
                 lsl.w   #5,d0
                 move.w  d0,(andy_tunnel_pal_target).l
-                move.b  #$1F,(tunnel_pal_fade_timer).l
+                move.b  #ANDY_PALETTE_FADE_DURATION,(tunnel_pal_fade_timer).l
                 bra.s   andy_level_update_loop_load_a0_mem_into_d0
 ; ---------------------------------------------------------------------------
 andy_level_update_compare_d0_with_8:    ; CODE XREF: andy_level_update+8C   j
                 cmpi.w  #8,d0
                 bne.s   andy_level_update_compare_d0_with_9
-                move.b  #$FE,(level_end_timer).l
+                move.b  #LEVEL_END_ANDY_DELAY,(level_end_timer).l
                 clr.b   (andy_asteroids_race_result).l
                 move.w  (obj_01_tunnel_dist).l,d0
                 bmi.s   andy_level_update_set_jim_move_script_ptr_to_andy_win_script
                 cmpi.w  #$5C0,d0
                 bcs.s   andy_level_update_set_jim_move_script_ptr_to_andy_win_script
                 move.b  #1,(andy_asteroids_race_result).l
-                cmpi.b  #$32,(bubble_count).l ; '2'
+                cmpi.b  #ANDY_BUBBLE_BONUS_1,(bubble_count).l ; '2'
                 bcs.s   andy_level_update_set_jim_move_script_ptr_to_andy_win_script
                 addq.b  #1,(andy_asteroids_race_result).l
-                cmpi.b  #$3C,(bubble_count).l ; '<'
+                cmpi.b  #ANDY_BUBBLE_BONUS_2,(bubble_count).l ; '<'
                 bcs.s   andy_level_update_set_jim_move_script_ptr_to_andy_win_script
                 addq.b  #1,(andy_asteroids_race_result).l
 andy_level_update_set_jim_move_script_ptr_to_andy_win_script:  ; CODE XREF: andy_level_update+BC   j
@@ -92,8 +92,8 @@ andy_level_update_compare_d0_with_hexa:  ; CODE XREF: andy_level_update+114   j
                 bne.s   andy_level_update_restart_loop
                 lea     (object_planet).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$10,2(a5)
-                move.w  #$230,4(a5)
+                move.w  #$10,OBJ_X_OFFSET(a5)
+                move.w  #$230,OBJ_Y_OFFSET(a5)
                 move.l  a0,-(sp)
                 lea     (andy_line2_palette).l,a0
                 jsr     load_palette_line2(pc)

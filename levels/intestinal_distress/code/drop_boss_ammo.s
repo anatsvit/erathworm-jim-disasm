@@ -1,8 +1,8 @@
 try_drop_intestinal_boss_ammo:                             ; CODE XREF: update_intestinal_boss_ammo   p
                 movem.w d0-d1,-(sp)
-                cmpi.w  #$A,(ammo_adding_buffer).l
+                cmpi.w  #AMMO_DROP_BUFFER_LIMIT,(ammo_adding_buffer).l
                 bcc.s   try_drop_intestinal_boss_ammo_restore_registers
-                cmpi.l  #'0100',(bullets_count).l
+                cmpi.l  #AMMO_DROP_THRESHOLD_ASCII,(bullets_count).l
                 bcc.s   try_drop_intestinal_boss_ammo_restore_registers
                 move.b  #$53,d0 ; 'S'
                 jsr     (find_obj_slot_by_id).l
@@ -11,13 +11,13 @@ try_drop_intestinal_boss_ammo:                             ; CODE XREF: update_i
                 bne.s   try_drop_intestinal_boss_ammo_restore_registers
                 lea     (object_gun).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.l  #prize_landing_script,$A(a5)
-                move.b  #1,6(a5)
-                move.w  2(a1),d7
-                move.w  d7,2(a5)
+                move.l  #prize_landing_script,OBJ_MOVE_PTR_OFFSET(a5)
+                move.b  #1,OBJ_FLAGS_OFFSET(a5)
+                move.w  OBJ_X_OFFSET(a1),d7
+                move.w  d7,OBJ_X_OFFSET(a5)
                 move.w  (camera_y).l,d7
                 addi.w  #$100,d7
-                move.w  d7,4(a5)
+                move.w  d7,OBJ_Y_OFFSET(a5)
 try_drop_intestinal_boss_ammo_restore_registers:  ; CODE XREF: try_drop_intestinal_boss_ammo+C   j
                                         ; try_drop_intestinal_boss_ammo+18   j ...
                 movem.w (sp)+,d0-d1

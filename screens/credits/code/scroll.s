@@ -30,7 +30,7 @@ scroll_end_titles_add_1_frame_counter:  ; CODE XREF: scroll_end_titles+82   j
                 movem.l (sp)+,d0-d5/a0
                 tst.b   (skip_requested).l
                 bne.s   locret_24C4E2
-                move.l  #$40000010,(VDP_CTRL).l
+                move.l  #VDP_VSCROLL_A,(VDP_CTRL).l
                 move.w  d5,(VDP_DATA).l
                 addq.w  #1,d5
                 andi.w  #$FF,d5

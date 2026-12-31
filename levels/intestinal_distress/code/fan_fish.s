@@ -21,9 +21,9 @@ fire_to_fan_fish_load_frame_counter_into_d7:  ; CODE XREF: fire_to_fan_fish+6   
                 andi.b  #7,d7
                 bne.s   locret_2540F2
                 jsr     (spawn_hit_effect).l
-                tst.b   1(a2)
+                tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   fire_to_fan_fish_clear_a2_mem
-                subq.b  #1,1(a2)
+                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
                 rts
 ; End of function fire_to_fan_fish
 

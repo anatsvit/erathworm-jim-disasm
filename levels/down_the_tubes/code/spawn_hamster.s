@@ -15,7 +15,7 @@ spawn_hamster_address_of_object_hamster:  ; CODE XREF: spawn_hamster+10   j
                 lea     (object_hamster).l,a6
                 jsr     spawn_object(pc)
                 bne.s   locret_250C76
-                add.w   d1,2(a5)
+                add.w   d1,OBJ_X_OFFSET(a5)
                 move.l  a5,(hamster_obj_ptr).l
                 move.b  #8,(palette2_index).l
 locret_250C76:                          ; CODE XREF: spawn_hamster+16   j

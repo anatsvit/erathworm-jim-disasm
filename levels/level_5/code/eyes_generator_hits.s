@@ -18,8 +18,8 @@ locret_253FF8:                          ; CODE XREF: fire_to_automatic_eyes_gene
 
 
 whip_to_automatic_eyes_generator:                             ; DATA XREF: ROM:00003A28   o
-                move.b  #$86,(a2)
-                move.l  #anim_eyes_generator_destroy,$20(a2)
-                clr.b   $37(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                move.l  #anim_eyes_generator_destroy,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 rts
 ; End of function whip_to_automatic_eyes_generator

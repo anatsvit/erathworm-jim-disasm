@@ -1,5 +1,5 @@
 collision_with_space_suit:                             ; DATA XREF: ROM:00003788   o
-                cmpi.b  #$47,(jim_state).l ; 'G'
+                cmpi.b  #JIM_STATE_FAN_SPIN,(jim_state).l ; 'G'
                 beq.w   locret_25275A
                 tst.b   (naked_worm_enable).l
                 beq.w   locret_25275A
@@ -25,10 +25,10 @@ collision_with_space_suit_clear_naked_worm_enable:  ; CODE XREF: collision_with_
                 clr.w   (jim_delta_x_speed).l
                 clr.b   (is_jim_jumping).l
                 clr.b   (jim_walking_direction).l
-                move.w  2(a1),d7
+                move.w  OBJ_X_OFFSET(a1),d7
                 sub.w   (camera_x).l,d7
                 move.w  d7,(jim_collider_x).l
-                move.w  4(a1),d7
+                move.w  OBJ_Y_OFFSET(a1),d7
                 sub.w   (camera_y).l,d7
                 move.w  d7,(jim_collider_y).l
                 move.w  #$190,(camera_anchor_y).l

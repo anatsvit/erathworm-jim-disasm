@@ -9,7 +9,7 @@ fade_palettes_to:                             ; CODE XREF: cheat_menu+106   p
                 move.l  d0,(palette_line2_src).l
                 addi.w  #$20,d0 ; ' '
                 move.l  d0,(palette_line3_src).l
-                move.l  #$20,(VDP_CTRL).l ; ' '
+                move.l  #VDP_CRAM_READ_0,(VDP_CTRL).l ; ' '
                 lea     (cram_work_buf).l,a1
                 move.w  #$3F,d0 ; '?'
 fade_palettes_to_loop_write_a1_mem:     ; CODE XREF: fade_palettes_to+46   j

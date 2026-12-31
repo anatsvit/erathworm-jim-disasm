@@ -35,23 +35,23 @@ chain_main_test_is_jim_move_left:       ; CODE XREF: chain_main+7C   j
                 bne.w   chain_main_clear_is_jim_left_direction
                 tst.b   (is_jim_upping).l
                 beq.w   chain_main_call_align_jim_y_to_chain
-                cmpi.b  #$1A,(jim_state).l
+                cmpi.b  #JIM_STATE_SHOOT_UP_DIAG,(jim_state).l
                 bcs.s   chain_tuck_legs
-                cmpi.b  #$1F,(jim_state).l
+                cmpi.b  #JIM_STATE_SHOOT_END,(jim_state).l
                 bcs.w   chain_main_call_align_jim_y_to_chain
 chain_tuck_legs:                             ; CODE XREF: chain_main+AE   j
-                cmpi.b  #$20,(jim_state).l ; ' '
+                cmpi.b  #JIM_STATE_CHAIN_TUCK,(jim_state).l ; ' '
                 beq.w   chain_main_call_align_jim_y_to_chain
                 move.l  #anim_jim_chain_tuck_legs,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$20,(jim_state).l ; ' '
+                move.b  #JIM_STATE_CHAIN_TUCK,(jim_state).l ; ' '
                 bra.w   chain_main_call_align_jim_y_to_chain
 ; ---------------------------------------------------------------------------
 chain_main_clear_is_jim_left_direction:  ; CODE XREF: chain_main+98   j
                 clr.b   (is_jim_left_direction).l
-                cmpi.b  #$1A,(jim_state).l
+                cmpi.b  #JIM_STATE_SHOOT_UP_DIAG,(jim_state).l
                 bcs.s   chain_main_load_chain_climb_anim_offset_into_d0
-                cmpi.b  #$1F,(jim_state).l
+                cmpi.b  #JIM_STATE_SHOOT_END,(jim_state).l
                 bcs.w   chain_main_call_align_jim_y_to_chain
 chain_main_load_chain_climb_anim_offset_into_d0:  ; CODE XREF: chain_main+F2   j
                 move.w  (chain_climb_anim_offset).l,d0
@@ -66,9 +66,9 @@ chain_main_call_chain_move_right:       ; CODE XREF: chain_main+112   j
 ; ---------------------------------------------------------------------------
 chain_main_set_is_jim_left_direction:   ; CODE XREF: chain_main+8E   j
                 st      (is_jim_left_direction).l
-                cmpi.b  #$1A,(jim_state).l
+                cmpi.b  #JIM_STATE_SHOOT_UP_DIAG,(jim_state).l
                 bcs.s   chain_main_load_chain_climb_anim_offset_into_d0_2
-                cmpi.b  #$1F,(jim_state).l
+                cmpi.b  #JIM_STATE_SHOOT_END,(jim_state).l
                 bcs.s   chain_main_call_align_jim_y_to_chain
 chain_main_load_chain_climb_anim_offset_into_d0_2:  ; CODE XREF: chain_main+12E   j
                 move.w  (chain_climb_anim_offset).l,d0

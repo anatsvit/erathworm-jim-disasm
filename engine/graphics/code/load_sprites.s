@@ -1,7 +1,7 @@
 ; Процедура отвечает за загрузку спрайтов
 load_sprites:                           ; CODE XREF: update_objects_anim+7C   p
                 movea.l #0,a5
-                move.l  $2E(a1),d5
+                move.l  OBJ_VRAM_ADDR_OFFSET(a1),d5
                 move.w  (a0),d2
                 adda.l  #$A,a0
 load_sprites_add_1_fffbe3:              ; CODE XREF: load_sprites+50   j

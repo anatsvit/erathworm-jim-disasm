@@ -4,7 +4,7 @@ dark_monster_knockback:                             ; CODE XREF: collision_with_
                 move.l  #anim_jim_knockback,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
 dark_monster_knockback_test_9_a1_mem:   ; CODE XREF: dark_monster_knockback+6   j
-                tst.b   9(a1)
+                tst.b   OBJ_FLIP_X_OFFSET(a1)
                 bmi.s   dark_monster_knockback_set_jim_delta_x_speed_to_fa00
                 move.w  #$600,(jim_delta_x_speed).l
                 rts

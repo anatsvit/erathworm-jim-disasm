@@ -11,7 +11,7 @@ handle_jim_whip_attack:                           ; CODE XREF: game_main+270   p
                 beq.w   locret_246616
                 cmpi.b  #$3C,(jim_state).l ; '<'
                 bcc.w   locret_246616
-                cmpi.b  #$40,(jim_ride_obj_id).l ; '@'
+                cmpi.b  #RIDE_ID_SUBMARINE,(jim_ride_obj_id).l ; '@'
                 beq.w   locret_246616
                 move.b  (jim_ride_obj_id).l,d0
                 cmpi.b  #$5F,d0 ; '_'
@@ -27,7 +27,7 @@ handle_jim_whip_attack:                           ; CODE XREF: game_main+270   p
 ; ---------------------------------------------------------------------------
 handle_jim_whip_attack_compare_timer_whip_blocking_with_2:  ; CODE XREF: handle_jim_whip_attack+6E   j
                                         ; handle_jim_whip_attack+90   j
-                cmpi.b  #2,(timer_whip_blocking).l
+                cmpi.b  #WHIP_BLOCK_THRESHOLD,(timer_whip_blocking).l
                 bcs.s   locret_246550
                 subq.b  #1,(timer_whip_blocking).l
 locret_246550:                          ; CODE XREF: handle_jim_whip_attack+80   j
@@ -46,7 +46,7 @@ handle_jim_whip_attack_test_is_jim_move_right:  ; CODE XREF: handle_jim_whip_att
 handle_jim_whip_attack_test_is_jim_on_chain:  ; CODE XREF: handle_jim_whip_attack+A6   j
                 tst.b   (is_jim_on_chain).l
                 bne.w   locret_246616
-                move.b  #$10,(timer_whip_blocking).l
+                move.b  #WHIP_BLOCK_DURATION,(timer_whip_blocking).l
                 tst.b   (platform_type_under_jim).l
                 beq.w   start_jim_air_whip
                 tst.w   (jim_y_speed).l
@@ -57,27 +57,27 @@ handle_jim_whip_attack_test_is_jim_on_chain:  ; CODE XREF: handle_jim_whip_attac
                 beq.s   handle_jim_whip_attack_clear_jim_walking_direction
                 clr.b   (jim_walking_direction).l
                 clr.b   (jim_idle_anim_delay).l
-                cmpi.b  #$35,(jim_state).l ; '5'
+                cmpi.b  #JIM_STATE_WHIP,(jim_state).l ; '5'
                 bne.s   start_jim_whip_crouching
                 move.l  #anim_jim_whip_crouching_body,(jim_anim_offset).l
                 rts
 ; ---------------------------------------------------------------------------
 start_jim_whip_crouching:                             ; CODE XREF: handle_jim_whip_attack+F8   j
                 move.l  #anim_jim_whip_crouching,(jim_anim_offset).l
-                move.b  #$35,(jim_state).l ; '5'
+                move.b  #JIM_STATE_WHIP,(jim_state).l ; '5'
                 rts
 ; ---------------------------------------------------------------------------
 handle_jim_whip_attack_clear_jim_walking_direction:  ; CODE XREF: handle_jim_whip_attack+E2   j
                 clr.b   (jim_walking_direction).l
                 clr.b   (jim_idle_anim_delay).l
-                cmpi.b  #$35,(jim_state).l ; '5'
+                cmpi.b  #JIM_STATE_WHIP,(jim_state).l ; '5'
                 bne.s   handle_jim_whip_attack_use_anim_jim_whip_standing
                 move.l  #anim_jim_whip_standing_body,(jim_anim_offset).l
                 rts
 ; ---------------------------------------------------------------------------
 handle_jim_whip_attack_use_anim_jim_whip_standing:  ; CODE XREF: handle_jim_whip_attack+12E   j
                 move.l  #anim_jim_whip_standing,(jim_anim_offset).l
-                move.b  #$35,(jim_state).l ; '5'
+                move.b  #JIM_STATE_WHIP,(jim_state).l ; '5'
 locret_246616:                          ; CODE XREF: handle_jim_whip_attack+6   j
                                         ; handle_jim_whip_attack+10   j ...
                 rts
@@ -93,26 +93,26 @@ select_jim_upward_whip:                             ; CODE XREF: handle_jim_whip
                 clr.b   (jim_idle_anim_delay).l
                 tst.w   (is_jim_move_right).l ; В данном случае двигается ли вообще вправо/влево
                 bne.s   select_jim_diagonal_up_whip
-                cmpi.b  #$35,(jim_state).l ; '5'
+                cmpi.b  #JIM_STATE_WHIP,(jim_state).l ; '5'
                 bne.s   start_jim_whip_up
                 move.l  #anim_jim_whip_up_body,(jim_anim_offset).l
                 rts
 ; ---------------------------------------------------------------------------
 start_jim_whip_up:                             ; CODE XREF: handle_jim_whip_attack+17E   j
                 move.l  #anim_jim_whip_up,(jim_anim_offset).l
-                move.b  #$35,(jim_state).l ; '5'
+                move.b  #JIM_STATE_WHIP,(jim_state).l ; '5'
                 rts
 ; ---------------------------------------------------------------------------
 select_jim_diagonal_up_whip:                             ; CODE XREF: handle_jim_whip_attack+174   j
                 clr.b   (jim_walking_direction).l
                 clr.b   (jim_idle_anim_delay).l
-                cmpi.b  #$35,(jim_state).l ; '5'
+                cmpi.b  #JIM_STATE_WHIP,(jim_state).l ; '5'
                 bne.s   start_jim_whip_diagonal_up
                 move.l  #anim_jim_whip_diagonal_up_body,(jim_anim_offset).l
                 rts
 ; ---------------------------------------------------------------------------
 start_jim_whip_diagonal_up:                             ; CODE XREF: handle_jim_whip_attack+1B4   j
                 move.l  #anim_jim_whip_diagonal_up,(jim_anim_offset).l
-                move.b  #$35,(jim_state).l ; '5'
+                move.b  #JIM_STATE_WHIP,(jim_state).l ; '5'
                 rts
 ; End of function handle_jim_whip_attack

@@ -3,7 +3,7 @@
 ; в конце переход на init-процедуру уровня из поля $28
 load_level:                             ; CODE XREF: game_main:game_main_call_load_level   p
                 jsr     (clear_plane_b).l
-                move.w  #$8B00,(VDP_CTRL).l ; SET_HSCROLL_TYPE_AS_FULLSCREEN
+                move.w  #VDP_SCROLL_FULL,(VDP_CTRL).l ; SET_HSCROLL_TYPE_AS_FULLSCREEN
                                         ; FULLSCREEN_VSCROLL_MODE
                                         ; DISABLE_EXT_INTERRUPT
                 movem.l d0-d1/a0-a1/a6,-(sp)
@@ -15,16 +15,16 @@ load_level:                             ; CODE XREF: game_main:game_main_call_lo
                 bsr.w   spawn_jim_object
                 clr.l   d1
                 move.b  (selectedLevelOption).l,d1
-                mulu.w  #$40,d1 ; '@'
+                mulu.w  #LEVEL_CFG_SIZE,d1 ; '@'
                 lea     (level_config).l,a6 ; Jim start X
                 adda.l  d1,a6
                 nop
-                move.w  0(a6),(camera_x).l
+                move.w  LEVEL_CFG_CAMERA_X(a6),(camera_x).l
                 nop
-                move.w  0(a6),(view_map_x).l
-                move.w  4(a6),(jim_collider_x).l
+                move.w  LEVEL_CFG_CAMERA_X(a6),(view_map_x).l
+                move.w  LEVEL_CFG_JIM_X(a6),(jim_collider_x).l
                 move.w  #$B0,(camera_anchor_x).l
-                move.b  $3E(a6),d0
+                move.b  LEVEL_CFG_PSYCROW_SPEED(a6),d0
                 andi.w  #$FF,d0
                 move.w  d0,d1
                 addq.w  #3,d1
@@ -45,11 +45,11 @@ load_level:                             ; CODE XREF: game_main:game_main_call_lo
                 subq.w  #1,(psycrow_base_speed_2).l
 load_level_write_camera_y:              ; CODE XREF: load_level+8A   j
                                         ; load_level+94   j ...
-                move.w  2(a6),(camera_y).l
-                move.w  2(a6),(view_map_y).l
-                move.w  6(a6),(jim_collider_y).l
+                move.w  LEVEL_CFG_CAMERA_Y(a6),(camera_y).l
+                move.w  LEVEL_CFG_CAMERA_Y(a6),(view_map_y).l
+                move.w  LEVEL_CFG_JIM_Y(a6),(jim_collider_y).l
                 move.w  #$190,(camera_anchor_y).l
-                movea.l 8(a6),a0        ; Zadampil
+                movea.l LEVEL_CFG_OBJECTS_RNC(a6),a0        ; Zadampil
                 beq.s   load_level_address_of_0_mem
                 lea     (objects_map_memory).l,a1
                 jsr     (unpack_rnc_v2).l
@@ -62,32 +62,32 @@ load_level_address_of_0_mem:            ; CODE XREF: load_level+CA   j
                                         ; DO_OPERATION_WITHOUT_DMA
                 swap    d1
                 move.l  d1,(VDP_CTRL).l
-                movea.l $C(a6),a0       ; Zadampil
+                movea.l LEVEL_CFG_TILES_RNC(a6),a0       ; Zadampil
                 lea     (M68K_RAM).l,a1
                 jsr     (unpack_rnc).l
-                move.b  $3C(a6),(level_map_on_plane_b).l
-                tst.l   $1C(a6)
+                move.b  LEVEL_CFG_PLANE_B(a6),(level_map_on_plane_b).l
+                tst.l   LEVEL_CFG_BACKMAP_RNC(a6)
                 beq.s   load_level_test_hex10_a6_mem
-                movea.l $1C(a6),a0      ; Zadampil
-                lea     ($E000).l,a1
+                movea.l LEVEL_CFG_BACKMAP_RNC(a6),a0      ; Zadampil
+                lea     (VRAM_PLANE_B_BASE).l,a1
                 tst.b   (level_map_on_plane_b).l
                 beq.s   load_level_call_pre_unpack_rnc
-                lea     ($C000).l,a1
+                lea     (VRAM_PLANE_A_BASE).l,a1
 load_level_call_pre_unpack_rnc:         ; CODE XREF: load_level+11C   j
                 bsr.w   pre_unpack_rnc
 load_level_test_hex10_a6_mem:           ; CODE XREF: load_level+10A   j
-                tst.l   $10(a6)
+                tst.l   LEVEL_CFG_MAP_RNC(a6)
                 beq.s   load_level_write_bg_anim_data_ptr
-                movea.l $10(a6),a0
+                movea.l LEVEL_CFG_MAP_RNC(a6),a0
                 lea     (M68K_RAM).l,a1
                 jsr     (unpack_rnc_v2).l
 load_level_write_bg_anim_data_ptr:      ; CODE XREF: load_level+12C   j
-                move.l  $14(a6),(bg_anim_data_ptr).l
-                move.w  $18(a6),(bg_anim_data_size).l
-                move.l  $24(a6),(level_pointer).l ; Level structures pointer 24+a6
-                move.l  $2C(a6),(level_events_proc).l
-                move.l  $34(a6),(level_scroll_proc).l
-                move.b  $3D(a6),d0
+                move.l  LEVEL_CFG_BG_ANIM_PTR(a6),(bg_anim_data_ptr).l
+                move.w  LEVEL_CFG_BG_ANIM_SIZE(a6),(bg_anim_data_size).l
+                move.l  LEVEL_CFG_TILEMAP(a6),(level_pointer).l ; Level structures pointer 24+a6
+                move.l  LEVEL_CFG_EVENTS_PROC(a6),(level_events_proc).l
+                move.l  LEVEL_CFG_SCROLL_PROC(a6),(level_scroll_proc).l
+                move.b  LEVEL_CFG_FLAGS(a6),d0
                 move.b  d0,d1
                 andi.b  #1,d1
                 eori.b  #1,d1
@@ -111,14 +111,14 @@ load_level_write_bg_anim_data_ptr:      ; CODE XREF: load_level+12C   j
                 move.b  d0,d1
                 andi.b  #$10,d1
                 move.b  d1,(is_tunnel_level).l
-                move.b  $1B(a6),(left_edge_mask_enabled).l
-                move.w  $30(a6),d0
+                move.b  LEVEL_CFG_LEFT_MASK(a6),(left_edge_mask_enabled).l
+                move.w  LEVEL_CFG_WIDTH(a6),d0
                 move.w  d0,(map_width).l
                 lsl.w   #1,d0
                 move.w  d0,(map_width_x2).l
                 lsl.w   #3,d0
                 move.w  d0,(map_width_x16).l
-                move.w  $32(a6),d0
+                move.w  LEVEL_CFG_HEIGHT(a6),d0
                 move.w  d0,(map_height).l
                 lsl.w   #4,d0
                 move.w  d0,(map_height_x16).l
@@ -127,6 +127,6 @@ load_level_write_bg_anim_data_ptr:      ; CODE XREF: load_level+12C   j
                 move.w  d0,(map_size_x2).l
                 bsr.w   build_map_row_pointers
                 st      (jump_hold_timer).l
-                move.l  $28(a6),-(sp)
+                move.l  LEVEL_CFG_INIT_PROC(a6),-(sp)
                 rts
 ; End of function load_level

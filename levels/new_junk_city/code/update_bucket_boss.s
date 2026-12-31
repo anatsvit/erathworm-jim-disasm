@@ -3,16 +3,16 @@ update_bucket_boss:                             ; DATA XREF: ROM:object_bucket_b
                 jsr     (ammo_prize_fall).l
                 cmpi.b  #3,(bucket_boss_phase).l
                 bne.s   bucket_boss_check_pose
-                move.b  $3D(a1),d7
+                move.b  OBJ_ACTIVITY_OFFSET(a1),d7
                 cmpi.b  #$83,d7
                 beq.s   bucket_boss_clear_flip_x
                 cmpi.b  #$84,d7
                 bne.s   bucket_boss_check_pose
-                move.b  #$FF,9(a1)
+                move.b  #$FF,OBJ_FLIP_X_OFFSET(a1)
                 bra.s   bucket_boss_check_pose
 ; ---------------------------------------------------------------------------
 bucket_boss_clear_flip_x:                             ; CODE XREF: update_bucket_boss+18   j
-                move.b  #0,9(a1)
+                move.b  #0,OBJ_FLIP_X_OFFSET(a1)
 bucket_boss_check_pose:                             ; CODE XREF: update_bucket_boss+E   j
                                         ; update_bucket_boss+1E   j ...
                 btst    #0,(frame_counter).l
@@ -20,8 +20,8 @@ bucket_boss_check_pose:                             ; CODE XREF: update_bucket_b
                 tst.w   (bucket_boss_pose).l
                 beq.w   bucket_boss_move_parts
                 movem.l d0-d7/a0-a6,-(sp)
-                move.w  2(a1),d2
-                move.w  4(a1),d3
+                move.w  OBJ_X_OFFSET(a1),d2
+                move.w  OBJ_Y_OFFSET(a1),d3
                 move.w  (bucket_boss_pose).l,d0
                 add.w   d0,d0
                 add.w   d0,d0
@@ -35,51 +35,51 @@ bucket_boss_check_pose:                             ; CODE XREF: update_bucket_b
 bucket_boss_apply_pose_loop:                             ; CODE XREF: update_bucket_boss+F4   j
                 clr.w   d7
                 move.b  (a0)+,d7
-                movea.l $14(a5),a2
-                tst.b   9(a1)
+                movea.l OBJ_FRAME_PTR_OFFSET(a5),a2
+                tst.b   OBJ_FLIP_X_OFFSET(a1)
                 beq.s   bucket_boss_position_part
                 neg.b   d7
 bucket_boss_position_part:                             ; CODE XREF: update_bucket_boss+82   j
                 add.w   d2,d7
                 subi.w  #$80,d7
-                move.w  d7,2(a5)
+                move.w  d7,OBJ_X_OFFSET(a5)
                 clr.w   d7
                 move.b  (a0)+,d7
                 add.w   d3,d7
                 subi.w  #$70,d7 ; 'p'
-                move.w  d7,4(a5)
-                bset    #5,7(a5)
+                move.w  d7,OBJ_Y_OFFSET(a5)
+                bset    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a5)
                 clr.w   d7
                 move.b  (a0)+,d7
                 beq.s   bucket_boss_apply_part_flip_x
                 add.w   d7,d7
                 add.w   d7,d7
-                move.l  (a4,d7.w),$20(a5)
-                bclr    #5,7(a5)
+                move.l  (a4,d7.w),OBJ_ANIM_PTR_OFFSET(a5)
+                bclr    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a5)
 bucket_boss_apply_part_flip_x:                             ; CODE XREF: update_bucket_boss+A8   j
                 move.b  (a0)+,d7
-                tst.b   9(a1)
+                tst.b   OBJ_FLIP_X_OFFSET(a1)
                 bne.s   bucket_boss_mirror_part_flip_x
-                clr.b   9(a5)
+                clr.b   OBJ_FLIP_X_OFFSET(a5)
                 btst    #0,d7
                 beq.s   bucket_boss_part_flip_x_done
-                st      9(a5)
+                st      OBJ_FLIP_X_OFFSET(a5)
 bucket_boss_part_flip_x_done:                             ; CODE XREF: update_bucket_boss+CA   j
                 bra.s   bucket_boss_apply_part_flip_y
 ; ---------------------------------------------------------------------------
 bucket_boss_mirror_part_flip_x:                             ; CODE XREF: update_bucket_boss+C0   j
-                clr.b   9(a5)
+                clr.b   OBJ_FLIP_X_OFFSET(a5)
                 btst    #0,d7
                 bne.s   bucket_boss_apply_part_flip_y
-                st      9(a5)
+                st      OBJ_FLIP_X_OFFSET(a5)
 bucket_boss_apply_part_flip_y:                             ; CODE XREF: update_bucket_boss:bucket_boss_part_flip_x_done   j
                                         ; update_bucket_boss+DA   j
-                clr.b   $35(a5)
+                clr.b   OBJ_FLIP_Y_OFFSET(a5)
                 btst    #1,d7
                 beq.s   bucket_boss_next_pose_part
-                st      $35(a5)
+                st      OBJ_FLIP_Y_OFFSET(a5)
 bucket_boss_next_pose_part:                             ; CODE XREF: update_bucket_boss+E8   j
-                adda.l  #$56,a5 ; 'V'
+                adda.l  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d4,bucket_boss_apply_pose_loop
                 clr.w   (bucket_boss_pose).l
                 movem.l (sp)+,d0-d7/a0-a6
@@ -93,14 +93,14 @@ bucket_boss_move_parts:                             ; CODE XREF: update_bucket_b
                 move.b  (a0),d4
                 subq.b  #1,d4
                 lea     (obj_01).l,a5
-                move.b  $1C(a1),d6
+                move.b  OBJ_DELTA_X_OFFSET(a1),d6
                 ext.w   d6
-                move.b  $1D(a1),d7
+                move.b  OBJ_DELTA_Y_OFFSET(a1),d7
                 ext.w   d7
 bucket_boss_move_parts_loop:                             ; CODE XREF: update_bucket_boss+134   j
-                add.w   d6,2(a5)
-                add.w   d7,4(a5)
-                adda.l  #$56,a5 ; 'V'
+                add.w   d6,OBJ_X_OFFSET(a5)
+                add.w   d7,OBJ_Y_OFFSET(a5)
+                adda.l  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d4,bucket_boss_move_parts_loop
                 movem.l (sp)+,d4/d6-d7/a0/a5
                 rts

@@ -6,13 +6,13 @@ reset_game_state:                       ; CODE XREF: game_main:game_main_call_re
                 bsr.w   clear_game_vars
                 bsr.w   set_100_health
                 move.l  #level_order_table,(level_order_ptr).l
-                move.b  #0,(selectedLevelOption).l
+                move.b  #LEVEL_ID_NEW_JUNK_CITY,(selectedLevelOption).l
                 move.b  #1,(andy_asteroids_race_result).l
-                move.b  #3,(continues_count).l
+                move.b  #CONTINUES_PRACTICE,(continues_count).l
                 move.b  (difficulty_level).l,d0
                 cmpi.b  #0,d0
                 beq.s   locret_2476AA
-                move.b  #1,(continues_count).l
+                move.b  #CONTINUES_NORMAL,(continues_count).l
                 cmpi.b  #1,d0
                 beq.s   locret_2476AA
                 clr.b   (continues_count).l

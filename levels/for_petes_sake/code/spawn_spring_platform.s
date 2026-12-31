@@ -19,9 +19,9 @@ spawn_spring_platform_load_spawn_offset_x_into_d1:  ; CODE XREF: spawn_spring_pl
                 movea.l a5,a1
                 lea     (object_spring_platform).l,a6
                 jsr     spawn_object(pc)
-                add.w   d4,2(a5)
-                move.w  2(a5),2(a1)
-                move.w  4(a5),4(a1)
+                add.w   d4,OBJ_X_OFFSET(a5)
+                move.w  OBJ_X_OFFSET(a5),OBJ_X_OFFSET(a1)
+                move.w  OBJ_Y_OFFSET(a5),OBJ_Y_OFFSET(a1)
                 move.l  a5,$48(a1)
 locret_250E00:                          ; CODE XREF: spawn_spring_platform+22   j
                                         ; spawn_spring_platform+28   j
@@ -36,14 +36,14 @@ find_platform_by_id_and_x:                             ; CODE XREF: spawn_counte
 find_platform_by_id_and_x_compare_d5_with_a5_mem:  ; CODE XREF: find_platform_by_id_and_x+1E   j
                 cmp.b   (a5),d5
                 bne.s   find_platform_by_id_and_x_add_hex56_a5
-                cmp.w   2(a5),d1
+                cmp.w   OBJ_X_OFFSET(a5),d1
                 bne.s   find_platform_by_id_and_x_add_hex56_a5
                 move.w  #1,d0
                 rts
 ; ---------------------------------------------------------------------------
 find_platform_by_id_and_x_add_hex56_a5:  ; CODE XREF: find_platform_by_id_and_x+C   j
                                         ; find_platform_by_id_and_x+12   j
-                adda.w  #$56,a5 ; 'V'
+                adda.w  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d0,find_platform_by_id_and_x_compare_d5_with_a5_mem
                 clr.w   d0
                 rts
@@ -71,10 +71,10 @@ spawn_spring_platform_2_load_spawn_offset_x_into_d1:  ; CODE XREF: spawn_spring_
                 movea.l a5,a1
                 lea     (object_spring_platform).l,a6
                 jsr     spawn_object(pc)
-                add.w   d4,2(a5)
+                add.w   d4,OBJ_X_OFFSET(a5)
                 move.b  #$58,(a5) ; 'X'
-                move.w  2(a5),2(a1)
-                move.w  4(a5),4(a1)
+                move.w  OBJ_X_OFFSET(a5),OBJ_X_OFFSET(a1)
+                move.w  OBJ_Y_OFFSET(a5),OBJ_Y_OFFSET(a1)
                 move.l  a5,$48(a1)
 locret_250E7E:                          ; CODE XREF: spawn_spring_platform_2+20   j
                                         ; spawn_spring_platform_2+26   j

@@ -1,21 +1,21 @@
 dwn_level_scroll:                             ; DATA XREF: ROM:0025BF78   o
                                         ; ROM:0025BFB8   o
-                move.l  #$70020003,(VDP_CTRL).l
+                move.l  #VDP_HSCROLL_B,(VDP_CTRL).l
                 clr.w   d0
                 move.b  (frame_counter).l,d6
                 lsr.b   #1,d6
                 andi.w  #$1E,d6
                 lea     (dwn_plane_b_scroll_wave).l,a1
                 add.w   (a1,d6.w),d0
-                andi.w  #$1FF,d0
+                andi.w  #SCROLL_WRAP_MASK,d0
                 move.w  d0,(VDP_DATA).l
                 move.w  (camera_x).l,d0
                 addi.w  #$10,d0
                 neg.w   d0
-                andi.w  #$1FF,d0
-                move.l  #$70000003,(VDP_CTRL).l
+                andi.w  #SCROLL_WRAP_MASK,d0
+                move.l  #VDP_HSCROLL_A,(VDP_CTRL).l
                 move.w  d0,(VDP_DATA).l
-                move.l  #$40000010,(VDP_CTRL).l
+                move.l  #VDP_VSCROLL_A,(VDP_CTRL).l
                 move.w  (camera_y).l,d0
                 addi.w  #$10,d0
                 clr.w   d1

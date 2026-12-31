@@ -58,8 +58,8 @@ snot_init_bungee_round:                             ; CODE XREF: snt1_level_init
                 bne.w   snot_init_bungee_round_allocate_vram
                 lea     (object_jim_bungee_health_bar).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$98,2(a5)
-                move.w  #$148,4(a5)
+                move.w  #$98,OBJ_X_OFFSET(a5)
+                move.w  #$148,OBJ_Y_OFFSET(a5)
                 move.b  #$A,(jim_bungee_health_shown).l
                 jsr     find_free_obj_slot_ad66(pc)
                 bne.w   snot_init_bungee_round_allocate_vram
@@ -69,7 +69,7 @@ snot_init_bungee_round:                             ; CODE XREF: snt1_level_init
                 bne.w   snot_init_bungee_round_allocate_vram
                 lea     (object_snot_rope).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.b  #$FF,$35(a5)
+                move.b  #$FF,OBJ_FLIP_Y_OFFSET(a5)
                 st      (byte_FFFD6B).l
                 move.b  #2,(snot_intro_bungee_phase).l
                 move.w  #$FF,(snot_state).l
@@ -82,8 +82,8 @@ snot_init_bungee_round:                             ; CODE XREF: snt1_level_init
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 move.l  a5,(snot_obj_ptr).l
                 clr.b   (is_snot_defeated).l
-                move.w  #$178,2(a5)
-                move.w  #$179,4(a5)
+                move.w  #$178,OBJ_X_OFFSET(a5)
+                move.w  #$179,OBJ_Y_OFFSET(a5)
                 move.w  #$80,(word_FFFCE8).l
                 move.w  #$180,(snot_spring_base_y).l
                 clr.w   (word_FFFCEC).l
@@ -93,8 +93,8 @@ snot_init_bungee_round:                             ; CODE XREF: snt1_level_init
                 bne.w   snot_init_bungee_round_allocate_vram
                 lea     (object_snot_bungee_health_bar).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$1A8,2(a5)
-                move.w  #$148,4(a5)
+                move.w  #$1A8,OBJ_X_OFFSET(a5)
+                move.w  #$148,OBJ_Y_OFFSET(a5)
 snot_init_bungee_round_allocate_vram:   ; CODE XREF: snot_init_bungee_round+60   j
                                         ; snot_init_bungee_round+86   j ...
                 jsr     (alloc_missing_obj_vram).l

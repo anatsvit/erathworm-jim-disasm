@@ -1,5 +1,5 @@
 collision_with_crow:                             ; DATA XREF: ROM:000036DC   o
-                cmpi.b  #$3E,(jim_state).l ; '>'
+                cmpi.b  #JIM_STATE_HIT,(jim_state).l ; '>'
                 beq.w   locret_252DE2
                 tst.l   (jim_move_script_ptr).l
                 bne.w   locret_252DE2
@@ -22,7 +22,7 @@ locret_252DE2:                          ; CODE XREF: collision_with_crow+8   j
 
 
 collision_with_dragging_crow:                             ; DATA XREF: ROM:000035F8   o
-                cmpi.b  #$3E,(jim_state).l ; '>'
+                cmpi.b  #JIM_STATE_HIT,(jim_state).l ; '>'
                 beq.w   locret_252EE2
                 tst.b   (platform_type_under_jim).l
                 beq.w   collision_with_dragging_crow_call_do_damage_from_enemy
@@ -42,29 +42,29 @@ collision_with_dragging_crow:                             ; DATA XREF: ROM:00003
                 bcc.w   collision_with_dragging_crow_call_do_damage_from_enemy
                 move.w  (jim_y).l,d7
                 subq.w  #8,d7
-                cmpi.b  #$23,(jim_state).l ; '#'
+                cmpi.b  #JIM_STATE_CROUCH,(jim_state).l ; '#'
                 bne.w   collision_with_dragging_crow_compare_d7_with_4_a1_mem
                 addi.w  #$20,d7 ; ' '
 collision_with_dragging_crow_compare_d7_with_4_a1_mem:  ; CODE XREF: collision_with_dragging_crow+6E   j
-                cmp.w   4(a1),d7
+                cmp.w   OBJ_Y_OFFSET(a1),d7
                 bcs.w   collision_with_dragging_crow_call_do_damage_from_enemy
                 move.w  (jim_x).l,d7
                 subq.w  #8,d7
-                cmp.w   2(a1),d7
+                cmp.w   OBJ_X_OFFSET(a1),d7
                 bcc.s   collision_with_dragging_crow_call_do_damage_from_enemy
                 addi.w  #$10,d7
-                cmp.w   2(a1),d7
+                cmp.w   OBJ_X_OFFSET(a1),d7
                 bcs.s   collision_with_dragging_crow_call_do_damage_from_enemy
                 move.l  #anim_jim_grabbed,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$86,(a1)
-                move.l  #anim_crow_dragging_jim,$20(a1)
-                clr.b   $37(a1)
-                move.b  (is_jim_left_direction).l,9(a1)
-                move.b  #$3E,(jim_state).l ; '>'
-                clr.l   $A(a1)
-                clr.b   $36(a1)
-                move.l  #update_crow_dragging_jim,$42(a1)
+                move.b  #OBJ_ID_GENERIC,(a1)
+                move.l  #anim_crow_dragging_jim,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
+                move.b  (is_jim_left_direction).l,OBJ_FLIP_X_OFFSET(a1)
+                move.b  #JIM_STATE_HIT,(jim_state).l ; '>'
+                clr.l   OBJ_MOVE_PTR_OFFSET(a1)
+                clr.b   OBJ_MOVE_DELAY_OFFSET(a1)
+                move.l  #update_crow_dragging_jim,OBJ_UPDATE_PROC_OFFSET(a1)
                 st      (is_jim_blocked_by_enemy).l ; Ворона тащит за шиворот (new junk city)
                 clr.w   (jim_delta_x_speed).l
                 clr.w   (jim_y_speed).l

@@ -2,20 +2,20 @@ wth_evl_level_scroll:                             ; DATA XREF: ROM:0025BCB8   o
                 move.w  (camera_x).l,d0
                 addi.w  #$10,d0
                 neg.w   d0
-                andi.w  #$1FF,d0
+                andi.w  #SCROLL_WRAP_MASK,d0
                 addi.w  #$40,d0 ; '@'
-                move.l  #$70020003,(VDP_CTRL).l
+                move.l  #VDP_HSCROLL_B,(VDP_CTRL).l
                 move.w  d0,(VDP_DATA).l
                 move.w  (camera_x).l,d0
                 addi.w  #$10,d0
                 neg.w   d0
-                andi.w  #$1FF,d0
-                move.l  #$70000003,(VDP_CTRL).l
+                andi.w  #SCROLL_WRAP_MASK,d0
+                move.l  #VDP_HSCROLL_A,(VDP_CTRL).l
                 move.w  d0,(VDP_DATA).l
                 move.w  (camera_y).l,d0
                 clr.w   d1
                 addi.w  #$10,d0
-                move.l  #$40000010,(VDP_CTRL).l
+                move.l  #VDP_VSCROLL_A,(VDP_CTRL).l
                 clr.w   (screen_shake_sprite_offset).l
                 tst.b   (screen_shake_phase).l
                 beq.s   wth_evl_level_scroll_write_vdp_data
@@ -45,7 +45,7 @@ wth_evl_level_scroll_write_vdp_data:    ; CODE XREF: wth_evl_level_scroll+66   j
                 move.w  #$140,d0
                 sub.w   (evil_cat_bg_anchor_y).l,d0
                 add.w   d1,d0
-                move.l  #$40020010,(VDP_CTRL).l
+                move.l  #VDP_VSCROLL_B,(VDP_CTRL).l
                 move.w  d0,(VDP_DATA).l
                 rts
 ; End of function wth_evl_level_scroll

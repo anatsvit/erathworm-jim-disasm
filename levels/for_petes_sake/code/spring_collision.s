@@ -2,11 +2,11 @@ collision_with_spring_platform:                             ; DATA XREF: ROM:000
                                         ; ROM:00003744   o
                 cmpi.b  #$E,(pete_state).l
                 beq.w   collision_with_diamond_set_skip_platform_landing
-                move.b  6(a1),d0
+                move.b  OBJ_FLAGS_OFFSET(a1),d0
                 btst    #4,d0
                 beq.w   collision_with_diamond_set_skip_platform_landing
                 move.w  (jim_collider_y).l,d7
-                move.w  4(a1),d5
+                move.w  OBJ_Y_OFFSET(a1),d5
                 sub.w   (camera_y).l,d5
                 clr.w   d6
                 move.b  $47(a1),d6
@@ -21,8 +21,8 @@ collision_with_spring_platform:                             ; DATA XREF: ROM:000
                 move.w  d6,(jim_collider_y).l
                 tst.w   (jim_y_speed).l
                 beq.s   locret_2537DE
-                move.l  #anim_spring_platform_compress,$20(a1)
-                clr.b   $36(a1)
+                move.l  #anim_spring_platform_compress,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_MOVE_DELAY_OFFSET(a1)
 locret_2537DE:                          ; CODE XREF: collision_with_diamond+CA   j
                 rts
 ; ---------------------------------------------------------------------------

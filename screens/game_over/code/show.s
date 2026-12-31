@@ -2,18 +2,18 @@ game_over_screen:                             ; CODE XREF: handle_jim_death_and_
                 bsr.w   fill_palettes_black
                 bsr.w   destroy_all_objects
                 bsr.w   clear_sprite_table
-                move.w  #$8B00,(VDP_CTRL).l
+                move.w  #VDP_SCROLL_FULL,(VDP_CTRL).l
                 clr.l   (bg_anim_data_ptr).l
                 clr.w   (bg_anim_data_size).l
                 bsr.w   reset_vscroll
                 move.w  #0,d2
                 move.w  #0,d3
                 bsr.w   set_hscroll
-                move.b  #0,(selectedLevelOption).l
+                move.b  #LEVEL_ID_NEW_JUNK_CITY,(selectedLevelOption).l
                 clr.b   (invincibility_timer).l
                 bsr.w   clear_plane_a
                 lea     (game_over_backmap_rnc).l,a0
-                lea     ($E000).l,a1
+                lea     (VRAM_PLANE_B_BASE).l,a1
                 bsr.w   pre_unpack_rnc
                 lea     (game_over_continue_ending_tiles_rnc).l,a0
                 lea     (0).w,a1

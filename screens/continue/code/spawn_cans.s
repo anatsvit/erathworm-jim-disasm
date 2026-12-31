@@ -14,8 +14,8 @@ spawn_continue_cans_loop_call_find_free_obj_slot_ad06:  ; CODE XREF: spawn_conti
                 bne.w   spawn_continue_cans_restore_registers
                 lea     (object_continue_tin_can).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  d3,2(a5)
-                move.w  d4,4(a5)
+                move.w  d3,OBJ_X_OFFSET(a5)
+                move.w  d4,OBJ_Y_OFFSET(a5)
                 addi.w  #$20,d3 ; ' '
                 dbf     d2,spawn_continue_cans_loop_call_find_free_obj_slot_ad06
 spawn_continue_cans_restore_registers:  ; CODE XREF: spawn_continue_cans+1E   j

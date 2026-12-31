@@ -39,7 +39,7 @@ andy_level_init_set_vanish_point_x_to_hexb0:  ; CODE XREF: andy_level_init+A   j
                 move.w  (camera_y).l,(camera_target_y).l
                 st      (camera_disable_value).l
                 clr.b   (bubble_count).l
-                move.w  #$8B06,(VDP_CTRL).l
+                move.w  #VDP_SCROLL_ROWS_COLUMNS,(VDP_CTRL).l
                 lea     (andy_tunnel_palettes).l,a0
                 lea     (andy_tunnel_pal_src).l,a1
                 move.w  #7,d4
@@ -76,10 +76,10 @@ andy_race_init:                             ; CODE XREF: andy_level_init+4   p
                 lea     (object_psycrow).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 move.w  #2,(word_FFFE94).l
-                move.w  #$700,$52(a5)
+                move.w  #$700,OBJ_TUNNEL_DIST_OFFSET(a5)
                 move.w  #$20,(psycrow_speed).l ; ' '
                 move.w  #$3000,d0
-                move.w  d0,$50(a5)
+                move.w  d0,OBJ_TUNNEL_ANGLE_OFFSET(a5)
                 move.w  d0,(psycrow_path_angle).l
                 move.w  d0,(psycrow_target_angle).l
                 lea     (psycrow_path_buf).l,a0

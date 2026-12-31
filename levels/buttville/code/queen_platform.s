@@ -19,27 +19,27 @@ queen_butt_platform_move_left:                             ; CODE XREF: update_q
                 bpl.s   queen_butt_platform_check_wrap
                 addq.b  #1,d0
                 ext.w   d0
-                add.w   d0,2(a1)
+                add.w   d0,OBJ_X_OFFSET(a1)
                 move.w  $50(a1),d0
                 neg.w   d0
                 lsl.w   #8,d0
                 add.w   d0,$52(a1)
                 bcc.s   queen_butt_platform_check_wrap
-                subq.w  #1,2(a1)
+                subq.w  #1,OBJ_X_OFFSET(a1)
 queen_butt_platform_check_wrap:                             ; CODE XREF: update_queen_butt_platform+42   j
                                         ; update_queen_butt_platform+58   j
-                cmpi.w  #$1724,2(a1)
+                cmpi.w  #$1724,OBJ_X_OFFSET(a1)
                 bcc.s   queen_butt_platform_update_y
-                addi.w  #$160,2(a1)
+                addi.w  #$160,OBJ_X_OFFSET(a1)
                 tst.b   $55(a1)
                 beq.s   queen_butt_platform_update_y
                 subq.b  #1,$55(a1)
                 bne.s   queen_butt_platform_update_y
                 move.b  #$75,(a1) ; 'u'
-                clr.b   6(a1)
-                move.l  #anim_queen_butt_hazard,$20(a1)
-                clr.b   $37(a1)
-                move.l  #update_queen_butt_platform,$42(a1)
+                clr.b   OBJ_FLAGS_OFFSET(a1)
+                move.l  #anim_queen_butt_hazard,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
+                move.l  #update_queen_butt_platform,OBJ_UPDATE_PROC_OFFSET(a1)
 queen_butt_platform_update_y:                             ; CODE XREF: update_queen_butt_platform+64   j
                                         ; update_queen_butt_platform+70   j ...
                 movem.l d7/a6,-(sp)
@@ -55,7 +55,7 @@ queen_butt_platform_apply_offset:                             ; CODE XREF: updat
                 move.l  a6,$48(a1)
                 ext.w   d7
                 add.w   (queen_butt_platform_base_y).l,d7
-                move.w  d7,4(a1)
+                move.w  d7,OBJ_Y_OFFSET(a1)
                 movem.l (sp)+,d7/a6
                 rts
 ; End of function update_queen_butt_platform

@@ -8,9 +8,9 @@ spawn_fish_boss:                             ; DATA XREF: ROM:000053F4   o
                 bne.s   spawn_fish_boss_pop_a2
                 lea     (object_aquarium_column).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a2),2(a5)
-                move.w  4(a2),4(a5)
-                addi.w  #$2C,4(a5) ; ','
+                move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
+                addi.w  #$2C,OBJ_Y_OFFSET(a5) ; ','
                 move.b  #$D,(palette2_index).l
 spawn_fish_boss_pop_a2:                 ; CODE XREF: spawn_fish_boss+C   j
                                         ; spawn_fish_boss+14   j

@@ -3,8 +3,8 @@ spawn_cow:                             ; DATA XREF: ROM:00005270   o
                 bcc.s   locret_250618
                 lea     (object_cow).l,a6
                 jsr     spawn_object_call_find_free_obj_slot_ad06(pc)
-                subq.w  #2,2(a5)
-                addq.w  #2,4(a5)
+                subq.w  #2,OBJ_X_OFFSET(a5)
+                addq.w  #2,OBJ_Y_OFFSET(a5)
 locret_250618:                          ; CODE XREF: spawn_cow+8   j
                 rts
 ; End of function spawn_cow
@@ -13,14 +13,14 @@ locret_250618:                          ; CODE XREF: spawn_cow+8   j
 spawn_tree_trampoline:                             ; DATA XREF: ROM:000052B0   o
                 lea     (object_tree_trampoline).l,a6
                 jsr     spawn_object_call_find_free_obj_slot_ad66(pc)
-                subi.w  #$10,2(a5)
-                addq.w  #7,4(a5)
-                st      9(a5)
+                subi.w  #$10,OBJ_X_OFFSET(a5)
+                addq.w  #7,OBJ_Y_OFFSET(a5)
+                st      OBJ_FLIP_X_OFFSET(a5)
                 cmpi.b  #2,(cow_scene_state).l
                 bcs.s   spawn_tree_trampoline_return
-                move.l  #anim_tree_trampoline_final,$20(a5)
-                subi.w  #$A,2(a5)
-                addi.w  #$2A,4(a5) ; '*'
+                move.l  #anim_tree_trampoline_final,OBJ_ANIM_PTR_OFFSET(a5)
+                subi.w  #$A,OBJ_X_OFFSET(a5)
+                addi.w  #$2A,OBJ_Y_OFFSET(a5) ; '*'
 spawn_tree_trampoline_return:                          ; CODE XREF: spawn_tree_trampoline+20   j
                 rts
 ; End of function spawn_tree_trampoline
@@ -49,12 +49,12 @@ minicow_check_spawned:                             ; CODE XREF: spawn_minicow_to
                 movem.l (sp)+,d0-d1/a0-a1/a6
 minicow_set_position:                             ; CODE XREF: spawn_minicow_to_right+2A   j
                 move.w  (sp)+,d7
-                move.w  #$6E,2(a5) ; 'n'
-                move.w  #$17C,4(a5)
+                move.w  #$6E,OBJ_X_OFFSET(a5) ; 'n'
+                move.w  #$17C,OBJ_Y_OFFSET(a5)
                 tst.w   d7
                 beq.s   spawn_minicow_return
-                addi.w  #$164,2(a5)
-                st      9(a5)
+                addi.w  #$164,OBJ_X_OFFSET(a5)
+                st      OBJ_FLIP_X_OFFSET(a5)
 spawn_minicow_return:                          ; CODE XREF: spawn_minicow_to_right+10   j
                                         ; spawn_minicow_to_right+56   j
                 rts

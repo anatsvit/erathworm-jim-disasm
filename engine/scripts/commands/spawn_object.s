@@ -41,30 +41,30 @@ scmd_0b_spawn_obj_load_a2_mem_into_a6:  ; CODE XREF: scmd_0B_spawn_obj+3A   j
                 movea.l (a2)+,a6        ; Zadampil
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
                 move.b  (a2)+,d0
-                tst.b   9(a1)
+                tst.b   OBJ_FLIP_X_OFFSET(a1)
                 beq.s   scmd_0b_spawn_obj_ext_d0
                 neg.b   d0
 scmd_0b_spawn_obj_ext_d0:               ; CODE XREF: scmd_0B_spawn_obj+6E   j
                 ext.w   d0
-                add.w   2(a1),d0
-                move.w  d0,2(a5)
+                add.w   OBJ_X_OFFSET(a1),d0
+                move.w  d0,OBJ_X_OFFSET(a5)
                 move.b  (a2)+,d0
-                tst.b   $35(a1)
+                tst.b   OBJ_FLIP_Y_OFFSET(a1)
                 beq.s   scmd_0b_spawn_obj_ext_d0_2
                 neg.b   d0
 scmd_0b_spawn_obj_ext_d0_2:             ; CODE XREF: scmd_0B_spawn_obj+82   j
                 ext.w   d0
-                add.w   4(a1),d0
-                move.w  d0,4(a5)
-                move.b  9(a1),9(a5)
-                move.b  $35(a1),$35(a5)
+                add.w   OBJ_Y_OFFSET(a1),d0
+                move.w  d0,OBJ_Y_OFFSET(a5)
+                move.b  OBJ_FLIP_X_OFFSET(a1),OBJ_FLIP_X_OFFSET(a5)
+                move.b  OBJ_FLIP_Y_OFFSET(a1),OBJ_FLIP_Y_OFFSET(a5)
                 move.l  (a2)+,d0
                 beq.s   scmd_0b_spawn_obj_load_a2_mem_into_d0
-                move.l  d0,$20(a5)
+                move.l  d0,OBJ_ANIM_PTR_OFFSET(a5)
 scmd_0b_spawn_obj_load_a2_mem_into_d0:  ; CODE XREF: scmd_0B_spawn_obj+9E   j
                 move.l  (a2)+,d0
                 beq.w   locret_249740
-                move.l  d0,$A(a5)
+                move.l  d0,OBJ_MOVE_PTR_OFFSET(a5)
 locret_249740:                          ; CODE XREF: scmd_0B_spawn_obj+A6   j
                 rts
 ; ---------------------------------------------------------------------------

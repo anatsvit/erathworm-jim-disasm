@@ -3,15 +3,15 @@ health_control:                             ; CODE XREF: game_main+288   p
                 bmi.s   health_control_compare_jim_health_with_hex30303030
                 beq.s   health_control_test_is_jim_ropejumper
                 lea     ($FFFBFF).l,a0
-                cmpi.l  #'0100',(jim_health).l
+                cmpi.l  #HP_MAX_ASCII,(jim_health).l
                 beq.s   health_control_clear_health_buffer
                 subq.w  #1,(health_buffer).l
 health_control_loop_compare_a0_mem_with_0:  ; CODE XREF: health_control+34   j
                 cmpi.b  #0,(a0)
                 beq.s   health_control_test_is_jim_ropejumper
-                cmpi.b  #$39,(a0) ; '9'
+                cmpi.b  #ASCII_DIGIT_9,(a0) ; '9'
                 bne.s   health_control_add_1_a0_mem
-                move.b  #$30,(a0) ; '0'
+                move.b  #ASCII_DIGIT_0,(a0) ; '0'
                 subq.w  #1,a0
                 bra.s   health_control_loop_compare_a0_mem_with_0
 ; ---------------------------------------------------------------------------
@@ -21,7 +21,7 @@ health_control_test_is_jim_ropejumper:  ; CODE XREF: health_control+8   j
                                         ; health_control+26   j ...
                 tst.b   (is_jim_ropejumper).l
                 bne.s   locret_24B338
-                cmpi.l  #$30303030,(jim_health).l
+                cmpi.l  #HP_ZERO_ASCII,(jim_health).l
                 beq.s   health_control_test_jim_dead_enable
 locret_24B338:                          ; CODE XREF: health_control+3E   j
                                         ; health_control+54   j
@@ -30,7 +30,7 @@ locret_24B338:                          ; CODE XREF: health_control+3E   j
 health_control_test_jim_dead_enable:    ; CODE XREF: health_control+4A   j
                 tst.b   (jim_dead_enable).l
                 bne.s   locret_24B338
-                move.b  #$C,(jim_dead_enable).l
+                move.b  #JIM_DEATH_DELAY,(jim_dead_enable).l
                 rts
 ; ---------------------------------------------------------------------------
 health_control_clear_health_buffer:     ; CODE XREF: health_control+1A   j
@@ -38,31 +38,31 @@ health_control_clear_health_buffer:     ; CODE XREF: health_control+1A   j
                 rts
 ; ---------------------------------------------------------------------------
 health_control_set_jim_dead_enable_to_hexa:  ; CODE XREF: health_control+82   j
-                move.b  #$A,(jim_dead_enable).l
+                move.b  #JIM_OVERKILL_DELAY,(jim_dead_enable).l
                 clr.w   (health_buffer).l
                 rts
 ; ---------------------------------------------------------------------------
 health_control_compare_jim_health_with_hex30303030:  ; CODE XREF: health_control+6   j
-                cmpi.l  #$30303030,(jim_health).l
+                cmpi.l  #HP_ZERO_ASCII,(jim_health).l
                 beq.s   health_control_set_jim_dead_enable_to_hexa
                 addq.w  #1,(health_buffer).l
                 lea     ($FFFBFF).l,a0
                 cmpi.b  #0,(a0)
                 beq.s   health_control_test_is_jim_ropejumper
-                cmpi.b  #$30,(a0) ; '0'
+                cmpi.b  #ASCII_DIGIT_0,(a0) ; '0'
                 bne.s   health_control_sub_1_a0_mem
 health_control_loop_sub_1_a0:           ; CODE XREF: health_control+A8   j
                 subq.w  #1,a0
                 cmpi.b  #0,(a0)
                 beq.s   health_control_test_is_jim_ropejumper
-                cmpi.b  #$30,(a0) ; '0'
+                cmpi.b  #ASCII_DIGIT_0,(a0) ; '0'
                 beq.s   health_control_loop_sub_1_a0
                 subq.b  #1,(a0)
 health_control_loop_add_1_a0:           ; CODE XREF: health_control+B8   j
                 addq.w  #1,a0
                 cmpi.b  #0,(a0)
                 beq.s   health_control_test_is_jim_ropejumper
-                move.b  #$39,(a0) ; '9'
+                move.b  #ASCII_DIGIT_9,(a0) ; '9'
                 bra.s   health_control_loop_add_1_a0
 ; ---------------------------------------------------------------------------
 health_control_sub_1_a0_mem:            ; CODE XREF: health_control+9A   j
@@ -76,10 +76,10 @@ set_100_health:                         ; CODE XREF: game_main+E8   p
                 move.l  a0,-(sp)
                 lea     (unk_FFFBFB).l,a0
                 move.b  #0,(a0)+
-                move.b  #$30,(a0)+ ; '0'
-                move.b  #$31,(a0)+ ; '1'
-                move.b  #$30,(a0)+ ; '0'
-                move.b  #$30,(a0)+ ; '0'
+                move.b  #ASCII_DIGIT_0,(a0)+ ; '0'
+                move.b  #ASCII_DIGIT_1,(a0)+ ; '1'
+                move.b  #ASCII_DIGIT_0,(a0)+ ; '0'
+                move.b  #ASCII_DIGIT_0,(a0)+ ; '0'
                 move.b  #0,(a0)
                 movea.l (sp)+,a0
                 rts
@@ -89,7 +89,7 @@ set_100_health:                         ; CODE XREF: game_main+E8   p
 damage_jim_10_invul:                             ; CODE XREF: apply_electric_shock_to_jim+94   p
                                         ; apply_electric_shock_to_jim+98   p ...
                 move.l  d0,-(sp)
-                move.w  #$A,d0
+                move.w  #JIM_HIT_DAMAGE,d0
                 bsr.w   damage_jim
                 move.l  (sp)+,d0
                 rts
@@ -109,12 +109,12 @@ damage_jim:                             ; CODE XREF: damage_from_enemy:damage_fr
                 tst.b   (is_jim_ropejumper).l
                 beq.s   damage_jim_sub_d0_health_buffer
                 sub.w   d0,(health_buffer).l
-                move.b  #$78,(invincibility_timer).l ; 'x'
+                move.b  #JIM_ROPE_INVUL,(invincibility_timer).l ; 'x'
                 rts
 ; ---------------------------------------------------------------------------
 damage_jim_sub_d0_health_buffer:        ; CODE XREF: damage_jim+26   j
                 sub.w   d0,(health_buffer).l
-                move.b  #$4B,(invincibility_timer).l ; 'K'
+                move.b  #JIM_HIT_INVUL,(invincibility_timer).l ; 'K'
 locret_24B422:                          ; CODE XREF: damage_jim+6   j
                                         ; damage_jim+E   j ...
                 rts
@@ -137,7 +137,7 @@ damage_jim_10:                           ; CODE XREF: activity_thorn+18E   p
                 bne.s   locret_24B454
                 tst.b   (invincibility_timer).l
                 bne.s   locret_24B454
-                subi.w  #$A,(health_buffer).l
+                subi.w  #JIM_HIT_DAMAGE,(health_buffer).l
 locret_24B454:                          ; CODE XREF: damage_jim_10+6   j
                                         ; damage_jim_10+E   j ...
                 rts

@@ -1,5 +1,5 @@
 set_vscroll_column_gradient:
-                move.l  #$40000010,(VDP_CTRL).l
+                move.l  #VDP_VSCROLL_A,(VDP_CTRL).l
                 move.w  #$13,d4
                 move.w  #$FF,d3
                 move.w  #0,d0

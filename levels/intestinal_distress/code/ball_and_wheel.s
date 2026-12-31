@@ -1,8 +1,8 @@
 update_intestinal_wheel:                             ; DATA XREF: ROM:object_intestinal_wheel   o
-                move.w  2(a1),d7
+                move.w  OBJ_X_OFFSET(a1),d7
                 andi.w  #$C,d7
                 lea     intestinal_wheel_anim_table(pc),a5
-                move.l  (a5,d7.w),$20(a1)
+                move.l  (a5,d7.w),OBJ_ANIM_PTR_OFFSET(a1)
                 lea     (tile_slope_tbl).w,a5
                 clr.w   d7
                 clr.w   d6
@@ -15,8 +15,8 @@ update_intestinal_wheel:                             ; DATA XREF: ROM:object_int
                 add.w   d6,d6
                 add.w   d6,d6
                 addi.w  #$3C,d6 ; '<'
-                add.w   d6,$18(a1)
-                move.b  #0,9(a1)
+                add.w   d6,OBJ_SPEED_X_OFFSET(a1)
+                move.b  #0,OBJ_FLIP_X_OFFSET(a1)
                 bra.s   update_intestinal_ball
 ; ---------------------------------------------------------------------------
 update_intestinal_wheel_negate_d6:      ; CODE XREF: update_intestinal_wheel+26   j
@@ -25,27 +25,27 @@ update_intestinal_wheel_negate_d6:      ; CODE XREF: update_intestinal_wheel+26 
                 add.w   d6,d6
                 add.w   d6,d6
                 addi.w  #$3C,d6 ; '<'
-                sub.w   d6,$18(a1)
-                move.b  #$FF,9(a1)
+                sub.w   d6,OBJ_SPEED_X_OFFSET(a1)
+                move.b  #$FF,OBJ_FLIP_X_OFFSET(a1)
                 bra.s   update_intestinal_ball
 ; ---------------------------------------------------------------------------
 update_intestinal_wheel_test_9_a1_mem:  ; CODE XREF: update_intestinal_wheel+24   j
-                tst.b   9(a1)
+                tst.b   OBJ_FLIP_X_OFFSET(a1)
                 bne.s   update_intestinal_wheel_sub_hex28_hex18_a1_mem
-                addi.w  #$28,$18(a1) ; '('
+                addi.w  #$28,OBJ_SPEED_X_OFFSET(a1) ; '('
                 tst.b   (dword_18).w
                 bne.s   update_intestinal_ball
-                addq.w  #1,2(a1)
+                addq.w  #1,OBJ_X_OFFSET(a1)
                 bra.s   update_intestinal_ball
 ; ---------------------------------------------------------------------------
 update_intestinal_wheel_sub_hex28_hex18_a1_mem:  ; CODE XREF: update_intestinal_wheel+5A   j
-                subi.w  #$28,$18(a1) ; '('
+                subi.w  #$28,OBJ_SPEED_X_OFFSET(a1) ; '('
                 tst.b   (dword_18).w
                 bne.s   update_intestinal_ball
-                subq.w  #1,2(a1)
+                subq.w  #1,OBJ_X_OFFSET(a1)
 update_intestinal_ball:                             ; CODE XREF: update_intestinal_wheel+3C   j
                                         ; update_intestinal_wheel+54   j ...
-                cmpi.b  #$DD,$3D(a1)
+                cmpi.b  #$DD,OBJ_ACTIVITY_OFFSET(a1)
                 bne.s   intestinal_ball_check_below_jim
                 clr.b   (a1)
                 jsr     (free_obj_vram_a1).l
@@ -57,30 +57,30 @@ update_intestinal_ball:                             ; CODE XREF: update_intestin
 intestinal_ball_check_below_jim:                             ; CODE XREF: update_intestinal_wheel+84   j
                 move.w  (jim_y).l,d7
                 addi.w  #$64,d7 ; 'd'
-                cmp.w   4(a1),d7
+                cmp.w   OBJ_Y_OFFSET(a1),d7
                 bcc.s   intestinal_ball_check_direction
                 clr.b   (a1)
                 jsr     (free_obj_vram_a1).l
                 rts
 ; ---------------------------------------------------------------------------
 intestinal_ball_check_direction:                             ; CODE XREF: update_intestinal_wheel+AC   j
-                move.b  $3D(a1),d7
+                move.b  OBJ_ACTIVITY_OFFSET(a1),d7
                 beq.s   intestinal_ball_return
                 cmpi.b  #$7E,d7 ; '~'
                 beq.s   intestinal_ball_turn_left
                 cmpi.b  #$7F,d7
                 bne.s   intestinal_ball_return
-                tst.b   9(a1)
+                tst.b   OBJ_FLIP_X_OFFSET(a1)
                 beq.s   intestinal_ball_return
-                move.b  #0,9(a1)
-                neg.w   $18(a1)
+                move.b  #0,OBJ_FLIP_X_OFFSET(a1)
+                neg.w   OBJ_SPEED_X_OFFSET(a1)
                 rts
 ; ---------------------------------------------------------------------------
 intestinal_ball_turn_left:                             ; CODE XREF: update_intestinal_wheel+C2   j
-                tst.b   9(a1)
+                tst.b   OBJ_FLIP_X_OFFSET(a1)
                 bne.s   intestinal_ball_return
-                move.b  #$FF,9(a1)
-                neg.w   $18(a1)
+                move.b  #$FF,OBJ_FLIP_X_OFFSET(a1)
+                neg.w   OBJ_SPEED_X_OFFSET(a1)
 intestinal_ball_return:                          ; CODE XREF: update_intestinal_wheel+BC   j
                                         ; update_intestinal_wheel+C8   j ...
                 rts
@@ -110,9 +110,9 @@ try_spawn_intestinal_ball_or_wheel_call_find_free_obj_slot_ad06:  ; CODE XREF: t
                 lea     (object_intestinal_wheel).l,a6
 try_spawn_intestinal_ball_or_wheel_call_load_sprite_struct:  ; CODE XREF: try_spawn_intestinal_ball_or_wheel+38   j
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a0),2(a5)
-                move.w  4(a0),4(a5)
-                move.b  1(a0),9(a5)
+                move.w  2(a0),OBJ_X_OFFSET(a5)
+                move.w  4(a0),OBJ_Y_OFFSET(a5)
+                move.b  1(a0),OBJ_FLIP_X_OFFSET(a5)
                 move.b  #$F,(palette2_index).l
 locret_2597A6:                          ; CODE XREF: try_spawn_intestinal_ball_or_wheel+A   j
                                         ; try_spawn_intestinal_ball_or_wheel+1C   j ...

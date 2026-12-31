@@ -18,8 +18,8 @@ locret_252CD2:                          ; CODE XREF: collision_with_super_bubble
 collision_with_speed_bubble:                             ; DATA XREF: ROM:0000362C   o
                 clr.b   (a1)
                 jsr     free_obj_vram_a1(pc)
-                move.b  #$C0,(invincibility_timer).l
-                move.b  #$22,(andy_flight_speed).l ; '"'
+                move.b  #ANDY_SPECIAL_INVUL,(invincibility_timer).l
+                move.b  #ANDY_SPECIAL_SPEED,(andy_flight_speed).l ; '"'
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_252D0C
                 movem.l d0-d1/a0-a1/a6,-(sp)

@@ -11,7 +11,7 @@ update_camera_position:                 ; CODE XREF: game_main+268   p
 update_camera_position_test_is_jim_ropejumper:  ; CODE XREF: update_camera_position+10   j
                 tst.b   (is_jim_ropejumper).l
                 bne.w   update_camera_position_test_camera_disable_value
-                cmpi.b  #$B,(selectedLevelOption).l
+                cmpi.b  #LEVEL_ID_CHICKEN_BOSS,(selectedLevelOption).l
                 beq.w   update_camera_position_load_jim_collider_x_into_d0_2
                 lea     (camera_step_x_table).w,a0
                 clr.w   d1

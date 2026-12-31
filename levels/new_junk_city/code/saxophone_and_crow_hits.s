@@ -28,14 +28,14 @@ whip_to_garbage:                             ; CODE XREF: whip_to_garbage_2+4   
                 beq.s   fire_to_saxophone_write_hex18_a2_mem
                 neg.w   d7
 fire_to_saxophone_write_hex18_a2_mem:   ; CODE XREF: fire_to_saxophone+52   j
-                move.w  d7,$18(a2)
-                move.w  #$F800,$1A(a2)
-                move.b  #$86,(a2)
-                move.b  #$40,6(a2) ; '@'
-                clr.l   $A(a2)
-                st      $35(a2)
-                clr.l   $42(a2)
-                bclr    #1,$3C(a2)
+                move.w  d7,OBJ_SPEED_X_OFFSET(a2)
+                move.w  #$F800,OBJ_SPEED_Y_OFFSET(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                move.b  #OBJ_GRAVITY_MASK,OBJ_FLAGS_OFFSET(a2) ; '@'
+                clr.l   OBJ_MOVE_PTR_OFFSET(a2)
+                st      OBJ_FLIP_Y_OFFSET(a2)
+                clr.l   OBJ_UPDATE_PROC_OFFSET(a2)
+                bclr    #OBJ_BEHAVIOR_BIT_KEEP_OFFSCREEN,OBJ_BEHAVIOR_OFFSET(a2)
                 cmpi.b  #2,(magnet_cargo_type).l
                 bne.s   locret_255F7C
                 clr.b   (magnet_cargo_type).l
@@ -55,14 +55,14 @@ fire_to_crow:                             ; DATA XREF: ROM:000037E0   o
 ; ---------------------------------------------------------------------------
 crow_handle_non_plasma_shot:                             ; CODE XREF: fire_to_crow+A   j
                 jsr     (apply_shot_knockback_to_crow).l
-                tst.b   1(a2)
+                tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.w   kill_crow_and_scatter_feathers
-                subq.b  #1,1(a2)
-                move.b  #$86,(a2)
-                move.l  #anim_crow_shot,$20(a2)
-                clr.b   $37(a2)
-                move.l  #crow_chase_loop,$A(a2)
-                clr.b   $36(a2)
+                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                move.l  #anim_crow_shot,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
+                move.l  #crow_chase_loop,OBJ_MOVE_PTR_OFFSET(a2)
+                clr.b   OBJ_MOVE_DELAY_OFFSET(a2)
                 jsr     (crow_plumage_create).l
                 jsr     (crow_plumage_create).l
                 jsr     (crow_plumage_create).l
@@ -83,9 +83,9 @@ apply_shot_knockback_to_crow:                             ; CODE XREF: crow_hand
                 beq.s   apply_shot_knockback_to_crow_add_d7_hex18_a2_mem
                 neg.w   d7
 apply_shot_knockback_to_crow_add_d7_hex18_a2_mem:  ; CODE XREF: apply_shot_knockback_to_crow+1E   j
-                add.w   d7,$18(a2)
+                add.w   d7,OBJ_SPEED_X_OFFSET(a2)
                 move.w  (a0),d7
-                add.w   d7,$1A(a2)
+                add.w   d7,OBJ_SPEED_Y_OFFSET(a2)
                 movea.l (sp)+,a0
                 rts
 ; End of function apply_shot_knockback_to_crow

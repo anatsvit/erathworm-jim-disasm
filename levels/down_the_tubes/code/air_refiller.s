@@ -6,31 +6,31 @@ refill_submarine_air:                             ; DATA XREF: ROM:000038CC   o
                 cmp.w   (submarine_air_seconds_left).l,d7
                 beq.w   refill_submarine_air_clear_a1_mem
                 move.l  d6,-(sp)
-                move.w  2(a1),d7
+                move.w  OBJ_X_OFFSET(a1),d7
                 addi.w  #$5A,d7 ; 'Z'
-                cmp.w   2(a2),d7
+                cmp.w   OBJ_X_OFFSET(a2),d7
                 bcs.s   refill_submarine_air_pop_d6
                 subq.w  #8,d7
-                cmp.w   2(a2),d7
+                cmp.w   OBJ_X_OFFSET(a2),d7
                 bcc.s   refill_submarine_air_pop_d6
-                move.w  4(a1),d6
+                move.w  OBJ_Y_OFFSET(a1),d6
                 addi.w  #$1A,d6
-                cmp.w   4(a2),d6
+                cmp.w   OBJ_Y_OFFSET(a2),d6
                 bcs.s   refill_submarine_air_pop_d6
                 subq.w  #8,d6
-                cmp.w   4(a2),d6
+                cmp.w   OBJ_Y_OFFSET(a2),d6
                 bcc.s   refill_submarine_air_pop_d6
                 addq.w  #4,d7
-                move.w  d7,2(a2)
+                move.w  d7,OBJ_X_OFFSET(a2)
                 sub.w   (camera_x).l,d7
                 move.w  d7,(jim_collider_x).l
                 addq.w  #4,d6
-                move.w  d6,4(a2)
+                move.w  d6,OBJ_Y_OFFSET(a2)
                 sub.w   (camera_y).l,d6
                 addq.w  #8,d6
                 move.w  d6,(jim_collider_y).l
                 st      (jim_at_air_refiller).l
-                move.b  #$41,(submarine_air_tick_timer).l ; 'A'
+                move.b  #SUBMARINE_AIR_TICK_PERIOD,(submarine_air_tick_timer).l ; 'A'
                 move.b  (frame_counter).l,d7
                 andi.b  #7,d7
                 bne.s   refill_submarine_air_pop_d6
@@ -61,9 +61,9 @@ refill_submarine_air_call_find_free_obj_slot_ad06:  ; CODE XREF: refill_submarin
                 bne.s   locret_255E88
                 lea     (object_spiral_explode).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a1),2(a5)
-                subi.w  #$10,2(a5)
-                move.w  4(a1),4(a5)
-                move.w  #$100,$18(a2)
+                move.w  OBJ_X_OFFSET(a1),OBJ_X_OFFSET(a5)
+                subi.w  #$10,OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a1),OBJ_Y_OFFSET(a5)
+                move.w  #$100,OBJ_SPEED_X_OFFSET(a2)
                 rts
 ; End of function refill_submarine_air

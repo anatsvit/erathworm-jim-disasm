@@ -13,16 +13,16 @@ run_title_and_options_menu_call_fill_palettes_black:  ; CODE XREF: run_title_and
                 movem.l (sp)+,d0-d1/a0-a1/a6
 run_title_and_options_menu_set_vdp_ctrl_to_hex8b00:  ; CODE XREF: run_title_and_options_menu+20A   j
                                         ; run_title_and_options_menu+212   j
-                move.w  #$8B00,(VDP_CTRL).l
+                move.w  #VDP_SCROLL_FULL,(VDP_CTRL).l
                 jsr     (destroy_all_objects).l
                 jsr     (clear_sprite_table).l
-                move.w  #$8C81,(VDP_CTRL).l
+                move.w  #VDP_MODE4_H40,(VDP_CTRL).l
                 jsr     (disable_skip).l
 run_title_and_options_menu_clear_menu_selected_item:  ; CODE XREF: run_title_and_options_menu+58E   j
                 clr.w   (menu_selected_item).l
                 jsr     (clear_plane_a).l
                 lea     (title_backmap_rnc).l,a0
-                lea     ($E000).l,a1
+                lea     (VRAM_PLANE_B_BASE).l,a1
                 jsr     (pre_unpack_rnc).l
                 st      (frame_counter).l
                 move.b  #$1D,d0
@@ -49,7 +49,7 @@ run_title_and_options_menu_set_options_page_to_0:  ; CODE XREF: run_title_and_op
                 clr.w   (menu_selected_item).l
 run_title_and_options_menu_set_menu_idle_timer_to_hex1e0:  ; CODE XREF: run_title_and_options_menu+310   j
                                         ; run_title_and_options_menu+328   j ...
-                move.w  #$1E0,(menu_idle_timer).l
+                move.w  #MENU_IDLE_TIMEOUT,(menu_idle_timer).l
 run_title_and_options_menu_add_1_frame_counter:  ; CODE XREF: run_title_and_options_menu+346   j
                                         ; run_title_and_options_menu+364   j
                 addq.b  #1,(frame_counter).l

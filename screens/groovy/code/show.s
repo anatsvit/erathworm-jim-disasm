@@ -10,7 +10,7 @@ show_groovy_screen_save_registers:      ; CODE XREF: show_groovy_screen+6   j
                 jsr     (gems_stop_all).l
                 movem.l (sp)+,d0-d1/a0-a1/a6
                 bsr.w   fade_palettes_to_black
-                move.w  #$8B00,(VDP_CTRL).l ; SET_HSCROLL_TYPE_AS_FULLSCREEN
+                move.w  #VDP_SCROLL_FULL,(VDP_CTRL).l ; SET_HSCROLL_TYPE_AS_FULLSCREEN
                                         ; FULLSCREEN_VSCROLL_MODE
                                         ; DISABLE_EXT_INTERRUPT
                 clr.b   (invincibility_timer).l
@@ -28,13 +28,13 @@ show_groovy_screen_save_registers:      ; CODE XREF: show_groovy_screen+6   j
                 lea     (0).w,a1
                 bsr.w   pre_unpack_rnc
                 lea     (groovy_map_rnc).l,a0
-                lea     ($C000).l,a1
+                lea     (VRAM_PLANE_A_BASE).l,a1
                 bsr.w   pre_unpack_rnc
                 lea     (obj_01).l,a5
                 lea     (object_groovy).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$E7,2(a5)
-                move.w  #$13B,4(a5)
+                move.w  #$E7,OBJ_X_OFFSET(a5)
+                move.w  #$13B,OBJ_Y_OFFSET(a5)
                 bsr.w   run_first_frame
                 lea     (groovy_palette).l,a0
                 bsr.w   load_palette

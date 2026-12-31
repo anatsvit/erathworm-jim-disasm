@@ -2,17 +2,17 @@
 ; ropejumper / ракета / голый червь, иначе anim_jim_level_start (jim_state $33); jim_timer_in_air = $38, на For Petes Sake ($7) - anim_pete Питу
 set_jim_level_start_anim:                             ; CODE XREF: game_main+164   p
                                         ; handle_jim_death_and_respawn+158   p ...
-                cmpi.b  #$B,(selectedLevelOption).l
+                cmpi.b  #LEVEL_ID_CHICKEN_BOSS,(selectedLevelOption).l
                 beq.w   set_jim_level_start_anim_use_anim_jim_chicken_boss_start
-                cmpi.b  #$E,(selectedLevelOption).l
+                cmpi.b  #LEVEL_ID_SEA_TUNNELS,(selectedLevelOption).l
                 bne.s   set_jim_level_start_anim_set_jim_timer_in_air_to_hex38
                 move.l  #anim_jim_falling_start,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 rts
 ; ---------------------------------------------------------------------------
 set_jim_level_start_anim_set_jim_timer_in_air_to_hex38:  ; CODE XREF: set_jim_level_start_anim+14   j
-                move.b  #$38,(jim_timer_in_air).l ; '8'
-                cmpi.b  #7,(selectedLevelOption).l
+                move.b  #JIM_AIR_LEVEL_START,(jim_timer_in_air).l ; '8'
+                cmpi.b  #LEVEL_ID_FOR_PETES_SAKE,(selectedLevelOption).l
                 bne.s   set_jim_level_start_anim_clear_jim_idle_anim_delay
                 move.l  #anim_pete,(obj_01_anim_ptr).l
                 clr.b   (obj_01_anim_delay).l

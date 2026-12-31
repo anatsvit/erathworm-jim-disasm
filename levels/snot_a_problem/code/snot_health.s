@@ -1,7 +1,7 @@
 update_snot_bungee_health:                             ; DATA XREF: ROM:object_snot_bungee_health_bar   o
                 move.l  a2,-(sp)
                 movea.l (snot_obj_ptr).l,a2
-                move.b  1(a2),d7
+                move.b  OBJ_HEALTH_OFFSET(a2),d7
                 cmp.b   (snot_bungee_health_shown).l,d7
                 beq.w   snot_bungee_health_restore_a2
                 andi.w  #$F,d7
@@ -10,8 +10,8 @@ update_snot_bungee_health:                             ; DATA XREF: ROM:object_s
                 add.w   d7,d7
                 lea     (snot_bungee_health_anims).l,a2
                 move.l  (a2,d7.w),d7
-                move.l  d7,$20(a1)
-                clr.b   $37(a1)
+                move.l  d7,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
 snot_bungee_health_restore_a2:                             ; CODE XREF: update_snot_bungee_health+12   j
                 movea.l (sp)+,a2
                 rts

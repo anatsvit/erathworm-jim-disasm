@@ -8,12 +8,12 @@ fire_to_sponge:                             ; DATA XREF: ROM:000038D8   o
 ; ---------------------------------------------------------------------------
 whip_to_sponge:                             ; CODE XREF: fire_to_sponge+C   j
                                         ; DATA XREF: ROM:00003A14   o
-                move.b  #$86,(a2)
-                move.l  #anim_sponge_explode_loop,$20(a2)
-                clr.b   $37(a2)
-                move.l  #sponge_whip_move,$A(a2)
-                clr.b   $37(a2)
-                move.b  #1,6(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                move.l  #anim_sponge_explode_loop,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
+                move.l  #sponge_whip_move,OBJ_MOVE_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
+                move.b  #1,OBJ_FLAGS_OFFSET(a2)
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_253FC0
                 movem.l d0-d1/a0-a1/a6,-(sp)

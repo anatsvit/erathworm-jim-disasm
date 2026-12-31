@@ -1,7 +1,7 @@
 collision_with_sea_gate:                             ; DATA XREF: ROM:000036CC   o
                                         ; ROM:000036D0   o
                 move.w  (jim_x).l,d7
-                cmp.w   2(a1),d7
+                cmp.w   OBJ_X_OFFSET(a1),d7
                 bcs.s   collision_with_sea_gate_set_is_wall_right
                 st      (is_wall_left).l
                 rts

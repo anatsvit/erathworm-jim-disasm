@@ -13,8 +13,8 @@ activity_enable_secret_continue_call_find_free_obj_slot_ad06:  ; CODE XREF: acti
                 bne.s   locret_24DC1C
                 lea     (object_secret_continue_stars).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  (jim_x).l,2(a5)
-                move.w  (jim_y).l,4(a5)
+                move.w  (jim_x).l,OBJ_X_OFFSET(a5)
+                move.w  (jim_y).l,OBJ_Y_OFFSET(a5)
 locret_24DC1C:                          ; CODE XREF: activity_enable_secret_continue+6   j
                                         ; activity_enable_secret_continue+34   j ...
                 rts

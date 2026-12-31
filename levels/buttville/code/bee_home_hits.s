@@ -9,20 +9,20 @@ fire_to_bee_generator:                             ; DATA XREF: ROM:00003894   o
 bee_home_bullet_hit:                             ; CODE XREF: fire_to_bee_generator+6   j
                 jsr     spawn_hit_effect(pc)
 whip_to_bee_generator:                             ; DATA XREF: ROM:000039D0   o
-                move.b  #$86,(a2)
-                tst.b   1(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   start_bee_home_break
-                subq.b  #1,1(a2)
-                move.l  #anim_bee_home_hit,$20(a2)
-                clr.b   $37(a2)
+                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
+                move.l  #anim_bee_home_hit,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 rts
 ; ---------------------------------------------------------------------------
 start_bee_home_break:                             ; CODE XREF: fire_to_bee_generator+22   j
-                move.w  #$FC00,$1A(a2)
-                move.l  #anim_bee_home_break_loop,$20(a2)
-                clr.b   $37(a2)
-                move.l  #bee_generator_break,$A(a2)
-                clr.b   $36(a2)
-                move.b  #1,6(a2)
+                move.w  #$FC00,OBJ_SPEED_Y_OFFSET(a2)
+                move.l  #anim_bee_home_break_loop,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
+                move.l  #bee_generator_break,OBJ_MOVE_PTR_OFFSET(a2)
+                clr.b   OBJ_MOVE_DELAY_OFFSET(a2)
+                move.b  #1,OBJ_FLAGS_OFFSET(a2)
                 rts
 ; End of function fire_to_bee_generator

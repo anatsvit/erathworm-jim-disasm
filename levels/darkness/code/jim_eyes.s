@@ -14,13 +14,13 @@ update_jim_eyes_position:               ; CODE XREF: darkness_level_init+36   p
 update_jim_eyes_position_add_jim_x_d0:  ; CODE XREF: update_jim_eyes_position+20   j
                 add.w   (jim_x).l,d0
                 subi.w  #$80,d0
-                move.w  d0,2(a1)
+                move.w  d0,OBJ_X_OFFSET(a1)
                 clr.w   d0
                 move.b  9(a3),d0
                 add.w   (jim_y).l,d0
                 subi.w  #$80,d0
-                move.w  d0,4(a1)
-                move.b  (is_jim_left_direction).l,9(a1)
+                move.w  d0,OBJ_Y_OFFSET(a1)
+                move.b  (is_jim_left_direction).l,OBJ_FLIP_X_OFFSET(a1)
                 movea.l (sp)+,a3
                 move.w  (sp)+,d0
 locret_256D80:                          ; CODE XREF: update_jim_eyes_position+6   j

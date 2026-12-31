@@ -11,7 +11,7 @@ build_sprite_table_mask_f0ff_d1:        ; CODE XREF: build_sprite_table+2A   j
                 move.w  d1,(a1)+
                 clr.w   d3
                 move.b  (jim_lives_count).l,d3
-                subi.b  #$30,d3 ; '0'
+                subi.b  #ASCII_DIGIT_0,d3 ; '0'
                 addi.w  #-$1980,d3
                 move.w  d3,(a1)+
                 move.w  #$9C,(a1)+

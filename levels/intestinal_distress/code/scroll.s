@@ -6,21 +6,21 @@ ints_level_scroll:                             ; DATA XREF: ROM:0025BF38   o
                 beq.s   ints_level_scroll_set_vdp_ctrl_to_hex70020003
                 move.w  #$80,d7
 ints_level_scroll_set_vdp_ctrl_to_hex70020003:  ; CODE XREF: ints_level_scroll+12   j
-                move.l  #$70020003,(VDP_CTRL).l
+                move.l  #VDP_HSCROLL_B,(VDP_CTRL).l
                 move.w  d0,(VDP_DATA).l
                 move.w  (camera_x).l,d0
                 addi.w  #$10,d0
                 neg.w   d0
-                andi.w  #$1FF,d0
-                move.l  #$70000003,(VDP_CTRL).l
+                andi.w  #SCROLL_WRAP_MASK,d0
+                move.l  #VDP_HSCROLL_A,(VDP_CTRL).l
                 move.w  d0,(VDP_DATA).l
                 move.b  (frame_counter).l,d0
                 andi.w  #1,d0
-                move.l  #$40020010,(VDP_CTRL).l
+                move.l  #VDP_VSCROLL_B,(VDP_CTRL).l
                 move.w  d0,(VDP_DATA).l
                 move.w  (camera_y).l,d0
                 addi.w  #$10,d0
-                move.l  #$40000010,(VDP_CTRL).l
+                move.l  #VDP_VSCROLL_A,(VDP_CTRL).l
                 clr.w   (screen_shake_sprite_offset).l
                 tst.b   (screen_shake_phase).l
                 beq.s   ints_level_scroll_mask_hexff_d0

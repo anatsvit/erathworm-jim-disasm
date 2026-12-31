@@ -13,7 +13,7 @@ jim_hook_apply_input_test_is_jim_upping:  ; CODE XREF: jim_hook_apply_input+E   
                                         ; jim_hook_apply_input+16   j
                 tst.b   (is_jim_upping).l
                 beq.s   locret_2562D4
-                subi.w  #$46,(jim_y_speed).l ; 'F'
+                subi.w  #HOOK_PULL_Y,(jim_y_speed).l ; 'F'
 locret_2562D4:                          ; CODE XREF: jim_hook_apply_input+24   j
                 rts
 ; End of function jim_hook_apply_input

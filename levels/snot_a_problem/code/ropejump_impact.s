@@ -37,8 +37,8 @@ ropejump_hit_from_right_anim_use_anim_jim_bungee_hit_rope_0_reverse:  ; CODE XRE
 
 ropejump_record_impact:                             ; CODE XREF: ropejump_check_wall_collisions+46   p
                                         ; ropejump_check_wall_collisions+AC   p
-                move.b  #2,(ropejump_impact_timer).l
-                move.w  2(a1),d7
+                move.b  #ROPE_IMPACT_DURATION,(ropejump_impact_timer).l
+                move.w  OBJ_X_OFFSET(a1),d7
                 move.w  d7,(ropejump_impact_x).l
                 rts
 ; End of function ropejump_record_impact

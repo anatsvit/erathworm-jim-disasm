@@ -9,12 +9,12 @@ wth_snw_level_events:                             ; DATA XREF: ROM:0025BC70   o
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 move.b  #$5C,(a5) ; '\'
                 move.w  (snowman_death_x).l,d7
-                move.w  d7,2(a5)
+                move.w  d7,OBJ_X_OFFSET(a5)
                 move.w  (snowman_death_y).l,d7
-                move.w  d7,4(a5)
+                move.w  d7,OBJ_Y_OFFSET(a5)
                 lea     (wth_palette).l,a0
                 jsr     load_palette_line2(pc)
-                move.w  #$4000,$1E(a5)
+                move.w  #$4000,OBJ_SPRITE_ATTR_OFFSET(a5)
 wth_snw_level_events_load_snowman_death_timer_into_d7:  ; CODE XREF: wth_snw_level_events+18   j
                 move.w  (snowman_death_timer).l,d7
                 cmpi.w  #$20,d7 ; ' '
@@ -38,12 +38,12 @@ wth_snw_level_events_call_load_sprite_struct:  ; CODE XREF: wth_snw_level_events
                 andi.w  #$1F,d7
                 subi.w  #$F,d7
                 add.w   (snowman_death_x).l,d7
-                move.w  d7,2(a5)
+                move.w  d7,OBJ_X_OFFSET(a5)
                 jsr     random_function(pc)
                 andi.w  #$1F,d7
                 subi.w  #$F,d7
                 add.w   (snowman_death_y).l,d7
-                move.w  d7,4(a5)
+                move.w  d7,OBJ_Y_OFFSET(a5)
                 tst.b   (sound_fx_enable).l
                 beq.s   snowman_check_teleport_to_wth
                 movem.l d0-d1/a0-a1/a6,-(sp)

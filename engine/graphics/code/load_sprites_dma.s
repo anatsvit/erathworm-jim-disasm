@@ -8,7 +8,7 @@ load_sprites_dma:                       ; CODE XREF: game_main+172   p
                 move.w  d0,-(sp)
                 jsr     (gems_dma_start).l
                 move.w  (sp)+,d0
-                move.w  #$8174,(VDP_CTRL).l ; GENESIS_DISPLAY_MODE_BIT2
+                move.w  #VDP_MODE2_DMA_ON,(VDP_CTRL).l ; GENESIS_DISPLAY_MODE_BIT2
                                         ; SET_NTSC_MODE
                                         ; ENABLE_DMA
                                         ; ENABLE_VBLANK
@@ -21,7 +21,7 @@ write_to_vdp_ctrl:                      ; CODE XREF: load_sprites_dma+3A   j
                 move.w  (a0)+,(vdp_dma_cmd_temp).l
                 move.w  (vdp_dma_cmd_temp).l,(a1)
                 dbf     d4,write_to_vdp_ctrl
-                move.w  #$8164,(VDP_CTRL).l ; GENESIS_DISPLAY_MODE_BIT2
+                move.w  #VDP_MODE2_DMA_OFF,(VDP_CTRL).l ; GENESIS_DISPLAY_MODE_BIT2
                                         ; SET_NTSC_MODE
                                         ; DISABLE_DMA
                                         ; ENABLE_VBLANK

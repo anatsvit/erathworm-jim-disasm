@@ -41,7 +41,7 @@ spawn_stalactite_clear_d7:              ; CODE XREF: spawn_stalactite+46   j
                 clr.w   d7
                 move.b  (stalactite_spawn_step_x).l,d7
                 sub.w   d7,(stalactite_spawn_x).l
-                move.w  (stalactite_spawn_x).l,2(a5)
+                move.w  (stalactite_spawn_x).l,OBJ_X_OFFSET(a5)
                 bra.w   spawn_stalactite_write_4_a5_mem
 ; ---------------------------------------------------------------------------
 spawn_stalactite_test_stalactite_spawn_index_2:  ; CODE XREF: spawn_stalactite+28   j
@@ -58,14 +58,14 @@ spawn_stalactite_clear_d7_2:            ; CODE XREF: spawn_stalactite+56   j
                 clr.w   d7
                 move.b  (stalactite_spawn_step_x).l,d7
                 add.w   d7,(stalactite_spawn_x).l
-                move.w  (stalactite_spawn_x).l,2(a5)
+                move.w  (stalactite_spawn_x).l,OBJ_X_OFFSET(a5)
                 bra.w   *+4
 ; ---------------------------------------------------------------------------
 spawn_stalactite_write_4_a5_mem:        ; CODE XREF: spawn_stalactite+BA   j
                                         ; spawn_stalactite+FE   j
-                move.w  (camera_y).l,4(a5)
-                addi.w  #$100,4(a5)
-                move.w  (stalactite_spawn_vel_y).l,$1A(a5)
+                move.w  (camera_y).l,OBJ_Y_OFFSET(a5)
+                addi.w  #$100,OBJ_Y_OFFSET(a5)
+                move.w  (stalactite_spawn_vel_y).l,OBJ_SPEED_Y_OFFSET(a5)
                 addi.w  #$80,(stalactite_spawn_vel_y).l
                 addq.b  #1,(stalactite_spawn_index).l
                 move.b  #$F0,(stalactite_rain_cooldown).l

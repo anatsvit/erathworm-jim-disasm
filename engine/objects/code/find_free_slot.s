@@ -7,7 +7,7 @@ find_free_obj_slot_ad06_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad06+
                                         ; DATA XREF: ...
                 tst.b   (a5)
                 beq.s   locret_24AD1C
-                adda.w  #$56,a5 ; 'V'
+                adda.w  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d0,find_free_obj_slot_ad06_loop_test_a5_mem
 locret_24AD1C:                          ; CODE XREF: find_free_obj_slot_ad06+C   j
                 rts
@@ -21,7 +21,7 @@ find_free_obj_slot_ad1e:                             ; CODE XREF: spawn_air_refi
 find_free_obj_slot_ad1e_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad1e+12   j
                 tst.b   (a5)
                 beq.s   locret_24AD34
-                adda.w  #$56,a5 ; 'V'
+                adda.w  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d0,find_free_obj_slot_ad1e_loop_test_a5_mem
 locret_24AD34:                          ; CODE XREF: find_free_obj_slot_ad1e+C   j
                 rts
@@ -36,7 +36,7 @@ find_free_obj_slot_ad36:                             ; CODE XREF: jim_fire+25A  
 find_free_obj_slot_ad36_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad36+12   j
                 tst.b   (a5)
                 beq.s   locret_24AD4C
-                adda.w  #$56,a5 ; 'V'
+                adda.w  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d0,find_free_obj_slot_ad36_loop_test_a5_mem
 locret_24AD4C:                          ; CODE XREF: find_free_obj_slot_ad36+C   j
                 rts
@@ -50,7 +50,7 @@ find_free_obj_slot_ad4e:                             ; CODE XREF: spawn_object  
 find_free_obj_slot_ad4e_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad4e+12   j
                 tst.b   (a5)
                 beq.s   locret_24AD64
-                suba.w  #$56,a5 ; 'V'
+                suba.w  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d0,find_free_obj_slot_ad4e_loop_test_a5_mem
 locret_24AD64:                          ; CODE XREF: find_free_obj_slot_ad4e+C   j
                 rts
@@ -64,7 +64,7 @@ find_free_obj_slot_ad66:                             ; CODE XREF: scmd_0B_spawn_
 find_free_obj_slot_ad66_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad66+12   j
                 tst.b   (a5)
                 beq.s   locret_24AD7C
-                suba.w  #$56,a5 ; 'V'
+                suba.w  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d0,find_free_obj_slot_ad66_loop_test_a5_mem
 locret_24AD7C:                          ; CODE XREF: find_free_obj_slot_ad66+C   j
                 rts
@@ -73,11 +73,11 @@ locret_24AD7C:                          ; CODE XREF: find_free_obj_slot_ad66+C  
 
 find_free_obj_slot_ad7e:
                 lea     (obj_01).l,a5
-                move.w  #$24,d0 ; '$'
+                move.w  #OBJ_OTHERS_DBF,d0 ; '$'
 find_free_obj_slot_ad7e_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad7e+12   j
                 tst.b   (a5)
                 beq.s   locret_24AD94
-                adda.w  #$56,a5 ; 'V'
+                adda.w  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d0,find_free_obj_slot_ad7e_loop_test_a5_mem
 locret_24AD94:                          ; CODE XREF: find_free_obj_slot_ad7e+C   j
                 rts
@@ -90,7 +90,7 @@ find_free_obj_slot_ad96:                             ; CODE XREF: scmd_0B_spawn_
 find_free_obj_slot_ad96_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad96+12   j
                 tst.b   (a5)
                 beq.s   locret_24ADAC
-                adda.w  #$56,a5 ; 'V'
+                adda.w  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d0,find_free_obj_slot_ad96_loop_test_a5_mem
 locret_24ADAC:                          ; CODE XREF: find_free_obj_slot_ad96+C   j
                 rts

@@ -2,7 +2,7 @@ update_jim_bungee_health:                             ; DATA XREF: ROM:object_ji
                 move.w  d0,-(sp)
                 move.b  (jim_health+1).l,d7
                 andi.b  #$FF,d7
-                subi.b  #$30,d7 ; '0'
+                subi.b  #ASCII_DIGIT_0,d7 ; '0'
                 add.b   d7,d7
                 move.b  d7,d0
                 add.b   d7,d7
@@ -10,7 +10,7 @@ update_jim_bungee_health:                             ; DATA XREF: ROM:object_ji
                 add.b   d7,d0
                 move.b  (jim_health+2).l,d7
                 andi.b  #$FF,d7
-                subi.b  #$30,d7 ; '0'
+                subi.b  #ASCII_DIGIT_0,d7 ; '0'
                 add.b   d0,d7
                 cmp.b   (jim_bungee_health_shown).l,d7
                 beq.w   update_jim_bungee_health_pop_d0
@@ -21,8 +21,8 @@ update_jim_bungee_health:                             ; DATA XREF: ROM:object_ji
                 lea     (jim_bungee_health_anims).l,a0
                 andi.w  #$FF,d7
                 move.l  (a0,d7.w),d7
-                move.l  d7,$20(a1)
-                clr.b   $37(a1)
+                move.l  d7,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
                 movea.l (sp)+,a0
                 tst.b   (jim_bungee_health_shown).l
                 bne.w   update_jim_bungee_health_pop_d0

@@ -22,11 +22,11 @@ jim_fire_clear_is_new_shot_started:     ; CODE XREF: jim_fire+A   j
                 beq.w   locret_24608E
                 tst.l   (jim_current_sprite_offset).l
                 beq.w   locret_24608E
-                cmpi.b  #5,(jim_state).l ; Если в прыжке
+                cmpi.b  #JIM_STATE_JUMP,(jim_state).l ; Если в прыжке
                 beq.w   locret_24608E
                 cmpi.b  #$3C,(jim_state).l ; '<'
                 bcc.w   jim_fire_clear_is_jim_fire
-                cmpi.b  #$40,(jim_ride_obj_id).l ; '@'
+                cmpi.b  #RIDE_ID_SUBMARINE,(jim_ride_obj_id).l ; '@'
                 beq.w   jim_fire_clear_is_jim_fire
                 cmpi.b  #$72,(jim_ride_obj_id).l ; 'r'
                 beq.w   jim_fire_clear_is_jim_fire
@@ -34,11 +34,11 @@ jim_fire_clear_is_new_shot_started:     ; CODE XREF: jim_fire+A   j
                 bne.w   jim_fire_compare_bullets_count_with_0000
                 cmpi.b  #$5F,(jim_ride_obj_id).l ; '_'
                 beq.w   jim_fire_compare_bullets_count_with_0000
-                cmpi.b  #$5E,(jim_ride_obj_id).l ; '^'
+                cmpi.b  #RIDE_ID_ZIPLINE,(jim_ride_obj_id).l ; '^'
                 beq.w   jim_fire_compare_bullets_count_with_0000
                 tst.b   (is_chicken_boss_fight).l
                 beq.w   jim_fire_test_is_jim_jumping
-                cmpi.b  #$D,(jim_state).l
+                cmpi.b  #JIM_STATE_AIR_WHIP,(jim_state).l
                 bne.w   jim_fire_compare_bullets_count_with_0000
 jim_fire_test_is_jim_jumping:           ; CODE XREF: jim_fire+B2   j
                 tst.b   (is_jim_jumping).l
@@ -49,7 +49,7 @@ jim_fire_test_is_jim_jumping:           ; CODE XREF: jim_fire+B2   j
                 bmi.w   locret_24608E
 jim_fire_compare_bullets_count_with_0000:  ; CODE XREF: jim_fire+90   j
                                         ; jim_fire+9C   j ...
-                cmpi.l  #'0000',(bullets_count).l
+                cmpi.l  #AMMO_EMPTY_ASCII,(bullets_count).l
                 beq.s   jim_fire_clear_is_jim_fire
                 bsr.w   is_fire_pressed
                 beq.w   fire_start
@@ -92,10 +92,10 @@ select_jim_shot_hitbox:                             ; CODE XREF: jim_fire+14E   
                 lea     (object_jim_plasma_hitbox).l,a6
 load_jim_shot_hitbox:                             ; CODE XREF: jim_fire+162   j
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  d0,2(a5)
-                move.w  d1,4(a5)
+                move.w  d0,OBJ_X_OFFSET(a5)
+                move.w  d1,OBJ_Y_OFFSET(a5)
                 move.b  d2,$47(a5)
-                adda.w  #$56,a5 ; 'V'
+                adda.w  #OBJ_SLOT_SIZE,a5 ; 'V'
                 addi.b  #$18,d2
                 dbf     d4,jim_fire_test_a5_mem
                 st      (is_jim_fire).l
@@ -113,7 +113,7 @@ jim_fire_test_is_jim_on_chain:          ; CODE XREF: jim_fire+19A   j
                 bne.w   jim_hang_fire
                 cmpi.b  #$5F,(jim_ride_obj_id).l ; '_'
                 beq.w   jim_hang_fire
-                cmpi.b  #$5E,(jim_ride_obj_id).l ; '^'
+                cmpi.b  #RIDE_ID_ZIPLINE,(jim_ride_obj_id).l ; '^'
                 beq.w   jim_hang_fire
                 tst.b   (is_chicken_boss_fight).l
                 bne.w   jim_fire_set_shot_angle_target_to_hex10_2
@@ -122,19 +122,19 @@ jim_fire_test_is_jim_on_chain:          ; CODE XREF: jim_fire+19A   j
                 tst.b   (is_jim_downing).l
                 bne.w   jim_fire_test_is_jim_left_direction_2
 jim_stand_fire_horizontal:
-                cmpi.b  #$1C,(jim_state).l
+                cmpi.b  #JIM_STATE_SHOOT_HORIZONTAL,(jim_state).l
                 beq.s   jim_fire_call_update_shot_positions
                 move.l  #anim_jim_stand_shoot_horizontal,(jim_anim_offset).l ; Звук также не воспроизведет если тут затереть
                 tst.b   (is_current_gun_plasma).l
                 beq.s   jim_fire_set_shot_angle_target_to_hex10
                 move.l  #anim_jim_stand_plasma_horizontal,(jim_anim_offset).l
 jim_fire_set_shot_angle_target_to_hex10:  ; CODE XREF: jim_stand_fire_horizontal+1A   j
-                move.w  #$10,(shot_angle_target).l
+                move.w  #SHOT_ANGLE_HORIZONTAL,(shot_angle_target).l
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$1C,(jim_state).l
+                move.b  #JIM_STATE_SHOOT_HORIZONTAL,(jim_state).l
                 tst.b   (is_new_shot_started).l
                 beq.s   jim_fire_call_update_shot_positions
-                move.w  #$10,(shot_angle_current).l
+                move.w  #SHOT_ANGLE_HORIZONTAL,(shot_angle_current).l
 jim_fire_call_update_shot_positions:    ; CODE XREF: jim_stand_fire_horizontal+8   j
                                         ; jim_stand_fire_horizontal+42   j ...
                 bsr.w   update_shot_positions
@@ -146,7 +146,7 @@ locret_24608E:                          ; CODE XREF: jim_fire+2E   j
                 rts
 ; ---------------------------------------------------------------------------
 jim_fire_set_shot_angle_target_to_hex10_2:  ; CODE XREF: jim_fire+1D0   j
-                move.w  #$10,(shot_angle_target).l
+                move.w  #SHOT_ANGLE_HORIZONTAL,(shot_angle_target).l
                 move.b  (frame_counter).l,d7
                 andi.b  #3,d7
                 cmpi.b  #2,d7
@@ -157,9 +157,9 @@ jim_fire_set_shot_angle_target_to_hex10_2:  ; CODE XREF: jim_fire+1D0   j
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
                 tst.b   (is_jim_left_direction).l
                 beq.s   position_jim_gunfire
-                move.b  #$FF,9(a5)
+                move.b  #$FF,OBJ_FLIP_X_OFFSET(a5)
 position_jim_gunfire:                             ; CODE XREF: jim_fire+270   j
-                move.w  d0,2(a5)
+                move.w  d0,OBJ_X_OFFSET(a5)
                 move.b  #5,$46(a5)
                 bra.s   jim_fire_call_update_shot_positions
 ; ---------------------------------------------------------------------------
@@ -174,36 +174,36 @@ jim_fire_test_is_jim_move_right:        ; CODE XREF: jim_fire+28A   j
                 tst.b   (is_jim_move_right).l
                 bne.s   jim_stand_fire_diagonal_up
 jim_stand_fire_up:                             ; CODE XREF: jim_fire+294   j
-                cmpi.b  #$1B,(jim_state).l
+                cmpi.b  #JIM_STATE_SHOOT_UP,(jim_state).l
                 beq.s   jim_fire_call_update_shot_positions
                 move.l  #anim_jim_stand_shoot_up,(jim_anim_offset).l
                 tst.b   (is_current_gun_plasma).l
                 beq.s   jim_fire_set_shot_angle_target_to_0
                 move.l  #anim_jim_stand_plasma_up,(jim_anim_offset).l
 jim_fire_set_shot_angle_target_to_0:    ; CODE XREF: jim_stand_fire_up+1A   j
-                move.w  #0,(shot_angle_target).l
+                move.w  #SHOT_ANGLE_UP,(shot_angle_target).l
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$1B,(jim_state).l
+                move.b  #JIM_STATE_SHOOT_UP,(jim_state).l
                 tst.b   (is_new_shot_started).l
                 beq.w   jim_fire_call_update_shot_positions
-                move.w  #0,(shot_angle_current).l
+                move.w  #SHOT_ANGLE_UP,(shot_angle_current).l
                 bra.w   jim_fire_call_update_shot_positions
 ; ---------------------------------------------------------------------------
 jim_stand_fire_diagonal_up:                             ; CODE XREF: jim_fire+292   j
                                         ; jim_fire+29C   j
-                cmpi.b  #$1A,(jim_state).l
+                cmpi.b  #JIM_STATE_SHOOT_UP_DIAG,(jim_state).l
                 beq.w   jim_fire_call_update_shot_positions
                 move.l  #anim_jim_stand_shoot_diagonal_up,(jim_anim_offset).l
                 tst.b   (is_current_gun_plasma).l
                 beq.s   jim_fire_set_shot_angle_target_to_6
                 move.l  #anim_jim_stand_plasma_diagonal_up,(jim_anim_offset).l
 jim_fire_set_shot_angle_target_to_6:    ; CODE XREF: jim_stand_fire_diagonal_up+1C   j
-                move.w  #6,(shot_angle_target).l
+                move.w  #SHOT_ANGLE_UP_DIAG,(shot_angle_target).l
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$1A,(jim_state).l
+                move.b  #JIM_STATE_SHOOT_UP_DIAG,(jim_state).l
                 tst.b   (is_new_shot_started).l
                 beq.w   jim_fire_call_update_shot_positions
-                move.w  #6,(shot_angle_current).l
+                move.w  #SHOT_ANGLE_UP_DIAG,(shot_angle_current).l
                 bra.w   jim_fire_call_update_shot_positions
 ; ---------------------------------------------------------------------------
 jim_fire_test_is_jim_left_direction_2:  ; CODE XREF: jim_fire+1E4   j
@@ -217,36 +217,36 @@ jim_fire_test_is_jim_move_right_2:      ; CODE XREF: jim_fire+34A   j
                 tst.b   (is_jim_move_right).l
                 bne.s   jim_stand_fire_diagonal_down
 jim_stand_fire_down:                             ; CODE XREF: jim_fire+354   j
-                cmpi.b  #$1D,(jim_state).l
+                cmpi.b  #JIM_STATE_SHOOT_DOWN,(jim_state).l
                 beq.w   jim_fire_call_update_shot_positions
                 move.l  #anim_jim_stand_shoot_down,(jim_anim_offset).l
                 tst.b   (is_current_gun_plasma).l
                 beq.s   jim_stand_set_down_angle
                 move.l  #anim_jim_stand_plasma_down,(jim_anim_offset).l
 jim_stand_set_down_angle:                             ; CODE XREF: jim_fire+37A   j
-                move.w  #$20,(shot_angle_target).l ; ' '
+                move.w  #SHOT_ANGLE_DOWN,(shot_angle_target).l ; ' '
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$1D,(jim_state).l
+                move.b  #JIM_STATE_SHOOT_DOWN,(jim_state).l
                 tst.b   (is_new_shot_started).l
                 beq.w   jim_fire_call_update_shot_positions
-                move.w  #$20,(shot_angle_current).l ; ' '
+                move.w  #SHOT_ANGLE_DOWN,(shot_angle_current).l ; ' '
                 bra.w   jim_fire_call_update_shot_positions
 ; ---------------------------------------------------------------------------
 jim_stand_fire_diagonal_down:                             ; CODE XREF: jim_fire+352   j
                                         ; jim_fire+35C   j
-                cmpi.b  #$1E,(jim_state).l
+                cmpi.b  #JIM_STATE_SHOOT_DOWN_DIAG,(jim_state).l
                 beq.w   jim_fire_call_update_shot_positions
                 move.l  #anim_jim_stand_shoot_diagonal_down,(jim_anim_offset).l
                 tst.b   (is_current_gun_plasma).l
                 beq.s   jim_stand_set_diagonal_down_angle
                 move.l  #anim_jim_stand_plasma_diagonal_down,(jim_anim_offset).l
 jim_stand_set_diagonal_down_angle:                             ; CODE XREF: jim_fire+3CE   j
-                move.w  #$18,(shot_angle_target).l
+                move.w  #SHOT_ANGLE_DOWN_DIAG,(shot_angle_target).l
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$1E,(jim_state).l
+                move.b  #JIM_STATE_SHOOT_DOWN_DIAG,(jim_state).l
                 tst.b   (is_new_shot_started).l
                 beq.w   jim_fire_call_update_shot_positions
-                move.w  #$18,(shot_angle_current).l
+                move.w  #SHOT_ANGLE_DOWN_DIAG,(shot_angle_current).l
                 bra.w   jim_fire_call_update_shot_positions
 ; ---------------------------------------------------------------------------
 jim_hang_fire:                             ; CODE XREF: jim_fire+1AE   j
@@ -256,89 +256,89 @@ jim_hang_fire:                             ; CODE XREF: jim_fire+1AE   j
                 tst.b   (is_jim_upping).l
                 bne.w   jim_hang_fire_select_up
 jim_hang_fire_horizontal:
-                cmpi.b  #$1C,(jim_state).l
+                cmpi.b  #JIM_STATE_SHOOT_HORIZONTAL,(jim_state).l
                 beq.w   jim_fire_call_update_shot_positions
                 move.l  #anim_jim_hang_shoot_horizontal,(jim_anim_offset).l
                 tst.b   (is_current_gun_plasma).l
                 beq.s   jim_fire_set_shot_angle_target_to_hex10_3
                 move.l  #anim_jim_hang_plasma_horizontal,(jim_anim_offset).l
 jim_fire_set_shot_angle_target_to_hex10_3:  ; CODE XREF: jim_hang_fire_horizontal+1C   j
-                move.w  #$10,(shot_angle_target).l
+                move.w  #SHOT_ANGLE_HORIZONTAL,(shot_angle_target).l
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$1C,(jim_state).l
+                move.b  #JIM_STATE_SHOOT_HORIZONTAL,(jim_state).l
                 tst.b   (is_new_shot_started).l
                 beq.w   jim_fire_call_update_shot_positions
-                move.w  #$10,(shot_angle_current).l
+                move.w  #SHOT_ANGLE_HORIZONTAL,(shot_angle_current).l
                 bra.w   jim_fire_call_update_shot_positions
 ; ---------------------------------------------------------------------------
 jim_hang_fire_select_down:                             ; CODE XREF: jim_hang_fire+6   j
                 tst.w   (is_jim_move_right).l ; В данном случае двигается ли вообще вправо/влево
                 bne.w   jim_hang_fire_diagonal_down
 jim_hang_fire_down:
-                cmpi.b  #$1D,(jim_state).l
+                cmpi.b  #JIM_STATE_SHOOT_DOWN,(jim_state).l
                 beq.w   jim_fire_call_update_shot_positions
                 move.l  #anim_jim_hang_shoot_down,(jim_anim_offset).l
                 tst.b   (is_current_gun_plasma).l
                 beq.s   jim_fire_set_shot_angle_target_to_hex20
                 move.l  #anim_jim_hang_plasma_down,(jim_anim_offset).l
 jim_fire_set_shot_angle_target_to_hex20:  ; CODE XREF: jim_hang_fire_down+1C   j
-                move.w  #$20,(shot_angle_target).l ; ' '
+                move.w  #SHOT_ANGLE_DOWN,(shot_angle_target).l ; ' '
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$1D,(jim_state).l
+                move.b  #JIM_STATE_SHOOT_DOWN,(jim_state).l
                 tst.b   (is_new_shot_started).l
                 beq.w   jim_fire_call_update_shot_positions
-                move.w  #$20,(shot_angle_current).l ; ' '
+                move.w  #SHOT_ANGLE_DOWN,(shot_angle_current).l ; ' '
                 bra.w   jim_fire_call_update_shot_positions
 ; ---------------------------------------------------------------------------
 jim_hang_fire_select_up:                             ; CODE XREF: jim_hang_fire+10   j
                 tst.w   (is_jim_move_right).l ; В данном случае двигается ли вообще вправо/влево
                 bne.w   jim_hang_fire_diagonal_up
 jim_hang_fire_up:
-                cmpi.b  #$1B,(jim_state).l
+                cmpi.b  #JIM_STATE_SHOOT_UP,(jim_state).l
                 beq.w   jim_fire_call_update_shot_positions
                 move.l  #anim_jim_hang_shoot_up,(jim_anim_offset).l
                 tst.b   (is_current_gun_plasma).l
                 beq.s   jim_fire_set_shot_angle_target_to_0_2
                 move.l  #anim_jim_hang_plasma_up,(jim_anim_offset).l
 jim_fire_set_shot_angle_target_to_0_2:  ; CODE XREF: jim_hang_fire_up+1C   j
-                move.w  #0,(shot_angle_target).l
+                move.w  #SHOT_ANGLE_UP,(shot_angle_target).l
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$1B,(jim_state).l
+                move.b  #JIM_STATE_SHOOT_UP,(jim_state).l
                 tst.b   (is_new_shot_started).l
                 beq.w   jim_fire_call_update_shot_positions
-                move.w  #0,(shot_angle_current).l
+                move.w  #SHOT_ANGLE_UP,(shot_angle_current).l
                 bra.w   jim_fire_call_update_shot_positions
 ; ---------------------------------------------------------------------------
 jim_hang_fire_diagonal_down:                             ; CODE XREF: jim_hang_fire_select_down+6   j
-                cmpi.b  #$1E,(jim_state).l
+                cmpi.b  #JIM_STATE_SHOOT_DOWN_DIAG,(jim_state).l
                 beq.w   jim_fire_call_update_shot_positions
                 move.l  #anim_jim_hang_shoot_diagonal_down,(jim_anim_offset).l
                 tst.b   (is_current_gun_plasma).l
                 beq.s   jim_hang_set_diagonal_down_angle
                 move.l  #anim_jim_hang_plasma_diagonal_down,(jim_anim_offset).l
 jim_hang_set_diagonal_down_angle:                             ; CODE XREF: jim_fire+546   j
-                move.w  #$18,(shot_angle_target).l
+                move.w  #SHOT_ANGLE_DOWN_DIAG,(shot_angle_target).l
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$1E,(jim_state).l
+                move.b  #JIM_STATE_SHOOT_DOWN_DIAG,(jim_state).l
                 tst.b   (is_new_shot_started).l
                 beq.w   jim_fire_call_update_shot_positions
-                move.w  #$18,(shot_angle_current).l
+                move.w  #SHOT_ANGLE_DOWN_DIAG,(shot_angle_current).l
                 bra.w   jim_fire_call_update_shot_positions
 ; ---------------------------------------------------------------------------
 jim_hang_fire_diagonal_up:                             ; CODE XREF: jim_hang_fire_select_up+6   j
-                cmpi.b  #$1A,(jim_state).l
+                cmpi.b  #JIM_STATE_SHOOT_UP_DIAG,(jim_state).l
                 beq.w   jim_fire_call_update_shot_positions
                 move.l  #anim_jim_hang_shoot_diagonal_up,(jim_anim_offset).l
                 tst.b   (is_current_gun_plasma).l
                 beq.s   jim_hang_set_diagonal_up_angle
                 move.l  #anim_jim_hang_plasma_diagonal_up,(jim_anim_offset).l
 jim_hang_set_diagonal_up_angle:                             ; CODE XREF: jim_fire+59A   j
-                move.w  #6,(shot_angle_target).l
+                move.w  #SHOT_ANGLE_UP_DIAG,(shot_angle_target).l
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$1A,(jim_state).l
+                move.b  #JIM_STATE_SHOOT_UP_DIAG,(jim_state).l
                 tst.b   (is_new_shot_started).l
                 beq.w   jim_fire_call_update_shot_positions
-                move.w  #6,(shot_angle_current).l
+                move.w  #SHOT_ANGLE_UP_DIAG,(shot_angle_current).l
                 bra.w   jim_fire_call_update_shot_positions
 ; End of function jim_fire
 
@@ -393,7 +393,7 @@ update_shot_positions_test_is_jim_left_direction:  ; CODE XREF: update_shot_posi
                 neg.w   d3
 update_shot_positions_add_d0_d3:        ; CODE XREF: update_shot_positions+76   j
                 add.w   d0,d3
-                move.w  d3,2(a5)
+                move.w  d3,OBJ_X_OFFSET(a5)
                 subq.b  #8,d2
                 move.l  (a1,d5.w),d3
                 bpl.s   update_shot_positions_mulu_d2_d3_2
@@ -408,9 +408,9 @@ update_shot_positions_mulu_d2_d3_2:     ; CODE XREF: update_shot_positions+86   
                 swap    d3
 update_shot_positions_add_d1_d3:        ; CODE XREF: update_shot_positions+90   j
                 add.w   d1,d3
-                move.w  d3,4(a5)
+                move.w  d3,OBJ_Y_OFFSET(a5)
 update_shot_positions_add_hex56_a5:     ; CODE XREF: update_shot_positions+56   j
-                adda.w  #$56,a5 ; 'V'
+                adda.w  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d4,update_shot_positions_compare_a5_mem_with_hex7b
                 rts
 ; End of function update_shot_positions

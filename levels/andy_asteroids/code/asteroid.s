@@ -2,11 +2,11 @@ update_andy_asteroid:                             ; DATA XREF: ROM:object_andy_a
                 movem.l d0-d7/a0-a6,-(sp)
                 clr.w   d0
                 move.b  (andy_flight_speed).l,d0
-                add.w   d0,$52(a1)
+                add.w   d0,OBJ_TUNNEL_DIST_OFFSET(a1)
                 jsr     (project_tunnel_obj).l
                 lea     (andy_asteroid_scale_anims).w,a0
                 jsr     set_scale_anim_by_dist(pc)
-                move.w  $52(a1),d0
+                move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d0
                 cmpi.w  #$6A0,d0
                 bcs.s   update_andy_asteroid_restore_registers
                 clr.b   (a1)
@@ -23,13 +23,13 @@ collision_with_asteroid:                             ; DATA XREF: ROM:000035E8  
                 bne.w   locret_2589DC
                 clr.b   (a1)
                 jsr     (free_obj_vram_a1).l
-                move.w  $52(a1),-(sp)
-                move.w  $50(a1),-(sp)
+                move.w  OBJ_TUNNEL_DIST_OFFSET(a1),-(sp)
+                move.w  OBJ_TUNNEL_ANGLE_OFFSET(a1),-(sp)
                 lea     (object_collision_explosion).l,a6
                 movea.l a1,a5
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  (sp)+,$50(a5)
-                move.w  (sp)+,$52(a5)
+                move.w  (sp)+,OBJ_TUNNEL_ANGLE_OFFSET(a5)
+                move.w  (sp)+,OBJ_TUNNEL_DIST_OFFSET(a5)
                 movea.l a5,a4
                 move.w  #2,d2
 collision_with_asteroid_call_find_free_obj_slot_ad66:  ; CODE XREF: collision_with_asteroid+82   j
@@ -41,17 +41,17 @@ collision_with_asteroid_call_find_free_obj_slot_ad66:  ; CODE XREF: collision_wi
                 andi.w  #$1FF,d7
                 addi.w  #$101,d7
                 move.w  d7,d0
-                move.w  $50(a4),$50(a5)
-                move.w  $52(a4),$52(a5)
+                move.w  OBJ_TUNNEL_ANGLE_OFFSET(a4),OBJ_TUNNEL_ANGLE_OFFSET(a5)
+                move.w  OBJ_TUNNEL_DIST_OFFSET(a4),OBJ_TUNNEL_DIST_OFFSET(a5)
                 jsr     (random_function).l
                 andi.w  #$7FF,d7
                 subi.w  #$400,d7
-                add.w   d7,$50(a5)
+                add.w   d7,OBJ_TUNNEL_ANGLE_OFFSET(a5)
                 tst.w   d7
                 bpl.s   collision_with_asteroid_write_hex18_a5_mem
                 neg.w   d0
 collision_with_asteroid_write_hex18_a5_mem:  ; CODE XREF: collision_with_asteroid+7A   j
-                move.w  d0,$18(a5)
+                move.w  d0,OBJ_SPEED_X_OFFSET(a5)
                 dbf     d2,collision_with_asteroid_call_find_free_obj_slot_ad66
 collision_with_asteroid_test_super_bubble_timer:  ; CODE XREF: collision_with_asteroid+3C   j
                 tst.w   (super_bubble_timer).l

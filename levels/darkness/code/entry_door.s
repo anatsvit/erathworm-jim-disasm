@@ -1,7 +1,7 @@
 restore_jim_after_door_open:                             ; DATA XREF: ROM:001B2B2C   o
                 clr.b   (is_jim_blocked_by_enemy).l
-                move.b  #$85,(jim_obj_id).l
-                move.b  #$86,(obj_01).l
+                move.b  #OBJ_ID_JIM,(jim_obj_id).l
+                move.b  #OBJ_ID_GENERIC,(obj_01).l
                 jsr     (set_jim_default_anim).l
                 st      (platform_type_under_jim).l
                 clr.b   (jim_timer_in_air).l

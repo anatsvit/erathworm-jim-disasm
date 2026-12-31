@@ -8,9 +8,9 @@ chicken_boss_control_jim:                             ; CODE XREF: andy_control_
                 bra.w   chicken_boss_control_jim_test_is_jim_upping
 ; ---------------------------------------------------------------------------
 chicken_boss_control_jim_compare_jim_state_with_hex10:  ; CODE XREF: chicken_boss_control_jim+8   j
-                cmpi.b  #$10,(jim_state).l
+                cmpi.b  #JIM_STATE_CHICKEN_SPIN,(jim_state).l
                 beq.s   chicken_boss_control_jim_set_jim_delta_x_speed_to_hex600
-                move.b  #$10,(jim_state).l
+                move.b  #JIM_STATE_CHICKEN_SPIN,(jim_state).l
                 move.l  #anim_jim_chicken_boss_hit_spin,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 bsr.w   do_damage_from_enemy
@@ -29,9 +29,9 @@ chicken_boss_control_jim_compare_jim_x_with_hex27b:  ; CODE XREF: chicken_boss_c
                 bra.s   chicken_boss_control_jim_test_is_jim_upping
 ; ---------------------------------------------------------------------------
 chicken_boss_control_jim_compare_jim_state_with_hex10_2:  ; CODE XREF: chicken_boss_control_jim+6A   j
-                cmpi.b  #$10,(jim_state).l
+                cmpi.b  #JIM_STATE_CHICKEN_SPIN,(jim_state).l
                 beq.s   chicken_boss_control_jim_set_jim_delta_x_speed_to_fa00
-                move.b  #$10,(jim_state).l
+                move.b  #JIM_STATE_CHICKEN_SPIN,(jim_state).l
                 move.l  #anim_jim_chicken_boss_hit_spin,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 bsr.w   do_damage_from_enemy

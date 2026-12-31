@@ -9,8 +9,8 @@ activity_start_intestinal_boss:         ; DATA XREF: ROM:00005824   o
                 bne.s   locret_24DEF0
                 lea     (object_intestinal_boss).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$22,2(a5) ; '"'
-                move.w  #$23B,4(a5)
+                move.w  #$22,OBJ_X_OFFSET(a5) ; '"'
+                move.w  #$23B,OBJ_Y_OFFSET(a5)
                 move.b  #$11,(palette2_index).l
 locret_24DEF0:                          ; CODE XREF: activity_start_intestinal_boss+6   j
                                         ; activity_start_intestinal_boss+2A   j

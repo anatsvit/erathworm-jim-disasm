@@ -4,7 +4,7 @@ award_continue_and_show_screen:                             ; CODE XREF: andy_pl
                 jsr     (gems_stop_all).l
                 movem.l (sp)+,d0-d1/a0-a1/a6
                 bsr.w   fade_palettes_to_black
-                move.w  #$8B00,(VDP_CTRL).l
+                move.w  #VDP_SCROLL_FULL,(VDP_CTRL).l
                 bsr.w   reset_vscroll
                 clr.b   (level_map_on_plane_b).l
                 bsr.w   set_planes_64x32
@@ -15,7 +15,7 @@ award_continue_and_show_screen:                             ; CODE XREF: andy_pl
                 bsr.w   destroy_all_objects
                 bsr.w   clear_plane_b
                 lea     (continue_award_map_rnc).l,a0
-                lea     ($C000).l,a1
+                lea     (VRAM_PLANE_A_BASE).l,a1
                 bsr.w   pre_unpack_rnc
                 lea     (game_over_continue_ending_tiles_rnc).l,a0
                 lea     (0).w,a1
@@ -36,7 +36,7 @@ award_continue_and_show_screen:                             ; CODE XREF: andy_pl
 award_continue_and_show_screen_set_d0_to_hex1b0:  ; CODE XREF: award_continue_and_show_screen+84   j
                 move.w  #$1B0,d0
                 bsr.w   spawn_continue_cans
-                move.l  #anim_continue_tin_can_drop,$20(a5)
+                move.l  #anim_continue_tin_can_drop,OBJ_ANIM_PTR_OFFSET(a5)
                 move.w  #$12C,d2
 award_continue_and_show_screen_loop_push_d2:  ; CODE XREF: award_continue_and_show_screen+BC   j
                 move.l  d2,-(sp)

@@ -8,7 +8,7 @@ clear_funchar_sprites_compare_a1_mem_with_hex87:  ; CODE XREF: clear_funchar_spr
                 clr.b   (a1)
                 bsr.w   free_obj_vram_a1
 clear_funchar_sprites_add_hex56_a1:     ; CODE XREF: clear_funchar_sprites+12   j
-                adda.w  #$56,a1 ; 'V'
+                adda.w  #OBJ_SLOT_SIZE,a1 ; 'V'
                 dbf     d4,clear_funchar_sprites_compare_a1_mem_with_hex87
                 movem.l (sp)+,d4/a1
                 rts

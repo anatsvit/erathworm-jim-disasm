@@ -28,22 +28,22 @@ btv_sfb_level_events_test_butt_boss_debris_timer:  ; CODE XREF: btv_sfb_level_ev
                 bsr.w   random_function
                 btst    #0,d0
                 beq.s   set_butt_boss_debris_position
-                move.b  #$FF,9(a5)
+                move.b  #$FF,OBJ_FLIP_X_OFFSET(a5)
 set_butt_boss_debris_position:                             ; CODE XREF: btv_sfb_level_events+66   j
                 andi.w  #$3F,d7 ; '?'
                 subi.w  #$20,d7 ; ' '
                 addi.w  #$17CC,d7
-                move.w  d7,2(a5)
+                move.w  d7,OBJ_X_OFFSET(a5)
                 bsr.w   random_function
                 andi.w  #$3F,d7 ; '?'
                 subi.w  #$20,d7 ; ' '
                 addi.w  #$2B5,d7
-                move.w  d7,4(a5)
+                move.w  d7,OBJ_Y_OFFSET(a5)
 btv_sfb_level_events_test_frog_sound_timer:  ; CODE XREF: btv_sfb_level_events+3A   j
                                         ; btv_sfb_level_events+4C   j ...
                 tst.b   (frog_sound_timer).l
                 beq.s   btv_sfb_level_events_load_frame_counter_into_d7
-                cmpi.b  #8,(frog_sound_timer).l
+                cmpi.b  #FROG_SOUND_THRESHOLD,(frog_sound_timer).l
                 bne.s   btv_sfb_level_events_sub_1_frog_sound_timer
                 tst.b   (sound_fx_enable).l
                 beq.s   btv_sfb_level_events_sub_1_frog_sound_timer
@@ -87,7 +87,7 @@ btv_heli_level_events:                             ; CODE XREF: btv_sfb_level_ev
 ; ---------------------------------------------------------------------------
 btv_sfb_level_events_add_hex10_pal_flash_offset:  ; CODE XREF: btv_sfb_level_events+132   j
                 addi.w  #$10,(pal_flash_offset).l
-                move.l  #$C0300000,(VDP_CTRL).l
+                move.l  #VDP_CRAM_WRITE_BYTE_30,(VDP_CTRL).l
                 lea     (btv_sfb_flash_palette).l,a0
                 tst.b   (is_queen_butt_defeated).l
                 beq.s   btv_sfb_level_events_add_d0_a0

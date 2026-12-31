@@ -16,9 +16,9 @@ unpack_level_object_map:                             ; CODE XREF: handle_jim_dea
                                         ; show_continue_screen+1D2   p
                 clr.l   d1
                 move.b  (selectedLevelOption).l,d1
-                mulu.w  #$40,d1 ; '@'
+                mulu.w  #LEVEL_CFG_SIZE,d1 ; '@'
                 lea     (level_config).l,a6 ; Jim start X
-                movea.l 8(a6,d1.w),a0
+                movea.l LEVEL_CFG_OBJECTS_RNC(a6,d1.w),a0
                 lea     (objects_map_memory).l,a1
                 jsr     (unpack_rnc_v2).l
                 rts

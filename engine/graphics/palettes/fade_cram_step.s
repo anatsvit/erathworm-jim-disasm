@@ -5,7 +5,7 @@ fade_cram_step:                           ; CODE XREF: pause_handler+54   p
 fade_cram_step_address_of_cram_work_buf:  ; CODE XREF: fade_cram_step_1_line+C   j
                                         ; fade_cram_step_2_lines+16   j ...
                 lea     (cram_work_buf).l,a1
-                move.l  #$C0000000,(VDP_CTRL).l
+                move.l  #VDP_CRAM_WRITE_0,(VDP_CTRL).l
 fade_cram_step_load_a0_mem_into_d2:     ; CODE XREF: fade_cram_step+6E   j
                 move.w  (a0),d2
                 move.w  (a1),d3

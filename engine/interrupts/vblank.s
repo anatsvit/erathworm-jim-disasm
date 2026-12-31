@@ -22,7 +22,7 @@ vblank_set_skip_requested:              ; CODE XREF: VBLANK+34   j
                 st      (skip_requested).l
 vblank_compare_demo_mode_with_1:        ; CODE XREF: VBLANK+C   j
                                         ; VBLANK+2E   j ...
-                cmpi.b  #1,(demo_mode).l
+                cmpi.b  #DEMO_PLAY,(demo_mode).l
                 bne.s   locret_24C9BE
                 move.b  (saved_joypad_state).l,(joypad_state).l
 locret_24C9BE:                          ; CODE XREF: VBLANK+56   j

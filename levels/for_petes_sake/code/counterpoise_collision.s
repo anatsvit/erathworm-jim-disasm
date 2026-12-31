@@ -4,7 +4,7 @@ collision_with_balance_platform:                             ; DATA XREF: ROM:00
                 move.l  a2,-(sp)
                 tst.w   (jim_y_speed).l
                 bmi.w   counterpoise_skip_landing
-                move.b  6(a1),d0
+                move.b  OBJ_FLAGS_OFFSET(a1),d0
                 btst    #4,d0
                 beq.w   counterpoise_skip_landing
                 clr.l   d6
@@ -14,7 +14,7 @@ collision_with_balance_platform:                             ; DATA XREF: ROM:00
                 movea.l #balance_platform_height_tbl,a2
                 adda.l  d6,a2
                 move.w  (jim_x).l,d7
-                sub.w   2(a1),d7
+                sub.w   OBJ_X_OFFSET(a1),d7
                 subi.w  #$FFBE,d7
                 bmi.s   counterpoise_skip_landing
                 cmpi.w  #$80,d7
@@ -22,7 +22,7 @@ collision_with_balance_platform:                             ; DATA XREF: ROM:00
                 lsr.w   #2,d7
                 clr.w   d6
                 move.b  (a2,d7.w),d6
-                move.w  4(a1),d5
+                move.w  OBJ_Y_OFFSET(a1),d5
                 sub.w   (camera_y).l,d5
                 add.w   d6,d5
                 subi.w  #$80,d5
@@ -32,22 +32,22 @@ collision_with_balance_platform:                             ; DATA XREF: ROM:00
                 cmpi.w  #$28,d5 ; '('
                 bcc.w   counterpoise_skip_landing
                 move.w  d6,(jim_collider_y).l
-                tst.l   $20(a1)
+                tst.l   OBJ_ANIM_PTR_OFFSET(a1)
                 bne.s   counterpoise_keep_tilt
                 move.w  (jim_x).l,d7
-                cmp.w   2(a1),d7
+                cmp.w   OBJ_X_OFFSET(a1),d7
                 bcc.s   counterpoise_check_right_side
                 cmpi.b  #9,$47(a1)
                 beq.s   counterpoise_keep_tilt
-                move.l  #anim_counterpoise_left_down,$20(a1)
-                clr.b   $36(a1)
+                move.l  #anim_counterpoise_left_down,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_MOVE_DELAY_OFFSET(a1)
                 bra.s   counterpoise_collision_return
 ; ---------------------------------------------------------------------------
 counterpoise_check_right_side:                             ; CODE XREF: collision_with_balance_platform+8E   j
                 cmpi.b  #1,$47(a1)
                 beq.s   counterpoise_keep_tilt
-                move.l  #anim_counterpoise_right_down,$20(a1)
-                clr.b   $36(a1)
+                move.l  #anim_counterpoise_right_down,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_MOVE_DELAY_OFFSET(a1)
 counterpoise_keep_tilt:                             ; CODE XREF: collision_with_balance_platform+82   j
                                         ; collision_with_balance_platform+96   j ...
                 bra.s   counterpoise_collision_return

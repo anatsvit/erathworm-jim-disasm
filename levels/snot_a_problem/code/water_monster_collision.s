@@ -24,25 +24,25 @@ collision_with_water_monster_set_is_jim_blocked_by_enemy:  ; CODE XREF: collisio
                 clr.l   (jim_move_script_ptr).l
                 clr.b   (jim_obj_script_delay).l
                 move.b  #$40,(jim_obj_flags).l ; '@'
-                move.l  #$30303030,(jim_health).l
+                move.l  #HP_ZERO_ASCII,(jim_health).l
                 move.w  #$F500,(jim_y_speed).l
                 move.w  #$FA00,(jim_delta_x_speed).l
                 jsr     (find_free_obj_slot_ad66).l
                 bne.s   collision_with_water_monster_write_camera_target_x
                 lea     (object_jim_legs).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a1),2(a5)
-                move.w  4(a1),d7
+                move.w  OBJ_X_OFFSET(a1),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a1),d7
                 subi.w  #$20,d7 ; ' '
-                move.w  d7,4(a5)
-                move.w  #$F400,$1A(a5)
-                move.w  #$600,$18(a5)
+                move.w  d7,OBJ_Y_OFFSET(a5)
+                move.w  #$F400,OBJ_SPEED_Y_OFFSET(a5)
+                move.w  #$600,OBJ_SPEED_X_OFFSET(a5)
 collision_with_water_monster_write_camera_target_x:  ; CODE XREF: collision_with_water_monster+9E   j
                 move.w  (camera_x).l,(camera_target_x).l
                 move.w  (camera_y).l,(camera_target_y).l
                 st      (camera_disable_value).l
 collision_with_water_monster_set_a1_mem_to_hex86:  ; CODE XREF: collision_with_water_monster+6   j
                                         ; collision_with_water_monster+10   j ...
-                move.b  #$86,(a1)
+                move.b  #OBJ_ID_GENERIC,(a1)
                 rts
 ; End of function collision_with_water_monster

@@ -2,7 +2,7 @@ update_frog_anim:                             ; DATA XREF: ROM:object_frog   o
                 move.w  (frog_anim_pos).l,d7
                 lea     (frog_phase_anims).l,a6
                 move.l  (a6,d7.w),d7
-                move.l  d7,$20(a1)
+                move.l  d7,OBJ_ANIM_PTR_OFFSET(a1)
                 rts
 ; End of function update_frog_anim
 
@@ -11,7 +11,7 @@ update_frog2_anim:                             ; DATA XREF: spawn_frog_2+C   o
                 move.w  (frog2_anim_pos).l,d7
                 lea     (frog2_phase_anims).l,a6
                 move.l  (a6,d7.w),d7
-                move.l  d7,$20(a1)
+                move.l  d7,OBJ_ANIM_PTR_OFFSET(a1)
                 rts
 ; End of function update_frog2_anim
 
@@ -50,7 +50,7 @@ collision_with_frog:                             ; DATA XREF: ROM:000036E8   o
                                         ; ROM:000036EC   o
                 bsr.w   do_damage_from_enemy
                 move.w  (jim_x).l,d7
-                cmp.w   2(a1),d7
+                cmp.w   OBJ_X_OFFSET(a1),d7
                 bcs.s   collision_with_frog_set_jim_delta_x_speed_to_fc00
                 move.w  #$400,(jim_delta_x_speed).l
                 rts

@@ -39,7 +39,7 @@ spawn_run_emerald_lift_left:                             ; DATA XREF: ROM:000052
                 lea     (object_moving_emerald_lift).l,a6
                 jsr     spawn_object_call_find_free_obj_slot_ad06(pc)
                 bne.s   spawn_emerald_lift_left_return
-                st      9(a5)
+                st      OBJ_FLIP_X_OFFSET(a5)
 spawn_emerald_lift_left_return:                          ; CODE XREF: spawn_run_emerald_lift_left+A   j
                 rts
 ; End of function spawn_run_emerald_lift_left

@@ -12,24 +12,24 @@ game_init:                              ; CODE XREF: game_main+A   p
                 clr.b   (joypad_poll_disabled).l
                 clr.b   (run_frame_during_fade).l
                 clr.b   (byte_FF993E).l
-                move.b  #0,(demo_mode).l
+                move.b  #DEMO_OFF,(demo_mode).l
                 clr.w   (demo_index).l
-                move.b  #0,(selectedLevelOption).l
+                move.b  #LEVEL_ID_NEW_JUNK_CITY,(selectedLevelOption).l
                 clr.b   (cheat_mode).l
                 clr.b   (freezeability).l
     include "engine/vdp/detect_refresh_rate.s" ; code
                 clr.b   (game_paused).l
                 clr.b   (start_btn_latch).l
-                cmpi.l  #$294C,(settings_init_signature).l
+                cmpi.l  #SETTINGS_SIGNATURE,(settings_init_signature).l
                 beq.s   locret_247650
                 move.l  #default_joy_cfg,(cur_joy_cfg_ptr).l
                 lea     (default_joy_cfg).w,a0
                 jsr     (joypad_reconfig).l ; Вызывается в options (связана с joypad настройкой)
                 move.b  #1,(sound_fx_enable).l
                 move.b  #1,(music_enable).l
-                move.b  #1,(difficulty_level).l
+                move.b  #DIFF_NORMAL,(difficulty_level).l
                 jsr     (init_vram_block_addr_table).l
-                move.l  #$294C,(settings_init_signature).l
+                move.l  #SETTINGS_SIGNATURE,(settings_init_signature).l
 locret_247650:                          ; CODE XREF: game_init+9C   j
                 rts
 ; End of function game_init

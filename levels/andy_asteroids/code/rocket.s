@@ -28,7 +28,7 @@ andy_control_rocket_test_super_bubble_timer:  ; CODE XREF: andy_control_rocket+2
                 lea     (object_protective_sphere).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
                 move.b  #3,$46(a5)
-                move.w  #$F0,(super_bubble_timer).l
+                move.w  #ANDY_BUBBLE_DURATION,(super_bubble_timer).l
                 bra.w   andy_control_rocket_load_frame_counter_into_d0
 ; ---------------------------------------------------------------------------
 andy_control_rocket_test_super_bubble_timer_2:  ; CODE XREF: andy_control_rocket+34   j
@@ -61,11 +61,11 @@ andy_control_rocket_test_is_jim_move_right:  ; CODE XREF: andy_control_rocket+86
                 tst.b   (is_jim_move_right).l
                 beq.s   andy_control_rocket_test_is_jim_move_left
                 move.w  (andy_side_speed).l,d0
-                addi.w  #$46,d0 ; 'F'
+                addi.w  #ANDY_SIDE_ACCEL,d0 ; 'F'
                 bmi.s   andy_control_rocket_write_andy_side_speed
-                cmpi.w  #$180,d0
+                cmpi.w  #ANDY_SIDE_MAX,d0
                 bcs.s   andy_control_rocket_write_andy_side_speed
-                move.w  #$180,d0
+                move.w  #ANDY_SIDE_MAX,d0
 andy_control_rocket_write_andy_side_speed:  ; CODE XREF: andy_control_rocket+CE   j
                                         ; andy_control_rocket+D4   j
                 move.w  d0,(andy_side_speed).l
@@ -75,11 +75,11 @@ andy_control_rocket_test_is_jim_move_left:  ; CODE XREF: andy_control_rocket+C2 
                 tst.b   (is_jim_move_left).l
                 beq.s   andy_control_rocket_test_andy_side_speed
                 move.w  (andy_side_speed).l,d0
-                subi.w  #$46,d0 ; 'F'
+                subi.w  #ANDY_SIDE_ACCEL,d0 ; 'F'
                 bpl.s   andy_control_rocket_write_andy_side_speed_2
-                cmpi.w  #$FE80,d0
+                cmpi.w  #ANDY_SIDE_MIN,d0
                 bcc.s   andy_control_rocket_write_andy_side_speed_2
-                move.w  #$FE80,d0
+                move.w  #ANDY_SIDE_MIN,d0
 andy_control_rocket_write_andy_side_speed_2:  ; CODE XREF: andy_control_rocket+F4   j
                                         ; andy_control_rocket+FA   j
                 move.w  d0,(andy_side_speed).l
@@ -88,13 +88,13 @@ andy_control_rocket_write_andy_side_speed_2:  ; CODE XREF: andy_control_rocket+F
 andy_control_rocket_test_andy_side_speed:  ; CODE XREF: andy_control_rocket+E8   j
                 tst.w   (andy_side_speed).l
                 bmi.s   andy_control_rocket_add_hex25_andy_side_speed
-                subi.w  #$25,(andy_side_speed).l ; '%'
+                subi.w  #ANDY_SIDE_DRAG,(andy_side_speed).l ; '%'
                 bcc.s   andy_control_rocket_test_andy_side_speed_2
                 clr.w   (andy_side_speed).l
                 bra.s   andy_control_rocket_test_andy_side_speed_2
 ; ---------------------------------------------------------------------------
 andy_control_rocket_add_hex25_andy_side_speed:  ; CODE XREF: andy_control_rocket+10E   j
-                addi.w  #$25,(andy_side_speed).l ; '%'
+                addi.w  #ANDY_SIDE_DRAG,(andy_side_speed).l ; '%'
                 bcc.s   andy_control_rocket_test_andy_side_speed_2
                 clr.w   (andy_side_speed).l
 andy_control_rocket_test_andy_side_speed_2:  ; CODE XREF: andy_control_rocket+E0   j
@@ -103,17 +103,17 @@ andy_control_rocket_test_andy_side_speed_2:  ; CODE XREF: andy_control_rocket+E0
                 beq.s   andy_control_rocket_address_of_jim_obj_id
                 move.w  (jim_tunnel_angle).l,d0
                 add.w   (andy_side_speed).l,d0
-                cmpi.w  #$6400,d0
+                cmpi.w  #ANDY_ANGLE_MAX,d0
                 bcs.s   andy_control_rocket_compare_d0_with_hex1c00
                 clr.w   (andy_side_speed).l
-                move.w  #$6400,d0
+                move.w  #ANDY_ANGLE_MAX,d0
                 bra.s   andy_control_rocket_write_jim_tunnel_angle
 ; ---------------------------------------------------------------------------
 andy_control_rocket_compare_d0_with_hex1c00:  ; CODE XREF: andy_control_rocket+14A   j
-                cmpi.w  #$1C00,d0
+                cmpi.w  #ANDY_ANGLE_MIN,d0
                 bcc.s   andy_control_rocket_write_jim_tunnel_angle
                 clr.w   (andy_side_speed).l
-                move.w  #$1C00,d0
+                move.w  #ANDY_ANGLE_MIN,d0
 andy_control_rocket_write_jim_tunnel_angle:  ; CODE XREF: andy_control_rocket+156   j
                                         ; andy_control_rocket+15C   j
                 move.w  d0,(jim_tunnel_angle).l
@@ -121,10 +121,10 @@ andy_control_rocket_address_of_jim_obj_id:  ; CODE XREF: andy_control_rocket:and
                                         ; andy_control_rocket+138   j
                 lea     (jim_obj_id).l,a1
                 jsr     (project_tunnel_obj).l
-                move.w  2(a1),d0
+                move.w  OBJ_X_OFFSET(a1),d0
                 sub.w   (camera_x).l,d0
                 move.w  d0,(jim_collider_x).l
-                move.w  4(a1),d0
+                move.w  OBJ_Y_OFFSET(a1),d0
                 sub.w   (camera_y).l,d0
                 move.w  d0,(jim_collider_y).l
                 move.b  (frame_counter).l,d0

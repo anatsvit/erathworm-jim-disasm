@@ -27,7 +27,7 @@ submarine_damage_jump_to_restore_a0:    ; CODE XREF: advance_submarine_damage_an
                 bra.s   advance_submarine_damage_anim_pop_a0
 ; ---------------------------------------------------------------------------
 advance_submarine_damage_anim_write_hex20_a1_mem:  ; CODE XREF: advance_submarine_damage_anim+30   j
-                move.l  d6,$20(a1)
+                move.l  d6,OBJ_ANIM_PTR_OFFSET(a1)
 advance_submarine_damage_anim_pop_a0:   ; CODE XREF: advance_submarine_damage_anim:submarine_damage_jump_to_restore_a0   j
                 movea.l (sp)+,a0
 locret_25839C:                          ; CODE XREF: advance_submarine_damage_anim+6   j

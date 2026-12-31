@@ -16,7 +16,7 @@ game_main_call_reset_game_state:        ; CODE XREF: restore_respawn_point+16C  
                 bsr.w   clear_obj_array
                 jsr     (clear_sprite_table).l
 game_main_set_demo_mode_to_0:           ; CODE XREF: play_demo_input_frame+F2   j
-                move.b  #0,(demo_mode).l
+                move.b  #DEMO_OFF,(demo_mode).l
                 jsr     (run_title_and_options_menu).l
 game_main_call_set_planes_64x32:        ; CODE XREF: cheat_code+164   j
                                         ; cheat_code+292   j ...
@@ -28,10 +28,10 @@ game_main_call_set_planes_64x32:        ; CODE XREF: cheat_code+164   j
                 jsr     (load_hud_tiles).l
                 jsr     (show_level_title_screen).l
                 bsr.w   destroy_objects_except_jim
-                cmpi.b  #1,(demo_mode).l
+                cmpi.b  #DEMO_PLAY,(demo_mode).l
                 bne.w   game_main_call_load_level
                 clr.b   (frame_counter).l
-                move.l  #$BC614E,(random_seed).l
+                move.l  #DEMO_SEED,(random_seed).l
 game_main_call_load_level:              ; CODE XREF: game_main+120   j
                 bsr.w   load_level
                 bsr.w   save_respawn_point

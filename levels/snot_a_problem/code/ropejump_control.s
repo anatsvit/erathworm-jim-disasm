@@ -49,7 +49,7 @@ locret_25731E:                          ; CODE XREF: ropejump_adjust_vertical_po
 ropejump_check_fall_death:                             ; CODE XREF: ropejump_control+6   p
                                         ; check_fall_death_if_ropejumping+8   p
                                         ; DATA XREF: ...
-                move.w  4(a1),d7
+                move.w  OBJ_Y_OFFSET(a1),d7
                 cmpi.w  #$C80,d7
                 bcs.w   locret_25734C
                 clr.b   (a1)

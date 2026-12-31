@@ -8,11 +8,11 @@ try_spawn_eye:                           ; DATA XREF: ROM:001B4064   o
                 bne.s   locret_2583D6
                 lea     (object_eye).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a1),d7
+                move.w  OBJ_X_OFFSET(a1),d7
                 addi.w  #-2,d7
-                move.w  d7,2(a5)
-                move.w  4(a1),d7
-                move.w  d7,4(a5)
+                move.w  d7,OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a1),d7
+                move.w  d7,OBJ_Y_OFFSET(a5)
 locret_2583D6:                          ; CODE XREF: try_spawn_eye+E   j
                                         ; try_spawn_eye+16   j
                 rts

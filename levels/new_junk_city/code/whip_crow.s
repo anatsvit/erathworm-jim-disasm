@@ -11,8 +11,8 @@ kill_crow_and_scatter_feathers:                             ; CODE XREF: fire_to
                 movea.l a2,a5
                 lea     (object_crow_beak).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a2),2(a5)
-                move.w  4(a2),4(a5)
+                move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
                 tst.b   (sound_fx_enable).l
                 beq.s   kill_crow_and_scatter_feathers_call_crow_plumage_create
                 movem.l d0-d1/a0-a1/a6,-(sp)
@@ -40,16 +40,16 @@ crow_plumage_create:                             ; CODE XREF: fire_to_crow+44   
                 bne.s   locret_2561CA
                 lea     (object_crow_plumage).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a2),2(a5)
-                move.w  4(a2),4(a5)
+                move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
                 jsr     (random_function).l
                 andi.w  #$7FF,d7
                 subi.w  #$3FF,d7
-                move.w  d7,$18(a5)
+                move.w  d7,OBJ_SPEED_X_OFFSET(a5)
                 jsr     (random_function).l
                 andi.w  #$7FF,d7
                 neg.w   d7
-                move.w  d7,$1A(a5)
+                move.w  d7,OBJ_SPEED_Y_OFFSET(a5)
 locret_2561CA:                          ; CODE XREF: crow_plumage_create+6   j
                 rts
 ; End of function crow_plumage_create

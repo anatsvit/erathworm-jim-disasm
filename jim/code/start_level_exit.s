@@ -11,7 +11,7 @@ level_finish:                             ; CODE XREF: game_main:game_main_call_
                 clr.b   (jim_idle_anim_delay).l
                 clr.b   (level_finish_enable).l
                 st      (is_jim_blocked_by_enemy).l
-                move.b  #$48,(jim_state).l ; Садится на ракету в конце уровня
+                move.b  #JIM_STATE_EXIT_ROCKET,(jim_state).l ; Садится на ракету в конце уровня
 locret_258B4E:                          ; CODE XREF: level_finish+6   j
                                         ; level_finish+E   j ...
                 rts

@@ -1,10 +1,10 @@
 update_vscroll_with_shake:                             ; CODE XREF: wth_level_scroll+206   p
                 clr.w   d0
-                move.l  #$40020010,(VDP_CTRL).l
+                move.l  #VDP_VSCROLL_B,(VDP_CTRL).l
                 move.w  d0,(VDP_DATA).l
                 move.w  (camera_y).l,d0
                 addi.w  #$10,d0
-                move.l  #$40000010,(VDP_CTRL).l
+                move.l  #VDP_VSCROLL_A,(VDP_CTRL).l
                 clr.w   (screen_shake_sprite_offset).l
                 tst.b   (screen_shake_phase).l
                 beq.s   update_vscroll_with_shake_write_vdp_data

@@ -18,7 +18,7 @@ spawn_moving_platform_right:                             ; DATA XREF: ROM:000054
                 jsr     spawn_object(pc)
                 bne.s   locret_250B24
                 move.b  #6,(palette2_index).l
-                move.l  #moving_platform_right_entry,$A(a5)
+                move.l  #moving_platform_right_entry,OBJ_MOVE_PTR_OFFSET(a5)
 locret_250B24:                          ; CODE XREF: spawn_moving_platform_right+6   j
                                         ; spawn_moving_platform_right+12   j
                 rts

@@ -8,9 +8,9 @@ fire_to_queen_abscess:                             ; DATA XREF: ROM:00003844   o
                 rts
 ; ---------------------------------------------------------------------------
 fire_to_queen_abscess_set_a2_mem_to_hex86:  ; CODE XREF: fire_to_queen_abscess+A   j
-                move.b  #$86,(a2)
-                move.l  #anim_bee_generator_inactive,$20(a2)
-                clr.b   $37(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                move.l  #anim_bee_generator_inactive,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_2557EA
                 movem.l d0-d1/a0-a1/a6,-(sp)
@@ -34,8 +34,8 @@ hit_queen_abscess_down:                             ; DATA XREF: fire_to_table+7
                 rts
 ; ---------------------------------------------------------------------------
 play_queen_abscess_down_hit:                             ; CODE XREF: hit_queen_abscess_down+6   j
-                move.b  #$86,(a2)
-                move.l  #anim_queen_abscess_down_hit,$20(a2)
-                clr.b   $37(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                move.l  #anim_queen_abscess_down_hit,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 rts
 ; End of function hit_queen_abscess_down

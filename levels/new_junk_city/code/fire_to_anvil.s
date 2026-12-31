@@ -16,7 +16,7 @@ fire_to_anvil_test_sound_fx_enable:     ; CODE XREF: fire_to_anvil+C   j
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 fire_to_anvil_clear_hexa_a2_mem:        ; CODE XREF: fire_to_anvil+1E   j
-                clr.l   $A(a2)
-                move.b  #$40,6(a2) ; '@'
+                clr.l   OBJ_MOVE_PTR_OFFSET(a2)
+                move.b  #OBJ_GRAVITY_MASK,OBJ_FLAGS_OFFSET(a2) ; '@'
                 rts
 ; End of function fire_to_anvil

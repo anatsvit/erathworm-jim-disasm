@@ -6,10 +6,10 @@ spawn_egg_with_needles:                             ; CODE XREF: incubator_down_
                 st      d6
                 lea     (object_egg_with_needles).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a1),2(a5)
-                move.w  4(a1),4(a5)
-                move.b  9(a1),9(a5)
-                move.b  $35(a1),$35(a5)
+                move.w  OBJ_X_OFFSET(a1),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a1),OBJ_Y_OFFSET(a5)
+                move.b  OBJ_FLIP_X_OFFSET(a1),OBJ_FLIP_X_OFFSET(a5)
+                move.b  OBJ_FLIP_Y_OFFSET(a1),OBJ_FLIP_Y_OFFSET(a5)
 locret_256BCA:                          ; CODE XREF: spawn_egg_with_needles+8   j
                 rts
 ; End of function spawn_egg_with_needles

@@ -7,7 +7,7 @@ pete_level_scroll:                             ; DATA XREF: ROM:0025BDB8   o
                 addq.w  #1,d0
 pete_level_scroll_write_pete_bg_hscroll_fast:  ; CODE XREF: pete_level_scroll+12   j
                 move.w  d0,(pete_bg_hscroll_fast).l
-                andi.w  #$1FF,d0
+                andi.w  #SCROLL_WRAP_MASK,d0
                 move.w  (pete_bg_hscroll_medium).l,d1
                 addq.w  #1,d1
                 move.b  (frame_counter).l,d7
@@ -16,7 +16,7 @@ pete_level_scroll_write_pete_bg_hscroll_fast:  ; CODE XREF: pete_level_scroll+12
                 addq.w  #1,d1
 pete_level_scroll_write_pete_bg_hscroll_medium:  ; CODE XREF: pete_level_scroll+32   j
                 move.w  d1,(pete_bg_hscroll_medium).l
-                andi.w  #$1FF,d1
+                andi.w  #SCROLL_WRAP_MASK,d1
                 move.w  (pete_bg_hscroll_slow).l,d2
                 addq.w  #1,d2
                 move.b  (frame_counter).l,d7
@@ -25,7 +25,7 @@ pete_level_scroll_write_pete_bg_hscroll_medium:  ; CODE XREF: pete_level_scroll+
                 addq.w  #1,d2
 pete_level_scroll_write_pete_bg_hscroll_slow:  ; CODE XREF: pete_level_scroll+52   j
                 move.w  d2,(pete_bg_hscroll_slow).l
-                andi.w  #$1FF,d2
+                andi.w  #SCROLL_WRAP_MASK,d2
                 move.w  (pete_bg_hscroll_slowest).l,d3
                 addq.w  #1,d3
                 move.b  (frame_counter).l,d7
@@ -34,9 +34,9 @@ pete_level_scroll_write_pete_bg_hscroll_slow:  ; CODE XREF: pete_level_scroll+52
                 addq.w  #1,d3
 pete_level_scroll_write_pete_bg_hscroll_slowest:  ; CODE XREF: pete_level_scroll+72   j
                 move.w  d3,(pete_bg_hscroll_slowest).l
-                andi.w  #$1FF,d3
-                move.w  #$8F20,(VDP_CTRL).l
-                move.l  #$70020003,(VDP_CTRL).l
+                andi.w  #SCROLL_WRAP_MASK,d3
+                move.w  #VDP_AUTOINC_32,(VDP_CTRL).l
+                move.l  #VDP_HSCROLL_B,(VDP_CTRL).l
                 move.w  d3,(VDP_DATA).l
                 move.w  d2,(VDP_DATA).l
                 move.w  d1,(VDP_DATA).l
@@ -69,8 +69,8 @@ pete_level_scroll_write_pete_bg_hscroll_slowest:  ; CODE XREF: pete_level_scroll
                 move.w  (camera_x).l,d0
                 addi.w  #$10,d0
                 neg.w   d0
-                andi.w  #$1FF,d0
-                move.l  #$70000003,(VDP_CTRL).l
+                andi.w  #SCROLL_WRAP_MASK,d0
+                move.l  #VDP_HSCROLL_A,(VDP_CTRL).l
                 move.w  #$11,d4
                 clr.w   d1
 pete_level_scroll_loop_write_vdp_data:  ; CODE XREF: pete_level_scroll+162   j
@@ -80,8 +80,8 @@ pete_level_scroll_loop_write_vdp_data:  ; CODE XREF: pete_level_scroll+162   j
 pete_level_scroll_loop_write_vdp_data_2:  ; CODE XREF: pete_level_scroll+170   j
                 move.w  d0,(VDP_DATA).l
                 dbf     d4,pete_level_scroll_loop_write_vdp_data_2
-                move.w  #$8F02,(VDP_CTRL).l
-                move.l  #$40000010,(VDP_CTRL).l
+                move.w  #VDP_AUTOINC_2,(VDP_CTRL).l
+                move.l  #VDP_VSCROLL_A,(VDP_CTRL).l
                 move.w  #$13,d4
                 move.w  #$14,d0
                 lea     word_25012E(pc),a1

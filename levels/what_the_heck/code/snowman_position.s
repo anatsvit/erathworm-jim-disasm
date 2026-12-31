@@ -3,6 +3,6 @@ snowman_boss_randomize_x:                           ; DATA XREF: ROM:001B58FC   
                 jsr     (random_function).l
                 andi.w  #$FF,d7
                 addi.w  #$A0,d7
-                move.w  d7,2(a1)
+                move.w  d7,OBJ_X_OFFSET(a1)
                 rts
 ; End of function snowman_boss_randomize_x

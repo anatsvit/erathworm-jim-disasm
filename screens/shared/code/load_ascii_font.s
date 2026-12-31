@@ -1,7 +1,7 @@
 load_ascii_font:                             ; CODE XREF: game_main+A8   p
                                         ; ure_the_best_screen+256   p ...
                 lea     (ascii_font_tiles).l,a0
-                lea     ($F800).l,a1
+                lea     (VRAM_ASCII_FONT_BASE).l,a1
                 move.w  #1024,d0
                 bsr.w   load_data_to_vdp ; a0 = source
                                         ; d0 = count

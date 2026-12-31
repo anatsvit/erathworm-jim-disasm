@@ -4,8 +4,8 @@ spawn_fridge:                             ; DATA XREF: ROM:00005258   o
                 lea     (object_fridge).l,a6
                 jsr     spawn_object_call_find_free_obj_slot_ad06(pc)
                 bne.s   spawn_fridge_return
-                subq.w  #8,2(a5)
-                subq.w  #8,4(a5)
+                subq.w  #8,OBJ_X_OFFSET(a5)
+                subq.w  #8,OBJ_Y_OFFSET(a5)
                 move.b  #9,(palette2_index).l
                 move.b  #2,d0
                 jsr     find_obj_slot_by_id(pc)

@@ -1,5 +1,5 @@
 activity_level_finish:                             ; DATA XREF: ROM:0000557C   o
-                cmpi.b  #$F,(selectedLevelOption).l
+                cmpi.b  #LEVEL_ID_POD_RACES,(selectedLevelOption).l
                 beq.s   activity_level_finish_set_d0_to_hex46
 activity_level_finish_set_level_finish_enable:  ; CODE XREF: activity_level_finish+1A   j
                 st      (level_finish_enable).l

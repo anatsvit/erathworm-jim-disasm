@@ -8,11 +8,11 @@ update_jim_rocket_flame:                             ; DATA XREF: ROM:object_roc
                 bne.s   update_jim_rocket_flame_clear_bit_5_in_7_a1_mem
 update_jim_rocket_flame_set_bit_5_in_7_a1_mem:  ; CODE XREF: update_jim_rocket_flame+A   j
                                         ; update_jim_rocket_flame+14   j
-                bset    #5,7(a1)
+                bset    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a1)
                 bra.s   update_jim_rocket_flame_restore_registers
 ; ---------------------------------------------------------------------------
 update_jim_rocket_flame_clear_bit_5_in_7_a1_mem:  ; CODE XREF: update_jim_rocket_flame+1E   j
-                bclr    #5,7(a1)
+                bclr    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a1)
                 move.w  (jim_tunnel_angle).l,d0
                 lsr.w   #8,d0
                 andi.w  #$7C,d0 ; '|'
@@ -27,8 +27,8 @@ update_jim_rocket_flame_clear_d1:       ; CODE XREF: update_jim_rocket_flame+40 
                 lsl.w   #2,d0
                 lea     (rocket_flame_angle_anims).w,a0
                 move.l  (a0,d0.w),d7
-                move.l  d7,$20(a1)
-                move.b  (is_jim_left_direction).l,9(a1)
+                move.l  d7,OBJ_ANIM_PTR_OFFSET(a1)
+                move.b  (is_jim_left_direction).l,OBJ_FLIP_X_OFFSET(a1)
 update_jim_rocket_flame_restore_registers:  ; CODE XREF: update_jim_rocket_flame+26   j
                 movem.l (sp)+,d0-d7/a0-a6
                 rts

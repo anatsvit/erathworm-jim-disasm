@@ -7,13 +7,13 @@ push_jim_right_and_stop_walk:
 
 activity_climbing_hold:                             ; DATA XREF: ROM:0000573C   o
                                         ; ROM:00005740   o
-                cmpi.b  #$42,(jim_state).l ; 'B'
+                cmpi.b  #JIM_STATE_DOG_BITE_CHAIN,(jim_state).l ; 'B'
                 beq.s   locret_24E424
-                cmpi.b  #$5A,(jim_ride_obj_id).l ; 'Z'
+                cmpi.b  #RIDE_ID_EMERALD_LIFT,(jim_ride_obj_id).l ; 'Z'
                 beq.s   locret_24E424
                 tst.b   (naked_worm_enable).l
                 bne.s   locret_24E424
-                cmpi.b  #$45,(jim_state).l ; 'E'
+                cmpi.b  #JIM_STATE_LEDGE_GRAB,(jim_state).l ; 'E'
                 bne.s   locret_24E424
                 st      (is_jim_hanging).l
 locret_24E424:                          ; CODE XREF: activity_climbing_hold+8   j
@@ -25,13 +25,13 @@ locret_24E424:                          ; CODE XREF: activity_climbing_hold+8   
 activity_climbing_from_right:                             ; DATA XREF: ROM:00005744   o
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.w   activity_climbing_from_right_clear_jim_move_script_ptr
-                cmpi.b  #$42,(jim_state).l ; 'B'
+                cmpi.b  #JIM_STATE_DOG_BITE_CHAIN,(jim_state).l ; 'B'
                 beq.w   activity_climbing_from_right_clear_jim_move_script_ptr
-                cmpi.b  #$5A,(jim_ride_obj_id).l ; 'Z'
+                cmpi.b  #RIDE_ID_EMERALD_LIFT,(jim_ride_obj_id).l ; 'Z'
                 beq.w   locret_24E4E4
                 tst.b   (naked_worm_enable).l
                 bne.w   locret_24E4E4
-                cmpi.b  #$45,(jim_state).l ; 'E'
+                cmpi.b  #JIM_STATE_LEDGE_GRAB,(jim_state).l ; 'E'
                 beq.w   activity_climbing_from_right_set_is_jim_hanging
                 tst.w   (jim_y_speed).l
                 bmi.w   locret_24E4E4
@@ -39,7 +39,7 @@ activity_climbing_from_right:                             ; DATA XREF: ROM:00005
                 beq.w   locret_24E4E4
                 move.l  #anim_jim_ledge_grab,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$45,(jim_state).l ; 'E'
+                move.b  #JIM_STATE_LEDGE_GRAB,(jim_state).l ; 'E'
                 move.w  (jim_x).l,d7
                 andi.w  #$FFF0,d7
                 ori.w   #$F,d7
@@ -71,13 +71,13 @@ activity_climbing_from_right_clear_jim_move_script_ptr:  ; CODE XREF: activity_c
 activity_climbing_from_left:                             ; DATA XREF: ROM:00005738   o
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.s   activity_climbing_from_right_clear_jim_move_script_ptr
-                cmpi.b  #$42,(jim_state).l ; 'B'
+                cmpi.b  #JIM_STATE_DOG_BITE_CHAIN,(jim_state).l ; 'B'
                 beq.s   activity_climbing_from_right_clear_jim_move_script_ptr
-                cmpi.b  #$5A,(jim_ride_obj_id).l ; 'Z'
+                cmpi.b  #RIDE_ID_EMERALD_LIFT,(jim_ride_obj_id).l ; 'Z'
                 beq.w   locret_24E5A4
                 tst.b   (naked_worm_enable).l
                 bne.w   locret_24E5A4
-                cmpi.b  #$45,(jim_state).l ; 'E'
+                cmpi.b  #JIM_STATE_LEDGE_GRAB,(jim_state).l ; 'E'
                 beq.w   activity_climbing_from_left_set_is_jim_hanging
                 tst.w   (jim_y_speed).l
                 bmi.w   locret_24E5A4
@@ -85,7 +85,7 @@ activity_climbing_from_left:                             ; DATA XREF: ROM:000057
                 bne.w   locret_24E5A4
                 move.l  #anim_jim_ledge_grab,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$45,(jim_state).l ; 'E'
+                move.b  #JIM_STATE_LEDGE_GRAB,(jim_state).l ; 'E'
                 move.w  (jim_x).l,d7
                 andi.w  #$FFF0,d7
                 sub.w   (camera_x).l,d7

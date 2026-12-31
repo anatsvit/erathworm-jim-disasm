@@ -9,17 +9,17 @@ fire_to_lawyer:                             ; DATA XREF: ROM:00003888   o
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 fire_to_lawyer_set_a2_mem_to_hex86:     ; CODE XREF: fire_to_lawyer+A   j
-                move.b  #$86,(a2)
-                move.l  #anim_lawyer_shot_fall,$20(a2)
-                clr.b   $37(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                move.l  #anim_lawyer_shot_fall,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 rts
 ; End of function fire_to_lawyer
 
 
 whip_to_lawyer:                             ; DATA XREF: ROM:000039C4   o
                 move.b  #$30,(a2) ; '0'
-                move.l  #anim_lawyer_whipped,$20(a2)
-                clr.b   $37(a2)
+                move.l  #anim_lawyer_whipped,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 rts
 ; End of function whip_to_lawyer
 
@@ -46,8 +46,8 @@ fire_to_lawyer_with_kill_load_frame_counter_into_d7:  ; CODE XREF: fire_to_lawye
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 fire_to_lawyer_with_kill_use_anim_lawyer_shot_recovery:  ; CODE XREF: fire_to_lawyer_with_kill+2C   j
-                move.l  #anim_lawyer_shot_recovery,$20(a2)
-                clr.b   $37(a2)
+                move.l  #anim_lawyer_shot_recovery,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
 locret_254B2A:                          ; CODE XREF: fire_to_lawyer_with_kill+20   j
                 rts
 ; End of function fire_to_lawyer_with_kill

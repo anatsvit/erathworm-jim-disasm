@@ -3,9 +3,9 @@ add_live:                             ; CODE XREF: cheat_code:cheat_code_call_ad
                 move.w  d0,-(sp)
                 move.b  (jim_lives_count).l,d0
                 addq.b  #1,d0
-                cmpi.b  #$3A,d0 ; ':'
+                cmpi.b  #LIVES_LIMIT_EXCLUSIVE_ASCII,d0 ; ':'
                 bcs.s   add_live_write_jim_lives_count
-                move.b  #$39,d0 ; '9'
+                move.b  #LIVES_MAX_ASCII,d0 ; '9'
 add_live_write_jim_lives_count:         ; CODE XREF: add_live+E   j
                 move.b  d0,(jim_lives_count).l
                 tst.b   (sound_fx_enable).l

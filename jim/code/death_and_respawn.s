@@ -2,7 +2,7 @@ handle_jim_death_and_respawn:                             ; CODE XREF: game_main
                 tst.b   (camera_disable_value).l
                 bne.s   handle_jim_death_and_respawn_test_jim_dead_enable
                 move.w  (map_height_x16).l,d0
-                addi.w  #$100,d0
+                addi.w  #JIM_FALL_MARGIN,d0
                 cmp.w   (jim_y).l,d0
                 bcs.w   handle_jim_death_and_respawn_save_registers
 handle_jim_death_and_respawn_test_jim_dead_enable:  ; CODE XREF: handle_jim_death_and_respawn+6   j
@@ -54,14 +54,14 @@ handle_jim_death_and_respawn_save_registers:  ; CODE XREF: handle_jim_death_and_
 handle_jim_death_and_respawn_load_jim_lives_count_into_d0:  ; CODE XREF: handle_jim_death_and_respawn+6A   j
                                         ; handle_jim_death_and_respawn+BA   j
                 move.b  (jim_lives_count).l,d0
-                cmpi.b  #$30,d0 ; '0'
+                cmpi.b  #ASCII_DIGIT_0,d0 ; '0'
                 bne.s   handle_jim_death_and_respawn_test_cheat_mode
                 bsr.w   show_continue_screen
                 move.b  (jim_lives_count).l,d0
-                cmpi.b  #$30,d0 ; '0'
+                cmpi.b  #ASCII_DIGIT_0,d0 ; '0'
                 beq.w   game_over_screen
                 clr.b   (plasma_count_ammo).l
-                move.l  #'1000',(bullets_count).l ; 1000 патронов
+                move.l  #AMMO_RESPAWN_ASCII,(bullets_count).l ; 1000 патронов
                 move.l  (sp)+,d0
                 bra.w   game_main_set_vdp_ctrl_to_hex8c81
 ; ---------------------------------------------------------------------------
@@ -85,7 +85,7 @@ handle_jim_death_and_respawn_call_fade_palettes_to_black:  ; CODE XREF: handle_j
                 bsr.w   restore_respawn_point
                 clr.b   (plasma_count_ammo).l
                 clr.b   (is_current_gun_plasma).l
-                move.l  #'1000',(bullets_count).l
+                move.l  #AMMO_RESPAWN_ASCII,(bullets_count).l
                 jsr     (unpack_level_object_map).l
                 bsr.w   prefill_level_view
                 jsr     (set_jim_level_start_anim).l
@@ -109,7 +109,7 @@ handle_jim_death_and_respawn_call_fade_palettes_to_black:  ; CODE XREF: handle_j
                 movem.l (sp)+,d0-d1/a0-a1/a6
                 bsr.w   play_level_music
                 bsr.w   load_level_palette
-                move.b  #$4B,(invincibility_timer).l ; 'K'
+                move.b  #JIM_RESPAWN_INVUL,(invincibility_timer).l ; 'K'
                 rts
 ; ---------------------------------------------------------------------------
 locret_245CE4:                          ; CODE XREF: handle_jim_death_and_respawn+22   j
@@ -120,7 +120,7 @@ locret_245CE4:                          ; CODE XREF: handle_jim_death_and_respaw
 
 ; Вызывается когда Jim умирает когда 0 hp
 position_jim_for_death_anim:                           ; CODE XREF: handle_jim_death_and_respawn+6E   p
-                cmpi.b  #$D,(selectedLevelOption).l
+                cmpi.b  #LEVEL_ID_INTESTINAL,(selectedLevelOption).l
                 beq.s   position_jim_for_death_anim_set_jim_collider_x_to_hexb0
                 cmpi.w  #$30,(jim_collider_x).l ; '0'
                 bcc.s   position_jim_for_death_anim_compare_jim_collider_x_with_hex110

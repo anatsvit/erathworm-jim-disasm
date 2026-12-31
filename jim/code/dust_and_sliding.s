@@ -1,20 +1,20 @@
 activity_dust:                             ; DATA XREF: ROM:000055DC   o
-                cmpi.b  #$46,(jim_state).l ; 'F'
+                cmpi.b  #JIM_STATE_HOOK_SWING,(jim_state).l ; 'F'
                 beq.s   locret_24EEB0
                 tst.w   (is_jim_move_right).l ; В данном случае двигается ли вообще вправо/влево
                 bne.s   activity_dust_load_frame_counter_into_d0
-                subi.w  #$32,(jim_delta_x_speed).l ; '2'
+                subi.w  #JIM_SLIDE_STEP_X,(jim_delta_x_speed).l ; '2'
                 bra.s   activity_dust_load_frame_counter_into_d0
 ; ---------------------------------------------------------------------------
 locret_24EEB0:                          ; CODE XREF: activity_dust+8   j
                 rts
 ; ---------------------------------------------------------------------------
 activity_dust_2:                             ; DATA XREF: ROM:000055E0   o
-                cmpi.b  #$46,(jim_state).l ; 'F'
+                cmpi.b  #JIM_STATE_HOOK_SWING,(jim_state).l ; 'F'
                 beq.s   locret_24EF04
                 tst.w   (is_jim_move_right).l ; В данном случае двигается ли вообще вправо/влево
                 bne.s   activity_dust_load_frame_counter_into_d0
-                addi.w  #$32,(jim_delta_x_speed).l ; '2'
+                addi.w  #JIM_SLIDE_STEP_X,(jim_delta_x_speed).l ; '2'
 activity_dust_load_frame_counter_into_d0:  ; CODE XREF: activity_dust+10   j
                                         ; activity_dust+1A   j ...
                 move.b  (frame_counter).l,d0
@@ -26,10 +26,10 @@ activity_dust_load_frame_counter_into_d0:  ; CODE XREF: activity_dust+10   j
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 move.w  (jim_x).l,d0
                 addi.w  #-4,d0
-                move.w  d0,2(a5)
+                move.w  d0,OBJ_X_OFFSET(a5)
                 move.w  (jim_y).l,d0
                 addi.w  #$10,d0
-                move.w  d0,4(a5)
+                move.w  d0,OBJ_Y_OFFSET(a5)
 locret_24EF04:                          ; CODE XREF: activity_dust+26   j
                                         ; activity_dust+42   j ...
                 rts
@@ -38,7 +38,7 @@ locret_24EF04:                          ; CODE XREF: activity_dust+26   j
 
 activity_rising_main:                             ; DATA XREF: ROM:000055CC   o
                                         ; ROM:000055D4   o
-                cmpi.b  #$46,(jim_state).l ; 'F'
+                cmpi.b  #JIM_STATE_HOOK_SWING,(jim_state).l ; 'F'
                 beq.s   locret_24EF38
                 tst.w   (is_jim_move_right).l ; В данном случае двигается ли вообще вправо/влево
                 bne.s   activity_rising_main_jump_activity_rising
@@ -47,7 +47,7 @@ activity_rising_main:                             ; DATA XREF: ROM:000055CC   o
                 st      (is_jim_left_direction).l
                 neg.b   (jim_walking_direction).l
 activity_rising_main_sub_hex32_jim_delta_x_speed:  ; CODE XREF: activity_rising_main+18   j
-                subi.w  #$32,(jim_delta_x_speed).l ; '2'
+                subi.w  #JIM_SLIDE_STEP_X,(jim_delta_x_speed).l ; '2'
 activity_rising_main_jump_activity_rising:  ; CODE XREF: activity_rising_main+10   j
                 bra.w   activity_rising
 ; ---------------------------------------------------------------------------
@@ -56,7 +56,7 @@ locret_24EF38:                          ; CODE XREF: activity_rising_main+8   j
 ; ---------------------------------------------------------------------------
 activity_rising_2:                             ; DATA XREF: ROM:000055D0   o
                                         ; ROM:000055D8   o
-                cmpi.b  #$46,(jim_state).l ; 'F'
+                cmpi.b  #JIM_STATE_HOOK_SWING,(jim_state).l ; 'F'
                 beq.s   locret_24EF6C
                 tst.w   (is_jim_move_right).l ; В данном случае двигается ли вообще вправо/влево
                 bne.s   activity_rising_main_jump_activity_rising_2
@@ -65,7 +65,7 @@ activity_rising_2:                             ; DATA XREF: ROM:000055D0   o
                 clr.b   (is_jim_left_direction).l
                 neg.b   (jim_walking_direction).l
 activity_rising_main_add_hex32_jim_delta_x_speed:  ; CODE XREF: activity_rising_main+4C   j
-                addi.w  #$32,(jim_delta_x_speed).l ; '2'
+                addi.w  #JIM_SLIDE_STEP_X,(jim_delta_x_speed).l ; '2'
 activity_rising_main_jump_activity_rising_2:  ; CODE XREF: activity_rising_main+44   j
                 bra.w   activity_rising
 ; ---------------------------------------------------------------------------
@@ -75,7 +75,7 @@ locret_24EF6C:                          ; CODE XREF: activity_rising_main+3C   j
 activity_rising:                             ; CODE XREF: activity_rising_main:activity_rising_main_jump_activity_rising   j
                                         ; activity_rising_main:activity_rising_main_jump_activity_rising_2   j
                                         ; DATA XREF: ...
-                cmpi.b  #$46,(jim_state).l ; 'F'
+                cmpi.b  #JIM_STATE_HOOK_SWING,(jim_state).l ; 'F'
                 beq.s   locret_24EFBA
                 st      (is_jim_sliding).l
                 tst.b   (is_jim_blocked_by_enemy).l
@@ -86,11 +86,11 @@ activity_jim_slope_slide:
                 tst.w   (jim_y_speed).l
                 beq.s   locret_24EFBA
                 bmi.s   locret_24EFBA
-                cmpi.b  #9,(jim_state).l
+                cmpi.b  #JIM_STATE_SLOPE_SLIDE,(jim_state).l
                 beq.s   locret_24EFBA
                 move.l  #anim_jim_slope_slide,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #9,(jim_state).l
+                move.b  #JIM_STATE_SLOPE_SLIDE,(jim_state).l
 locret_24EFBA:                          ; CODE XREF: activity_rising_main+70   j
                                         ; activity_rising_main+7E   j ...
                 rts
@@ -105,11 +105,11 @@ activity_jim_slope_climb:                             ; CODE XREF: activity_risi
                 cmpi.b  #$13,(activity_id_under_jim).l
                 beq.s   locret_24F00A
                 subq.w  #2,(jim_collider_y).l
-                cmpi.b  #$A,(jim_state).l
+                cmpi.b  #JIM_STATE_SLOPE_CLIMB,(jim_state).l
                 beq.s   locret_24EFBA
                 move.l  #anim_jim_slope_climb,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$A,(jim_state).l
+                move.b  #JIM_STATE_SLOPE_CLIMB,(jim_state).l
 locret_24F00A:                          ; CODE XREF: activity_jim_slope_climb+E   j
                                         ; activity_jim_slope_climb+18   j ...
                 rts

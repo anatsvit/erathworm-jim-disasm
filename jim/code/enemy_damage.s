@@ -15,7 +15,7 @@ damage_from_enemy:                      ; CODE XREF: do_damage_from_enemy+6   p
                 bne.w   locret_24B122
                 tst.b   (level_finish_enable).l
                 bne.w   locret_24B122
-                cmpi.b  #$3E,(jim_state).l ; '>'
+                cmpi.b  #JIM_STATE_HIT,(jim_state).l ; '>'
                 beq.w   locret_24B122
                 tst.b   (jim_dead_enable).l
                 bne.w   locret_24B122
@@ -31,7 +31,7 @@ damage_from_enemy:                      ; CODE XREF: do_damage_from_enemy+6   p
                 beq.w   damage_from_enemy_clear_is_jim_fire
                 tst.b   (is_jim_on_chain).l
                 bne.w   damage_from_enemy_clear_is_jim_fire
-                cmpi.b  #$60,(jim_ride_obj_id).l ; '`'
+                cmpi.b  #RIDE_ID_CAGE,(jim_ride_obj_id).l ; '`'
                 beq.w   damage_from_enemy_clear_is_jim_fire
                 tst.b   (naked_worm_enable).l
                 beq.s   damage_from_enemy_use_anim_jim_hit
@@ -42,7 +42,7 @@ damage_from_enemy:                      ; CODE XREF: do_damage_from_enemy+6   p
 damage_from_enemy_use_anim_jim_hit:     ; CODE XREF: damage_from_enemy+78   j
                 move.l  #anim_jim_hit,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
-                move.b  #$3E,(jim_state).l ; '>'
+                move.b  #JIM_STATE_HIT,(jim_state).l ; '>'
 damage_from_enemy_clear_jim_walking_direction:  ; CODE XREF: damage_from_enemy+8A   j
                 clr.b   (jim_walking_direction).l
                 clr.w   (jim_delta_x_speed).l
@@ -66,11 +66,11 @@ damage_from_enemy_add_hex6b_d7:         ; CODE XREF: damage_from_enemy+D6   j
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 damage_from_enemy_compare_difficulty_level_with_1:  ; CODE XREF: damage_from_enemy+C2   j
-                cmpi.b  #1,(difficulty_level).l
+                cmpi.b  #DIFF_NORMAL,(difficulty_level).l
                 beq.s   damage_from_enemy_call_damage_jim
                 move.w  d0,d7
                 lsr.w   #1,d0
-                cmpi.b  #0,(difficulty_level).l
+                cmpi.b  #DIFF_PRACTICE,(difficulty_level).l
                 beq.s   damage_from_enemy_call_damage_jim
                 add.w   d7,d0
 damage_from_enemy_call_damage_jim:      ; CODE XREF: damage_from_enemy+FE   j

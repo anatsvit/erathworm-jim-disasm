@@ -1,30 +1,30 @@
 fire_to_chicken_boss:                             ; DATA XREF: ROM:0000383C   o
                 cmpi.b  #$7B,(a1) ; '{'
                 beq.s   fire_to_chicken_boss_test_is_current_gun_plasma
-                tst.b   1(a2)
+                tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.w   fire_to_chicken_boss_set_teleport_request_after_chicken_boss
-                subq.b  #1,1(a2)
+                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
 fire_to_chicken_boss_test_bit_4_in_7_a2_mem:  ; CODE XREF: fire_to_chicken_boss+7A   j
-                btst    #4,7(a2)
+                btst    #4,OBJ_DRAW_FLAGS_OFFSET(a2)
                 bne.s   fire_to_chicken_boss_set_a2_mem_to_hex86
-                move.b  #$86,(a2)
-                move.l  #byte_1A4D0E,$A(a2)
-                clr.b   $36(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                move.l  #byte_1A4D0E,OBJ_MOVE_PTR_OFFSET(a2)
+                clr.b   OBJ_MOVE_DELAY_OFFSET(a2)
                 move.b  #$13,(chicken_boss_anim_id).l
                 bra.s   fire_to_chicken_boss_call_find_free_obj_slot_ad4e
 ; ---------------------------------------------------------------------------
 fire_to_chicken_boss_set_a2_mem_to_hex86:  ; CODE XREF: fire_to_chicken_boss+18   j
-                move.b  #$86,(a2)
-                move.l  #byte_1A4C68,$A(a2)
-                clr.b   $36(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                move.l  #byte_1A4C68,OBJ_MOVE_PTR_OFFSET(a2)
+                clr.b   OBJ_MOVE_DELAY_OFFSET(a2)
                 move.b  #$11,(chicken_boss_anim_id).l
 fire_to_chicken_boss_call_find_free_obj_slot_ad4e:  ; CODE XREF: fire_to_chicken_boss+32   j
                 jsr     (find_free_obj_slot_ad4e).l
                 bne.s   locret_2558C2
                 lea     (object_spiral_explode).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a2),2(a5)
-                move.w  4(a2),4(a5)
+                move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
                 rts
 ; ---------------------------------------------------------------------------
 fire_to_chicken_boss_test_is_current_gun_plasma:  ; CODE XREF: fire_to_chicken_boss+4   j

@@ -37,8 +37,8 @@ whip_to_plant:                             ; DATA XREF: ROM:000039D8   o
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 start_pete_plant_hit:                             ; CODE XREF: fire_to_plant+54   j
-                move.l  #anim_pete_plant_hit,$20(a2)
-                clr.b   $37(a2)
+                move.l  #anim_pete_plant_hit,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 move.b  #0,$47(a2)
 plant_hit_return:                          ; CODE XREF: fire_to_plant+4C   j
                 rts

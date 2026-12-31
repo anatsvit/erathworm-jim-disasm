@@ -1,7 +1,7 @@
 andy_asteroids_tunnel_bg:               ; DATA XREF: ROM:0025BFF8   o
                                         ; ROM:0025C038   o ...
                 lea     (andy_tunnel_pal_buf).l,a0
-                move.l  #$C0020000,(VDP_CTRL).l
+                move.l  #VDP_CRAM_WRITE_BYTE_02,(VDP_CTRL).l
                 move.w  #$E,d4
 andy_asteroids_tunnel_bg_loop_load_a0_mem_into_d2:  ; CODE XREF: andy_asteroids_tunnel_bg+1C   j
                 move.w  (a0)+,d2
@@ -34,8 +34,8 @@ andy_asteroids_tunnel_bg_loop_load_a0_mem_into_d2:  ; CODE XREF: andy_asteroids_
                 lea     (andy_tunnel_tilt_tbl).w,a0
                 movea.l (a0,d0.w),a4
                 movea.l 4(a0,d0.w),a5
-                move.w  #$8F20,(VDP_CTRL).l
-                move.l  #$70000003,(VDP_CTRL).l
+                move.w  #VDP_AUTOINC_32,(VDP_CTRL).l
+                move.l  #VDP_HSCROLL_A,(VDP_CTRL).l
                 move.w  (a5)+,d1        ; andy_tilt_hscr: шаг
                 move.l  (a5)+,d0
                 movea.l (a5),a1         ; Zadampil
@@ -49,7 +49,7 @@ andy_asteroids_tunnel_bg_test_a1_mem:   ; CODE XREF: andy_asteroids_tunnel_bg+B8
 andy_asteroids_tunnel_bg_write_vdp_data:  ; CODE XREF: andy_asteroids_tunnel_bg+AE   j
                 move.w  d0,(VDP_DATA).l
                 dbf     d4,andy_asteroids_tunnel_bg_test_a1_mem
-                move.l  #$70020003,(VDP_CTRL).l
+                move.l  #VDP_HSCROLL_B,(VDP_CTRL).l
                 movem.l (sp)+,d0-d1/a1
                 add.w   d2,d0
                 move.w  #$1B,d4
@@ -57,12 +57,12 @@ andy_asteroids_tunnel_bg_test_a1_mem_2:  ; CODE XREF: andy_asteroids_tunnel_bg+E
                 tst.b   (a1)+
                 beq.s   andy_asteroids_tunnel_bg_write_vdp_data_2
                 add.w   d1,d0
-                andi.w  #$1FF,d0
+                andi.w  #SCROLL_WRAP_MASK,d0
 andy_asteroids_tunnel_bg_write_vdp_data_2:  ; CODE XREF: andy_asteroids_tunnel_bg+D2   j
                 move.w  d0,(VDP_DATA).l
                 dbf     d4,andy_asteroids_tunnel_bg_test_a1_mem_2
-                move.w  #$8F02,(VDP_CTRL).l ; SET_VDP_AUTO_INC_VALUE_$0002
-                move.l  #$40000010,(VDP_CTRL).l
+                move.w  #VDP_AUTOINC_2,(VDP_CTRL).l ; SET_VDP_AUTO_INC_VALUE_$0002
+                move.l  #VDP_VSCROLL_A,(VDP_CTRL).l
                 movea.l a4,a0
                 move.l  (a0)+,d1
                 move.l  (a0)+,d0

@@ -1,5 +1,5 @@
                 move.w  #$8004,(VDP_CTRL).l
-                move.w  #$8164,(VDP_CTRL).l
+                move.w  #VDP_MODE2_DMA_OFF,(VDP_CTRL).l
                 move.w  #$8230,(VDP_CTRL).l
                 move.w  #$8407,(VDP_CTRL).l
                 move.w  #$857A,(VDP_CTRL).l
@@ -8,11 +8,11 @@
                 move.w  #$8800,(VDP_CTRL).l
                 move.w  #$8900,(VDP_CTRL).l
                 move.w  #$8A00,(VDP_CTRL).l
-                move.w  #$8B00,(VDP_CTRL).l
+                move.w  #VDP_SCROLL_FULL,(VDP_CTRL).l
                 move.w  #$8C00,(VDP_CTRL).l
                 move.w  #$8D3C,(VDP_CTRL).l
                 move.w  #$8E00,(VDP_CTRL).l
-                move.w  #$8F02,(VDP_CTRL).l
-                move.w  #$9001,(VDP_CTRL).l
+                move.w  #VDP_AUTOINC_2,(VDP_CTRL).l
+                move.w  #VDP_PLANES_64X32,(VDP_CTRL).l
                 move.w  #$9100,(VDP_CTRL).l
                 move.w  #$929C,(VDP_CTRL).l

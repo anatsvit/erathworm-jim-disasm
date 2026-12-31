@@ -6,21 +6,21 @@ water_monster_chase_jim_x:                           ; DATA XREF: ROM:001B0DD6  
                 bne.s   locret_2582FE
                 tst.b   (is_snot_defeated).l
                 bne.s   locret_2582FE
-                move.w  2(a1),d7
+                move.w  OBJ_X_OFFSET(a1),d7
                 cmp.w   (jim_obj_x).l,d7
                 beq.w   locret_2582FE
                 bcc.w   water_monster_chase_jim_x_load_2_a1_mem_into_d7
-                move.w  2(a1),d7
+                move.w  OBJ_X_OFFSET(a1),d7
                 add.w   (water_monster_speed_x).l,d7
-                move.w  d7,2(a1)
-                clr.b   9(a1)
+                move.w  d7,OBJ_X_OFFSET(a1)
+                clr.b   OBJ_FLIP_X_OFFSET(a1)
                 bra.w   locret_2582FE
 ; ---------------------------------------------------------------------------
 water_monster_chase_jim_x_load_2_a1_mem_into_d7:  ; CODE XREF: water_monster_chase_jim_x+26   j
-                move.w  2(a1),d7
+                move.w  OBJ_X_OFFSET(a1),d7
                 sub.w   (water_monster_speed_x).l,d7
-                move.w  d7,2(a1)
-                move.b  #$FF,9(a1)
+                move.w  d7,OBJ_X_OFFSET(a1)
+                move.b  #$FF,OBJ_FLIP_X_OFFSET(a1)
 locret_2582FE:                          ; CODE XREF: water_monster_chase_jim_x+6   j
                                         ; water_monster_chase_jim_x+E   j ...
                 rts

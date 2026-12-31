@@ -7,7 +7,7 @@ casing_random_launch_back:                           ; DATA XREF: ROM:001A3AA0  
                 bne.s   casing_random_launch_back_write_hex18_a1_mem
                 neg.w   d7
 casing_random_launch_back_write_hex18_a1_mem:  ; CODE XREF: casing_random_launch_back+16   j
-                move.w  d7,$18(a1)
+                move.w  d7,OBJ_SPEED_X_OFFSET(a1)
                 move.w  (sp)+,d7
                 rts
 ; End of function casing_random_launch_back
@@ -22,7 +22,7 @@ casing_random_launch_forward:                           ; DATA XREF: ROM:001A3AC
                 beq.s   casing_random_launch_forward_write_hex18_a1_mem
                 neg.w   d7
 casing_random_launch_forward_write_hex18_a1_mem:  ; CODE XREF: casing_random_launch_forward+16   j
-                move.w  d7,$18(a1)
+                move.w  d7,OBJ_SPEED_X_OFFSET(a1)
                 move.w  (sp)+,d7
                 rts
 ; End of function casing_random_launch_forward

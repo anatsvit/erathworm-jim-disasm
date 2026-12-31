@@ -3,13 +3,13 @@ gems_dma_start:                             ; CODE XREF: load_sprites_dma+18   p
                 move    sr,-(sp)
                 ori     #$700,sr
 gems_dma_start_set_io_z80bus_to_hex100:  ; CODE XREF: gems_dma_start+38   j
-                move.w  #$100,(IO_Z80BUS).l
+                move.w  #Z80_BUS_CMD_REQUEST,(IO_Z80BUS).l
 gems_dma_start_loop_test_bit_0_in_io_z80bus:  ; CODE XREF: gems_dma_start+16   j
                 btst    #0,(IO_Z80BUS).l
                 bne.s   gems_dma_start_loop_test_bit_0_in_io_z80bus
                 move.b  #1,(Z80_DMA_BLOCK).l
                 move.b  (Z80_DMA_UNSAFE).l,d0
-                move.w  #0,(IO_Z80BUS).l
+                move.w  #Z80_BUS_CMD_RELEASE,(IO_Z80BUS).l
                 tst.b   d0
                 beq.s   gems_dma_start_pop_sr
                 moveq   #$44,d0 ; 'D'
@@ -38,7 +38,7 @@ gems_dma_end:                             ; CODE XREF: load_sprites_dma+56   p
 ; Захватить шины z80
 z80_bus_grab:                           ; CODE XREF: background_anim+70   p
                                         ; gems_dma_end+6   p ...
-                move.w  #$100,(IO_Z80BUS).l
+                move.w  #Z80_BUS_CMD_REQUEST,(IO_Z80BUS).l
 z80_bus_grab_loop_test_bit_0_in_io_z80bus:  ; CODE XREF: z80_bus_grab+10   j
                 btst    #0,(IO_Z80BUS).l
                 bne.s   z80_bus_grab_loop_test_bit_0_in_io_z80bus
@@ -49,7 +49,7 @@ z80_bus_grab_loop_test_bit_0_in_io_z80bus:  ; CODE XREF: z80_bus_grab+10   j
 ; gemsreleasez80: отпустить шину Z80
 z80_bus_release:                             ; CODE XREF: gems_dma_end+14   p
                                         ; gems_read_mbox+1A   p
-                move.w  #0,(IO_Z80BUS).l
+                move.w  #Z80_BUS_CMD_RELEASE,(IO_Z80BUS).l
                 rts
 ; End of function z80_bus_release
 
@@ -90,7 +90,7 @@ gems_start_z80:                             ; CODE XREF: gems_init+8   p
 gems_start_z80_loop_sub_1_d0:           ; CODE XREF: gems_start_z80+12   j
                 subq.l  #1,d0
                 bne.s   gems_start_z80_loop_sub_1_d0
-                move.w  #0,(IO_Z80BUS).l
+                move.w  #Z80_BUS_CMD_RELEASE,(IO_Z80BUS).l
                 move.w  #$100,(IO_Z80RES).l
                 move    (sp)+,sr
                 rts
@@ -108,7 +108,7 @@ init_cmd_fifo_z80:                      ; CODE XREF: gems_put_cbyte   p
                 lea     (CMDWPTR_Z80).l,a0
                 lea     (CMD_FIFO_Z80).l,a1
                 ori     #$700,sr
-                move.w  #$100,(IO_Z80BUS).l
+                move.w  #Z80_BUS_CMD_REQUEST,(IO_Z80BUS).l
 init_cmd_fifo_z80_loop_test_bit_0_in_io_z80bus:  ; CODE XREF: init_cmd_fifo_z80+2E   j
                 btst    #0,(IO_Z80BUS).l
                 bne.s   init_cmd_fifo_z80_loop_test_bit_0_in_io_z80bus
@@ -121,7 +121,7 @@ init_cmd_fifo_z80_loop_test_bit_0_in_io_z80bus:  ; CODE XREF: init_cmd_fifo_z80+
 ; GEMS stdcleanup
 end_cmd_fifo_z80:                             ; CODE XREF: gems_put_cbyte+C   j
                                         ; gems_put_ptr+18   j ...
-                move.w  #0,(IO_Z80BUS).l
+                move.w  #Z80_BUS_CMD_RELEASE,(IO_Z80BUS).l
                 move    (sp)+,sr
                 movem.l (sp)+,d1/a1
                 unlk    a6

@@ -4,15 +4,15 @@ draw_map_row_bottom:                             ; CODE XREF: redraw_scroll_edge
                 addi.w  #$100,d0
                 cmpi.w  #$110,d0
                 bcs.s   draw_map_row_bottom_compare_d0_with_hexf1
-                subi.w  #$10,(scroll_debt_y).l
-                addi.w  #$10,(view_map_y).l
+                subi.w  #MAP_BLOCK_PIXELS,(scroll_debt_y).l
+                addi.w  #MAP_BLOCK_PIXELS,(view_map_y).l
                 bra.s   draw_map_row_bottom_load_view_map_y_into_d1
 ; ---------------------------------------------------------------------------
 draw_map_row_bottom_compare_d0_with_hexf1:  ; CODE XREF: draw_map_row_bottom+E   j
                 cmpi.w  #$F1,d0
                 bcc.w   locret_24832E
-                addi.w  #$10,(scroll_debt_y).l
-                subi.w  #$10,(view_map_y).l
+                addi.w  #MAP_BLOCK_PIXELS,(scroll_debt_y).l
+                subi.w  #MAP_BLOCK_PIXELS,(view_map_y).l
 draw_map_row_bottom_load_view_map_y_into_d1:  ; CODE XREF: draw_map_row_bottom+20   j
                 move.w  (view_map_y).l,d1
                 lsr.w   #3,d1
@@ -29,7 +29,7 @@ draw_map_row_bottom_load_view_map_y_into_d1:  ; CODE XREF: draw_map_row_bottom+2
                 lea     (level_map_pointers).l,a0
                 move.w  (view_map_y).l,d6
                 addi.w  #$F0,d6
-                andi.w  #$FFF0,d6
+                andi.w  #MAP_BLOCK_ALIGN_MASK,d6
                 lsr.w   #2,d6
                 movea.l (a0,d6.w),a0
                 move.w  (view_map_x).l,d0

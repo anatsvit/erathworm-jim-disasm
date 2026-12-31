@@ -3,15 +3,15 @@ collision_with_sphere_electro:                             ; DATA XREF: ROM:0000
                 bmi.s   locret_253052
                 tst.b   (platform_type_under_jim).l
                 beq.s   locret_253052
-                move.b  #$86,(a1)
-                move.l  #anim_sphere_electro_cooldown,$20(a1)
-                clr.b   $37(a1)
+                move.b  #OBJ_ID_GENERIC,(a1)
+                move.l  #anim_sphere_electro_cooldown,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
                 jsr     (find_free_obj_slot_ad06).l
                 bne.s   locret_253052
                 lea     (object_sphere_electro_zap).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a1),2(a5)
-                move.w  4(a1),4(a5)
+                move.w  OBJ_X_OFFSET(a1),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a1),OBJ_Y_OFFSET(a5)
 locret_253052:                          ; CODE XREF: collision_with_sphere_electro+6   j
                                         ; collision_with_sphere_electro+E   j ...
                 rts
@@ -46,7 +46,7 @@ collision_with_electrical_charge_set_is_jim_jumping:  ; CODE XREF: collision_wit
                 st      (is_jim_jumping).l
                 move.w  #1,(jim_y_speed).l
                 jsr     apply_electric_shock_to_jim(pc)
-                move.b  #$E,(jim_state).l
+                move.b  #JIM_STATE_CHAIN_DROP,(jim_state).l
                 move.l  #anim_jim_electric_shock_body,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 rts

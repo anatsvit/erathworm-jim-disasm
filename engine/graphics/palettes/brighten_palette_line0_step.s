@@ -1,7 +1,7 @@
 brighten_palette_line0_step:
                 move.w  #$F,d0
                 lea     (cram_work_buf).l,a1
-                move.l  #$C0000000,(VDP_CTRL).l
+                move.l  #VDP_CRAM_WRITE_0,(VDP_CTRL).l
 brighten_palette_line0_step_load_a0_mem_into_d2:  ; CODE XREF: brighten_palette_line0_step+56   j
                 move.w  (a0),d2
                 move.w  (a1),d3

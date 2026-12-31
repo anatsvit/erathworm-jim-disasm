@@ -3,7 +3,7 @@ update_andy_psycrow:                             ; DATA XREF: ROM:object_psycrow
                 tst.w   (psycrow_bubble_hit_timer).l
                 beq.s   update_andy_psycrow_test_psycrow_dodge_timer
                 subq.w  #1,(psycrow_bubble_hit_timer).l
-                move.w  $52(a1),d0
+                move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d0
                 clr.w   d2
                 move.b  (andy_flight_speed).l,d2
                 add.w   d2,d0
@@ -12,15 +12,15 @@ update_andy_psycrow:                             ; DATA XREF: ROM:object_psycrow
                 bcs.s   update_andy_psycrow_write_hex52_a1_mem
                 move.w  #$6A0,d0
 update_andy_psycrow_write_hex52_a1_mem:  ; CODE XREF: update_andy_psycrow+26   j
-                move.w  d0,$52(a1)
+                move.w  d0,OBJ_TUNNEL_DIST_OFFSET(a1)
                 move.w  #$100,d0
                 move.w  (jim_tunnel_angle).l,d2
-                cmp.w   $50(a1),d2
+                cmp.w   OBJ_TUNNEL_ANGLE_OFFSET(a1),d2
                 bcs.s   update_andy_psycrow_add_d0_hex50_a1_mem
                 move.w  #$FF00,d0
 update_andy_psycrow_add_d0_hex50_a1_mem:  ; CODE XREF: update_andy_psycrow+3E   j
-                add.w   d0,$50(a1)
-                andi.w  #$7FFF,$50(a1)
+                add.w   d0,OBJ_TUNNEL_ANGLE_OFFSET(a1)
+                andi.w  #$7FFF,OBJ_TUNNEL_ANGLE_OFFSET(a1)
                 jsr     (project_tunnel_obj).l
                 movem.l (sp)+,d0-d7/a0-a6
                 rts
@@ -35,9 +35,9 @@ update_andy_psycrow_test_psycrow_dodge_timer:  ; CODE XREF: update_andy_psycrow+
                 jsr     (psycrow_update_tunnel_distance).l
                 move.w  (jim_tunnel_dist).l,d0
                 subi.w  #$100,d0
-                cmp.w   $52(a1),d0
+                cmp.w   OBJ_TUNNEL_DIST_OFFSET(a1),d0
                 bcs.s   andy_psycrow_jump_to_angle_lock_check
-                move.w  d0,$52(a1)
+                move.w  d0,OBJ_TUNNEL_DIST_OFFSET(a1)
 andy_psycrow_jump_to_angle_lock_check:  ; CODE XREF: update_andy_psycrow+8A   j
                 bra.w   update_andy_psycrow_test_psycrow_target_angle_lock_timer
 ; ---------------------------------------------------------------------------
@@ -46,7 +46,7 @@ update_andy_psycrow_set_a1_mem_to_hexf:  ; CODE XREF: update_andy_psycrow+60   j
                 jsr     (psycrow_update_tunnel_distance).l
                 tst.w   (psycrow_target_angle_lock_timer).l
                 bne.s   update_andy_psycrow_test_psycrow_target_angle_lock_timer
-                move.w  $52(a1),d1
+                move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d1
                 bpl.s   update_andy_psycrow_compare_d1_with_hex7ff
                 clr.w   d1
 update_andy_psycrow_compare_d1_with_hex7ff:  ; CODE XREF: update_andy_psycrow+AA   j
@@ -68,13 +68,13 @@ update_andy_psycrow_test_psycrow_target_angle_lock_timer:  ; CODE XREF: update_a
                 beq.w   update_andy_psycrow_load_hex50_a1_mem_into_d0
                 subq.w  #1,(psycrow_target_angle_lock_timer).l
 update_andy_psycrow_load_hex50_a1_mem_into_d0:  ; CODE XREF: update_andy_psycrow+E2   j
-                move.w  $50(a1),d0
+                move.w  OBJ_TUNNEL_ANGLE_OFFSET(a1),d0
                 sub.w   (psycrow_target_angle).l,d0
                 beq.s   update_andy_psycrow_clear_9_a1_mem
                 bcc.s   update_andy_psycrow_call_psycrow_calc_angle_step
                 neg.w   d0
                 jsr     (psycrow_calc_angle_step).l
-                add.w   $50(a1),d0
+                add.w   OBJ_TUNNEL_ANGLE_OFFSET(a1),d0
                 cmp.w   (psycrow_target_angle).l,d0
                 beq.s   update_andy_psycrow_write_hex50_a1_mem
                 bcs.s   update_andy_psycrow_write_hex50_a1_mem
@@ -82,7 +82,7 @@ update_andy_psycrow_load_hex50_a1_mem_into_d0:  ; CODE XREF: update_andy_psycrow
 update_andy_psycrow_call_psycrow_calc_angle_step:  ; CODE XREF: update_andy_psycrow+F8   j
                 jsr     (psycrow_calc_angle_step).l
                 neg.w   d0
-                add.w   $50(a1),d0
+                add.w   OBJ_TUNNEL_ANGLE_OFFSET(a1),d0
                 cmp.w   (psycrow_target_angle).l,d0
                 beq.s   update_andy_psycrow_write_hex50_a1_mem
                 bcc.s   update_andy_psycrow_write_hex50_a1_mem
@@ -90,16 +90,16 @@ update_andy_psycrow_load_psycrow_target_angle_into_d0:  ; CODE XREF: update_andy
                 move.w  (psycrow_target_angle).l,d0
 update_andy_psycrow_write_hex50_a1_mem:  ; CODE XREF: update_andy_psycrow+10C   j
                                         ; update_andy_psycrow+10E   j ...
-                move.w  d0,$50(a1)
+                move.w  d0,OBJ_TUNNEL_ANGLE_OFFSET(a1)
 update_andy_psycrow_clear_9_a1_mem:     ; CODE XREF: update_andy_psycrow+F6   j
-                clr.b   9(a1)
-                move.w  $50(a1),d0
+                clr.b   OBJ_FLIP_X_OFFSET(a1)
+                move.w  OBJ_TUNNEL_ANGLE_OFFSET(a1),d0
                 cmp.w   (jim_tunnel_angle).l,d0
                 bcs.s   update_andy_psycrow_call_project_tunnel_obj
-                st      9(a1)
+                st      OBJ_FLIP_X_OFFSET(a1)
 update_andy_psycrow_call_project_tunnel_obj:  ; CODE XREF: update_andy_psycrow+140   j
                 jsr     (project_tunnel_obj).l
-                move.w  $52(a1),d0
+                move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d0
                 bmi.s   update_andy_psycrow_test_psycrow_target_angle_lock_timer_2
                 cmpi.w  #$200,d0
                 bcs.s   update_andy_psycrow_test_psycrow_target_angle_lock_timer_2
@@ -118,7 +118,7 @@ update_andy_psycrow_load_frame_counter_into_d0:  ; CODE XREF: update_andy_psycro
                 add.w   d1,d0
                 lea     (word_6A6C).w,a0
                 move.w  (a0,d0.w),d7
-                add.w   d7,4(a1)
+                add.w   d7,OBJ_Y_OFFSET(a1)
 update_andy_psycrow_test_psycrow_target_angle_lock_timer_2:  ; CODE XREF: update_andy_psycrow+150   j
                                         ; update_andy_psycrow+156   j
                 tst.w   (psycrow_target_angle_lock_timer).l
@@ -126,7 +126,7 @@ update_andy_psycrow_test_psycrow_target_angle_lock_timer_2:  ; CODE XREF: update
                 clr.b   (psycrow_facing_front).l
                 lea     (psycrow_scale_anims_side).w,a0
                 move.w  (jim_tunnel_angle).l,d0
-                sub.w   $50(a1),d0
+                sub.w   OBJ_TUNNEL_ANGLE_OFFSET(a1),d0
                 addi.w  #$800,d0
                 cmpi.w  #$1000,d0
                 bcc.s   update_andy_psycrow_call_set_scale_anim_by_dist
@@ -136,11 +136,11 @@ update_andy_psycrow_call_set_scale_anim_by_dist:  ; CODE XREF: update_andy_psycr
                 jsr     (set_scale_anim_by_dist).l
                 move.b  d0,(psycrow_scale_index).l
 update_andy_psycrow_clear_bit_7_in_hex3c_a1_mem:  ; CODE XREF: update_andy_psycrow+190   j
-                bclr    #7,$3C(a1)
-                move.w  $52(a1),d7
+                bclr    #OBJ_BEHAVIOR_BIT_FIRST_PASS,OBJ_BEHAVIOR_OFFSET(a1)
+                move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d7
                 cmp.w   (jim_tunnel_dist).l,d7
                 bcs.s   update_andy_psycrow_restore_registers
-                bset    #7,$3C(a1)
+                bset    #OBJ_BEHAVIOR_BIT_FIRST_PASS,OBJ_BEHAVIOR_OFFSET(a1)
 update_andy_psycrow_restore_registers:  ; CODE XREF: update_andy_psycrow+1D8   j
                 movem.l (sp)+,d0-d7/a0-a6
                 rts
@@ -180,12 +180,12 @@ psycrow_update_tunnel_distance_sub_1_psycrow_speed:  ; CODE XREF: psycrow_update
                 subq.w  #1,(psycrow_speed).l
 psycrow_update_tunnel_distance_load_hex52_a1_mem_into_d0:  ; CODE XREF: psycrow_update_tunnel_distance+18   j
                                         ; psycrow_update_tunnel_distance+2E   j
-                move.w  $52(a1),d0
+                move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d0
                 clr.w   d2
                 move.b  (andy_flight_speed).l,d2
                 add.w   d2,d0
                 sub.w   (psycrow_speed).l,d0
-                move.w  d0,$52(a1)
+                move.w  d0,OBJ_TUNNEL_DIST_OFFSET(a1)
                 bra.s   psycrow_update_tunnel_distance_load_hex52_a1_mem_into_d1
 ; ---------------------------------------------------------------------------
 psycrow_update_tunnel_distance_load_frame_counter_into_d1:  ; CODE XREF: psycrow_update_tunnel_distance+C   j
@@ -196,7 +196,7 @@ psycrow_update_tunnel_distance_load_frame_counter_into_d1:  ; CODE XREF: psycrow
                 clr.w   d0
                 move.b  (andy_flight_speed).l,d0
                 sub.w   (a0,d1.w),d0
-                move.w  $52(a1),d1
+                move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d1
                 sub.w   (jim_tunnel_dist).l,d1
                 addi.w  #$100,d1
                 cmpi.w  #$200,d1
@@ -210,20 +210,20 @@ psycrow_update_tunnel_distance_sub_2_d0:  ; CODE XREF: psycrow_update_tunnel_dis
                 subq.w  #2,d0
 psycrow_update_tunnel_distance_add_d0_hex52_a1_mem:  ; CODE XREF: psycrow_update_tunnel_distance+80   j
                                         ; psycrow_update_tunnel_distance+8A   j
-                add.w   d0,$52(a1)
+                add.w   d0,OBJ_TUNNEL_DIST_OFFSET(a1)
 psycrow_update_tunnel_distance_load_hex52_a1_mem_into_d1:  ; CODE XREF: psycrow_update_tunnel_distance+4E   j
-                move.w  $52(a1),d1
+                move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d1
                 bmi.s   psycrow_update_tunnel_distance_test_hex52_a1_mem
                 cmpi.w  #$A00,d1
                 bcs.s   psycrow_update_tunnel_distance_test_hex52_a1_mem
-                move.w  #$A00,$52(a1)
+                move.w  #$A00,OBJ_TUNNEL_DIST_OFFSET(a1)
 psycrow_update_tunnel_distance_test_hex52_a1_mem:  ; CODE XREF: psycrow_update_tunnel_distance+96   j
                                         ; psycrow_update_tunnel_distance+9C   j
-                tst.w   $52(a1)
+                tst.w   OBJ_TUNNEL_DIST_OFFSET(a1)
                 bpl.w   locret_258886
-                cmpi.w  #$A800,$52(a1)
+                cmpi.w  #$A800,OBJ_TUNNEL_DIST_OFFSET(a1)
                 bcc.s   locret_258886
-                move.w  #$A800,$52(a1)
+                move.w  #$A800,OBJ_TUNNEL_DIST_OFFSET(a1)
 locret_258886:                          ; CODE XREF: psycrow_update_tunnel_distance+A8   j
                                         ; psycrow_update_tunnel_distance+B2   j
                 rts

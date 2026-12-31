@@ -11,17 +11,17 @@ fire_to_fox_load_frame_counter_into_d7:  ; CODE XREF: fire_to_fox+6   j
                 andi.b  #7,d7
                 bne.s   locret_255056
                 jsr     spawn_whip_air_fx_at_a1(pc)
-                move.b  #$86,(a2)
-                move.l  #anim_fox_hit,$20(a2)
-                clr.b   $37(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                move.l  #anim_fox_hit,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
 locret_255056:                          ; CODE XREF: fire_to_fox+20   j
                 rts
 ; End of function fire_to_fox
 
 
 whip_to_fox:                             ; DATA XREF: ROM:000039D4   o
-                move.b  #$86,(a2)
-                move.l  #anim_fox_hit,$20(a2)
-                clr.b   $37(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                move.l  #anim_fox_hit,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 rts
 ; End of function whip_to_fox

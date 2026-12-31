@@ -5,7 +5,7 @@ show_continue_screen:                             ; CODE XREF: handle_jim_death_
                 jsr     (gems_stop_all).l
                 movem.l (sp)+,d0-d1/a0-a1/a6
                 bsr.w   fade_palettes_to_black
-                move.w  #$8B00,(VDP_CTRL).l
+                move.w  #VDP_SCROLL_FULL,(VDP_CTRL).l
                 bsr.w   reset_vscroll
                 clr.b   (level_map_on_plane_b).l
                 bsr.w   set_planes_64x32
@@ -16,7 +16,7 @@ show_continue_screen:                             ; CODE XREF: handle_jim_death_
                 bsr.w   destroy_all_objects
                 bsr.w   clear_plane_b
                 lea     (continue_map_rnc).l,a0
-                lea     ($C000).l,a1
+                lea     (VRAM_PLANE_A_BASE).l,a1
                 bsr.w   pre_unpack_rnc
                 lea     (game_over_continue_ending_tiles_rnc).l,a0
                 lea     (0).w,a1
@@ -29,8 +29,8 @@ show_continue_screen:                             ; CODE XREF: handle_jim_death_
                 lea     (obj_01).l,a5
                 lea     (object_jim_tosses_gun_up).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$120,2(a5)
-                move.w  #$1C2,4(a5)
+                move.w  #$120,OBJ_X_OFFSET(a5)
+                move.w  #$1C2,OBJ_Y_OFFSET(a5)
                 move.w  #$166,d0
                 bsr.w   spawn_continue_cans
                 move.l  a5,-(sp)
@@ -68,7 +68,7 @@ show_continue_screen_push_a1:           ; CODE XREF: show_continue_screen+124   
 show_continue_screen_address_of_obj_01:  ; CODE XREF: show_continue_screen+11A   j
                 lea     (obj_01).l,a5
                 move.l  #anim_jim_continue_sad_walk,obj_01_anim_ptr-obj_01(a5)
-                clr.b   $37(a5)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a5)
                 movem.l d0-d1/a0-a1/a6,-(sp)
                 jsr     (gems_stop_all).l
                 movem.l (sp)+,d0-d1/a0-a1/a6
@@ -81,7 +81,7 @@ show_continue_screen_address_of_obj_01:  ; CODE XREF: show_continue_screen+11A  
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 show_continue_screen_set_9_a5_mem:      ; CODE XREF: show_continue_screen+14C   j
-                st      9(a5)
+                st      OBJ_FLIP_X_OFFSET(a5)
                 move.w  #$190,d0
 show_continue_screen_loop_push_d0:      ; CODE XREF: show_continue_screen+178   j
                 move.w  d0,-(sp)
@@ -98,14 +98,14 @@ show_continue_screen_loop_push_d0:      ; CODE XREF: show_continue_screen+178   
                 bra.w   game_main_call_reset_game_state
 ; ---------------------------------------------------------------------------
 use_continue:                             ; CODE XREF: show_continue_screen+122   j
-                move.l  #anim_continue_tin_can_open,$20(a1)
-                clr.b   $37(a1)
+                move.l  #anim_continue_tin_can_open,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
                 lea     (obj_01).l,a5
                 move.l  #anim_jim_run_loop_tail,obj_01_anim_ptr-obj_01(a5)
-                clr.b   $37(a5)
-                move.l  #continue_jim_run,$A(a5)
-                clr.b   $36(a5)
-                clr.b   9(a5)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a5)
+                move.l  #continue_jim_run,OBJ_MOVE_PTR_OFFSET(a5)
+                clr.b   OBJ_MOVE_DELAY_OFFSET(a5)
+                clr.b   OBJ_FLIP_X_OFFSET(a5)
                 bsr.w   set_start_lives
                 bsr.w   set_100_health
                 jsr     (unpack_level_object_map).l

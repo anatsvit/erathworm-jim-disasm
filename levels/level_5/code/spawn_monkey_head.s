@@ -14,7 +14,7 @@ spawn_monkey_head_address_of_object_monkey_head:  ; CODE XREF: spawn_monkey_head
                 bne.s   locret_251068
                 move.b  #$10,(palette2_index).l
                 move.b  #4,$47(a5)
-                addq.w  #5,4(a5)
+                addq.w  #5,OBJ_Y_OFFSET(a5)
 locret_251068:                          ; CODE XREF: spawn_monkey_head+8   j
                                         ; spawn_monkey_head+2C   j
                 rts
@@ -37,7 +37,7 @@ spawn_monkey_head_2_address_of_object_monkey_head:  ; CODE XREF: spawn_monkey_he
                 bne.s   locret_2510AA
                 move.b  #$10,(palette2_index).l
                 move.b  #4,$47(a5)
-                addq.w  #5,4(a5)
+                addq.w  #5,OBJ_Y_OFFSET(a5)
 locret_2510AA:                          ; CODE XREF: spawn_monkey_head_2+8   j
                                         ; spawn_monkey_head_2+2C   j
                 rts
@@ -60,7 +60,7 @@ spawn_monkey_head_3_address_of_object_monkey_head:  ; CODE XREF: spawn_monkey_he
                 bne.s   locret_2510EC
                 move.b  #$10,(palette2_index).l
                 move.b  #4,$47(a5)
-                addq.w  #5,4(a5)
+                addq.w  #5,OBJ_Y_OFFSET(a5)
 locret_2510EC:                          ; CODE XREF: spawn_monkey_head_3+8   j
                                         ; spawn_monkey_head_3+2C   j
                 rts

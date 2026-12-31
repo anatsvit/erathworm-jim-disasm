@@ -8,13 +8,13 @@ fire_to_dog:                             ; DATA XREF: ROM:000037D4   o
 ; ---------------------------------------------------------------------------
 whip_to_dog:                             ; CODE XREF: fire_to_dog+A   j
                                         ; DATA XREF: ROM:00003910   o
-                tst.b   1(a2)
+                tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   destroy_dog_with_debris
-                move.b  #$86,(a2)
-                subq.b  #1,1(a2)
-                move.l  #anim_dog_hit,$20(a2)
-                clr.b   $37(a2)
-                clr.l   $A(a2)
+                move.b  #OBJ_ID_GENERIC,(a2)
+                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
+                move.l  #anim_dog_hit,OBJ_ANIM_PTR_OFFSET(a2)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
+                clr.l   OBJ_MOVE_PTR_OFFSET(a2)
                 jsr     (drop_health_atom_from_a2).l
                 rts
 ; ---------------------------------------------------------------------------
@@ -40,18 +40,18 @@ spawn_dog_eye:                             ; CODE XREF: destroy_dog_with_debris 
                 bne.s   spawn_dog_eye_pop_d0
                 lea     (object_dog_debris).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a2),2(a5)
-                move.w  4(a2),4(a5)
-                move.l  #anim_rotate_egg,$20(a5)
+                move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
+                move.l  #anim_rotate_egg,OBJ_ANIM_PTR_OFFSET(a5)
                 jsr     random_function(pc)
                 andi.w  #$7FF,d7
                 addi.w  #$600,d7
                 neg.w   d7
-                move.w  d7,$1A(a5)
+                move.w  d7,OBJ_SPEED_Y_OFFSET(a5)
                 jsr     random_function(pc)
                 andi.w  #$7FF,d7
                 subi.w  #$400,d7
-                move.w  d7,$18(a5)
+                move.w  d7,OBJ_SPEED_X_OFFSET(a5)
 spawn_dog_eye_pop_d0:                   ; CODE XREF: spawn_dog_eye+8   j
                 move.l  (sp)+,d0
                 rts
@@ -65,18 +65,18 @@ spawn_dog_bone:                             ; CODE XREF: fire_to_dog+48   p
                 bne.s   spawn_dog_bone_done
                 lea     (object_dog_debris).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a2),2(a5)
-                move.w  4(a2),4(a5)
-                move.l  #anim_dog_bone,$20(a5)
+                move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
+                move.l  #anim_dog_bone,OBJ_ANIM_PTR_OFFSET(a5)
                 jsr     random_function(pc)
                 andi.w  #$7FF,d7
                 addi.w  #$200,d7
                 neg.w   d7
-                move.w  d7,$1A(a5)
+                move.w  d7,OBJ_SPEED_Y_OFFSET(a5)
                 jsr     random_function(pc)
                 andi.w  #$FFF,d7
                 subi.w  #$800,d7
-                move.w  d7,$18(a5)
+                move.w  d7,OBJ_SPEED_X_OFFSET(a5)
 spawn_dog_bone_done:                             ; CODE XREF: spawn_dog_bone+8   j
                 move.l  (sp)+,d0
                 rts

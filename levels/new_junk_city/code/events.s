@@ -13,7 +13,7 @@ njc_level_events_loop_set_d0_to_hex8d:  ; CODE XREF: njc_level_events+32   j
                 movea.l a5,a1
                 clr.b   (a1)
                 jsr     free_obj_vram_a1(pc)
-                btst    #5,7(a1)
+                btst    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a1)
                 bne.s   njc_level_events_loop_set_d0_to_hex8d
                 lea     (object_small_explode).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
@@ -21,22 +21,22 @@ njc_level_events_loop_set_d0_to_hex8d:  ; CODE XREF: njc_level_events+32   j
                 bne.s   njc_level_events_test_sound_fx_enable
                 lea     (object_spiral_explode).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a1),d0
+                move.w  OBJ_X_OFFSET(a1),d0
                 addi.w  #$18,d0
-                move.w  d0,2(a5)
-                move.w  4(a1),d0
+                move.w  d0,OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a1),d0
                 addi.w  #$18,d0
-                move.w  d0,4(a5)
+                move.w  d0,OBJ_Y_OFFSET(a5)
                 jsr     find_free_obj_slot_ad06(pc)
                 bne.s   njc_level_events_test_sound_fx_enable
                 lea     (object_small_explode).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a1),d0
+                move.w  OBJ_X_OFFSET(a1),d0
                 subi.w  #$18,d0
-                move.w  d0,2(a5)
-                move.w  4(a1),d0
+                move.w  d0,OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a1),d0
                 subi.w  #$18,d0
-                move.w  d0,4(a5)
+                move.w  d0,OBJ_Y_OFFSET(a5)
 njc_level_events_test_sound_fx_enable:  ; CODE XREF: njc_level_events+42   j
                                         ; njc_level_events+6A   j
                 tst.b   (sound_fx_enable).l
@@ -75,18 +75,18 @@ njc_level_events_call_random_function:  ; CODE XREF: njc_level_events+11E   j
                 jsr     random_function(pc)
                 btst    #7,d7
                 beq.s   njc_level_events_mask_hex78_d7
-                move.b  #$FF,9(a5)
+                move.b  #$FF,OBJ_FLIP_X_OFFSET(a5)
 njc_level_events_mask_hex78_d7:         ; CODE XREF: njc_level_events+10E   j
                 andi.w  #$78,d7 ; 'x'
                 cmpi.w  #$58,d7 ; 'X'
                 bcc.s   njc_level_events_call_random_function
                 addi.w  #$9AC,d7
-                move.w  d7,2(a5)
-                move.w  #$1FA,4(a5)
+                move.w  d7,OBJ_X_OFFSET(a5)
+                move.w  #$1FA,OBJ_Y_OFFSET(a5)
                 jsr     random_function(pc)
                 andi.w  #$1C,d7
                 lea     (njc_garbage_anims).l,a0
-                move.l  (a0,d7.w),$20(a5)
+                move.l  (a0,d7.w),OBJ_ANIM_PTR_OFFSET(a5)
 njc_level_events_compare_jim_x_with_hex157d:  ; CODE XREF: njc_level_events+E2   j
                                         ; njc_level_events+EE   j ...
                 cmpi.w  #$157D,(jim_x).l
@@ -101,8 +101,8 @@ njc_level_events_compare_jim_x_with_hex157d:  ; CODE XREF: njc_level_events+E2  
                 lea     (unk_FFB340).l,a1
                 cmpi.b  #$7C,(a1) ; '|'
                 bne.s   locret_24F1D6
-                move.l  #anim_jump_spring_bounce,$20(a1)
-                clr.b   $37(a1)
+                move.l  #anim_jump_spring_bounce,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
 locret_24F1D6:                          ; CODE XREF: njc_level_events+14A   j
                                         ; njc_level_events+154   j ...
                 rts

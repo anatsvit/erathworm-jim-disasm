@@ -3,13 +3,13 @@ handle_jim_jump:                             ; CODE XREF: game_main+258   p
                 bne.w   locret_2467EE
                 tst.b   (level_jump_enabled).l
                 beq.w   locret_2467EE
-                cmpi.b  #$60,(jim_ride_obj_id).l ; '`'
+                cmpi.b  #RIDE_ID_CAGE,(jim_ride_obj_id).l ; '`'
                 beq.w   locret_2467EE
                 cmpi.b  #$72,(jim_ride_obj_id).l ; 'r'
                 beq.w   locret_2467EE
-                cmpi.b  #$40,(jim_ride_obj_id).l ; '@'
+                cmpi.b  #RIDE_ID_SUBMARINE,(jim_ride_obj_id).l ; '@'
                 beq.w   locret_2467EE
-                cmpi.b  #$45,(jim_state).l ; 'E'
+                cmpi.b  #JIM_STATE_LEDGE_GRAB,(jim_state).l ; 'E'
                 beq.w   locret_2467EE
                 tst.b   (is_jim_sliding).l
                 bne.w   handle_jim_jump_test_jump_hold_timer_2
@@ -17,12 +17,12 @@ handle_jim_jump:                             ; CODE XREF: game_main+258   p
                 beq.s   handle_jim_jump_test_is_jim_on_chain
                 tst.b   (jump_hold_timer).l
                 beq.w   locret_2467EE
-                cmpi.b  #$C,(jump_hold_timer).l
+                cmpi.b  #JUMP_HOLD_LIMIT,(jump_hold_timer).l
                 beq.w   locret_2467EE
                 addq.b  #1,(jump_hold_timer).l
                 bsr.w   is_jump_pressed
                 bne.w   handle_jim_jump_clear_jump_hold_timer
-                subi.w  #$78,(jim_y_speed).l ; 'x'
+                subi.w  #JUMP_HOLD_ACCEL,(jim_y_speed).l ; 'x'
                 rts
 ; ---------------------------------------------------------------------------
 handle_jim_jump_test_is_jim_on_chain:   ; CODE XREF: handle_jim_jump+54   j
@@ -53,7 +53,7 @@ handle_jim_jump_test_jump_hold_timer:   ; CODE XREF: handle_jim_jump+A2   j
                 beq.w   handle_jim_jump_set_jim_delta_x_speed_to_hex600
                 cmpi.b  #$6F,(activity_id_under_jim).l ; 'o'
                 beq.w   handle_jim_jump_set_jim_delta_x_speed_to_fa00
-                move.w  #$FD00,(jim_y_speed).l
+                move.w  #JUMP_SPEED_Y,(jim_y_speed).l
                 st      (heli_hover_used).l
 handle_jim_jump_test_is_chain_activity_under_jim:  ; CODE XREF: handle_jim_jump+1AA   j
                                         ; handle_jim_jump+1BE   j
@@ -61,7 +61,7 @@ handle_jim_jump_test_is_chain_activity_under_jim:  ; CODE XREF: handle_jim_jump+
                 beq.s   select_jim_jump_anim
                 st      (is_jim_jumping).l
                 move.w  #1,(jim_y_speed).l
-                move.b  #$E,(jim_state).l
+                move.b  #JIM_STATE_CHAIN_DROP,(jim_state).l
                 move.l  #anim_jim_chain_drop,d0
                 bra.s   apply_jim_jump_anim
 ; ---------------------------------------------------------------------------
@@ -96,19 +96,19 @@ handle_jim_jump_test_jump_hold_timer_2:  ; CODE XREF: handle_jim_jump+4A   j
 handle_jim_jump_call_is_jump_pressed_2:  ; CODE XREF: handle_jim_jump+16A   j
                 bsr.w   is_jump_pressed
                 bne.s   locret_2467EE
-                cmpi.b  #$A,(jim_state).l
+                cmpi.b  #JIM_STATE_SLOPE_CLIMB,(jim_state).l
                 bne.s   locret_2467EE
                 subq.w  #7,(jim_collider_y).l
                 st      (jump_hold_timer).l
                 rts
 ; ---------------------------------------------------------------------------
 handle_jim_jump_set_jim_delta_x_speed_to_hex600:  ; CODE XREF: handle_jim_jump+E4   j
-                move.w  #$600,(jim_delta_x_speed).l
-                move.w  #$FF00,(jim_y_speed).l
+                move.w  #JUMP_SIDE_RIGHT,(jim_delta_x_speed).l
+                move.w  #JUMP_SIDE_SPEED_Y,(jim_y_speed).l
                 bra.w   handle_jim_jump_test_is_chain_activity_under_jim
 ; ---------------------------------------------------------------------------
 handle_jim_jump_set_jim_delta_x_speed_to_fa00:  ; CODE XREF: handle_jim_jump+F0   j
-                move.w  #$FA00,(jim_delta_x_speed).l
-                move.w  #$FF00,(jim_y_speed).l
+                move.w  #JUMP_SIDE_LEFT,(jim_delta_x_speed).l
+                move.w  #JUMP_SIDE_SPEED_Y,(jim_y_speed).l
                 bra.w   handle_jim_jump_test_is_chain_activity_under_jim
 ; End of function handle_jim_jump

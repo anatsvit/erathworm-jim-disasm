@@ -3,7 +3,7 @@ snt_level_events:                             ; DATA XREF: ROM:0025BCF0   o
                 move.b  (frame_counter).l,d7
                 andi.b  #3,d7
                 bne.s   snt_level_events_test_snot_frame_70_latch
-                move.l  #$C0120000,(VDP_CTRL).l
+                move.l  #VDP_CRAM_WRITE_BYTE_12,(VDP_CTRL).l
                 lea     (palette_cycle_buf).l,a0
                 lea     ((palette_cycle_buf+2)).l,a1
                 move.w  (a0),d1

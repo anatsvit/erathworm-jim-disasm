@@ -11,7 +11,7 @@ wth_evl_level_events_test_evil_cat_hit_pending:  ; CODE XREF: wth_evl_level_even
                 tst.b   (evil_cat_hp).l
                 beq.s   locret_24F372
                 subq.b  #1,(evil_cat_hp).l
-                move.b  #$1E,(evil_cat_invul_timer).l
+                move.b  #EVIL_CAT_INVUL_DURATION,(evil_cat_invul_timer).l
 locret_24F372:                          ; CODE XREF: wth_evl_level_events+24   j
                                         ; wth_evl_level_events+2C   j
                 rts
@@ -78,15 +78,15 @@ wth_evl_level_events_call_random_function:  ; CODE XREF: wth_evl_level_events+F4
                 bne.w   locret_24F49E
                 lea     (object_evilcat_soul_attack).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.b  #1,1(a5)
+                move.b  #1,OBJ_HEALTH_OFFSET(a5)
                 move.w  (jim_x).l,d0
                 add.w   (a4,d3.w),d0
-                move.w  d0,2(a5)
+                move.w  d0,OBJ_X_OFFSET(a5)
                 move.w  (jim_y).l,d0
                 add.w   2(a4,d3.w),d0
                 subi.w  #$10,d0
-                move.w  d0,4(a5)
-                move.l  4(a4,d3.w),$20(a5)
+                move.w  d0,OBJ_Y_OFFSET(a5)
+                move.l  4(a4,d3.w),OBJ_ANIM_PTR_OFFSET(a5)
 locret_24F49E:                          ; CODE XREF: wth_evl_level_events+98   j
                                         ; wth_evl_level_events+BE   j ...
                 rts

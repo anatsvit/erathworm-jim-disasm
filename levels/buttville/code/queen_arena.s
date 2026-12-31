@@ -24,8 +24,8 @@ queen_butt_platform_spawn_loop:                             ; CODE XREF: activit
 init_queen_butt_platform:                             ; CODE XREF: activity_init_queen_butt_arena+52   j
                 lea     (object_queen_butt_platform).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  d2,2(a5)
-                move.w  d3,4(a5)
+                move.w  d2,OBJ_X_OFFSET(a5)
+                move.w  d3,OBJ_Y_OFFSET(a5)
                 move.w  #$FE00,$50(a5)
                 move.l  d1,$48(a5)
                 addi.l  #$1C,d1

@@ -4,8 +4,8 @@ spawn_paper_ad66:                             ; CODE XREF: fire_to_whipped_lawye
                 bne.s   spawn_paper_ad66_return
                 lea     (object_lawyer_paper_debris).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a2),2(a5)
-                move.w  4(a2),4(a5)
+                move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
 spawn_paper_ad66_return:                          ; CODE XREF: spawn_paper_ad66+6   j
                 rts
 ; End of function spawn_paper_ad66
@@ -45,8 +45,8 @@ spawn_paper:                             ; CODE XREF: collision_with_diamond+3F6
                 bne.s   spawn_paper_return
                 lea     (object_lawyer_paper_debris).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a2),2(a5)
-                move.w  4(a2),4(a5)
+                move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
 spawn_paper_return:                          ; CODE XREF: spawn_paper+6   j
                 rts
 ; End of function spawn_paper
@@ -56,10 +56,10 @@ launch_lawyer_papers_randomly:                           ; DATA XREF: ROM:001B57
                 jsr     random_function(pc)
                 andi.w  #$7FF,d7
                 subi.w  #$400,d7
-                move.w  d7,$18(a1)
+                move.w  d7,OBJ_SPEED_X_OFFSET(a1)
                 jsr     random_function(pc)
                 andi.w  #$7FF,d7
                 neg.w   d7
-                move.w  d7,$1A(a1)
+                move.w  d7,OBJ_SPEED_Y_OFFSET(a1)
                 rts
 ; End of function launch_lawyer_papers_randomly

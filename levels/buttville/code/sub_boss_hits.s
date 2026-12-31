@@ -2,11 +2,11 @@ fire_to_butt_sub_boss:                             ; DATA XREF: ROM:0000385C   o
                 tst.b   (is_current_gun_plasma).l
                 beq.s   fire_to_butt_sub_boss_load_frame_counter_into_d7
                 jsr     (spawn_hit_effect).l
-                tst.b   1(a2)
+                tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.w   whip_to_butt_sub_boss_set_is_queen_butt_defeated
-                cmpi.b  #5,1(a2)
+                cmpi.b  #BUTT_SUB_BOSS_PLASMA_DAMAGE,OBJ_HEALTH_OFFSET(a2)
                 bcs.w   whip_to_butt_sub_boss_set_is_queen_butt_defeated
-                subq.b  #5,1(a2)
+                subq.b  #BUTT_SUB_BOSS_PLASMA_DAMAGE,OBJ_HEALTH_OFFSET(a2)
 locret_2543AE:                          ; CODE XREF: fire_to_butt_sub_boss+30   j
                 rts
 ; ---------------------------------------------------------------------------
@@ -15,15 +15,15 @@ fire_to_butt_sub_boss_load_frame_counter_into_d7:  ; CODE XREF: fire_to_butt_sub
                 andi.b  #7,d7
                 bne.s   locret_2543AE
                 jsr     (spawn_hit_effect).l
-                cmpi.w  #0,(shot_angle_current).l
+                cmpi.w  #SHOT_ANGLE_UP,(shot_angle_current).l
                 bne.s   whip_to_butt_sub_boss_set_butt_boss_counterattack
 ; End of function fire_to_butt_sub_boss
 
 
 whip_to_butt_sub_boss:                             ; DATA XREF: ROM:00003998   o
-                tst.b   1(a2)
+                tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   whip_to_butt_sub_boss_set_is_queen_butt_defeated
-                subq.b  #1,1(a2)
+                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
                 tst.b   (screen_shake_phase).l
                 bne.s   locret_25442E
                 move.b  #$20,(screen_shake_phase).l ; ' '
@@ -40,9 +40,9 @@ whip_to_butt_sub_boss_call_find_free_obj_slot_ad06:  ; CODE XREF: whip_to_butt_s
                 bne.s   locret_25442E
                 lea     (object_spiral_explode).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  2(a2),2(a5)
-                move.w  4(a2),4(a5)
-                addi.w  #$10,4(a5)
+                move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
+                move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
+                addi.w  #$10,OBJ_Y_OFFSET(a5)
 locret_25442E:                          ; CODE XREF: whip_to_butt_sub_boss+10   j
                                         ; whip_to_butt_sub_boss+42   j
                 rts
@@ -70,13 +70,13 @@ whip_to_butt_sub_boss_compare_a1_mem_with_hex75:  ; CODE XREF: whip_to_butt_sub_
                 cmpi.b  #$61,(a1) ; 'a'
                 bne.s   whip_to_butt_sub_boss_add_hex56_a1
 whip_to_butt_sub_boss_set_6_a1_mem_to_hex40:  ; CODE XREF: whip_to_butt_sub_boss+A4   j
-                move.b  #$40,6(a1) ; '@'
-                move.b  #$86,(a1)
-                clr.l   $42(a1)
+                move.b  #OBJ_GRAVITY_MASK,OBJ_FLAGS_OFFSET(a1) ; '@'
+                move.b  #OBJ_ID_GENERIC,(a1)
+                clr.l   OBJ_UPDATE_PROC_OFFSET(a1)
 whip_to_butt_sub_boss_add_hex56_a1:     ; CODE XREF: whip_to_butt_sub_boss+AA   j
-                adda.w  #$56,a1 ; 'V'
+                adda.w  #OBJ_SLOT_SIZE,a1 ; 'V'
                 dbf     d0,whip_to_butt_sub_boss_compare_a1_mem_with_hex75
                 movea.l (sp)+,a1
-                move.b  #$1E,(butt_boss_debris_timer).l
+                move.b  #BUTT_DEBRIS_DURATION,(butt_boss_debris_timer).l
                 rts
 ; End of function whip_to_butt_sub_boss

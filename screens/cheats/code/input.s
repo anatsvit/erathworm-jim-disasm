@@ -29,14 +29,14 @@ cheat_code_call_cheat_input_reset:      ; CODE XREF: cheat_code+3E   j
 ; ---------------------------------------------------------------------------
 cheat_code_or_d0_a0_d1_mem:             ; CODE XREF: cheat_code+30   j
                 or.b    d0,(a0,d1.w)
-                move.b  #$B4,(cheat_input_timer).l
+                move.b  #CHEAT_INPUT_TIMEOUT,(cheat_input_timer).l
                 rts
 ; ---------------------------------------------------------------------------
 cheat_code_add_1_cheat_input_pos:       ; CODE XREF: cheat_code+36   j
                 addq.b  #1,(cheat_input_pos).l
                 cmpi.b  #8,(cheat_input_pos).l
                 beq.s   cheat_code_set_d0_to_hex2e
-                move.b  #$B4,(cheat_input_timer).l
+                move.b  #CHEAT_INPUT_TIMEOUT,(cheat_input_timer).l
                 rts
 ; ---------------------------------------------------------------------------
 cheat_code_set_d0_to_hex2e:             ; CODE XREF: cheat_code+6A   j
@@ -140,7 +140,7 @@ cheat_code_test_sound_fx_enable:        ; CODE XREF: cheat_code+100   j
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 cheat_code_set_bullets_count_to_1000:   ; CODE XREF: cheat_code+1AC   j
-                move.l  #'1000',(bullets_count).l
+                move.l  #AMMO_CHEAT_ASCII,(bullets_count).l
                 rts
 ; ---------------------------------------------------------------------------
 cheat_code_test_cheat_plasma_used:      ; CODE XREF: cheat_code+118   j
@@ -157,7 +157,7 @@ cheat_code_test_sound_fx_enable_2:      ; CODE XREF: cheat_code+110   j
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 cheat_code_set_plasma_count_ammo_to_9:  ; CODE XREF: cheat_code+1EA   j
-                move.b  #9,(plasma_count_ammo).l
+                move.b  #PLASMA_CHEAT_AMOUNT,(plasma_count_ammo).l
                 st      (is_current_gun_plasma).l
                 rts
 ; ---------------------------------------------------------------------------
@@ -166,7 +166,7 @@ cheat_code_test_cheat_continue_used:    ; CODE XREF: cheat_code+128   j
                 bne.w   locret_24B85E
                 st      (cheat_continue_used).l
 cheat_code_compare_continues_count_with_5:  ; CODE XREF: cheat_code+120   j
-                cmpi.b  #5,(continues_count).l
+                cmpi.b  #CHEAT_CONTINUE_LIMIT,(continues_count).l
                 beq.w   locret_24B85E
                 addq.b  #1,(continues_count).l
                 rts
@@ -207,7 +207,7 @@ cheat_code_call_show_cheat_menu_splash:  ; CODE XREF: cheat_code+B0   j
 ; сброс ввода чит-кода: cheat_input_timer = $B4, cheat_input_pos = $FF (ждать отпускания кнопок), cheat_input_buf обнулён
 cheat_input_reset:                             ; CODE XREF: pause_handler+66   p
                                         ; cheat_code:cheat_code_call_cheat_input_reset   p ...
-                move.b  #$B4,(cheat_input_timer).l
+                move.b  #CHEAT_INPUT_TIMEOUT,(cheat_input_timer).l
                 move.b  #$FF,(cheat_input_pos).l
                 move.w  #7,d0
                 movea.l #cheat_input_buf,a0

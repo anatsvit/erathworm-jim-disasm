@@ -6,7 +6,7 @@ replace_obj_with_whip_fx_a1:                             ; CODE XREF: enemy_read
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 btst    #1,(frame_counter).l
                 beq.s   locret_253EC6
-                st      9(a5)
+                st      OBJ_FLIP_X_OFFSET(a5)
 locret_253EC6:                          ; CODE XREF: replace_obj_with_whip_fx_a1+16   j
                 rts
 ; End of function replace_obj_with_whip_fx_a1

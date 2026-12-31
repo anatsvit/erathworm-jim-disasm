@@ -6,8 +6,8 @@ alloc_obj_vram:                             ; CODE XREF: update_objects_anim+50 
                 movem.l d0-d1,-(sp)
                 lea     (vram_alloc_table).l,a6
                 clr.w   d1
-                move.b  $29(a1),d1
-                move.w  #$7F,d0
+                move.b  OBJ_VRAM_BLOCKS_MINUS_ONE_OFFSET(a1),d1
+                move.w  #OBJ_VRAM_LAST_BLOCK,d0
                 sub.w   d1,d0
 alloc_obj_vram_test_a6_mem:             ; CODE XREF: alloc_obj_vram:alloc_obj_vram_loop_d0   j
                 tst.b   (a6)+
@@ -148,7 +148,7 @@ alloc_obj_vram_test_d1:                 ; CODE XREF: alloc_obj_vram+18   j
 alloc_obj_vram_sub_1_a6:                ; CODE XREF: alloc_obj_vram+2E   j
                                         ; alloc_obj_vram+3A   j ...
                 subq.l  #1,a6
-                move.l  a6,$2A(a1)
+                move.l  a6,OBJ_VRAM_ALLOC_PTR_OFFSET(a1)
                 move.l  a6,d0
 alloc_obj_vram_loop_set_a6_mem:         ; CODE XREF: alloc_obj_vram+212   j
                 st      (a6)+
@@ -157,7 +157,7 @@ alloc_obj_vram_loop_set_a6_mem:         ; CODE XREF: alloc_obj_vram+212   j
                 add.w   d0,d0
                 add.w   d0,d0
                 lea     (vram_block_addr_table).l,a6
-                move.l  (a6,d0.w),$2E(a1)
+                move.l  (a6,d0.w),OBJ_VRAM_ADDR_OFFSET(a1)
                 movem.l (sp)+,d0-d1
                 rts
 ; End of function alloc_obj_vram

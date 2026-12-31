@@ -1,5 +1,5 @@
 jim_wall_collision:                             ; CODE XREF: game_main+1EC   p
-                cmpi.b  #$40,(jim_ride_obj_id).l ; '@'
+                cmpi.b  #RIDE_ID_SUBMARINE,(jim_ride_obj_id).l ; '@'
                 beq.w   jim_wall_collision_clear_is_wall_up
                 clr.b   (is_wall_up).l
                 clr.b   (is_wall_down).l

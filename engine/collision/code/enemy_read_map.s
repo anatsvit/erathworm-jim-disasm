@@ -5,30 +5,30 @@ enemy_read_map:                             ; CODE XREF: game_main+1F4   p
                 lea     (platforms).w,a2
                 lea     (level_map_pointers).l,a3
                 lea     (obj_01).l,a0
-                move.w  #$24,d4 ; '$'
+                move.w  #OBJ_OTHERS_DBF,d4 ; '$'
 enemy_read_map_test_a0_mem:             ; CODE XREF: enemy_read_map+26C   j
                 tst.b   (a0)
                 beq.w   enemy_read_map_add_hex56_a0
-                tst.l   $14(a0)
+                tst.l   OBJ_FRAME_PTR_OFFSET(a0)
                 beq.w   enemy_read_map_add_hex56_a0
-                clr.b   $3D(a0)
-                bclr    #4,7(a0)
-                btst    #3,$3C(a0)
+                clr.b   OBJ_ACTIVITY_OFFSET(a0)
+                bclr    #4,OBJ_DRAW_FLAGS_OFFSET(a0)
+                btst    #OBJ_BEHAVIOR_BIT_CHECK_MAP,OBJ_BEHAVIOR_OFFSET(a0)
                 beq.w   enemy_read_map_test_bit_0_in_6_a0_mem
                 move.w  (map_height_x16).l,d0
                 subi.w  #$80,d0
-                cmp.w   4(a0),d0
+                cmp.w   OBJ_Y_OFFSET(a0),d0
                 beq.w   enemy_read_map_add_hex56_a0
                 bcs.w   enemy_read_map_add_hex56_a0
                 lea     (objects_map_memory).l,a1
-                move.w  4(a0),d6
+                move.w  OBJ_Y_OFFSET(a0),d6
                 move.w  d6,d7
                 subi.w  #$10,d7
                 subi.w  #$F0,d6
                 andi.w  #$FFF0,d6
                 lsr.w   #2,d6
                 movea.l (a3,d6.w),a4
-                move.w  2(a0),d0
+                move.w  OBJ_X_OFFSET(a0),d0
                 move.w  d0,d2
                 addi.w  #$10,d0
                 andi.w  #$F,d2
@@ -56,7 +56,7 @@ enemy_read_map_test_a0_mem:             ; CODE XREF: enemy_read_map+26C   j
                 andi.b  #$3F,d0 ; '?'
                 bne.w   enemy_read_map_load_a0_into_a1
                 move.b  (a1)+,d0
-                move.b  d0,$3D(a0)
+                move.b  d0,OBJ_ACTIVITY_OFFSET(a0)
                 cmpi.b  #$F0,d0
                 bcc.w   enemy_read_map_load_a0_into_a1
                 bra.w   enemy_read_map_add_hex56_a0
@@ -69,16 +69,16 @@ enemy_read_map_load_a0_into_a1:         ; CODE XREF: enemy_read_map+A0   j
                 bra.w   enemy_read_map_add_hex56_a0
 ; ---------------------------------------------------------------------------
 enemy_read_map_test_bit_0_in_6_a0_mem:  ; CODE XREF: enemy_read_map+32   j
-                btst    #0,6(a0)
+                btst    #OBJ_FLAG_BIT_GROUND_STOP,OBJ_FLAGS_OFFSET(a0)
                 beq.w   enemy_read_map_add_hex56_a0
-                tst.l   $14(a0)
+                tst.l   OBJ_FRAME_PTR_OFFSET(a0)
                 beq.w   enemy_read_map_add_hex56_a0
                 move.w  (map_height_x16).l,d0
                 addi.w  #$100,d0
-                cmp.w   4(a0),d0
+                cmp.w   OBJ_Y_OFFSET(a0),d0
                 bcs.w   enemy_read_map_test_bit_1_in_hex3c_a0_mem
                 lea     (objects_map_memory).l,a1
-                move.w  4(a0),d6
+                move.w  OBJ_Y_OFFSET(a0),d6
                 cmpi.w  #$100,d6
                 bcs.w   enemy_read_map_test_bit_7_in_6_a0_mem
                 move.w  d6,d7
@@ -87,7 +87,7 @@ enemy_read_map_test_bit_0_in_6_a0_mem:  ; CODE XREF: enemy_read_map+32   j
                 andi.w  #$FFF0,d6
                 lsr.w   #2,d6
                 movea.l (a3,d6.w),a4
-                move.w  2(a0),d0
+                move.w  OBJ_X_OFFSET(a0),d0
                 move.w  d0,d2
                 addi.w  #$10,d0
                 andi.w  #$F,d2
@@ -99,7 +99,7 @@ enemy_read_map_test_bit_0_in_6_a0_mem:  ; CODE XREF: enemy_read_map+32   j
                 bcc.w   enemy_read_map_test_bit_1_in_hex3c_a0_mem
                 move.w  (a4),d3
                 lsr.w   #1,d3
-                move.b  2(a1,d3.w),$3D(a0)
+                move.b  2(a1,d3.w),OBJ_ACTIVITY_OFFSET(a0)
                 clr.w   d5
                 move.b  (a1,d3.w),d5
                 move.b  d5,8(a0)
@@ -164,35 +164,35 @@ enemy_read_map_test_bit_0_in_6_a0_mem:  ; CODE XREF: enemy_read_map+32   j
                 beq.s   enemy_read_map_test_bit_7_in_6_a0_mem
 enemy_read_map_write_hex3d_a0_mem:      ; CODE XREF: enemy_read_map+164   j
                                         ; enemy_read_map+17E   j ...
-                move.b  2(a1,d3.w),$3D(a0)
-                tst.w   $1A(a0)
+                move.b  2(a1,d3.w),OBJ_ACTIVITY_OFFSET(a0)
+                tst.w   OBJ_SPEED_Y_OFFSET(a0)
                 bmi.w   enemy_read_map_add_hex56_a0
-                clr.w   $1A(a0)
+                clr.w   OBJ_SPEED_Y_OFFSET(a0)
                 andi.w  #$FF,d0
                 subq.b  #1,d0
                 andi.w  #$FFF0,d7
                 add.w   d0,d7
-                move.w  d7,4(a0)
-                bset    #4,7(a0)
+                move.w  d7,OBJ_Y_OFFSET(a0)
+                bset    #4,OBJ_DRAW_FLAGS_OFFSET(a0)
                 bra.s   enemy_read_map_add_hex56_a0
 ; ---------------------------------------------------------------------------
 enemy_read_map_test_bit_1_in_hex3c_a0_mem:  ; CODE XREF: enemy_read_map+86   j
                                         ; enemy_read_map+FA   j ...
-                btst    #1,$3C(a0)
+                btst    #OBJ_BEHAVIOR_BIT_KEEP_OFFSCREEN,OBJ_BEHAVIOR_OFFSET(a0)
                 bne.s   enemy_read_map_test_bit_7_in_6_a0_mem
-                bclr    #0,6(a0)
-                bset    #6,6(a0)
+                bclr    #OBJ_FLAG_BIT_GROUND_STOP,OBJ_FLAGS_OFFSET(a0)
+                bset    #OBJ_FLAG_BIT_GRAVITY,OBJ_FLAGS_OFFSET(a0)
                 bra.s   enemy_read_map_add_hex56_a0
 ; ---------------------------------------------------------------------------
 enemy_read_map_test_bit_7_in_6_a0_mem:  ; CODE XREF: enemy_read_map+10C   j
                                         ; enemy_read_map+214   j ...
-                btst    #7,6(a0)
+                btst    #7,OBJ_FLAGS_OFFSET(a0)
                 bne.s   enemy_read_map_add_hex56_a0
-                addq.w  #1,4(a0)
-                addi.w  #$78,$1A(a0) ; 'x'
+                addq.w  #1,OBJ_Y_OFFSET(a0)
+                addi.w  #$78,OBJ_SPEED_Y_OFFSET(a0) ; 'x'
 enemy_read_map_add_hex56_a0:            ; CODE XREF: enemy_read_map+16   j
                                         ; enemy_read_map+1E   j ...
-                adda.w  #$56,a0 ; 'V'
+                adda.w  #OBJ_SLOT_SIZE,a0 ; 'V'
                 dbf     d4,enemy_read_map_test_a0_mem
                 rts
 ; End of function enemy_read_map

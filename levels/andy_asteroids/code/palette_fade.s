@@ -1,7 +1,7 @@
 ; шаг плавной смены палитры: каждая компонента B/G/R цвета (a1) на одну ступень к цвету (a0), d0+1 цветов.
 ; Установка записи в CRAM в начале - остаток, в VDP_DATA ничего не пишется
 andy_tunnel_pal_fade_step:                             ; CODE XREF: andy_level_update+1C6   p
-                move.l  #$C0020000,(VDP_CTRL).l
+                move.l  #VDP_CRAM_WRITE_BYTE_02,(VDP_CTRL).l
 andy_tunnel_pal_fade_step_load_a0_mem_into_d2:  ; CODE XREF: andy_tunnel_pal_fade_step+60   j
                 move.w  (a0),d2
                 move.w  (a1),d3

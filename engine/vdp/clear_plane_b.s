@@ -1,6 +1,6 @@
 clear_plane_b:                             ; CODE XREF: game_main+B4   p
                                         ; game_main+102   p ...
-                lea     ($E000).l,a0
+                lea     (VRAM_PLANE_B_BASE).l,a0
                 move.w  #$800,d0
                 move.w  #0,d1
                 bra.w   *+4

@@ -1,9 +1,9 @@
 snot_collided_with_walls:                             ; CODE XREF: update_snot_boss+C6   p
-                move.w  2(a1),d7
+                move.w  OBJ_X_OFFSET(a1),d7
                 cmpi.w  #$1F0,d7
                 bcs.s   snot_collided_with_left_wall
-                move.w  #$1F0,2(a1)
-                move.w  #$FC00,$18(a1)
+                move.w  #$1F0,OBJ_X_OFFSET(a1)
+                move.w  #$FC00,OBJ_SPEED_X_OFFSET(a1)
                 tst.b   (sound_fx_enable).l
                 beq.s   snot_collided_with_walls_call_spawn_snot_parts_left
                 movem.l d0-d1/a0-a1/a6,-(sp)
@@ -28,17 +28,17 @@ snot_collided_with_left_wall:                             ; CODE XREF: snot_coll
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 snot_collided_with_walls_set_2_a1_mem_to_hexb7:  ; CODE XREF: snot_collided_with_walls+4E   j
-                move.w  #$B7,2(a1)
-                move.w  #$400,$18(a1)
+                move.w  #$B7,OBJ_X_OFFSET(a1)
+                move.w  #$400,OBJ_SPEED_X_OFFSET(a1)
                 jsr     spawn_snot_parts_right(pc)
 handle_snot_wall_hit:                             ; CODE XREF: snot_collided_with_walls+3C   j
                 tst.w   (snot_rage_timer).l
                 bne.w   locret_257CF4
-                move.l  #anim_snot_wall_hit,$20(a1)
-                clr.b   $37(a1)
-                tst.b   1(a1)
+                move.l  #anim_snot_wall_hit,OBJ_ANIM_PTR_OFFSET(a1)
+                clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
+                tst.b   OBJ_HEALTH_OFFSET(a1)
                 beq.w   locret_257CF4
-                subq.b  #1,1(a1)
+                subq.b  #1,OBJ_HEALTH_OFFSET(a1)
                 bne.w   locret_257CF4
                 tst.b   (is_snot_defeated).l
                 bne.s   locret_257CF4

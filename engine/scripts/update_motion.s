@@ -1,0 +1,212 @@
+update_objects_motion:                             ; CODE XREF: game_main+1F0   p
+                                        ; handle_jim_death_and_respawn+1CC   p ...
+                clr.b   (active_objects_count).l
+                st      (is_move_script).l
+                move.l  #movement_save_script,(script_yield_addr).l
+                move.l  #movement_finish_script,(script_abort_addr).l
+                lea     (obj_script_cmd_table).w,a4
+                lea     (jim_obj_id).l,a1
+                move.w  #$25,d4 ; '%'
+update_objects_motion_test_a1_mem:      ; CODE XREF: update_objects_motion+3AA   j
+                tst.b   (a1)
+                beq.w   update_objects_motion_add_hex56_a1
+                addq.b  #1,(active_objects_count).l
+                move.w  2(a1),(obj_prev_x).l
+                move.w  4(a1),(obj_prev_y).l
+                tst.l   $14(a1)
+                beq.w   movement_finish_script
+                move.l  $42(a1),d0
+                beq.s   update_objects_motion_compare_a1_mem_with_hex85
+                movea.l d0,a0
+                jsr     (a0)
+                tst.b   (a1)
+                beq.w   update_objects_motion_add_hex56_a1
+update_objects_motion_compare_a1_mem_with_hex85:  ; CODE XREF: update_objects_motion+56   j
+                cmpi.b  #$85,(a1)
+                beq.w   update_objects_motion_load_hexa_a1_mem_into_a2
+                move.b  6(a1),d0
+                btst    #3,d0
+                bne.w   update_objects_motion_compare_a1_mem_with_hex40
+                move.w  4(a1),d0
+                addi.w  #-$88,d0
+                cmp.w   (camera_y).l,d0
+                bcs.s   update_objects_motion_test_bit_1_in_hex3c_a1_mem
+                move.w  (camera_y).l,d0
+                addi.w  #$158,d0
+                move.w  4(a1),d1
+                subi.w  #$100,d1
+                cmp.w   d1,d0
+                bcs.s   update_objects_motion_test_bit_1_in_hex3c_a1_mem
+                move.w  2(a1),d0
+                addi.w  #$78,d0 ; 'x'
+                cmp.w   (camera_x).l,d0
+                bcs.s   update_objects_motion_test_bit_1_in_hex3c_a1_mem
+                move.w  (camera_x).l,d0
+                addi.w  #$1B8,d0
+                cmp.w   2(a1),d0
+                bcc.w   update_objects_motion_compare_a1_mem_with_hex40
+update_objects_motion_test_bit_1_in_hex3c_a1_mem:  ; CODE XREF: update_objects_motion+84   j
+                                        ; update_objects_motion+9A   j ...
+                btst    #1,$3C(a1)
+                bne.w   update_objects_motion_compare_a1_mem_with_hex40
+                btst    #6,$3C(a1)
+                bne.s   update_objects_motion_push_a1
+                bsr.w   despawn_obj_and_linked_obj
+                bra.w   movement_finish_script
+; ---------------------------------------------------------------------------
+    include "levels/down_the_tubes/code/submarine_motion.s"
+update_objects_motion_load_hex18_a1_mem_into_d0:  ; CODE XREF: update_objects_motion+14C   j
+                move.w  $18(a1),d0
+                beq.w   update_objects_motion_test_bit_6_in_6_a1_mem
+                bmi.s   update_objects_motion_negate_d0_3
+                cmpi.w  #$28,d0 ; '('
+                bcs.s   update_objects_motion_clear_hex18_a1_mem_2
+                move.b  $18(a1),d0
+                ext.w   d0
+                add.w   d0,2(a1)
+                btst    #0,$3C(a1)
+                bne.s   update_objects_motion_test_bit_6_in_6_a1_mem
+                move.w  $18(a1),d0
+                subi.w  #$28,d0 ; '('
+                move.w  d0,$18(a1)
+                bra.s   update_objects_motion_test_bit_6_in_6_a1_mem
+; ---------------------------------------------------------------------------
+update_objects_motion_negate_d0_3:      ; CODE XREF: update_objects_motion+228   j
+                neg.w   d0
+                cmpi.w  #$28,d0 ; '('
+                bcs.s   update_objects_motion_clear_hex18_a1_mem_2
+                move.b  $18(a1),d0
+                addq.b  #1,d0
+                ext.w   d0
+                add.w   d0,2(a1)
+                btst    #0,$3C(a1)
+                bne.s   update_objects_motion_test_bit_6_in_6_a1_mem
+                move.w  $18(a1),d0
+                addi.w  #$28,d0 ; '('
+                move.w  d0,$18(a1)
+                bra.s   update_objects_motion_test_bit_6_in_6_a1_mem
+; ---------------------------------------------------------------------------
+update_objects_motion_clear_hex18_a1_mem_2:  ; CODE XREF: update_objects_motion+22E   j
+                                        ; update_objects_motion+256   j
+                clr.w   $18(a1)
+update_objects_motion_test_bit_6_in_6_a1_mem:  ; CODE XREF: update_objects_motion+224   j
+                                        ; update_objects_motion+240   j ...
+                btst    #6,6(a1)
+                beq.s   update_objects_motion_load_hex1a_a1_mem_into_d0_2
+                addi.w  #$78,$1A(a1) ; 'x'
+update_objects_motion_load_hex1a_a1_mem_into_d0_2:  ; CODE XREF: update_objects_motion+284   j
+                move.w  $1A(a1),d0
+                beq.s   update_objects_motion_load_hexa_a1_mem_into_a2
+                bmi.s   update_objects_motion_negate_d0_4
+                cmpi.w  #$3C,d0 ; '<'
+                bcs.s   update_objects_motion_clear_hex1a_a1_mem_2
+                move.b  $1A(a1),d0
+                ext.w   d0
+                add.w   d0,4(a1)
+                btst    #0,$3C(a1)
+                bne.s   update_objects_motion_load_hexa_a1_mem_into_a2
+                move.w  $1A(a1),d0
+                subi.w  #$3C,d0 ; '<'
+                move.w  d0,$1A(a1)
+                bra.s   update_objects_motion_load_hexa_a1_mem_into_a2
+; ---------------------------------------------------------------------------
+update_objects_motion_negate_d0_4:      ; CODE XREF: update_objects_motion+292   j
+                neg.w   d0
+                cmpi.w  #$3C,d0 ; '<'
+                bcs.s   update_objects_motion_clear_hex1a_a1_mem_2
+                move.b  $1A(a1),d0
+                addq.b  #1,d0
+                ext.w   d0
+                add.w   d0,4(a1)
+                btst    #0,$3C(a1)
+                bne.s   update_objects_motion_load_hexa_a1_mem_into_a2
+                move.w  $1A(a1),d0
+                addi.w  #$3C,d0 ; '<'
+                move.w  d0,$1A(a1)
+                bra.s   update_objects_motion_load_hexa_a1_mem_into_a2
+; ---------------------------------------------------------------------------
+update_objects_motion_clear_hex1a_a1_mem_2:  ; CODE XREF: update_objects_motion+298   j
+                                        ; update_objects_motion+2C0   j
+                clr.w   $1A(a1)
+update_objects_motion_load_hexa_a1_mem_into_a2:  ; CODE XREF: update_objects_motion+66   j
+                                        ; update_objects_motion+1B8   j ...
+                movea.l $A(a1),a2
+                cmpa.l  #0,a2
+                beq.w   movement_finish_script
+                btst    #1,6(a1)
+                bne.w   movement_finish_script
+                cmpi.b  #$85,(a1)
+                bne.s   update_objects_motion_load_a2_mem_into_d3      ; zadampil
+                move.b  (a2)+,d3
+                ext.w   d3
+                add.w   d3,2(a1)
+                add.w   d3,(jim_collider_x).l
+                move.b  (a2)+,d3
+                ext.w   d3
+                add.w   d3,4(a1)
+                add.w   d3,(jim_collider_y).l
+                bra.s   update_objects_motion_test_hex36_a1_mem
+; ---------------------------------------------------------------------------
+update_objects_motion_load_a2_mem_into_d3:  ; CODE XREF: update_objects_motion+304   j
+                move.b  (a2)+,d3        ; zadampil
+                ext.w   d3
+                tst.b   9(a1)
+                beq.s   update_objects_motion_add_d3_2_a1_mem
+                neg.w   d3
+update_objects_motion_add_d3_2_a1_mem:  ; CODE XREF: update_objects_motion+32C   j
+                add.w   d3,2(a1)
+                move.b  (a2)+,d3
+                ext.w   d3
+                tst.b   $35(a1)
+                beq.s   update_objects_motion_test_d3
+                neg.w   d3
+update_objects_motion_test_d3:          ; CODE XREF: update_objects_motion+33C   j
+                tst.w   d3
+                bmi.w   update_objects_motion_add_d3_4_a1_mem
+                btst    #0,6(a1)
+                beq.s   update_objects_motion_add_d3_4_a1_mem
+                btst    #4,7(a1)
+                bne.s   update_objects_motion_test_hex36_a1_mem
+update_objects_motion_add_d3_4_a1_mem:  ; CODE XREF: update_objects_motion+342   j
+                                        ; update_objects_motion+34C   j
+                add.w   d3,4(a1)
+update_objects_motion_test_hex36_a1_mem:  ; CODE XREF: update_objects_motion+322   j
+                                        ; update_objects_motion+354   j
+                tst.b   $36(a1)
+                beq.s   update_objects_motion_loop_clear_d3
+                subq.b  #1,$36(a1)
+                bra.s   movement_finish_script
+; ---------------------------------------------------------------------------
+update_objects_motion_loop_clear_d3:    ; CODE XREF: update_objects_motion+35E   j
+                                        ; update_objects_motion+384   j
+                clr.w   d3
+                move.b  (a2),d3         ; zadampil
+                cmpi.b  #$80,d3
+                bcs.s   movement_save_script
+                cmpi.b  #$95,d3
+                bcc.s   movement_save_script
+                subi.b  #$80,d3
+                add.w   d3,d3
+                add.w   d3,d3
+                movea.l (a4,d3.w),a6    ; Zadampil
+                jsr     (a6)
+                bra.s   update_objects_motion_loop_clear_d3
+; ---------------------------------------------------------------------------
+movement_save_script:                   ; CODE XREF: update_objects_motion+36E   j
+                                        ; update_objects_motion+374   j
+                                        ; DATA XREF: ...
+                move.l  a2,$A(a1)
+movement_finish_script:                 ; CODE XREF: update_objects_motion+4E   j
+                                        ; update_objects_motion+D4   j ...
+                move.w  2(a1),d7
+                sub.w   (obj_prev_x).l,d7
+                move.b  d7,$1C(a1)
+                move.w  4(a1),d7
+                sub.w   (obj_prev_y).l,d7
+                move.b  d7,$1D(a1)
+update_objects_motion_add_hex56_a1:     ; CODE XREF: update_objects_motion+30   j
+                                        ; update_objects_motion+5E   j
+                adda.w  #$56,a1 ; 'V'
+                dbf     d4,update_objects_motion_test_a1_mem
+                rts
+; End of function update_objects_motion

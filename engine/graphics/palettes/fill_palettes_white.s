@@ -1,0 +1,11 @@
+fill_palettes_white:                    ; CODE XREF: script_fill_palettes_white   p
+                                        ; record_demo_input_frame+10E   p ...
+                move.w  d0,-(sp)
+                move.l  #$C0000000,(VDP_CTRL).l
+                move.w  #$3F,d0 ; '?'
+fill_palettes_white_loop_set_vdp_data_to_eee:  ; CODE XREF: fill_palettes_white+18   j
+                move.w  #$EEE,(VDP_DATA).l
+                dbf     d0,fill_palettes_white_loop_set_vdp_data_to_eee
+                move.w  (sp)+,d0
+                rts
+; End of function fill_palettes_white

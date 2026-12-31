@@ -6,7 +6,39 @@
 
 Во время правок необходимо добавлять выравнивание командой **align 2, 0** (если следующий адрес должен быть четным).
 
-Сжатые данные: в каталоге binaries/ есть файлы с префиксом 'rnc_', это сжатые данные, чтобы их распаковать есть программа в каталоге rnc_archiver, распаковка и упаковка с помощью скриптов PHP 8.5.
+Архивы RNC уровней и экранов лежат в их каталогах `assets/rnc_archives/`. Инструменты для распаковки и упаковки находятся в `rnc_archiver/`.
+
+## Заголовок ROM и начальная загрузка
+
+За [таблицей векторов](engine/interrupts/vectors.inc) идут [заголовок картриджа](engine/boot/header.inc) по адресу `$100` и [процедура расчёта суммы](engine/boot/checksum.s) по адресу `$200`. Вектор сброса указывает на [Reset](engine/boot/reset.s) по адресу `$216`. [Данные сброса](engine/boot/reset_data.inc) включают настройки VDP и [стартовую программу Z80](engine/boot/z80_bootstrap.inc) размером 38 байт. После проверки региона [j_game_main](engine/boot/entry.s) передаёт управление основному циклу.
+
+Команда `python frame.py --check-boot` сверяет заголовок готового `jim.bin`, границы ROM, вектор сброса, данные Reset и переход к `game_main` по текущим адресам. Утилита вычисляет контрольную сумму по словам с адреса `$200`, поскольку `fixheadr` заменяет исходное значение поля `Checksum` после сборки. Проверку можно запускать вместе с `--check-vdp`.
+
+## Главный игровой цикл
+
+[game_main](engine/game/main.s) вызывает [game_init](engine/game/init.s) для настройки звука, контроллеров и параметров игры. [reset_game_state](engine/game/reset_state.s) сбрасывает состояние перед новой игрой, восстанавливает здоровье и задаёт число продолжений с учётом сложности. [clear_game_vars](engine/game/clear_vars.s) очищает 38 байт начиная с `level_palette_ptr`.
+
+В [main.s](engine/game/main.s) находятся переходы между меню, загрузкой уровня и обработкой очередного кадра. При переносе кода учитывайте переходы к внутренним меткам из демозаписей и экранов продолжения и завершения игры.
+
+Команда `python frame.py --check-game` проверяет подключение четырёх файлов, вход в `game_main`, вызовы инициализации и сброса, очистку переменных и обратный переход к `game_main_call_level_finish`. Проверка использует текущие адреса процедур в `jim.bin` и запускается совместно с `--check-boot` и `--check-vdp` или отдельно.
+
+## Ресурсы уровней и экранов
+
+В [jim.s](jim.s) семь таблиц задают порядок ресурсов от `$1B9182` до начала `game_main` по адресу `$2456C8`. В таблицах сохранены байты заполнения и выравнивание.
+
+| Файл | Содержимое |
+|---|---|
+| [levels/backmaps.inc](levels/backmaps.inc) | 14 фоновых карт уровней |
+| [screens/backmaps.inc](screens/backmaps.inc) | 14 архивов экранов и `rnc_1BDC32` |
+| [screens/tiles.inc](screens/tiles.inc) | 4 архива графики экранов |
+| [levels/object_archives.inc](levels/object_archives.inc) | 9 архивов объектов |
+| [levels/tilemaps.inc](levels/tilemaps.inc) | 9 таблиц метатайлов |
+| [levels/graphics.inc](levels/graphics.inc) | 30 кадров фоновой анимации из четырёх `bg_frames.inc`, затем 9 архивов графики |
+| [levels/maps.inc](levels/maps.inc) | 21 архив карт уровней |
+
+Назначение `binaries/rnc_archives/rnc_1BDC32.bin` пока неизвестно. Его подключение в `screens/backmaps.inc` сохраняет положение между ресурсами заставки и меню настроек.
+
+Команда `python level_config_to_macros.py --check-resources` сверяет с `jim.bin` весь блок, включая выравнивание, и проверяет по пять указателей в каждой из 29 конфигураций уровней. При несовпадении выводится метка ресурса и адрес в ROM либо номер конфигурации и значение указателя.
 
 ## Распаковка RNC
 
@@ -51,6 +83,36 @@
 
 В [objects/](prizes/objects/) лежат шаблоны объектов, в [scripts/](prizes/scripts/) — движение и анимации, в [sprites/](prizes/sprites/) — описания кадров, в [assets/graphics/](prizes/assets/graphics/) — графика. Чтобы изменить выдачу призов из крана, смотрите [обработчик удара хлыстом](prizes/code/whip_to_prize_faucet.s) и [таблицу призов](prizes/prize_faucet_objects.inc).
 
+## HUD и цифровой шрифт
+
+[Графика HUD](engine/hud/graphics.inc) состоит из двух соседних блоков 4bpp. [number_font.bin](engine/hud/assets/number_font.bin) содержит 88 тайлов, включая цифры и значки, [hud_tiles.bin](engine/hud/assets/hud_tiles.bin) — 42 тайла. [Загрузчик](engine/hud/code/load_tiles.s) передаёт в VRAM 2048 слов с адреса `num_font_start` и 1024 слова с `hud_tiles_4bpp`. Первый диапазон захватывает начало второго блока, а второй — 704 байта за его концом. Сохраняйте исходные размеры и порядок файлов. После сборки `python frame.py --check-hud` сверяет оба файла с `jim.bin`.
+
+Внутри `build_sprite_table` последовательно подключаются [жизни](engine/hud/code/lives.s), [боеприпасы и плазма](engine/hud/code/ammo.s), [здоровье](engine/hud/code/health.s) и [маска левого края](engine/hud/code/left_edge_mask.s). Эти фрагменты используют общие регистры и переходы. В гонке применяется [свой HUD](levels/andy_asteroids/code/hud.s).
+
+[Вывод чисел](engine/hud/code/write_number.s) и [его сокращённая копия](engine/hud/code/write_number_alt.s) вызывают [write_char](engine/hud/code/write_char.s). Эта процедура также выводит текст экранов, используя [шрифт ASCII](screens/shared/ascii_font.inc).
+
+## VDP, прерывания и ожидание кадров
+
+В [engine/vdp/](engine/vdp/) находятся начальная настройка VDP, очистка CRAM и VSRAM при сбросе, определение частоты 50 или 60 Гц, очистка плоскостей A и B и выбор размеров 32×64 или 64×32 тайла. Блоки настройки подключаются прямо в `Reset`, `game_init` и `game_main` с сохранением порядка команд.
+
+[Таблица векторов](engine/interrupts/vectors.inc) занимает первые 256 байт ROM. [VBLANK](engine/interrupts/vblank.s) устанавливает `vblank_flag` и при разрешённом опросе читает контроллер. [wait_for_vblank](engine/timing/wait_for_vblank.s) сбрасывает флаг и ждёт следующего прерывания. В [engine/timing/](engine/timing/) также собраны выполнение кадра и циклы с возможностью пропуска.
+
+Команда `python frame.py --check-vdp` сверяет с `jim.bin` все 64 вектора, данные сброса VDP, начальную таблицу горизонтальной прокрутки и команды записи регистров. Проверка рассчитана на текущие адреса ROM. Её можно запускать вместе с `--check-hud --check-dma --check-palettes`.
+
+## Таблица спрайтов и DMA
+
+[build_sprite_table.s](engine/graphics/code/build_sprite_table.s) собирает таблицу спрайтов в RAM и подключает процедуры HUD. [Вход без HUD](engine/graphics/code/build_sprite_table_no_hud.s) переходит к общей части построения таблицы. [flush_sprite_table.s](engine/graphics/code/flush_sprite_table.s) записывает готовую таблицу в VRAM по адресу `$F400`.
+
+[load_sprites.s](engine/graphics/code/load_sprites.s) формирует для каждой части кадра команду DMA длиной 14 байт. [load_sprites_dma.s](engine/graphics/code/load_sprites_dma.s) передаёт очередь команд в VDP. Для прямой записи данных без DMA используется [load_data_to_vdp.s](engine/graphics/code/load_data_to_vdp.s).
+
+Команда `python frame.py --check-dma` без запуска окна сверяет блоки из `graphics.inc` с `jim.bin`, проверяет 16 описателей размеров, регистры DMA и число тайлов каждой части кадра. Для одновременной проверки графики HUD добавьте `--check-hud`.
+
+## Палитры и CRAM
+
+В [engine/graphics/palettes/](engine/graphics/palettes/) собраны загрузка и восстановление строк палитры, чтение CRAM, вспышки и плавные переходы. [update_palette_line2_if_changed.s](engine/graphics/palettes/update_palette_line2_if_changed.s) выбирает строку из `blue_palette` по индексу `palette2_index`. [fade_cram_step.s](engine/graphics/palettes/fade_cram_step.s) приближает цветовые компоненты в `cram_work_buf` к целевым значениям и записывает результат в CRAM.
+
+Команда `python frame.py --check-palettes` сверяет с `jim.bin` весь блок [palettes.inc](engine/graphics/palettes.inc) и указатели `lvl_palette` всех 29 конфигураций уровней. При расчёте адресов `anim.py` учитывает размер встроенной карты финала и байт выравнивания. Проверку можно совмещать с `--check-hud` и `--check-dma`.
+
 ## Таблицы движка
 
 В [engine/graphics/](engine/graphics/) таблица [frame_table.inc](engine/graphics/frame_table.inc) связывает кадры с описаниями спрайтов. Порядок описаний задаёт [sprites.inc](engine/graphics/sprites.inc), графических блоков — [graphics.inc](engine/graphics/graphics.inc). [sprite_sizes.inc](engine/graphics/sprite_sizes.inc) содержит размеры и параметры DMA. [palettes.inc](engine/graphics/palettes.inc) подключает [палитру смерти Джима](jim/death_palette.inc), [общие палитры](engine/graphics/common_palettes.inc) и палитры уровней, героя и экранов.
@@ -79,11 +141,45 @@
 
 [halve_signed_d7.s](engine/math/halve_signed_d7.s) делит знаковое слово в `d7` на два с округлением к нулю. В [arithmetic.s](engine/math/arithmetic.s) находятся сдвиг слова на восемь бит влево и вторая копия деления. Обе копии сохранены на исходных местах в ROM.
 
+## Камера и коллизии
+
+[Таблицы шагов камеры](engine/camera/camera_steps.inc) задают смещение за кадр по горизонтали и вертикали. Их используют [слежение за Джимом](jim/code/follow_camera.s) и [позиционирование камеры](jim/code/camera.s). [Общие процедуры камеры](engine/camera/code/) управляют прокруткой, тряской и режимом просмотра карты. Процедура [update_level_scroll](engine/camera/code/scroll.s) передаёт управление обработчику текущего уровня.
+
+[Профили платформ](engine/collision/assets/platforms.bin) читают [Джим](jim/code/platform_collision.s) и [другие объекты](engine/collision/code/enemy_read_map.s). В таблице 256 профилей по 16 байт. Индекс равен `тип тайла × 16 + (X & 15)`. За таблицей в [platforms.inc](engine/collision/platforms.inc) сохранены 29 байт с неизвестным назначением. [Пропуск приземления](engine/collision/code/skip_platform_landing.s) используется несколькими уровнями.
+
+Для раскрытия таблиц в [script_source.py](script_source.py) их подключения помечены `; data`. При редактировании сохраняйте размеры [таблиц шагов](engine/camera/assets/) (320 и 277 байт) и профилей платформ (4096 байт).
+
+Команда `python activity_names_to_inc.py --collisions` показывает для каждого ID адрес в `jim.bin`, метку и путь к обработчику. В [таблице столкновений с Джимом](jim/jim_collision_table.inc) 122 записи, в таблицах [попаданий пуль](jim/fire_to_table.inc) и [ударов хлыстом](jim/whip_to_table.inc) по 79. Для ID `$16` и `$29` обработчики столкновения с Джимом сразу возвращают управление.
+
+Объект `$4A` использует общий обработчик столкновения с колбами Level 5. [Попадание пули](levels/level_5/code/fire_to_obj_4A.s) меняет его ID на `$86` и записывает `$40` в поле по смещению 6. Точный вид объекта пока неизвестен.
+
+[Условный вызов эффекта попадания](jim/code/hit_effect_every_8_frames.s) проверяет три младших бита счётчика кадров. [Запись 8 в $FFFD6F](levels/snot_a_problem/code/set_FFFD6F_to_8.s) размещена рядом с процедурами Snot a Problem по расположению кода и переменной в RAM. Назначение переменной и [отдельного rts по адресу $2561CC](engine/stubs/return_2561CC.s) пока не установлено.
+
+## Управление объектами
+
+В [engine/objects/code/](engine/objects/code/) собраны поиск свободного слота, создание и удаление объектов, выделение и освобождение VRAM для спрайтов, проверка видимости и общие процедуры движения. При прокрутке уровня движок создаёт объекты по [столбцам](engine/objects/code/spawn_columns.s) и [строкам](engine/objects/code/spawn_rows.s). Вызов обработчика активности находится в [activity_dispatch.s](engine/objects/code/activity_dispatch.s).
+
+Команда `python activity_names_to_inc.py --tables` показывает для каждого ID имя обработчика, его адрес в `jim.bin` и путь к исходнику. Обе таблицы содержат по 256 записей. Перед просмотром адресов соберите ROM из текущих исходников.
+
+## Интерпретатор скриптов
+
+[Анимация](engine/scripts/update_animation.s) и [движение](engine/scripts/update_motion.s) используют [общую таблицу](engine/scripts/obj_script_cmd_table.inc) из 21 команды. Старший байт команды анимации лежит в диапазоне `$EA–$FE`, движения — `$80–$94`. Например, `$F5` и `$8B` вызывают [создание объекта](engine/scripts/commands/spawn_object.s). Макросы определены в [anim_script.inc](src/anim_script.inc) и [move_script.inc](src/move_script.inc).
+
+В [commands/](engine/scripts/commands/) находятся 19 обработчиков. [Звук](sound/wave/code/scmd_09_sound.s) и [выбор анимации Джима](jim/code/default_animation.s) находятся в своих подсистемах. Внутри цикла движения подключена [обработка подлодки](levels/down_the_tubes/code/submarine_motion.s).
+
+Команда `python anim.py --commands` показывает оба кода каждой команды, адрес из таблицы в `jim.bin` по смещению `$5978` и путь к обработчику. После изменения исходников пересоберите ROM, чтобы адреса соответствовали коду.
+
 ## Скрипты движения
 
 В [engine/movement/](engine/movement/) лежат общие скрипты и движения, для которых пока не найдена привязка к конкретному объекту. Например, [патрулирование](engine/movement/machine_dark_enemy_move_scripts.inc) используют враги из For Pete’s Sake и Darkness, а [подброс](engine/movement/debris_and_casing_move_scripts.inc) — гильза Джима и клюв вороны.
 
 В [New Junk City](levels/new_junk_city/scripts/) находятся скрипты бега собаки, полёта вороны и движения крана. В [What the Heck?](levels/what_the_heck/scripts/) — отскок платформы и движение изумрудного подъёмника. [Появление и разлёт букв](screens/shared/scripts/popup_and_scatter_move_scripts.inc) используются на экранах меню.
+
+В [diagonal_delete_move_scripts.inc](engine/movement/diagonal_delete_move_scripts.inc) находятся четыре скрипта движения по диагонали с последующим удалением объекта. В [popup_fall_alt_move_scripts.inc](engine/movement/popup_fall_alt_move_scripts.inc) мигание переходит в падение. Начало совпадает с `fmove_popup_fall`, а последний цикл использует `fm_loop 21` вместо `fm_loop 19`.
+
+Назначение ещё двух блоков пока неизвестно. [Блок по адресу $C328](engine/movement/unknown_C328.inc) содержит 74 байта, а [таблица по адресу $1A31A4](engine/movement/unknown_1A31A4.inc) содержит числа от 11 до 1 по три раза и завершающий байт `$80`. Оба блока сохранены как `dc.b`.
+
+Команда `python anim_to_macros.py --check-movement` раскрывает макросы `fm_*` в двух указанных файлах и сверяет их и обе таблицы с `jim.bin` по текущим адресам.
 
 Порядок подключений в [jim.s](jim.s) важен. Например, после [движения крана](levels/new_junk_city/scripts/faucet_move_scripts.inc) выполнение продолжается в [скрипте приземления](jim/scripts/dust_landing_move_scripts.inc).
 
@@ -126,6 +222,10 @@
 ## Уровни
 
 [Таблица конфигураций](levels/level_config.inc) задаёт нумерацию 29 секций. [Порядок прохождения](levels/level_order_table.inc) хранится отдельно. В корне `levels/` также собраны [таблицы анимации фона](levels/bg_anim_tables.inc), [маршруты телепортации](levels/teleport.inc) и [восемь демозаписей](levels/demo_table.inc).
+
+Общий код загрузки и отрисовки лежит в [engine/level/](engine/level/). [Загрузчик](engine/level/load_level.s) читает запись размером `$40` байт, распаковывает ресурсы и передаёт управление процедуре инициализации уровня. [Начальное заполнение экрана](engine/level/prefill_level_view.s) также используется при возрождении Джима. При движении камеры [redraw_scroll_edges](engine/level/redraw_scroll_edges.s) дорисовывает строки и столбцы по краям экрана.
+
+Команда `python level_config_to_macros.py --handlers` выводит для каждой секции обработчики инициализации, событий и прокрутки, их адреса в `jim.bin` и пути к исходникам. Перед просмотром адресов соберите ROM из текущих исходников.
 
 Первый уровень находится в [levels/new_junk_city](levels/new_junk_city/). Начните с [config.inc](levels/new_junk_city/config.inc). В нём указаны стартовые координаты, размеры карты, музыка и метки ресурсов и обработчиков.
 

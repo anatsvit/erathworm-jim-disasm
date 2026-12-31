@@ -1,0 +1,39 @@
+fade_palettes_to_white:
+                move.l  #$20,(VDP_CTRL).l ; ' '
+                lea     (cram_work_buf).l,a1
+                move.w  #$3F,d0 ; '?'
+fade_palettes_to_white_loop_write_a1_mem:  ; CODE XREF: fade_palettes_to_white+1A   j
+                move.w  (VDP_DATA).l,(a1)+
+                dbf     d0,fade_palettes_to_white_loop_write_a1_mem
+                move.w  #$F,d1
+fade_palettes_to_white_set_d0_to_hex3f:  ; CODE XREF: fade_palettes_to_white+78   j
+                move.w  #$3F,d0 ; '?'
+                lea     (cram_work_buf).l,a0
+                move.l  #$C0000000,(VDP_CTRL).l
+                bsr.w   wait_for_vblank
+fade_palettes_to_white_load_a0_mem_into_d2:  ; CODE XREF: fade_palettes_to_white+74   j
+                move.w  (a0),d2
+                move.w  d2,d3
+                andi.w  #$E,d2
+                cmpi.w  #$E,d2
+                beq.s   fade_palettes_to_white_load_a0_mem_into_d2_2
+                addi.w  #2,d3
+fade_palettes_to_white_load_a0_mem_into_d2_2:  ; CODE XREF: fade_palettes_to_white+46   j
+                move.w  (a0),d2
+                andi.w  #$E0,d2
+                cmpi.w  #$E0,d2
+                beq.s   fade_palettes_to_white_load_a0_mem_into_d2_3
+                addi.w  #$20,d3 ; ' '
+fade_palettes_to_white_load_a0_mem_into_d2_3:  ; CODE XREF: fade_palettes_to_white+56   j
+                move.w  (a0),d2
+                andi.w  #$E00,d2
+                cmpi.w  #$E00,d2
+                beq.s   fade_palettes_to_white_write_vdp_data
+                addi.w  #$200,d3
+fade_palettes_to_white_write_vdp_data:  ; CODE XREF: fade_palettes_to_white+66   j
+                move.w  d3,(VDP_DATA).l
+                move.w  d3,(a0)+
+                dbf     d0,fade_palettes_to_white_load_a0_mem_into_d2
+                dbf     d1,fade_palettes_to_white_set_d0_to_hex3f
+                rts
+; End of function fade_palettes_to_white

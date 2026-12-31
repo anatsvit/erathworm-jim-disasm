@@ -1,0 +1,163 @@
+; выделение VRAM объекту a1: ищет в vram_alloc_table obj+$29 (+1) подряд свободных блоков, помечает $FF,
+; obj+$2A = указатель на первый блок, obj+$2E = адрес из vram_block_addr_table; нет места - restore_obj_spawner_a1 и объект удаляется
+alloc_obj_vram:                             ; CODE XREF: update_objects_anim+50   p
+                                        ; alloc_missing_obj_vram+18   p
+                                        ; DATA XREF: ...
+                movem.l d0-d1,-(sp)
+                lea     (vram_alloc_table).l,a6
+                clr.w   d1
+                move.b  $29(a1),d1
+                move.w  #$7F,d0
+                sub.w   d1,d0
+alloc_obj_vram_test_a6_mem:             ; CODE XREF: alloc_obj_vram:alloc_obj_vram_loop_d0   j
+                tst.b   (a6)+
+                beq.s   alloc_obj_vram_test_d1
+alloc_obj_vram_loop_d0:                 ; CODE XREF: alloc_obj_vram+34   j
+                                        ; alloc_obj_vram+42   j ...
+                dbf     d0,alloc_obj_vram_test_a6_mem
+                jsr     (restore_obj_spawner_a1).l
+                clr.b   (a1)
+                movem.l (sp)+,d0-d1
+                rts
+; ---------------------------------------------------------------------------
+alloc_obj_vram_test_d1:                 ; CODE XREF: alloc_obj_vram+18   j
+                tst.b   d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   (a6)
+                bne.s   alloc_obj_vram_loop_d0
+                cmpi.b  #1,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   1(a6)
+                bne.s   alloc_obj_vram_loop_d0
+                cmpi.b  #2,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   2(a6)
+                bne.s   alloc_obj_vram_loop_d0
+                cmpi.b  #3,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   3(a6)
+                bne.s   alloc_obj_vram_loop_d0
+                cmpi.b  #4,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   4(a6)
+                bne.s   alloc_obj_vram_loop_d0
+                cmpi.b  #5,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   5(a6)
+                bne.s   alloc_obj_vram_loop_d0
+                cmpi.b  #6,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   6(a6)
+                bne.s   alloc_obj_vram_loop_d0
+                cmpi.b  #7,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   7(a6)
+                bne.s   alloc_obj_vram_loop_d0
+                cmpi.b  #8,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   8(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #9,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   9(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$A,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $A(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$B,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $B(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$C,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $C(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$D,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $D(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$E,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $E(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$F,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $F(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$10,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $10(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$11,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $11(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$12,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $12(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$13,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $13(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$14,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $14(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$15,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $15(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$16,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $16(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$17,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $17(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$18,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $18(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$19,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $19(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$1A,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $1A(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$1B,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $1B(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$1C,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $1C(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$1D,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $1D(a6)
+                bne.w   alloc_obj_vram_loop_d0
+                cmpi.b  #$1E,d1
+                beq.w   alloc_obj_vram_sub_1_a6
+                tst.b   $1E(a6)
+                bne.w   alloc_obj_vram_loop_d0
+alloc_obj_vram_sub_1_a6:                ; CODE XREF: alloc_obj_vram+2E   j
+                                        ; alloc_obj_vram+3A   j ...
+                subq.l  #1,a6
+                move.l  a6,$2A(a1)
+                move.l  a6,d0
+alloc_obj_vram_loop_set_a6_mem:         ; CODE XREF: alloc_obj_vram+212   j
+                st      (a6)+
+                dbf     d1,alloc_obj_vram_loop_set_a6_mem
+                subi.l  #vram_alloc_table,d0
+                add.w   d0,d0
+                add.w   d0,d0
+                lea     (vram_block_addr_table).l,a6
+                move.l  (a6,d0.w),$2E(a1)
+                movem.l (sp)+,d0-d1
+                rts
+; End of function alloc_obj_vram

@@ -1,0 +1,24 @@
+build_row_addr_table:                             ; CODE XREF: set_planes_32x64+C   p
+                                        ; set_planes_64x32+C   p
+                movem.l d0-d2/a0-a1,-(sp)
+                lea     (map_row_vram_cmd).l,a0
+                lea     (map_row_vram_cmd_copy).l,a1
+                move.l  #$C000,d2
+                tst.b   (level_map_on_plane_b).l
+                beq.s   build_row_addr_table_set_d0_to_hex1f
+                move.l  #$E000,d2
+build_row_addr_table_set_d0_to_hex1f:   ; CODE XREF: build_row_addr_table+1C   j
+                move.w  #$1F,d0
+build_row_addr_table_loop_push_d2:      ; CODE XREF: build_row_addr_table+3A   j
+                move.l  d2,-(sp)
+                rol.l   #2,d2
+                lsr.w   #2,d2
+                ori.w   #$4000,d2
+                move.l  d2,(a0)+
+                move.l  d2,(a1)+
+                move.l  (sp)+,d2
+                add.w   d1,d2
+                dbf     d0,build_row_addr_table_loop_push_d2
+                movem.l (sp)+,d0-d2/a0-a1
+                rts
+; End of function build_row_addr_table

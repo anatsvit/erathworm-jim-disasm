@@ -1,0 +1,22 @@
+reset_game_state:                       ; CODE XREF: game_main:game_main_call_reset_game_state   p
+                                        ; play_demo_input_frame+EA   p ...
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                jsr     (gems_stop_all).l
+                movem.l (sp)+,d0-d1/a0-a1/a6
+                bsr.w   clear_game_vars
+                bsr.w   set_100_health
+                move.l  #level_order_table,(level_order_ptr).l
+                move.b  #0,(selectedLevelOption).l
+                move.b  #1,(andy_asteroids_race_result).l
+                move.b  #3,(continues_count).l
+                move.b  (difficulty_level).l,d0
+                cmpi.b  #0,d0
+                beq.s   locret_2476AA
+                move.b  #1,(continues_count).l
+                cmpi.b  #1,d0
+                beq.s   locret_2476AA
+                clr.b   (continues_count).l
+locret_2476AA:                          ; CODE XREF: reset_game_state+42   j
+                                        ; reset_game_state+50   j
+                rts
+; End of function reset_game_state

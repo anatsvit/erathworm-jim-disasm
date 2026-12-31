@@ -36,195 +36,15 @@
 ; Segment type: Pure code
 ; segment "ROM"
 ; ROM segment
-off_0:          dc.l stack_top         ; DATA XREF: ROM:object_jim   o
-                                        ; ROM:object_title_jim_strong   o ...
-off_4:          dc.l Reset
-                dc.l $23F1388
-                dc.l $33F1388
-                dc.l $43F1388
-                dc.l $53F1388
-dword_18:       dc.l $63F1388           ; DATA XREF: fire_to_psycrow+28   w
-                                        ; update_intestinal_wheel+62   r ...
-dword_1C:       dc.l $73F1388           ; DATA XREF: apply_jim_velocity_and_drag+FE   o
-dword_20:       dc.l $83F1388           ; DATA XREF: collision_with_submarine+124   o
-dword_24:       dc.l $93F1388           ; DATA XREF: collision_with_snowman_burp+12   o
-dword_28:       dc.l $3F1456            ; DATA XREF: run_title_and_options_menu+2B2   o
-                dc.l $1AD6C6
-                dc.l Trap15
-off_34:         dc.l Trap15             ; DATA XREF: whip_to_bobcat+20   o
-                                        ; collision_with_butt_crab+14   w
-off_38:         dc.l Trap15             ; DATA XREF: wth_snw_level_events+C4   o
-                                        ; fire_to_sponge+46   o ...
-off_3C:         dc.l Trap15             ; DATA XREF: activity_enable_secret_continue+1A   o
-                dc.l Trap15
-off_44:         dc.l Trap15             ; DATA XREF: activity_tube_air_up+38   o
-off_48:         dc.l Trap15             ; DATA XREF: collision_with_flying_bomb+2E   o
-                                        ; collision_with_flying_bomb+62   o
-                dc.l Trap15
-                dc.l Trap15
-off_54:         dc.l Trap15             ; DATA XREF: collision_with_space_suit+36   o
-                                        ; collision_with_fan+82   o
-off_58:         dc.l Trap15             ; DATA XREF: collision_with_super_bubble+18   o
-off_5C:         dc.l Trap15             ; DATA XREF: snot_collided_with_walls+D0   o
-                dc.l IRQ7
-off_64:         dc.l IRQ7               ; DATA XREF: cheat_code+1B2   o
-                                        ; pickup_ammo+24   o ...
-                dc.l IRQ7
-                dc.l IRQ7
-                dc.l HBLANK
-off_74:         dc.l IRQ7               ; DATA XREF: whip_to_butt_sub_boss+26   o
-                dc.l VBLANK
-                dc.l IRQ7
-                dc.l Trap15
-                dc.l Trap15
-                dc.l Trap15
-off_8C:         dc.l Trap15
-                dc.l Trap15
-                dc.l Trap15
-                dc.l Trap15
-                dc.l Trap15
-                dc.l Trap15
-                dc.l Trap15
-                dc.l Trap15
-off_AC:         dc.l Trap15
-                dc.l Trap15
-                dc.l Trap15
-                dc.l Trap15
-                dc.l Trap15
-                dc.l 0
-                dc.l 0
-                dc.l 0
-                dc.l 0
-                dc.l 0
-                dc.l 0
-                dc.l 0
-                dc.l 0
-                dc.l 0
-                dc.l 0
-dword_E8:       dc.l 0
-                dc.l 0
-                dc.l 0
-                dc.l 0
-                dc.l 0
-                dc.l 0
-CopyRights:     dc.b $53,$45,$47,$41,$20,$47,$45,$4E,$45,$53,$49,$53,$20,$20,$20,$20,$28,$43,$29,$54,$2D,$31,$33,$32,$31
-                dc.b $39,$39,$34,$2E,$4F,$43,$54
-DomesticName:   dc.b $45,$41,$52,$54,$48,$57,$4F,$52,$4D,$20,$4A,$49,$4D,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20
-                dc.b $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20
-OverseasName:   dc.b $45,$41,$52,$54,$48,$57,$4F,$52,$4D,$20,$4A,$49,$4D,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20
-                dc.b $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20
-ProductCode:    dc.b $47,$4D,$20,$54,$2D,$31,$33,$32,$30,$33,$36,$2D,$30,$30
-Checksum:       dc.w $C1E7
-Peripherials:   dc.b $4A,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20
-RomStart:       dc.w     0,    0
-RomEnd:         dc.w   $2F,$FFFF
-RamStart:       dc.w   $FF,    0
-RamEnd:         dc.w   $FF,$FFFF
-SramCode:       dc.b $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20
-ModemCode:      dc.b $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20
-Reserved:       dc.b $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20
-                dc.b $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20
-CountryCode:    dc.b $55,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20
-                                        ; DATA XREF: Reset+122   o
-                                        ; Reset+1A4   o
+    include "engine/interrupts/vectors.inc" ; data
+    include "engine/boot/header.inc" ; data
                                 
-compute_rom_checksum_and_loop:                                ; DATA XREF: compute_rom_checksum_and_loop   o
-                lea     (compute_rom_checksum_and_loop).w,a0
-                move.l  #$17FF00,d1
-                clr.l   d3
-checksum_add_word:                      ; CODE XREF: compute_rom_checksum_and_loop+10   j
-                add.w   (a0)+,d3
-                subq.l  #1,d1
-                bne.s   checksum_add_word
-checksum_halt:                          ; CODE XREF: compute_rom_checksum_and_loop:checksum_halt   j
-                jmp     (checksum_halt).w
-; End of function compute_rom_checksum_and_loop
+    include "engine/boot/checksum.s" ; code
 
 
-Reset:                                  ; DATA XREF: ROM:off_4   o
-                tst.l   (IO_CT1_CTRL).l
-                bne.s   reset_check_warm_start
-                tst.w   (IO_EXT_CTRL).l
-reset_check_warm_start:                 ; CODE XREF: Reset+6   j
-                bne.s   reset_skip_init_data
-                lea     word_2A4(pc),a5
-                movem.w (a5)+,d5-d7
-                movem.l (a5)+,a0-a4
-                move.b  -$10FF(a1),d0
-                andi.b  #$F,d0
-                beq.s   reset_read_vdp_status
-                move.l  #$53454741,$2F00(a1)
-reset_read_vdp_status:                  ; CODE XREF: Reset+24   j
-                move.w  (a4),d0
-                moveq   #0,d0
-                movea.l d0,a6
-                move.l  a6,usp
-                moveq   #$17,d1
-reset_write_vdp_registers:              ; CODE XREF: Reset+3E   j
-                move.b  (a5)+,d5
-                move.w  d5,(a4)
-                add.w   d7,d5
-                dbf     d1,reset_write_vdp_registers
-                move.l  (a5)+,(a4)
-                move.w  d0,(a3)
-                move.w  d7,(a1)
-                move.w  d7,(a2)
-reset_wait_z80_bus:                     ; CODE XREF: Reset+4C   j
-                btst    d0,(a1)
-                bne.s   reset_wait_z80_bus
-                moveq   #$25,d2 ; '%'
-reset_copy_z80_program:                 ; CODE XREF: Reset+52   j
-                move.b  (a5)+,(a0)+
-                dbf     d2,reset_copy_z80_program
-                move.w  d0,(a2)
-                move.w  d0,(a1)
-                move.w  d7,(a2)
-reset_clear_work_ram:                   ; CODE XREF: Reset+5E   j
-                move.l  d0,-(a6)
-                dbf     d6,reset_clear_work_ram
-                move.l  (a5)+,(a4)
-                move.l  (a5)+,(a4)
-                moveq   #$1F,d3
-reset_clear_cram:                       ; CODE XREF: Reset+6A   j
-                move.l  d0,(a3)
-                dbf     d3,reset_clear_cram
-                move.l  (a5)+,(a4)
-                moveq   #$13,d4
-reset_clear_vsram:                      ; CODE XREF: Reset+74   j
-                move.l  d0,(a3)
-                dbf     d4,reset_clear_vsram
-                moveq   #3,d5
-reset_mute_psg:                         ; CODE XREF: Reset+7E   j
-                move.b  (a5)+,$11(a3)
-                dbf     d5,reset_mute_psg
-                move.w  d0,(a2)
-                movem.l (a6),d0-d7/a0-a6
-                move    #$2700,sr
-reset_skip_init_data:                   ; CODE XREF: Reset:reset_check_warm_start   j
-                bra.s   reset_detect_region
+    include "engine/boot/reset.s" ; code
 ; ---------------------------------------------------------------------------
-word_2A4:       dc.w $8000              ; DATA XREF: Reset+10   o
-                dc.w $3FFF
-                dc.w $100
-                dc.l Z80_RAM
-                dc.l IO_Z80BUS
-                dc.l IO_Z80RES
-                dc.l VDP_DATA
-                dc.l VDP_CTRL
-                dc.b 4, $14, $30, $3C, 7, $6C, 0, 0
-                dc.b 0, 0, $FF, 0, $81, $37, 0, 1
-                dc.b 1, 0, 0, $FF, $FF, 0, 0, $80
-                dc.l $40000080
-                dc.b $AF, 1, $D9, $1F, $11, $27, 0, $21
-                dc.b $26, 0, $F9, $77, $ED, $B0, $DD, $E1
-                dc.b $FD, $E1, $ED, $47, $ED, $4F, $D1, $E1
-                dc.b $F1, 8, $D9, $C1, $D1, $E1, $F1, $F9
-                dc.b $F3, $ED, $56, $36, $E9, $E9
-                dc.w $8104
-                dc.w $8F02
-                dc.l $C0000000
-                dc.l $40000010
-                dc.b $9F, $BF, $DF, $FF
+    include "engine/boot/reset_data.inc" ; data
     include "screens/region_error/code/check.s"
 
 
@@ -233,43 +53,18 @@ word_2A4:       dc.w $8000              ; DATA XREF: Reset+10   o
     include "screens/region_error/messages.inc"
 
 
-; Attributes: thunk
-j_game_main:                            ; CODE XREF: Reset+12C   j
-                jmp     game_main
-; End of function j_game_main
+    include "engine/boot/entry.s" ; code
 ; ---------------------------------------------------------------------------
     include "engine/graphics/frame_table.inc"
-vdpregs_35D8:   dc.l $74000003          ; DATA XREF: flush_sprite_table   r
-                                        ; DO_WRITE_TO_VRAM_AT_$F400_ADDR
-                                        ; DO_OPERATION_WITHOUT_DMA
-                dc.l $60000003          ; DO_WRITE_TO_VRAM_AT_$E000_ADDR
-                                        ; DO_OPERATION_WITHOUT_DMA
-                dc.l $40000003          ; DO_WRITE_TO_VRAM_AT_$C000_ADDR
-                                        ; DO_OPERATION_WITHOUT_DMA
+    include "engine/graphics/vram_write_commands.inc" ; data
     include "jim/jim_collision_table.inc"
     include "jim/fire_to_table.inc"
     include "jim/whip_to_table.inc"
     include "engine/graphics/sprite_sizes.inc"
-vdp_data_3ae4:  dc.w 1                  ; DATA XREF: clear_sprite_table   o
-                dc.w 0
-                dc.w $8010
-                dc.w 1
-vdp_data_3aec:  dc.w 0                  ; DATA XREF: ROM:00003AF2   o
-                                        ; game_main+BA   o ...
-                dc.w 0
-                dc.w $FFFF
-                dc.l vdp_data_3aec
-; шаг горизонтального скролла камеры за кадр, индекс = |jim_collider_x - camera_anchor_x| (320 байт = ширина экрана);
-; кривая мягче, чем у camera_step_y_table: шаг 1 px держится до ~26 px отклонения.
-; также используется update_pete для плавного возврата Пита к pete_return_x (индекс ограничен 100)
-camera_step_x_table:
-    binclude "binaries/byte_3AF6.bin"
-; шаг вертикального скролла камеры за кадр (0..16 px), индекс = |jim_collider_y - camera_anchor_y|;
-; чем дальше Джим от точки привязки, тем быстрее камера его догоняет, вблизи — плавно доезжает по 1 px
-camera_step_y_table:
-    binclude "binaries/byte_3C36.bin"
-platforms:
-    binclude "binaries/byte_3D4B.bin"
+    include "engine/graphics/empty_sprite.inc" ; data
+    include "engine/vdp/empty_hscroll.inc" ; data
+    include "engine/camera/camera_steps.inc" ; data
+    include "engine/collision/platforms.inc" ; data
     include "screens/options/joypad_configs.inc"
     include "levels/level_order_table.inc"
     include "levels/bg_anim_tables.inc"
@@ -307,12 +102,7 @@ platforms:
     include "levels/down_the_tubes/scripts/submarine_turbine_air_anims.inc"
     include "sound/wave/impact_sound_ids.inc"
 
-; Остаток блока с адреса $C328. Назначение не установлено.
-                dc.b -1,-3,3,2,-2,2,4,-1,1,4,-2,3,3,-2,-3,1,1,0
-                rept 3
-                dc.b -4,-3,3,2,-2,2,4,-2,1,4,-2,3,3,-2,-3,1,1,-4
-                endm
-                dc.b 0,0
+    include "engine/movement/unknown_C328.inc" ; data
     include "screens/cheats/cheat_codes.inc"
     align 2,0
     include "levels/level_5/scripts/egg_rocket_direction_anims.inc"
@@ -326,23 +116,10 @@ rom_padding_before_sprite_graphics: ; $CA1C..$FFFF: $35E4 bytes of $FF before gr
     binclude "binaries/ffbytes.bin"
     align 2,0
     include "engine/graphics/graphics.inc"
-num_font_start:
-    binclude "binaries/num_font_4bpp.bin"
-
-hud_tiles_4bpp:
-    binclude "binaries/hud_tiles_1A2260_4bpp.bin"
+    include "engine/hud/graphics.inc" ; data
 
 
-init_vram_block_addr_table:             ; CODE XREF: game_init+CA   p
-                lea     (vram_block_addr_table).l,a0
-                move.w  #$7F,d4
-                move.w  #$8000,d0
-init_vram_block_addr_table_loop_write_a0_mem:  ; CODE XREF: init_vram_block_addr_table+14   j
-                move.l  d0,(a0)+
-                addi.w  #$80,d0
-                dbf     d4,init_vram_block_addr_table_loop_write_a0_mem
-                rts
-; End of function init_vram_block_addr_table
+    include "engine/graphics/code/init_vram_block_addr_table.s" ; code
 ; ---------------------------------------------------------------------------
     include "levels/new_junk_city/scripts/zipline_tandem_move_scripts.inc" ; script
 
@@ -354,17 +131,11 @@ init_vram_block_addr_table_loop_write_a0_mem:  ; CODE XREF: init_vram_block_addr
     include "levels/level_5/scripts/green_goose_move_scripts.inc"
     include "levels/what_the_heck/scripts/emerald_lift_move_scripts.inc" ; script
 
-                dc.b $FD,$FD,$84,$9D,$FD,$FD,$8C,  0,  3,$FD,$84,$9D,  3,$FD,$8C,  0,$FD,  3,$84,$9D,$FD,  3,$8C,  0,  3,  3,$84,$9D,  3,  3,$8C,  0
+    include "engine/movement/diagonal_delete_move_scripts.inc" ; script
 
     include "levels/snot_a_problem/scripts/jim_bungee_move_script.inc"
 
-                dc.b  $B, $B, $B, $A, $A, $A,  9,  9,  9,  8,  8,  8,  7,  7,  7,  6,  6,  6,  5,  5,  5,  4,  4,  4,  3,  3,  3,  2,  2,  2,  1,  1
-                dc.b   1,$80,  0,  0,  0,  0,$84,  3,$91,  0
-                dc.l obj_hide_sprite
-                dc.b $84,$85,  0,  0,$91,  0
-                dc.l obj_show_sprite
-                dc.b $84,$8B,  0,  0,$85,  0
-
+    include "engine/movement/unknown_1A31A4.inc" ; data
     include "engine/movement/popup_fall_alt_move_scripts.inc" ; script
 
     include "engine/movement/delayed_delete_move_scripts.inc" ; script
@@ -741,601 +512,26 @@ init_vram_block_addr_table_loop_write_a0_mem:  ; CODE XREF: init_vram_block_addr
     include "engine/graphics/palettes.inc"
 
     include "screens/shared/ascii_font.inc"
-njc_backmap_rnc:
-    binclude "levels/new_junk_city/assets/rnc_archives/backmap.bin"
-    
-                dc.b 0
-    align 2,0            
-wth_backmap_rnc:
-    binclude "levels/what_the_heck/assets/rnc_archives/backmap.bin"
-    
-                dc.b 0
-    align 2,0            
-wth_snw_backmap_rnc:
-    binclude "levels/what_the_heck/assets/rnc_archives/snowman_backmap.bin"
-    
-    align 2,0
-wth_evl_backmap_rnc:
-    binclude "levels/what_the_heck/assets/rnc_archives/evilcat_backmap.bin"
-    
-    align 2,0
-snt_backmap_rnc:
-    binclude "levels/snot_a_problem/assets/rnc_archives/backmap.bin"
-    
-    align 2,0
-pete_backmap_rnc:
-    binclude "levels/for_petes_sake/assets/rnc_archives/backmap.bin"
-    
-                dc.b 0
-    align 2,0            
-btv_sfb_backmap_rnc:
-    binclude "levels/buttville/assets/rnc_archives/slug_backmap.bin"
-    
-    align 2,0
-btv_heli_backmap_rnc:
-    binclude "levels/buttville/assets/rnc_archives/helicopter_backmap.bin"
-    
-    align 2,0
-lvl5_backmap_rnc:
-    binclude "levels/level_5/assets/rnc_archives/backmap.bin"
-    
-                dc.b 0
-    align 2,0            
-lvl5_chi_backmap_rnc:
-    binclude "levels/level_5/assets/rnc_archives/chicken_backmap.bin"
-    
-    align 2,0
-drk_backmap_rnc:
-    binclude "levels/darkness/assets/rnc_archives/backmap.bin"
-    
-    align 2,0
-ints_backmap_rnc:
-    binclude "levels/intestinal_distress/assets/rnc_archives/backmap.bin"
-    
-    align 2,0
-dwn_backmap_rnc:
-    binclude "levels/down_the_tubes/assets/rnc_archives/backmap.bin"
-    
-    align 2,0
-andy_backmap_rnc:
-    binclude "levels/andy_asteroids/assets/rnc_archives/backmap.bin"
-    
-    align 2,0
-sega_logo_plane_a_map_rnc:
-    binclude "screens/intro/assets/rnc_archives/sega_logo_plane_a_map.bin"
-    
-                dc.b 0
-    align 2,0            
-sega_logo_plane_b_map_rnc:
-    binclude "screens/intro/assets/rnc_archives/sega_logo_plane_b_map.bin"
-    
-                dc.b 0
-    align 2,0            
-intro_logos_backmap_rnc:
-    binclude "screens/intro/assets/rnc_archives/intro_logos_backmap.bin"
-    
-    align 2,0
-rnc_1BDC32:
-    binclude "binaries/rnc_archives/rnc_1BDC32.bin"
-    
-    align 2,0
-options_backmap_rnc:
-    binclude "screens/options/assets/rnc_archives/options_backmap.bin"
-    
-                dc.b 0
-    align 2,0            
-title_backmap_rnc:
-    binclude "screens/title/assets/rnc_archives/title_backmap.bin"
-    
-    align 2,0
-level_zero_splash_map_rnc:
-    binclude "screens/level_zero/assets/rnc_archives/level_zero_splash_map.bin"
-    
-    align 2,0
-ure_the_best_map_rnc:
-    binclude "screens/ending/assets/rnc_archives/ure_the_best_map.bin"
-    
-                dc.b 0
-    align 2,0            
-game_over_backmap_rnc:
-    binclude "screens/game_over/assets/rnc_archives/game_over_backmap.bin"
-    
-    align 2,0
-groovy_map_rnc:
-    binclude "screens/groovy/assets/rnc_archives/groovy_map.bin"
-    
-                dc.b 0
-    align 2,0            
-level_title_map_rnc:
-    binclude "screens/level_title/assets/rnc_archives/level_title_map.bin"
-    
-    align 2,0
-level_title_backmap_rnc:
-    binclude "screens/level_title/assets/rnc_archives/level_title_backmap.bin"
-    
-    align 2,0
-continue_map_rnc:
-    binclude "screens/continue/assets/rnc_archives/continue_map.bin"
-    
-                dc.b 0
-    align 2,0            
-continue_award_map_rnc:
-    binclude "screens/continue_award/assets/rnc_archives/continue_award_map.bin"
-    
-                dc.b 0
-    align 2,0            
-cheat_photo_rnc:
-    binclude "screens/cheats/assets/rnc_archives/cheat_photo.bin"
-    
-    align 2,0
-title_logos_tiles_rnc:
-    binclude "screens/shared/assets/rnc_archives/title_logos_tiles.bin"
-    
-                dc.b 0
-    align 2,0            
-splash_options_tiles_rnc:
-    binclude "screens/shared/assets/rnc_archives/splash_options_tiles.bin"
-    
-                dc.b 0
-    align 2,0            
-game_over_continue_ending_tiles_rnc:
-    binclude "screens/shared/assets/rnc_archives/game_over_continue_ending_tiles.bin"
-    
-    align 2,0
-level_title_tiles_rnc:
-    binclude "screens/level_title/assets/rnc_archives/level_title_tiles.bin"
-    
-                dc.b 0
-    align 2,0            
-njc_objects_rnc:
-    binclude "levels/new_junk_city/assets/rnc_archives/objects.bin"
-    
-    align 2,0
-wth_objects_rnc:
-    binclude "levels/what_the_heck/assets/rnc_archives/objects.bin"
-    
-    align 2,0
-snt_objects_rnc:
-    binclude "levels/snot_a_problem/assets/rnc_archives/objects.bin"
-    
-    align 2,0
-pete_objects_rnc:
-    binclude "levels/for_petes_sake/assets/rnc_archives/objects.bin"
-    
-                dc.b 0
-    align 2,0            
-btv_objects_rnc:
-    binclude "levels/buttville/assets/rnc_archives/objects.bin"
-    
-    align 2,0
-lvl5_objects_rnc:
-    binclude "levels/level_5/assets/rnc_archives/objects.bin"
-    
-                dc.b 0
-    align 2,0
-ints_objects_rnc:
-    binclude "levels/intestinal_distress/assets/rnc_archives/objects.bin"
-    
-    align 2,0
-dwn_objects_rnc:
-    binclude "levels/down_the_tubes/assets/rnc_archives/objects.bin"
-    
-    align 2,0
-andy_objects_rnc:
-    binclude "levels/andy_asteroids/assets/rnc_archives/objects.bin"
-    
-    align 2,0
-njc_tilemap:
-    binclude "levels/new_junk_city/assets/tilemap/tilemap.bin"
-    
-    align 2,0
-wth_tilemap:
-    binclude "levels/what_the_heck/assets/tilemap/tilemap.bin"
-    
-    align 2,0
-snt_tilemap:
-    binclude "levels/snot_a_problem/assets/tilemap/tilemap.bin"
-    
-    align 2,0
-pete_tilemap:
-    binclude "levels/for_petes_sake/assets/tilemap/tilemap.bin"
-    
-    align 2,0
-btv_tilemap:
-    binclude "levels/buttville/assets/tilemap/tilemap.bin"
-    
-    align 2,0
-lvl5_tilemap:
-    binclude "levels/level_5/assets/tilemap/tilemap.bin"
-    
-    align 2,0
-ints_tilemap:
-    binclude "levels/intestinal_distress/assets/tilemap/tilemap.bin"
-    
-    align 2,0
-dwn_tilemap:
-    binclude "levels/down_the_tubes/assets/tilemap/tilemap.bin"
-    
-    align 2,0
-andy_tilemap:
-    binclude "levels/andy_asteroids/assets/tilemap/tilemap.bin"
-    
-    align 2,0
-    include "levels/new_junk_city/bg_frames.inc"
-    include "levels/what_the_heck/bg_frames.inc"
-    include "levels/level_5/bg_frames.inc"
-    include "levels/down_the_tubes/bg_frames.inc"
-njc_graphic_rnc:
-    binclude "levels/new_junk_city/assets/rnc_archives/graphics.bin"
-    
-    align 2,0
-wth_graphic_rnc:
-    binclude "levels/what_the_heck/assets/rnc_archives/graphics.bin"
-    
-    align 2,0
-snt_graphic_rnc:
-    binclude "levels/snot_a_problem/assets/rnc_archives/graphics.bin"
-    
-    align 2,0
-pete_graphic_rnc:
-    binclude "levels/for_petes_sake/assets/rnc_archives/graphics.bin"
-    
-    align 2,0
-btv_graphic_rnc:
-    binclude "levels/buttville/assets/rnc_archives/graphics.bin"
-    
-                dc.b 0
-    align 2,0            
-lvl5_graphic_rnc:
-    binclude "levels/level_5/assets/rnc_archives/graphics.bin"
-    
-    align 2,0
-ints_graphic_rnc:
-    binclude "levels/intestinal_distress/assets/rnc_archives/graphics.bin"
-    
-    align 2,0
-dwn_graphic_rnc:
-    binclude "levels/down_the_tubes/assets/rnc_archives/graphics.bin"
-    
-                dc.b 0
-    align 2,0            
-andy_graphic_rnc:
-    binclude "levels/andy_asteroids/assets/rnc_archives/graphics.bin"
-    
-                dc.b 0
-    align 2,0            
-njc_map_rnc:
-    binclude "levels/new_junk_city/assets/rnc_archives/map.bin"
-    
-                dc.b 0
-    align 2,0            
-wth_map_rnc:
-    binclude "levels/what_the_heck/assets/rnc_archives/map.bin"
-    
-    align 2,0
-wth_snw_map_rnc:
-    binclude "levels/what_the_heck/assets/rnc_archives/snowman_map.bin"
-    
-wth_evl_map_rnc:
-    binclude "levels/what_the_heck/assets/rnc_archives/evilcat_map.bin"
-    
-    align 2,0
-snt_map_rnc:
-    binclude "levels/snot_a_problem/assets/rnc_archives/map.bin"
-    
-                dc.b 0
-    align 2,0            
-pete_map_rnc:
-    binclude "levels/for_petes_sake/assets/rnc_archives/map.bin"
-    
-    align 2,0
-btv_sfb_map_rnc:
-    binclude "levels/buttville/assets/rnc_archives/slug_map.bin"
-    
-                dc.b 0
-    align 2,0            
-btv_heli_map_rnc:
-    binclude "levels/buttville/assets/rnc_archives/helicopter_map.bin"
-    
-    align 2,0
-lvl5_lab_map_rnc:
-    binclude "levels/level_5/assets/rnc_archives/lab_map.bin"
-    
-                dc.b 0
-    align 2,0            
-lvl5_chi_map_rnc:
-    binclude "levels/level_5/assets/rnc_archives/chicken_map.bin"
-    
-    align 2,0
-lvl5_nkd_map_rnc:
-    binclude "levels/level_5/assets/rnc_archives/naked_worm_map.bin"
-    
-                dc.b 0
-    align 2,0            
-ints_map_rnc:
-    binclude "levels/intestinal_distress/assets/rnc_archives/map.bin"
-    
-    align 2,0
-dwn_sea_map_rnc:
-    binclude "levels/down_the_tubes/assets/rnc_archives/sea_map.bin"
-    
-    align 2,0
-dwn_pod_map_rnc:
-    binclude "levels/down_the_tubes/assets/rnc_archives/pod_map.bin"
-    
-    align 2,0
-andy_map_rnc:
-    binclude "levels/andy_asteroids/assets/rnc_archives/map.bin"
-    
-                dc.b 0
-    align 2,0            
-psy_map_rnc:
-    binclude "levels/psycrow/assets/rnc_archives/map.bin"
-    
-                dc.b 0
-    align 2,0
-drk1_map_rnc:
-    binclude "levels/darkness/assets/rnc_archives/map_1.bin"
-    align 2,0
-drk2_map_rnc:
-    binclude "levels/darkness/assets/rnc_archives/map_2.bin"
-    
-                dc.b 0
-    align 2,0
-drk3_map_rnc:
-    binclude "levels/darkness/assets/rnc_archives/map_3.bin"
-    align 2,0
-drk4_map_rnc:
-    binclude "levels/darkness/assets/rnc_archives/map_4.bin"
-    align 2,0
-drk5_map_rnc:
-    binclude "levels/darkness/assets/rnc_archives/map_5.bin"
-    
-                dc.b 0
-
-                align 2,0
-game_main:                              ; CODE XREF: j_game_main   j
-                lea     (stack_top).l,sp
-                move    #$2000,sr
-                bsr.w   game_init
-game_main_call_reset_game_state:        ; CODE XREF: restore_respawn_point+16C   j
-                                        ; show_continue_screen+198   j ...
-                bsr.w   reset_game_state
-                move.w  #$8004,(VDP_CTRL).l
-                move.w  #$8164,(VDP_CTRL).l
-                move.w  #$8230,(VDP_CTRL).l
-                move.w  #$8407,(VDP_CTRL).l
-                move.w  #$857A,(VDP_CTRL).l
-                move.w  #$8600,(VDP_CTRL).l
-                move.w  #$8700,(VDP_CTRL).l
-                move.w  #$8800,(VDP_CTRL).l
-                move.w  #$8900,(VDP_CTRL).l
-                move.w  #$8A00,(VDP_CTRL).l
-                move.w  #$8B00,(VDP_CTRL).l
-                move.w  #$8C00,(VDP_CTRL).l
-                move.w  #$8D3C,(VDP_CTRL).l
-                move.w  #$8E00,(VDP_CTRL).l
-                move.w  #$8F02,(VDP_CTRL).l
-                move.w  #$9001,(VDP_CTRL).l
-                move.w  #$9100,(VDP_CTRL).l
-                move.w  #$929C,(VDP_CTRL).l
-                jsr     (fill_palettes_black).l
-                jsr     (load_ascii_font).l
-                jsr     (clear_plane_a).l
-                jsr     (clear_plane_b).l
-                lea     (vdp_data_3aec).w,a1
-                jsr     (load_hscroll_table).l
-                jsr     (reset_vscroll).l
-                bsr.w   clear_obj_array
-                jsr     (clear_sprite_table).l
-game_main_set_demo_mode_to_0:           ; CODE XREF: play_demo_input_frame+F2   j
-                move.b  #0,(demo_mode).l
-                jsr     (run_title_and_options_menu).l
-game_main_call_set_planes_64x32:        ; CODE XREF: cheat_code+164   j
-                                        ; cheat_code+292   j ...
-                jsr     (set_planes_64x32).l
-                bsr.w   set_100_health
-                bsr.w   set_1000_bullets
-                bsr.w   set_start_lives
-game_main_set_vdp_ctrl_to_hex8c81:      ; CODE XREF: handle_level_end+E6   j
-                                        ; handle_jim_death_and_respawn+122   j
-                move.w  #$8C81,(VDP_CTRL).l ; SET_32_TILES_WIDTH_MODE
-                                        ; DISABLE_SHADOW_HIGHLIGHT_MODE
-                                        ; NO_INTERLACE_MODE
-                                        ; DISABLE_EXTERNAL_PIXEL_BUS
-                                        ; DO_VSYNC_INSTEAD_OF_PIXEL_CLOCK
-                jsr     (clear_plane_a).l
-                jsr     (clear_plane_b).l
-                jsr     (load_hud_tiles).l
-                jsr     (show_level_title_screen).l
-                bsr.w   destroy_objects_except_jim
-                cmpi.b  #1,(demo_mode).l
-                bne.w   game_main_call_load_level
-                clr.b   (frame_counter).l
-                move.l  #$BC614E,(random_seed).l
-game_main_call_load_level:              ; CODE XREF: game_main+120   j
-                bsr.w   load_level
-                bsr.w   save_respawn_point
-                bsr.w   prefill_level_view
-                bsr.w   draw_map_column_right
-                bsr.w   draw_map_row_top
-                movem.l d0-d1/a0-a1/a6,-(sp)
-                jsr     (gems_stop_all).l
-                movem.l (sp)+,d0-d1/a0-a1/a6
-                bsr.w   play_level_music
-                st      (frame_counter).l
-                bsr.w   update_jim_world_pos
-                jsr     (set_jim_level_start_anim).l
-                bsr.w   update_objects_anim
-                bsr.w   build_sprite_table
-                bsr.w   load_sprites_dma
-                bsr.w   flush_sprite_table
-                bsr.w   update_level_scroll
-                bsr.w   background_anim ; Мусорный конвейр New Junk City
-                                        ; Кот зловред на фоне What the heck
-                                        ; Эскалатор на Level 5
-                bsr.w   load_level_palette
-game_main_call_level_finish:            ; CODE XREF: game_main+2C0   j
-                jsr     (level_finish).l
-                tst.b   (song_replay_enabled).l
-                beq.s   game_main_add_1_frame_counter
-                bra.s   game_main_call_wait_all_buttons_released
-; ---------------------------------------------------------------------------
-game_main_clear_d0:                     ; CODE XREF: game_main+1C4   j
-                clr.l   d0
-                move.b  (byte_FFFDEB).l,d0
-                move.l  d0,-(sp)
-                jsr     (gems_start_song).l
-                addq.l  #4,sp
-game_main_call_wait_all_buttons_released:  ; CODE XREF: game_main+194   j
-                bsr.w   wait_all_buttons_released
-game_main_loop_call_is_joypad_button_any:  ; CODE XREF: game_main+1B2   j
-                jsr     (is_joypad_button_any).l
-                bne.s   game_main_loop_call_is_joypad_button_any
-                move.l  d0,-(sp)
-                jsr     (gems_stop_song).l
-                tst.b   (song_replay_enabled).l
-                beq.s   game_main_add_1_frame_counter
-                bra.s   game_main_clear_d0
-; ---------------------------------------------------------------------------
-game_main_add_1_frame_counter:          ; CODE XREF: game_main+192   j
-                                        ; game_main+1C2   j
-                addq.b  #1,(frame_counter).l
-                subq.b  #1,(frame_mod6_counter).l
-                bpl.s   game_main_call_pause_handler
-                move.b  #5,(frame_mod6_counter).l
-game_main_call_pause_handler:           ; CODE XREF: game_main+1D2   j
-                bsr.w   pause_handler
-                bsr.w   update_jim_world_pos
-                bsr.w   jim_platform_collision
-                bsr.w   update_jim_world_pos
-                bsr.w   jim_wall_collision
-                bsr.w   update_objects_motion
-                bsr.w   enemy_read_map
-                bsr.w   jim_object_collision
-                tst.b   (skip_requested).l
-                bne.w   play_demo_input_frame_call_destroy_all_objects
-    include "jim/code/update.s"
-                bsr.w   call_level_events_proc
-                bsr.w   bullets_count_control
-                bsr.w   health_control
-                bsr.w   update_jim_world_pos
-                bsr.w   handle_level_end
-                bsr.w   update_objects_anim_odd_frame
-                bsr.w   build_sprite_table
-                jsr     (wait_for_vblank).l
-                jsr     (play_demo_input_frame).l
-                bsr.w   update_level_scroll
-                bsr.w   load_sprites_dma
-                bsr.w   flush_sprite_table
-                bsr.w   background_anim ; Мусорный конвейр New Junk City
-                                        ; Кот зловред на фоне What the heck
-                                        ; Эскалатор на Level 5
-                bsr.w   redraw_scroll_edges
-                bsr.w   update_palette_line2_if_changed    ; Отвечает за что то связанное с палитрой
-                bra.w   game_main_call_level_finish
-; End of function game_main
+    include "levels/backmaps.inc" ; data
+    include "screens/backmaps.inc" ; data
+    include "screens/tiles.inc" ; data
+    include "levels/object_archives.inc" ; data
+    include "levels/tilemaps.inc" ; data
+    include "levels/graphics.inc" ; data
+    include "levels/maps.inc" ; data
+    include "engine/game/main.s" ; code
 
 
-; Если palette2_index сменился - заливает соответствующую палитру
-; из таблицы blue_palette (шаг $20) в 3-ю линию CRAM
-update_palette_line2_if_changed:                           ; CODE XREF: game_main+2BC   p
-                move.b  (palette2_index).l,d7
-                cmp.b   (palette2_index_loaded).l,d7
-                beq.s   locret_2459BC
-                move.b  d7,(palette2_index_loaded).l
-                clr.l   d0
-                move.b  (palette2_index).l,d0
-                lsl.w   #5,d0
-                lea     (blue_palette).l,a0
-                adda.l  d0,a0
-                move.l  a0,(palette_line2_src).l
-                bsr.w   load_palette_line2
-locret_2459BC:                          ; CODE XREF: update_palette_line2_if_changed+C   j
-                rts
-; End of function update_palette_line2_if_changed
+    include "engine/graphics/palettes/update_palette_line2_if_changed.s" ; code
 
 
     include "jim/code/world_position.s"
 
 
-handle_level_end:                           ; CODE XREF: game_main+290   p
-                tst.b   (level_end_timer).l
-                beq.w   locret_245ADA
-                cmpi.b  #$FF,(level_end_timer).l
-                beq.s   handle_level_end_test_is_chicken_boss_fight
-                subq.b  #1,(level_end_timer).l
-                bne.w   locret_245ADA
-handle_level_end_test_is_chicken_boss_fight:  ; CODE XREF: handle_level_end+12   j
-                tst.b   (is_chicken_boss_fight).l
-                bne.s   handle_level_end_set_andy_asteroids_race_result_to_1
-                tst.b   (is_jim_on_rocket).l
-                bne.s   handle_level_end_compare_selectedleveloption_with_4
-handle_level_end_set_andy_asteroids_race_result_to_1:  ; CODE XREF: handle_level_end+24   j
-                move.b  #1,(andy_asteroids_race_result).l
-handle_level_end_compare_selectedleveloption_with_4:  ; CODE XREF: handle_level_end+2C   j
-                cmpi.b  #4,(selectedLevelOption).l
-                beq.w   handle_level_end_call_fade_palettes_to_black
-                cmpi.b  #5,(selectedLevelOption).l
-                beq.w   handle_level_end_call_fade_palettes_to_black
-                cmpi.b  #$1C,(selectedLevelOption).l
-                beq.w   handle_level_end_call_fade_palettes_to_black
-                bsr.w   show_groovy_screen
-handle_level_end_call_fade_palettes_to_black:  ; CODE XREF: handle_level_end+3E   j
-                                        ; handle_level_end+4A   j ...
-                jsr     (fade_palettes_to_black).l
-                movem.l d0-d1/a0-a1/a6,-(sp)
-                jsr     (gems_stop_all).l
-                movem.l (sp)+,d0-d1/a0-a1/a6
-                bsr.w   destroy_all_objects
-                bsr.w   clear_obj_array
-                tst.b   (andy_asteroids_race_result).l
-                bne.s   handle_level_end_load_level_order_ptr_into_a0
-                move.w  #$1C,d0
-                bra.w   handle_level_end_write_selectedleveloption
-; ---------------------------------------------------------------------------
-handle_level_end_load_level_order_ptr_into_a0:  ; CODE XREF: handle_level_end+80   j
-                movea.l (level_order_ptr).l,a0
-handle_level_end_loop_load_a0_mem_into_d0:  ; CODE XREF: handle_level_end+B0   j
-                move.w  (a0)+,d0
-                cmpi.w  #0,d0
-                beq.w   handle_level_end_load_a0_mem_into_d0
-                cmpi.w  #2,d0
-                beq.w   handle_level_end_load_a0_mem_into_d0
-                cmpi.w  #$FF,d0
-                bne.s   handle_level_end_load_a0_mem_into_d0
-                jmp     ure_the_best_screen
-; ---------------------------------------------------------------------------
-                move.w  (a0)+,d0
-                bra.s   handle_level_end_loop_load_a0_mem_into_d0
-; ---------------------------------------------------------------------------
-handle_level_end_load_a0_mem_into_d0:   ; CODE XREF: handle_level_end+96   j
-                                        ; handle_level_end+9E   j ...
-                move.w  (a0)+,d0
-                move.l  a0,(level_order_ptr).l
-handle_level_end_write_selectedleveloption:  ; CODE XREF: handle_level_end+86   j
-                move.b  d0,(selectedLevelOption).l
-                jsr     (reset_vscroll).l
-                move.w  #0,d2
-                move.w  #0,d3
-                jsr     (set_hscroll).l
-                bsr.w   clear_obj_array
-                jsr     (clear_sprite_table).l
-                jsr     (nullsub_2).l
-                move.l  (sp)+,d0
-                bra.w   game_main_set_vdp_ctrl_to_hex8c81
-; ---------------------------------------------------------------------------
-locret_245ADA:                          ; CODE XREF: handle_level_end+6   j
-                                        ; handle_level_end+1A   j
-                rts
-; End of function handle_level_end
+    include "engine/level/handle_level_end.s" ; code
 
 
-call_level_events_proc:                           ; CODE XREF: game_main+280   p
-                                        ; update_teleport_frame+1E   p
-                move.l  (level_events_proc).l,-(sp)
-                rts
-; End of function call_level_events_proc
+    include "engine/level/call_level_events_proc.s" ; code
 
 
     include "jim/code/death_and_respawn.s"
@@ -1362,68 +558,7 @@ call_level_events_proc:                           ; CODE XREF: game_main+280   p
     include "jim/code/velocity.s"
 
 
-handle_map_view_mode:                             ; CODE XREF: andy_control_rocket+1F4   j
-                clr.l   (jim_current_sprite_offset).l
-                clr.b   (jim_obj_id).l
-                bsr.w   is_joypad_button_a
-                bne.w   handle_map_view_mode_test_is_jim_move_right
-                move.b  #$85,(jim_obj_id).l
-                clr.b   (map_view_mode).l
-                clr.b   (is_jim_blocked_by_enemy).l
-                bsr.w   save_respawn_point
-                cmpi.b  #7,(selectedLevelOption).l
-                bne.s   locret_246D8E
-                move.b  #$16,d0
-                bsr.w   find_obj_slot_by_id
-                beq.s   handle_map_view_mode_load_a5_into_a1
-                move.b  #$6A,d0 ; 'j'
-                bsr.w   find_obj_slot_by_id
-                bne.s   handle_map_view_mode_address_of_object_pete
-handle_map_view_mode_load_a5_into_a1:   ; CODE XREF: handle_map_view_mode+3E   j
-                movea.l a5,a1
-                clr.b   (a1)
-                bsr.w   free_obj_vram_a1
-handle_map_view_mode_address_of_object_pete:  ; CODE XREF: handle_map_view_mode+48   j
-                lea     (object_pete).l,a6
-                lea     (obj_01).l,a5
-                bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  (jim_x).l,2(a5)
-                move.w  (jim_y).l,4(a5)
-                move.w  (jim_x).l,(pete_return_x).l
-locret_246D8E:                          ; CODE XREF: handle_map_view_mode+34   j
-                rts
-; ---------------------------------------------------------------------------
-handle_map_view_mode_test_is_jim_move_right:  ; CODE XREF: handle_map_view_mode+10   j
-                tst.b   (is_jim_move_right).l
-                beq.w   handle_map_view_mode_test_is_jim_move_left
-                cmpi.w  #$130,(jim_collider_x).l
-                bcc.w   handle_map_view_mode_test_is_jim_move_left
-                addi.w  #$10,(jim_collider_x).l
-handle_map_view_mode_test_is_jim_move_left:  ; CODE XREF: handle_map_view_mode+84   j
-                                        ; handle_map_view_mode+90   j
-                tst.b   (is_jim_move_left).l
-                beq.w   handle_map_view_mode_test_is_jim_upping
-                cmpi.w  #$10,(jim_collider_x).l
-                bcs.w   handle_map_view_mode_test_is_jim_upping
-                subi.w  #$10,(jim_collider_x).l
-handle_map_view_mode_test_is_jim_upping:  ; CODE XREF: handle_map_view_mode+A2   j
-                                        ; handle_map_view_mode+AE   j
-                tst.b   (is_jim_upping).l
-                beq.w   handle_map_view_mode_test_is_jim_downing
-                cmpi.w  #$10,(jim_collider_y).l
-                bcs.w   handle_map_view_mode_test_is_jim_downing
-                subi.w  #$10,(jim_collider_y).l
-handle_map_view_mode_test_is_jim_downing:  ; CODE XREF: handle_map_view_mode+C0   j
-                                        ; handle_map_view_mode+CC   j
-                tst.b   (is_jim_downing).l
-                beq.w   locret_246E08
-                cmpi.w  #$1E0,(jim_collider_y).l
-                bcc.w   locret_246E08
-                addi.w  #$10,(jim_collider_y).l
-locret_246E08:                          ; CODE XREF: handle_map_view_mode+DE   j
-                                        ; handle_map_view_mode+EA   j
-                rts
-; End of function handle_map_view_mode
+    include "engine/camera/code/map_view.s" ; code
 
 
     include "levels/snot_a_problem/code/ropejump_velocity.s"
@@ -1439,395 +574,31 @@ locret_246E08:                          ; CODE XREF: handle_map_view_mode+DE   j
     include "jim/code/movement_input.s"
 
 
-game_init:                              ; CODE XREF: game_main+A   p
-                pea     (DIGITAL_TBL_Z80).l ; digital sample table
-                pea     (SEQUENCE_TBL_Z80).l ; sequence table
-                pea     (ENVELOPE_TBL_Z80).l
-                pea     (PATCH_TBL_Z80).l
-                jsr     (gems_init).l
-                adda.l  #$10,sp
-                movem.l d0-d1/a0-a1/a6,-(sp)
-                jsr     (gems_stop_all).l
-                movem.l (sp)+,d0-d1/a0-a1/a6
-                jsr     (joypad_init_ports).l
-                clr.b   (joypad_poll_disabled).l
-                clr.b   (run_frame_during_fade).l
-                clr.b   (byte_FF993E).l
-                move.b  #0,(demo_mode).l
-                clr.w   (demo_index).l
-                move.b  #0,(selectedLevelOption).l
-                clr.b   (cheat_mode).l
-                clr.b   (freezeability).l
-                move.b  #$32,d1 ; '2'
-                move.w  (VDP_CTRL).l,d0
-                btst    #0,d0
-                bne.s   game_init_write_video_refresh_hz
-                move.b  #$3C,d1 ; '<'
-game_init_write_video_refresh_hz:       ; CODE XREF: game_init+7A   j
-                move.b  d1,(video_refresh_hz).l
-                clr.b   (game_paused).l
-                clr.b   (start_btn_latch).l
-                cmpi.l  #$294C,(settings_init_signature).l
-                beq.s   locret_247650
-                move.l  #default_joy_cfg,(cur_joy_cfg_ptr).l
-                lea     (default_joy_cfg).w,a0
-                jsr     (joypad_reconfig).l ; Вызывается в options (связана с joypad настройкой)
-                move.b  #1,(sound_fx_enable).l
-                move.b  #1,(music_enable).l
-                move.b  #1,(difficulty_level).l
-                jsr     (init_vram_block_addr_table).l
-                move.l  #$294C,(settings_init_signature).l
-locret_247650:                          ; CODE XREF: game_init+9C   j
-                rts
-; End of function game_init
+    include "engine/game/init.s" ; code
 
 
-reset_game_state:                       ; CODE XREF: game_main:game_main_call_reset_game_state   p
-                                        ; play_demo_input_frame+EA   p ...
-                movem.l d0-d1/a0-a1/a6,-(sp)
-                jsr     (gems_stop_all).l
-                movem.l (sp)+,d0-d1/a0-a1/a6
-                bsr.w   clear_game_vars
-                bsr.w   set_100_health
-                move.l  #level_order_table,(level_order_ptr).l
-                move.b  #0,(selectedLevelOption).l
-                move.b  #1,(andy_asteroids_race_result).l
-                move.b  #3,(continues_count).l
-                move.b  (difficulty_level).l,d0
-                cmpi.b  #0,d0
-                beq.s   locret_2476AA
-                move.b  #1,(continues_count).l
-                cmpi.b  #1,d0
-                beq.s   locret_2476AA
-                clr.b   (continues_count).l
-locret_2476AA:                          ; CODE XREF: reset_game_state+42   j
-                                        ; reset_game_state+50   j
-                rts
-; End of function reset_game_state
+    include "engine/game/reset_state.s" ; code
 
 
-; полная загрузка уровня по selectedLevelOption из level_config (запись $40 байт): сброс переменных и объектов, спавн Джима,
-; стартовые камера/Джим, распаковка RNC (объекты $08, тайлы $0C, plane $1C, карта $10), указатели и флаги уровня, размеры карты;
-; в конце переход на init-процедуру уровня из поля $28
-load_level:                             ; CODE XREF: game_main:game_main_call_load_level   p
-                jsr     (clear_plane_b).l
-                move.w  #$8B00,(VDP_CTRL).l ; SET_HSCROLL_TYPE_AS_FULLSCREEN
-                                        ; FULLSCREEN_VSCROLL_MODE
-                                        ; DISABLE_EXT_INTERRUPT
-                movem.l d0-d1/a0-a1/a6,-(sp)
-                jsr     (gems_stop_all).l
-                movem.l (sp)+,d0-d1/a0-a1/a6
-                bsr.w   clear_level_vars
-                bsr.w   clear_vram_alloc_and_vars
-                bsr.w   clear_obj_array
-                bsr.w   spawn_jim_object
-                clr.l   d1
-                move.b  (selectedLevelOption).l,d1
-                mulu.w  #$40,d1 ; '@'
-                lea     (level_config).l,a6 ; Jim start X
-                adda.l  d1,a6
-                nop
-                move.w  0(a6),(camera_x).l
-                nop
-                move.w  0(a6),(view_map_x).l
-                move.w  4(a6),(jim_collider_x).l
-                move.w  #$B0,(camera_anchor_x).l
-                move.b  $3E(a6),d0
-                andi.w  #$FF,d0
-                move.w  d0,d1
-                addq.w  #3,d1
-                lsr.w   #2,d1
-                move.w  d1,(psycrow_base_speeds).l
-                move.w  d1,(psycrow_base_speed_1).l
-                move.w  d1,(psycrow_base_speed_2).l
-                move.w  d1,(psycrow_cruise_speed).l
-                lsl.w   #2,d1
-                sub.w   d0,d1
-                beq.s   load_level_write_camera_y
-                subq.w  #1,(psycrow_base_speeds).l
-                subq.w  #1,d1
-                beq.s   load_level_write_camera_y
-                subq.w  #1,(psycrow_base_speed_1).l
-                subq.w  #1,d1
-                beq.s   load_level_write_camera_y
-                subq.w  #1,(psycrow_base_speed_2).l
-load_level_write_camera_y:              ; CODE XREF: load_level+8A   j
-                                        ; load_level+94   j ...
-                move.w  2(a6),(camera_y).l
-                move.w  2(a6),(view_map_y).l
-                move.w  6(a6),(jim_collider_y).l
-                move.w  #$190,(camera_anchor_y).l
-                movea.l 8(a6),a0        ; Zadampil
-                beq.s   load_level_address_of_0_mem
-                lea     (objects_map_memory).l,a1
-                jsr     (unpack_rnc_v2).l
-load_level_address_of_0_mem:            ; CODE XREF: load_level+CA   j
-                lea     (0).w,a1
-                move.l  a1,d1
-                rol.l   #2,d1
-                lsr.w   #2,d1
-                ori.w   #$4000,d1       ; VRAM_OR_VSRAM_WRITE_MODE
-                                        ; DO_OPERATION_WITHOUT_DMA
-                swap    d1
-                move.l  d1,(VDP_CTRL).l
-                movea.l $C(a6),a0       ; Zadampil
-                lea     (M68K_RAM).l,a1
-                jsr     (unpack_rnc).l
-                move.b  $3C(a6),(level_map_on_plane_b).l
-                tst.l   $1C(a6)
-                beq.s   load_level_test_hex10_a6_mem
-                movea.l $1C(a6),a0      ; Zadampil
-                lea     ($E000).l,a1
-                tst.b   (level_map_on_plane_b).l
-                beq.s   load_level_call_pre_unpack_rnc
-                lea     ($C000).l,a1
-load_level_call_pre_unpack_rnc:         ; CODE XREF: load_level+11C   j
-                bsr.w   pre_unpack_rnc
-load_level_test_hex10_a6_mem:           ; CODE XREF: load_level+10A   j
-                tst.l   $10(a6)
-                beq.s   load_level_write_bg_anim_data_ptr
-                movea.l $10(a6),a0
-                lea     (M68K_RAM).l,a1
-                jsr     (unpack_rnc_v2).l
-load_level_write_bg_anim_data_ptr:      ; CODE XREF: load_level+12C   j
-                move.l  $14(a6),(bg_anim_data_ptr).l
-                move.w  $18(a6),(bg_anim_data_size).l
-                move.l  $24(a6),(level_pointer).l ; Level structures pointer 24+a6
-                move.l  $2C(a6),(level_events_proc).l
-                move.l  $34(a6),(level_scroll_proc).l
-                move.b  $3D(a6),d0
-                move.b  d0,d1
-                andi.b  #1,d1
-                eori.b  #1,d1
-                move.b  d1,(level_attack_enabled).l
-                move.b  d0,d1
-                andi.b  #2,d1
-                eori.b  #2,d1
-                move.b  d1,(level_flag_bit1_off).l
-                move.b  d0,d1
-                andi.b  #4,d1
-                eori.b  #4,d1
-                move.b  d1,(level_flag_bit2_off).l
-                move.b  d0,d1
-                andi.b  #8,d1
-                eori.b  #8,d1
-                move.b  d1,(level_flag_bit3_off).l
-                move.b  d0,d1
-                andi.b  #$20,d1 ; ' '
-                eori.b  #$20,d1 ; ' '
-                move.b  d1,(level_jump_enabled).l
-                move.b  d0,d1
-                andi.b  #$10,d1
-                move.b  d1,(is_tunnel_level).l
-                move.b  $1B(a6),(left_edge_mask_enabled).l
-                move.w  $30(a6),d0
-                move.w  d0,(map_width).l
-                lsl.w   #1,d0
-                move.w  d0,(map_width_x2).l
-                lsl.w   #3,d0
-                move.w  d0,(map_width_x16).l
-                move.w  $32(a6),d0
-                move.w  d0,(map_height).l
-                lsl.w   #4,d0
-                move.w  d0,(map_height_x16).l
-                move.w  (map_width_x2).l,d0
-                mulu.w  (map_height).l,d0
-                move.w  d0,(map_size_x2).l
-                bsr.w   build_map_row_pointers
-                st      (jump_hold_timer).l
-                move.l  $28(a6),-(sp)
-                rts
-; End of function load_level
+    include "engine/level/load_level.s" ; code
 
 
     include "jim/code/spawn.s"
 
 
-; заполняет level_map_pointers: 200 указателей на строки карты в M68K_RAM с шагом map_width_x2
-build_map_row_pointers:                             ; CODE XREF: load_level+20C   p
-                                        ; load_teleport_destination+11E   p ...
-                lea     (level_map_pointers).l,a0
-                lea     (M68K_RAM).l,a1
-                move.w  #$C7,d4
-build_map_row_pointers_loop_write_a0_mem:  ; CODE XREF: build_map_row_pointers+18   j
-                move.l  a1,(a0)+
-                adda.w  (map_width_x2).l,a1
-                dbf     d4,build_map_row_pointers_loop_write_a0_mem
-                rts
-; End of function build_map_row_pointers
+    include "engine/level/build_map_row_pointers.s" ; code
 
 
-clear_game_vars:                        ; CODE XREF: reset_game_state+E   p
-                                        ; cheat_code+288   p
-                lea     (level_palette_ptr).l,a0
-                move.w  #$25,d0 ; '%'
-clear_game_vars_loop_clear_a0_mem:      ; CODE XREF: clear_game_vars+C   j
-                clr.b   (a0)+
-                dbf     d0,clear_game_vars_loop_clear_a0_mem
-                rts
-; End of function clear_game_vars
+    include "engine/game/clear_vars.s" ; code
 
 
-; обнуляет $1E1 байт $FFFDA0..$FFFF80 (блок сразу за clear_vram_alloc_and_vars), в т.ч. cheat_*_used и joypad_state
-clear_level_vars:                             ; CODE XREF: load_level+1C   p
-                                        ; run_title_and_options_menu+5F2   p
-                lea     (hamster_obj_ptr).l,a0
-                move.w  #$1E0,d0
-clear_level_vars_loop_clear_a0_mem:     ; CODE XREF: clear_level_vars+C   j
-                clr.b   (a0)+
-                dbf     d0,clear_level_vars_loop_clear_a0_mem
-                rts
-; End of function clear_level_vars
+    include "engine/level/clear_level_vars.s" ; code
 
 
-; обнуляет $19E байт от vram_alloc_table ($FFFC02..$FFFD9F): таблицу занятости VRAM и заодно все переменные за ней
-clear_vram_alloc_and_vars:                             ; CODE XREF: handle_jim_death_and_respawn+14C   p
-                                        ; load_level+20   p ...
-                lea     (vram_alloc_table).l,a0
-                move.w  #$19D,d0
-clear_vram_alloc_and_vars_loop_clear_a0_mem:  ; CODE XREF: clear_vram_alloc_and_vars+C   j
-                clr.b   (a0)+
-                dbf     d0,clear_vram_alloc_and_vars_loop_clear_a0_mem
-                rts
-; End of function clear_vram_alloc_and_vars
+    include "engine/graphics/code/clear_vram_alloc_and_vars.s" ; code
 
 
-; начальное заполнение видимой карты (старт уровня, респавн): камера проезжает 23x16 px вправо и обратно,
-; дорисовывая колонки и активируя объекты (звук выключен); ракета/ropejumper/уровень 3/курица - прямая отрисовка 16x23 метатайлов
-prefill_level_view:                             ; CODE XREF: game_main+13C   p
-                                        ; handle_jim_death_and_respawn+18E   p ...
-                tst.b   (is_jim_on_rocket).l
-                bne.w   draw_view_map_direct
-                tst.b   (is_jim_ropejumper).l
-                bne.w   draw_view_map_direct
-                cmpi.b  #3,(selectedLevelOption).l
-                beq.w   draw_view_map_direct
-                tst.b   (is_chicken_boss_fight).l
-                bne.w   draw_view_map_direct
-                move.b  (sound_fx_enable).l,(saved_sound_fx_enable).l
-                clr.b   (sound_fx_enable).l
-                st      (is_map_prescrolling).l
-                clr.b   (camera_freeze_timer).l
-                move.w  #$16,d4
-prefill_level_view_push_d4:             ; CODE XREF: prefill_level_view+A0   j
-                move.w  d4,-(sp)
-                move.w  #$10,d1
-                move.w  (view_map_x).l,d0
-                add.w   (scroll_debt_x).l,d0
-                add.w   d1,d0
-                move.w  (map_width_x16).l,d7
-                subi.w  #$161,d7
-                cmp.w   d7,d0
-                bcc.w   prefill_level_view_pop_d4
-                sub.w   d1,(jim_collider_x).l
-                add.w   d1,(camera_x).l
-                add.w   d1,(scroll_debt_x).l
-                st      (scroll_redraw_right).l
-                bsr.w   update_objects_motion
-                bsr.w   update_objects_anim_odd_frame
-                bsr.w   build_sprite_table
-                bsr.w   redraw_scroll_edges
-                bsr.w   load_sprites_dma
-                bsr.w   flush_sprite_table
-prefill_level_view_pop_d4:              ; CODE XREF: prefill_level_view+6A   j
-                move.w  (sp)+,d4
-                dbf     d4,prefill_level_view_push_d4
-                move.w  #$16,d4
-prefill_level_view_push_d4_2:           ; CODE XREF: prefill_level_view+100   j
-                move.w  d4,-(sp)
-                bsr.w   update_jim_world_pos
-                addq.b  #1,(frame_counter).l
-                move.w  #$10,d1
-                move.w  (view_map_x).l,d0
-                cmpi.w  #$11,d0
-                bcs.w   prefill_level_view_pop_d4_2
-                add.w   (scroll_debt_x).l,d0
-                add.w   d1,d0
-                add.w   d1,(jim_collider_x).l
-                sub.w   d1,(camera_x).l
-                sub.w   d1,(scroll_debt_x).l
-                st      (scroll_redraw_left).l
-                bsr.w   update_objects_motion
-                bsr.w   update_objects_anim_odd_frame
-                bsr.w   build_sprite_table
-                bsr.w   redraw_scroll_edges
-                bsr.w   load_sprites_dma
-                bsr.w   flush_sprite_table
-prefill_level_view_pop_d4_2:            ; CODE XREF: prefill_level_view+C2   j
-                move.w  (sp)+,d4
-                dbf     d4,prefill_level_view_push_d4_2
-                move.b  (saved_sound_fx_enable).l,(sound_fx_enable).l
-                clr.b   (is_map_prescrolling).l
-                rts
-; ---------------------------------------------------------------------------
-draw_view_map_direct:                             ; CODE XREF: prefill_level_view+6   j
-                                        ; prefill_level_view+10   j ...
-                move.w  (view_map_y).l,d1
-                lsr.w   #3,d1
-                andi.w  #$1F,d1
-                add.w   d1,d1
-                add.w   d1,d1
-                lea     (map_row_vram_cmd).l,a3
-                adda.w  d1,a3
-                move.w  (view_map_x).l,d1
-                lsr.w   #2,d1
-                andi.w  #$7E,d1 ; '~'
-                move.w  d1,d5
-                lea     (level_map_pointers).l,a0
-                move.w  (view_map_y).l,d6
-                andi.w  #$FFF0,d6
-                lsr.w   #2,d6
-                movea.l (a0,d6.w),a0
-                move.w  (view_map_x).l,d0
-                lsr.w   #4,d0
-                adda.w  d0,a0
-                adda.w  d0,a0
-                lea     (VDP_DATA).l,a1
-                movea.l (level_pointer).l,a2
-                move.w  #$F,d2
-prefill_level_view_push_a0:             ; CODE XREF: prefill_level_view+1E6   j
-                move.l  a0,-(sp)
-                movem.w d1-d2/d5,-(sp)
-                move.l  (a3)+,d6
-                move.l  (a3)+,d7
-                move.w  #$16,d3
-prefill_level_view_load_a0_mem_into_d4:  ; CODE XREF: prefill_level_view+1D6   j
-                move.w  (a0)+,d4
-                move.l  d6,d2
-                or.w    d1,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  (a2,d4.w),(a1)
-                addq.w  #2,d1
-                andi.w  #$7E,d1 ; '~'
-                move.l  d6,d2
-                or.w    d1,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  2(a2,d4.w),(a1)
-                addq.w  #2,d1
-                andi.w  #$7E,d1 ; '~'
-                move.l  d7,d2
-                or.w    d5,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  4(a2,d4.w),(a1)
-                addq.w  #2,d5
-                andi.w  #$7E,d5 ; '~'
-                move.l  d7,d2
-                or.w    d5,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  6(a2,d4.w),(a1)
-                addq.w  #2,d5
-                andi.w  #$7E,d5 ; '~'
-                dbf     d3,prefill_level_view_load_a0_mem_into_d4
-                movem.w (sp)+,d1-d2/d5
-                movea.l (sp)+,a0
-                adda.w  (map_width_x2).l,a0
-                dbf     d2,prefill_level_view_push_a0
-                rts
-; End of function prefill_level_view
+    include "engine/level/prefill_level_view.s" ; code
 
 
     include "jim/code/follow_camera.s"
@@ -1836,933 +607,31 @@ prefill_level_view_load_a0_mem_into_d4:  ; CODE XREF: prefill_level_view+1D6   j
     include "jim/code/camera.s"
 
 
-; дорисовка краёв экрана при скролле по флагам scroll_redraw_left/right/up/down (флаг сбрасывается)
-redraw_scroll_edges:                           ; CODE XREF: game_main+2B8   p
-                                        ; prefill_level_view+92   p ...
-                tst.b   (scroll_redraw_left).l
-                beq.s   redraw_scroll_edges_test_scroll_redraw_right
-                bsr.w   draw_map_column_left
-                clr.b   (scroll_redraw_left).l
-redraw_scroll_edges_test_scroll_redraw_right:  ; CODE XREF: redraw_scroll_edges+6   j
-                tst.b   (scroll_redraw_right).l
-                beq.s   redraw_scroll_edges_test_scroll_redraw_up
-                bsr.w   draw_map_column_right
-                clr.b   (scroll_redraw_right).l
-redraw_scroll_edges_test_scroll_redraw_up:  ; CODE XREF: redraw_scroll_edges+18   j
-                tst.b   (scroll_redraw_up).l
-                beq.s   redraw_scroll_edges_test_scroll_redraw_down
-                bsr.w   draw_map_row_top
-                clr.b   (scroll_redraw_up).l
-redraw_scroll_edges_test_scroll_redraw_down:  ; CODE XREF: redraw_scroll_edges+2A   j
-                tst.b   (scroll_redraw_down).l
-                beq.s   locret_24801A
-                bsr.w   draw_map_row_bottom
-                clr.b   (scroll_redraw_down).l
-locret_24801A:                          ; CODE XREF: redraw_scroll_edges+3C   j
-                rts
-; End of function redraw_scroll_edges
+    include "engine/level/redraw_scroll_edges.s" ; code
 
 
-update_level_scroll:                             ; CODE XREF: game_main+17A   p
-                                        ; game_main+2A8   p ...
-                move.l  (level_scroll_proc).l,-(sp)
-                rts
-; End of function update_level_scroll
+    include "engine/camera/code/scroll.s" ; code
 
 
-; скролл влево: по scroll_debt_x сдвигает view_map_x на блок, рисует колонку из 16 блоков у левого края, затем spawn_column_left
-draw_map_column_left:                             ; CODE XREF: redraw_scroll_edges+8   p
-                move.w  (scroll_debt_x).l,d0
-                addi.w  #$100,d0
-                cmpi.w  #$110,d0
-                bcs.s   draw_map_column_left_compare_d0_with_hexf1
-                subi.w  #$10,(scroll_debt_x).l
-                addi.w  #$10,(view_map_x).l
-                bra.s   draw_map_column_left_load_view_map_y_into_d1
-; ---------------------------------------------------------------------------
-draw_map_column_left_compare_d0_with_hexf1:  ; CODE XREF: draw_map_column_left+E   j
-                cmpi.w  #$F1,d0
-                bcc.w   locret_24811C
-                addi.w  #$10,(scroll_debt_x).l
-                subi.w  #$10,(view_map_x).l
-draw_map_column_left_load_view_map_y_into_d1:  ; CODE XREF: draw_map_column_left+20   j
-                move.w  (view_map_y).l,d1
-                lsr.w   #3,d1
-                andi.w  #$1F,d1
-                add.w   d1,d1
-                add.w   d1,d1
-                lea     (map_row_vram_cmd).l,a3
-                adda.w  d1,a3
-                move.w  (view_map_x).l,d1
-                lsr.w   #2,d1
-                andi.w  #$7E,d1 ; '~'
-                move.w  d1,d5
-                addq.w  #2,d5
-                andi.w  #$7E,d5 ; '~'
-                lea     (level_map_pointers).l,a0
-                move.w  (view_map_y).l,d6
-                andi.w  #$FFF0,d6
-                lsr.w   #2,d6
-                movea.l (a0,d6.w),a0
-                move.w  (view_map_x).l,d0
-                lsr.w   #4,d0
-                cmpi.w  #1,d0
-                bcs.w   locret_24811C
-                adda.w  d0,a0
-                adda.w  d0,a0
-                move.l  a0,(scroll_edge_map_ptr).l
-                move.w  (map_width_x2).l,d0
-                lea     (VDP_DATA).l,a1
-                movea.l (level_pointer).l,a2
-                move.w  #$F,d3
-draw_map_column_left_load_a0_mem_into_d4:  ; CODE XREF: draw_map_column_left+F0   j
-                move.w  (a0),d4
-                move.l  (a3),d2
-                or.w    d1,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  (a2,d4.w),(a1)
-                move.l  (a3)+,d2
-                or.w    d5,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  2(a2,d4.w),(a1)
-                move.l  (a3),d2
-                or.w    d1,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  4(a2,d4.w),(a1)
-                move.l  (a3)+,d2
-                or.w    d5,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  6(a2,d4.w),(a1)
-                adda.w  d0,a0
-                dbf     d3,draw_map_column_left_load_a0_mem_into_d4
-                bsr.w   spawn_column_left
-locret_24811C:                          ; CODE XREF: draw_map_column_left+26   j
-                                        ; draw_map_column_left+88   j
-                rts
-; End of function draw_map_column_left
+    include "engine/level/draw_map_column_left.s" ; code
 
 
-; скролл вправо: по scroll_debt_x сдвигает view_map_x на блок, рисует колонку из 16 блоков на 22 блока правее view_map_x, затем spawn_column_right
-draw_map_column_right:                             ; CODE XREF: game_main+140   p
-                                        ; handle_jim_death_and_respawn+1B0   p ...
-                move.w  (scroll_debt_x).l,d0
-                addi.w  #$100,d0
-                cmpi.w  #$110,d0
-                bcs.s   draw_map_column_right_compare_d0_with_hexf1
-                subi.w  #$10,(scroll_debt_x).l
-                addi.w  #$10,(view_map_x).l
-                bra.s   draw_map_column_right_load_view_map_y_into_d1
-; ---------------------------------------------------------------------------
-draw_map_column_right_compare_d0_with_hexf1:  ; CODE XREF: draw_map_column_right+E   j
-                cmpi.w  #$F1,d0
-                bcc.w   locret_248226
-                addi.w  #$10,(scroll_debt_x).l
-                subi.w  #$10,(view_map_x).l
-draw_map_column_right_load_view_map_y_into_d1:  ; CODE XREF: draw_map_column_right+20   j
-                move.w  (view_map_y).l,d1
-                lsr.w   #3,d1
-                andi.w  #$1F,d1
-                add.w   d1,d1
-                add.w   d1,d1
-                lea     (map_row_vram_cmd).l,a3
-                adda.w  d1,a3
-                move.w  (view_map_x).l,d1
-                lsr.w   #2,d1
-                addi.w  #$58,d1 ; 'X'
-                andi.w  #$7E,d1 ; '~'
-                move.w  d1,d5
-                addq.w  #2,d5
-                andi.w  #$7E,d5 ; '~'
-                lea     (level_map_pointers).l,a0
-                move.w  (view_map_y).l,d6
-                andi.w  #$FFF0,d6
-                lsr.w   #2,d6
-                movea.l (a0,d6.w),a0
-                adda.w  #$2C,a0 ; ','
-                move.w  (view_map_x).l,d0
-                lsr.w   #4,d0
-                move.w  (map_width).l,d7
-                subi.w  #$16,d7
-                cmp.w   d7,d0
-                bcc.w   locret_248226
-                adda.w  d0,a0
-                adda.w  d0,a0
-                move.l  a0,(scroll_edge_map_ptr).l
-                move.w  (map_width_x2).l,d0
-                lea     (VDP_DATA).l,a1
-                movea.l (level_pointer).l,a2
-                move.w  #$F,d3
-draw_map_column_right_load_a0_mem_into_d4:  ; CODE XREF: draw_map_column_right+100   j
-                move.w  (a0),d4
-                move.l  (a3),d2
-                or.w    d1,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  (a2,d4.w),(a1)
-                move.l  (a3)+,d2
-                or.w    d5,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  2(a2,d4.w),(a1)
-                move.l  (a3),d2
-                or.w    d1,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  4(a2,d4.w),(a1)
-                move.l  (a3)+,d2
-                or.w    d5,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  6(a2,d4.w),(a1)
-                adda.w  d0,a0
-                dbf     d3,draw_map_column_right_load_a0_mem_into_d4
-                bsr.w   spawn_column_right
-locret_248226:                          ; CODE XREF: draw_map_column_right+26   j
-                                        ; draw_map_column_right+98   j
-                rts
-; End of function draw_map_column_right
+    include "engine/level/draw_map_column_right.s" ; code
 
 
-; скролл вниз: по scroll_debt_y сдвигает view_map_y на блок, рисует строку из 23 блоков на view_map_y+$F0, затем spawn_row_bottom
-draw_map_row_bottom:                             ; CODE XREF: redraw_scroll_edges+3E   p
-                move.w  (scroll_debt_y).l,d0
-                addi.w  #$100,d0
-                cmpi.w  #$110,d0
-                bcs.s   draw_map_row_bottom_compare_d0_with_hexf1
-                subi.w  #$10,(scroll_debt_y).l
-                addi.w  #$10,(view_map_y).l
-                bra.s   draw_map_row_bottom_load_view_map_y_into_d1
-; ---------------------------------------------------------------------------
-draw_map_row_bottom_compare_d0_with_hexf1:  ; CODE XREF: draw_map_row_bottom+E   j
-                cmpi.w  #$F1,d0
-                bcc.w   locret_24832E
-                addi.w  #$10,(scroll_debt_y).l
-                subi.w  #$10,(view_map_y).l
-draw_map_row_bottom_load_view_map_y_into_d1:  ; CODE XREF: draw_map_row_bottom+20   j
-                move.w  (view_map_y).l,d1
-                lsr.w   #3,d1
-                addi.w  #$1E,d1
-                andi.w  #$1F,d1
-                add.w   d1,d1
-                add.w   d1,d1
-                lea     (map_row_vram_cmd).l,a3
-                adda.w  d1,a3
-                move.w  (view_map_x).l,d1
-                lsr.w   #2,d1
-                andi.w  #$7E,d1 ; '~'
-                move.w  d1,d5
-                lea     (level_map_pointers).l,a0
-                move.w  (view_map_y).l,d6
-                addi.w  #$F0,d6
-                andi.w  #$FFF0,d6
-                lsr.w   #2,d6
-                movea.l (a0,d6.w),a0
-                move.w  (view_map_x).l,d0
-                lsr.w   #4,d0
-                adda.w  d0,a0
-                adda.w  d0,a0
-                move.l  a0,(scroll_edge_map_ptr).l
-                lea     (VDP_DATA).l,a1
-                movea.l (level_pointer).l,a2
-                move.l  (a3)+,d6
-                move.l  (a3),d7
-                move.w  #$16,d3
-draw_map_row_bottom_load_a0_mem_into_d4:  ; CODE XREF: draw_map_row_bottom+FE   j
-                move.w  (a0)+,d4
-                move.l  d6,d2
-                or.w    d1,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  (a2,d4.w),(a1)
-                addq.w  #2,d1
-                andi.w  #$7E,d1 ; '~'
-                move.l  d6,d2
-                or.w    d1,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  2(a2,d4.w),(a1)
-                addq.w  #2,d1
-                andi.w  #$7E,d1 ; '~'
-                move.l  d7,d2
-                or.w    d5,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  4(a2,d4.w),(a1)
-                addq.w  #2,d5
-                andi.w  #$7E,d5 ; '~'
-                move.l  d7,d2
-                or.w    d5,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  6(a2,d4.w),(a1)
-                addq.w  #2,d5
-                andi.w  #$7E,d5 ; '~'
-                dbf     d3,draw_map_row_bottom_load_a0_mem_into_d4
-                bsr.w   spawn_row_bottom
-locret_24832E:                          ; CODE XREF: draw_map_row_bottom+26   j
-                rts
-; End of function draw_map_row_bottom
+    include "engine/level/draw_map_row_bottom.s" ; code
 
 
-; скролл вверх: по scroll_debt_y сдвигает view_map_y на блок, рисует строку из 23 блоков на view_map_y, затем spawn_row_top
-draw_map_row_top:                             ; CODE XREF: game_main+144   p
-                                        ; handle_jim_death_and_respawn+1B4   p ...
-                move.w  (scroll_debt_y).l,d0
-                addi.w  #$100,d0
-                cmpi.w  #$110,d0
-                bcs.s   draw_map_row_top_compare_d0_with_hexf1
-                subi.w  #$10,(scroll_debt_y).l
-                addi.w  #$10,(view_map_y).l
-                bra.s   draw_map_row_top_load_view_map_y_into_d1
-; ---------------------------------------------------------------------------
-draw_map_row_top_compare_d0_with_hexf1:  ; CODE XREF: draw_map_row_top+E   j
-                cmpi.w  #$F1,d0
-                bcc.w   locret_24842E
-                addi.w  #$10,(scroll_debt_y).l
-                subi.w  #$10,(view_map_y).l
-draw_map_row_top_load_view_map_y_into_d1:  ; CODE XREF: draw_map_row_top+20   j
-                move.w  (view_map_y).l,d1
-                lsr.w   #3,d1
-                andi.w  #$1F,d1
-                add.w   d1,d1
-                add.w   d1,d1
-                lea     (map_row_vram_cmd).l,a3
-                adda.w  d1,a3
-                move.w  (view_map_x).l,d1
-                lsr.w   #2,d1
-                andi.w  #$7E,d1 ; '~'
-                move.w  d1,d5
-                lea     (level_map_pointers).l,a0
-                move.w  (view_map_y).l,d6
-                andi.w  #$FFF0,d6
-                lsr.w   #2,d6
-                movea.l (a0,d6.w),a0
-                move.w  (view_map_x).l,d0
-                lsr.w   #4,d0
-                adda.w  d0,a0
-                adda.w  d0,a0
-                move.l  a0,(scroll_edge_map_ptr).l
-                lea     (VDP_DATA).l,a1
-                movea.l (level_pointer).l,a2
-                move.l  (a3)+,d6
-                move.l  (a3),d7
-                move.w  #$16,d3
-draw_map_row_top_load_a0_mem_into_d4:   ; CODE XREF: draw_map_row_top+F6   j
-                move.w  (a0)+,d4
-                move.l  d6,d2
-                or.w    d1,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  (a2,d4.w),(a1)
-                addq.w  #2,d1
-                andi.w  #$7E,d1 ; '~'
-                move.l  d6,d2
-                or.w    d1,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  2(a2,d4.w),(a1)
-                addq.w  #2,d1
-                andi.w  #$7E,d1 ; '~'
-                move.l  d7,d2
-                or.w    d5,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  4(a2,d4.w),(a1)
-                addq.w  #2,d5
-                andi.w  #$7E,d5 ; '~'
-                move.l  d7,d2
-                or.w    d5,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-                move.w  6(a2,d4.w),(a1)
-                addq.w  #2,d5
-                andi.w  #$7E,d5 ; '~'
-                dbf     d3,draw_map_row_top_load_a0_mem_into_d4
-                bsr.w   spawn_row_top
-locret_24842E:                          ; CODE XREF: draw_map_row_top+26   j
-                rts
-; End of function draw_map_row_top
+    include "engine/level/draw_map_row_top.s" ; code
 
 
-flush_sprite_table:                             ; CODE XREF: game_main+176   p
-                                        ; game_main+2B0   p ...
-                move.l  (vdpregs_35D8).w,(VDP_CTRL).l
-                lea     (VDP_DATA).l,a1
-                lea     (sprite_table_buf).l,a0
-                move.w  (sprite_table_last_index).l,d4
-                beq.s   locret_24845A
-                cmpi.b  #$80,d4
-                bcc.s   locret_24845C
-flush_sprite_table_loop_write_a1_mem:   ; CODE XREF: flush_sprite_table+26   j
-                move.l  (a0)+,(a1)
-                move.l  (a0)+,(a1)
-                dbf     d4,flush_sprite_table_loop_write_a1_mem
-locret_24845A:                          ; CODE XREF: flush_sprite_table+1A   j
-                rts
-; ---------------------------------------------------------------------------
-locret_24845C:                          ; CODE XREF: flush_sprite_table+20   j
-                rts
-; End of function flush_sprite_table
+    include "engine/graphics/code/flush_sprite_table.s" ; code
 
 
-build_sprite_table_no_hud:                             ; CODE XREF: run_one_frame+E   p
-                lea     (sprite_table_buf).l,a1
-                move.w  #$901,d1
-                move.w  (camera_x).l,d7
-                move.w  (camera_y).l,d6
-                movea.l #0,a3
-                bra.w   build_sprite_table_address_of_jim_obj_id
-; End of function build_sprite_table_no_hud
+    include "engine/graphics/code/build_sprite_table_no_hud.s" ; code
 
 
-build_sprite_table:                             ; CODE XREF: game_main+16E   p
-                                        ; game_main+298   p ...
-                clr.b   (byte_FFFD2E).l
-                lea     (sprite_table_buf).l,a1
-                move.w  #$A01,d1
-                move.w  (camera_x).l,d7
-                move.w  (camera_y).l,d6
-                movea.l #0,a3
-    include "levels/andy_asteroids/code/hud.s"
-build_sprite_table_mask_f0ff_d1:        ; CODE XREF: build_sprite_table+2A   j
-                                        ; build_sprite_table+36   j
-                andi.w  #$F0FF,d1
-                ori.w   #0,d1
-                move.w  #$A1,(a1)+
-                move.w  d1,(a1)+
-                move.w  #$E6BA,(a1)+
-                move.w  #$94,(a1)+
-                addq.b  #1,d1
-                move.w  #$A1,(a1)+
-                move.w  d1,(a1)+
-                clr.w   d3
-                move.b  (jim_lives_count).l,d3
-                subi.b  #$30,d3 ; '0'
-                addi.w  #-$1980,d3
-                move.w  d3,(a1)+
-                move.w  #$9C,(a1)+
-                addq.b  #1,d1
-                andi.w  #$F0FF,d1
-                ori.w   #$400,d1
-                move.w  #$9C,(a1)+
-                move.w  d1,(a1)+
-                move.w  #$E68A,(a1)+
-                move.w  #$80,(a1)+
-                addq.b  #1,d1
-                andi.w  #$F0FF,d1
-                ori.w   #$900,d1
-                move.w  #$94,(a1)+
-                move.w  d1,(a1)+
-                move.w  #$E68C,(a1)+
-                move.w  #$90,(a1)+
-                addq.b  #1,d1
-                tst.b   (is_jim_ropejumper).l
-                bne.w   build_sprite_table_address_of_jim_obj_id
-                tst.b   (is_current_gun_plasma).l
-                beq.s   build_sprite_table_load_frame_counter_into_d4
-                move.w  #$140,(a1)+
-                move.w  d1,(a1)+
-                clr.w   d3
-                move.b  (plasma_icon_anim_offset).l,d3
-                addi.w  #-$1840,d3
-                move.w  d3,(a1)+
-                move.w  #$90,(a1)+
-                addq.b  #1,d1
-                andi.w  #$F0FF,d1
-                ori.w   #0,d1
-                move.w  #$149,(a1)+
-                move.w  d1,(a1)+
-                move.w  #$E6BA,(a1)+
-                move.w  #$A2,(a1)+
-                addq.b  #1,d1
-                clr.w   d3
-                move.b  (plasma_count_ammo).l,d3
-                move.w  #$149,(a1)+
-                move.w  d1,(a1)+
-                addi.w  #-$1980,d3
-                move.w  d3,(a1)+
-                move.w  #$AA,(a1)+
-                addq.b  #1,d1
-                bra.w   build_sprite_table_load_frame_counter_into_d4_2
-; ---------------------------------------------------------------------------
-build_sprite_table_load_frame_counter_into_d4:  ; CODE XREF: build_sprite_table+210   j
-                move.b  (frame_counter).l,d4
-                lea     (bullets_count).l,a2
-                cmpi.l  #$30313030,(a2)
-                bcc.s   build_sprite_table_clear_d2
-                cmpi.l  #$30303030,(a2)
-                bne.s   build_sprite_table_mask_hexf_d4
-                andi.b  #7,d4
-                cmpi.b  #3,d4
-                bcs.w   build_sprite_table_load_frame_counter_into_d4_2
-                bra.s   build_sprite_table_clear_d2
-; ---------------------------------------------------------------------------
-build_sprite_table_mask_hexf_d4:        ; CODE XREF: build_sprite_table+27C   j
-                andi.b  #$F,d4
-                cmpi.b  #6,d4
-                bcs.w   build_sprite_table_load_frame_counter_into_d4_2
-build_sprite_table_clear_d2:            ; CODE XREF: build_sprite_table+274   j
-                                        ; build_sprite_table+28A   j
-                clr.b   d2
-                move.w  #$A2,d4
-                move.w  #$140,(a1)+
-                move.w  d1,(a1)+
-                move.w  #$E7C0,(a1)+
-                move.w  #$90,(a1)+
-                addq.b  #1,d1
-                andi.w  #$F0FF,d1
-                ori.w   #0,d1
-                move.w  #$149,(a1)+
-                move.w  d1,(a1)+
-                move.w  #$E6BA,(a1)+
-                move.w  d4,(a1)+
-                addq.b  #1,d1
-                addq.w  #8,d4
-                clr.w   d3
-                move.b  (a2)+,d3
-                subi.b  #$30,d3 ; '0'
-                beq.s   build_sprite_table_clear_d3_2
-                move.w  #$149,(a1)+
-                move.w  d1,(a1)+
-                addi.w  #-$1980,d3
-                move.w  d3,(a1)+
-                move.w  d4,(a1)+
-                addq.w  #8,d4
-                addq.b  #1,d1
-                st      d2
-build_sprite_table_clear_d3_2:          ; CODE XREF: build_sprite_table+2CE   j
-                clr.w   d3
-                move.b  (a2)+,d3
-                subi.b  #$30,d3 ; '0'
-                tst.b   d2
-                bne.s   build_sprite_table_set_a1_mem_to_hex149
-                tst.b   d3
-                beq.s   build_sprite_table_clear_d3_3
-build_sprite_table_set_a1_mem_to_hex149:  ; CODE XREF: build_sprite_table+2EE   j
-                move.w  #$149,(a1)+
-                move.w  d1,(a1)+
-                addi.w  #-$1980,d3
-                move.w  d3,(a1)+
-                move.w  d4,(a1)+
-                addq.w  #8,d4
-                addq.b  #1,d1
-                st      d2
-build_sprite_table_clear_d3_3:          ; CODE XREF: build_sprite_table+2F2   j
-                clr.w   d3
-                move.b  (a2)+,d3
-                subi.b  #$30,d3 ; '0'
-                tst.b   d2
-                bne.s   build_sprite_table_set_a1_mem_to_hex149_2
-                tst.b   d3
-                beq.s   build_sprite_table_clear_d3_4
-build_sprite_table_set_a1_mem_to_hex149_2:  ; CODE XREF: build_sprite_table+312   j
-                move.w  #$149,(a1)+
-                move.w  d1,(a1)+
-                addi.w  #-$1980,d3
-                move.w  d3,(a1)+
-                move.w  d4,(a1)+
-                addq.w  #8,d4
-                addq.b  #1,d1
-                st      d2
-build_sprite_table_clear_d3_4:          ; CODE XREF: build_sprite_table+316   j
-                clr.w   d3
-                move.b  (a2)+,d3
-                subi.b  #$30,d3 ; '0'
-                move.w  #$149,(a1)+
-                move.w  d1,(a1)+
-                addi.w  #-$1980,d3
-                move.w  d3,(a1)+
-                move.w  d4,(a1)+
-                addq.b  #1,d1
-build_sprite_table_load_frame_counter_into_d4_2:  ; CODE XREF: build_sprite_table+25E   j
-                                        ; build_sprite_table+286   j ...
-                move.b  (frame_counter).l,d4
-                lea     (jim_health).l,a2
-                cmpi.l  #$30303135,(a2)
-                bcc.s   build_sprite_table_clear_d2_2
-                cmpi.l  #$30303035,(a2)
-                bcc.s   build_sprite_table_mask_hexf_d4_2
-                andi.b  #7,d4
-                cmpi.b  #3,d4
-                bcs.w   build_sprite_table_test_left_edge_mask_enabled
-                bra.s   build_sprite_table_clear_d2_2
-; ---------------------------------------------------------------------------
-build_sprite_table_mask_hexf_d4_2:      ; CODE XREF: build_sprite_table+35E   j
-                andi.b  #$F,d4
-                cmpi.b  #6,d4
-                bcs.w   build_sprite_table_test_left_edge_mask_enabled
-build_sprite_table_clear_d2_2:          ; CODE XREF: build_sprite_table+356   j
-                                        ; build_sprite_table+36C   j
-                clr.b   d2
-                move.w  #$CE,d4
-                andi.w  #$F0FF,d1
-                ori.w   #$500,d1
-                move.w  #$94,(a1)+
-                move.w  d1,(a1)+
-                clr.w   d3
-                move.b  (health_icon_anim_offset).l,d3
-                btst    #0,(frame_counter).l
-                beq.s   build_sprite_table_add_neg_hex196e_d3
-                addq.b  #4,d3
-                cmpi.b  #$28,d3 ; '('
-                bcs.s   build_sprite_table_write_health_icon_anim_offset
-                clr.b   d3
-build_sprite_table_write_health_icon_anim_offset:  ; CODE XREF: build_sprite_table+3A6   j
-                move.b  d3,(health_icon_anim_offset).l
-build_sprite_table_add_neg_hex196e_d3:  ; CODE XREF: build_sprite_table+39E   j
-                addi.w  #-$196E,d3
-                move.w  d3,(a1)+
-                move.w  #$BC,(a1)+
-                addq.b  #1,d1
-                andi.w  #$F0FF,d1
-                ori.w   #0,d1
-                addq.w  #1,a2
-                clr.w   d3
-                move.b  (a2)+,d3
-                subi.b  #$30,d3 ; '0'
-                tst.b   d2
-                bne.s   build_sprite_table_set_a1_mem_to_hex9d
-                tst.b   d3
-                beq.s   build_sprite_table_clear_d3_5
-build_sprite_table_set_a1_mem_to_hex9d:  ; CODE XREF: build_sprite_table+3D0   j
-                move.w  #$9D,(a1)+
-                move.w  d1,(a1)+
-                addi.w  #-$1980,d3
-                move.w  d3,(a1)+
-                move.w  d4,(a1)+
-                addq.w  #8,d4
-                addq.b  #1,d1
-                st      d2
-build_sprite_table_clear_d3_5:          ; CODE XREF: build_sprite_table+3D4   j
-                clr.w   d3
-                move.b  (a2)+,d3
-                subi.b  #$30,d3 ; '0'
-                tst.b   d2
-                bne.s   build_sprite_table_set_a1_mem_to_hex9d_2
-                tst.b   d3
-                beq.s   build_sprite_table_clear_d3_6
-build_sprite_table_set_a1_mem_to_hex9d_2:  ; CODE XREF: build_sprite_table+3F4   j
-                move.w  #$9D,(a1)+
-                move.w  d1,(a1)+
-                addi.w  #-$1980,d3
-                move.w  d3,(a1)+
-                move.w  d4,(a1)+
-                addq.w  #8,d4
-                addq.b  #1,d1
-                st      d2
-build_sprite_table_clear_d3_6:          ; CODE XREF: build_sprite_table+3F8   j
-                clr.w   d3
-                move.b  (a2)+,d3
-                subi.b  #$30,d3 ; '0'
-                move.w  #$9D,(a1)+
-                move.w  d1,(a1)+
-                addi.w  #-$1980,d3
-                move.w  d3,(a1)+
-                move.w  d4,(a1)+
-                addq.b  #1,d1
-                addq.w  #8,d4
-                move.w  #$9D,(a1)+
-                move.w  d1,(a1)+
-                move.w  #$E6BB,(a1)+
-                move.w  d4,(a1)+
-                addq.b  #1,d1
-build_sprite_table_test_left_edge_mask_enabled:  ; CODE XREF: build_sprite_table+368   j
-                                        ; build_sprite_table+376   j
-                tst.b   (left_edge_mask_enabled).l
-                beq.s   build_sprite_table_address_of_jim_obj_id
-                andi.w  #$F0FF,d1
-                ori.w   #$700,d1
-                move.w  #6,d4
-                move.w  #$80,d3
-build_sprite_table_loop_write_a1_mem:   ; CODE XREF: build_sprite_table+460   j
-                move.w  d3,(a1)+
-                move.w  d1,(a1)+
-                move.w  #$E6BC,(a1)+
-                move.w  #$80,(a1)+
-                addq.b  #1,d1
-                addi.w  #$20,d3 ; ' '
-                dbf     d4,build_sprite_table_loop_write_a1_mem
-build_sprite_table_address_of_jim_obj_id:  ; CODE XREF: build_sprite_table_no_hud+1C   j
-                                        ; build_sprite_table+196   j ...
-                lea     (jim_obj_id).l,a2
-                move.w  #$25,d0 ; '%'
-                tst.b   (is_jim_ropejumper).l
-                bne.s   build_sprite_table_test_a2_mem
-                tst.w   (andy_asteroid_hit_active).l
-                bne.s   build_sprite_table_test_a2_mem
-                cmpi.b  #$3E,(jim_state).l ; '>'
-                beq.s   build_sprite_table_test_a2_mem
-                btst    #0,(invincibility_timer).l
-                bne.w   build_sprite_table_add_hex56_a2
-build_sprite_table_test_a2_mem:         ; CODE XREF: build_sprite_table+474   j
-                                        ; build_sprite_table+47C   j ...
-                tst.b   (a2)
-                beq.w   build_sprite_table_add_hex56_a2
-                move.b  70(a2),d5
-                andi.b  #$F,d5
-                beq.s   build_sprite_table_test_bit_7_in_hex3c_a2_mem
-                btst    #0,d5
-                beq.s   build_sprite_table_test_bit_1_in_d5
-                move.w  (jim_obj_x).l,2(a2)
-build_sprite_table_test_bit_1_in_d5:    ; CODE XREF: build_sprite_table+4A8   j
-                btst    #1,d5
-                beq.s   build_sprite_table_test_bit_2_in_d5
-                move.w  (jim_obj_y).l,4(a2)
-build_sprite_table_test_bit_2_in_d5:    ; CODE XREF: build_sprite_table+4B6   j
-                btst    #2,d5
-                beq.s   build_sprite_table_test_bit_7_in_hex3c_a2_mem
-                movea.l (jim_current_sprite_offset).l,a0
-                cmpa.l  #0,a0
-                beq.w   build_sprite_table_add_hex56_a2
-                clr.w   d2
-                move.b  7(a0),d2
-                subi.w  #$80,d2
-                add.w   (jim_obj_y).l,d2
-                move.w  d2,4(a2)
-                clr.w   d2
-                move.b  6(a0),d2
-                subi.w  #$80,d2
-                btst    #0,d5
-                beq.s   build_sprite_table_test_is_jim_left_direction
-                addi.w  #$67,d2 ; 'g'
-build_sprite_table_test_is_jim_left_direction:  ; CODE XREF: build_sprite_table+4F8   j
-                tst.b   (is_jim_left_direction).l
-                beq.s   build_sprite_table_add_jim_obj_x_d2
-                neg.w   d2
-build_sprite_table_add_jim_obj_x_d2:    ; CODE XREF: build_sprite_table+504   j
-                add.w   (jim_obj_x).l,d2
-                move.w  d2,2(a2)
-build_sprite_table_test_bit_7_in_hex3c_a2_mem:  ; CODE XREF: build_sprite_table+4A2   j
-                                        ; build_sprite_table+4C4   j
-                btst    #7,$3C(a2)
-                beq.w   build_sprite_table_add_hex56_a2
-                movea.l $14(a2),a0
-                cmpa.l  #0,a0
-                beq.w   build_sprite_table_add_hex56_a2
-                btst    #5,7(a2)
-                bne.w   build_sprite_table_add_hex56_a2
-                move.w  (a0),d2
-                adda.l  #$A,a0
-                move.l  $2E(a2),d5
-                lsr.w   #5,d5
-                add.w   $1E(a2),d5
-build_sprite_table_clear_d4:            ; CODE XREF: build_sprite_table+638   j
-                clr.l   d4
-                move.w  (a0),d4         ; Zadampil a0
-                movea.l d4,a3
-                move.b  6(a2),d4
-                btst    #3,d4
-                beq.s   build_sprite_table_clear_d4_2
-                clr.w   d4
-                move.b  3(a0),d4
-                add.w   4(a2),d4
-                subi.w  #$100,d4
-                cmpi.w  #$15F,d4
-                bcc.w   build_sprite_table_add_hexa_a0_mem_d5
-                clr.w   d3
-                move.b  2(a0),d3
-                tst.b   9(a2)
-                beq.s   build_sprite_table_add_2_a2_mem_d3
-                neg.b   d3
-                sub.b   8(a3),d3
-build_sprite_table_add_2_a2_mem_d3:     ; CODE XREF: build_sprite_table+576   j
-                add.w   2(a2),d3
-                subi.w  #$80,d3
-                cmpi.w  #$1BF,d3
-                bcc.w   build_sprite_table_add_hexa_a0_mem_d5
-                bra.s   build_sprite_table_write_a1_mem
-; ---------------------------------------------------------------------------
-build_sprite_table_clear_d4_2:          ; CODE XREF: build_sprite_table+554   j
-                clr.w   d4
-                move.b  3(a0),d4
-                tst.b   $35(a2)
-                beq.s   build_sprite_table_add_4_a2_mem_d4
-                neg.b   d4
-                sub.b   9(a3),d4
-build_sprite_table_add_4_a2_mem_d4:     ; CODE XREF: build_sprite_table+59A   j
-                add.w   4(a2),d4
-                sub.w   d6,d4
-                subi.w  #$100,d4
-                add.w   (screen_shake_sprite_offset).l,d4
-                cmpi.w  #$15F,d4
-                bcc.s   build_sprite_table_add_hexa_a0_mem_d5
-                clr.w   d3
-                move.b  2(a0),d3
-                tst.b   9(a2)
-                beq.s   build_sprite_table_add_2_a2_mem_d3_2
-                neg.b   d3
-                sub.b   8(a3),d3
-build_sprite_table_add_2_a2_mem_d3_2:   ; CODE XREF: build_sprite_table+5C2   j
-                add.w   2(a2),d3
-                sub.w   d7,d3
-                cmpi.w  #$1BF,d3
-                bcc.s   build_sprite_table_add_hexa_a0_mem_d5
-                cmpi.b  #7,(selectedLevelOption).l
-                bne.s   build_sprite_table_write_a1_mem
-                move.w  d0,-(sp)
-                move.w  2(a2),d0
-                sub.w   (camera_x).l,d0
-                asr.w   #4,d0
-                addq.w  #8,d4
-                sub.w   d0,d4
-                move.w  (sp)+,d0
-                cmpi.w  #$15F,d4
-                bcc.s   build_sprite_table_add_hexa_a0_mem_d5
-build_sprite_table_write_a1_mem:        ; CODE XREF: build_sprite_table+58E   j
-                                        ; build_sprite_table+5DE   j
-                move.w  d4,(a1)+
-                andi.w  #$F0FF,d1
-                or.w    6(a3),d1
-                move.w  d1,(a1)+
-                tst.b   9(a2)
-                beq.s   build_sprite_table_test_hex35_a2_mem
-                andi.w  #$F7FF,d5
-                ori.w   #$800,d5
-build_sprite_table_test_hex35_a2_mem:   ; CODE XREF: build_sprite_table+60A   j
-                tst.b   $35(a2)
-                beq.s   build_sprite_table_write_a1_mem_2
-                andi.w  #$EFFF,d5
-                ori.w   #$1000,d5
-build_sprite_table_write_a1_mem_2:      ; CODE XREF: build_sprite_table+618   j
-                move.w  d5,(a1)+
-                sub.w   (sprite_x_offset).l,d3
-                move.w  d3,(a1)+
-                addq.b  #1,d1
-build_sprite_table_add_hexa_a0_mem_d5:  ; CODE XREF: build_sprite_table+568   j
-                                        ; build_sprite_table+58A   j ...
-                add.w   $A(a0),d5
-                adda.l  #$C,a0
-                dbf     d2,build_sprite_table_clear_d4
-build_sprite_table_add_hex56_a2:        ; CODE XREF: build_sprite_table+490   j
-                                        ; build_sprite_table+496   j ...
-                adda.w  #$56,a2 ; 'V'
-                dbf     d0,build_sprite_table_test_a2_mem
-                lea     (jim_obj_id).l,a2
-                move.w  #$25,d0 ; '%'
-                tst.b   (is_jim_ropejumper).l
-                bne.s   build_sprite_table_test_a2_mem_2
-                cmpi.b  #$3E,(jim_state).l ; '>'
-                beq.s   build_sprite_table_test_a2_mem_2
-                btst    #0,(invincibility_timer).l
-                bne.w   build_sprite_table_add_hex56_a2_2
-build_sprite_table_test_a2_mem_2:       ; CODE XREF: build_sprite_table+654   j
-                                        ; build_sprite_table+65E   j ...
-                tst.b   (a2)
-                beq.w   build_sprite_table_add_hex56_a2_2
-                btst    #7,$3C(a2)
-                bne.w   build_sprite_table_add_hex56_a2_2
-                movea.l $14(a2),a0
-                cmpa.l  #0,a0
-                beq.w   build_sprite_table_add_hex56_a2_2
-                btst    #5,7(a2)
-                bne.w   build_sprite_table_add_hex56_a2_2
-                move.w  (a0),d2
-                adda.l  #$A,a0
-                move.l  $2E(a2),d5
-                lsr.w   #5,d5
-                add.w   $1E(a2),d5
-build_sprite_table_clear_d4_3:          ; CODE XREF: build_sprite_table+798   j
-                clr.l   d4
-                move.w  (a0),d4         ; Zadampil
-                movea.l d4,a3
-                move.b  6(a2),d4
-                btst    #3,d4
-                beq.s   build_sprite_table_clear_d4_4
-                clr.w   d4
-                move.b  3(a0),d4
-                add.w   4(a2),d4
-                subi.w  #$100,d4
-                cmpi.w  #$15F,d4
-                bcc.w   build_sprite_table_add_hexa_a0_mem_d5_2
-                clr.w   d3
-                move.b  2(a0),d3
-                tst.b   9(a2)
-                beq.s   build_sprite_table_add_2_a2_mem_d3_3
-                neg.b   d3
-                sub.b   8(a3),d3
-build_sprite_table_add_2_a2_mem_d3_3:   ; CODE XREF: build_sprite_table+6D6   j
-                add.w   2(a2),d3
-                subi.w  #$80,d3
-                cmpi.w  #$1BF,d3
-                bcc.w   build_sprite_table_add_hexa_a0_mem_d5_2
-                bra.s   build_sprite_table_write_a1_mem_3
-; ---------------------------------------------------------------------------
-build_sprite_table_clear_d4_4:          ; CODE XREF: build_sprite_table+6B4   j
-                clr.w   d4
-                move.b  3(a0),d4
-                tst.b   $35(a2)
-                beq.s   build_sprite_table_add_4_a2_mem_d4_2
-                neg.b   d4
-                sub.b   9(a3),d4
-build_sprite_table_add_4_a2_mem_d4_2:   ; CODE XREF: build_sprite_table+6FA   j
-                add.w   4(a2),d4
-                sub.w   d6,d4
-                add.w   (screen_shake_sprite_offset).l,d4
-                subi.w  #$100,d4
-                cmpi.w  #$15F,d4
-                bcc.s   build_sprite_table_add_hexa_a0_mem_d5_2
-                clr.w   d3
-                move.b  2(a0),d3
-                tst.b   9(a2)
-                beq.s   build_sprite_table_add_2_a2_mem_d3_4
-                neg.b   d3
-                sub.b   8(a3),d3
-build_sprite_table_add_2_a2_mem_d3_4:   ; CODE XREF: build_sprite_table+722   j
-                add.w   2(a2),d3
-                sub.w   d7,d3
-                cmpi.w  #$1BF,d3
-                bcc.s   build_sprite_table_add_hexa_a0_mem_d5_2
-                cmpi.b  #7,(selectedLevelOption).l
-                bne.s   build_sprite_table_write_a1_mem_3
-                move.w  d0,-(sp)
-                move.w  2(a2),d0
-                sub.w   (camera_x).l,d0
-                asr.w   #4,d0
-                addq.w  #8,d4
-                sub.w   d0,d4
-                move.w  (sp)+,d0
-                cmpi.w  #$15F,d4
-                bcc.s   build_sprite_table_add_hexa_a0_mem_d5_2
-build_sprite_table_write_a1_mem_3:      ; CODE XREF: build_sprite_table+6EE   j
-                                        ; build_sprite_table+73E   j
-                move.w  d4,(a1)+
-                andi.w  #$F0FF,d1
-                or.w    6(a3),d1
-                move.w  d1,(a1)+
-                tst.b   9(a2)
-                beq.s   build_sprite_table_test_hex35_a2_mem_2
-                andi.w  #$F7FF,d5
-                ori.w   #$800,d5
-build_sprite_table_test_hex35_a2_mem_2:  ; CODE XREF: build_sprite_table+76A   j
-                tst.b   $35(a2)
-                beq.s   build_sprite_table_write_a1_mem_4
-                andi.w  #$EFFF,d5
-                ori.w   #$1000,d5
-build_sprite_table_write_a1_mem_4:      ; CODE XREF: build_sprite_table+778   j
-                move.w  d5,(a1)+
-                sub.w   (sprite_x_offset).l,d3
-                move.w  d3,(a1)+
-                addq.b  #1,d1
-build_sprite_table_add_hexa_a0_mem_d5_2:  ; CODE XREF: build_sprite_table+6C8   j
-                                        ; build_sprite_table+6EA   j ...
-                add.w   $A(a0),d5
-                adda.l  #$C,a0
-                dbf     d2,build_sprite_table_clear_d4_3
-build_sprite_table_add_hex56_a2_2:      ; CODE XREF: build_sprite_table+668   j
-                                        ; build_sprite_table+66E   j ...
-                adda.w  #$56,a2 ; 'V'
-                dbf     d0,build_sprite_table_test_a2_mem_2
-                move.w  #1,(a1)+
-                move.w  #0,(a1)+
-                move.w  #0,(a1)+
-                move.w  #1,(a1)
-                move.b  d1,(sprite_table_last_index+1).l
-                rts
-; End of function build_sprite_table
+    include "engine/graphics/code/build_sprite_table.s" ; code
 
 
     include "jim/code/object_collision.s"
@@ -2774,1156 +643,130 @@ build_sprite_table_add_hex56_a2_2:      ; CODE XREF: build_sprite_table+668   j
     include "jim/code/whip_collision.s"
 
 
-; Процедура отвечает за загрузку спрайтов
-load_sprites:                           ; CODE XREF: update_objects_anim+7C   p
-                movea.l #0,a5
-                move.l  $2E(a1),d5
-                move.w  (a0),d2
-                adda.l  #$A,a0
-load_sprites_add_1_fffbe3:              ; CODE XREF: load_sprites+50   j
-                addq.b  #1,($FFFBE3).l
-                movea.w (a0),a5
-                move.w  (a5),(a3)+
-                move.w  2(a5),(a3)+
-                move.w  4(a0),(a3)+
-                move.w  6(a0),(a3)+
-                move.w  8(a0),(a3)+
-                move.w  d5,d7
-                andi.w  #$3FFF,d7
-                addi.w  #$4000,d7
-                move.w  d7,(a3)+
-                move.w  d5,d7
-                rol.w   #2,d7
-                andi.w  #3,d7
-                addi.b  #-$80,d7
-                move.w  d7,(a3)+
-                add.w   4(a5),d5
-                adda.l  #$C,a0
-                dbf     d2,load_sprites_add_1_fffbe3
-                rts
-; End of function load_sprites
+    include "engine/graphics/code/load_sprites.s" ; code
 
 
-load_sprites_dma:                       ; CODE XREF: game_main+172   p
-                                        ; game_main+2AC   p ...
-                lea     (sprite_dma_cmd_buf).l,a0
-                lea     (VDP_CTRL).l,a1
-                move.w  (vdp_ctrl_counter).l,d4
-                beq.s   locret_249166
-                subq.b  #1,d4
-                move.w  d0,-(sp)
-                jsr     (gems_dma_start).l
-                move.w  (sp)+,d0
-                move.w  #$8174,(VDP_CTRL).l ; GENESIS_DISPLAY_MODE_BIT2
-                                        ; SET_NTSC_MODE
-                                        ; ENABLE_DMA
-                                        ; ENABLE_VBLANK
-                                        ; ENABLE_DISPLAY
-                                        ; GENESIS_DISPLAY_MODE_BIT7
-write_to_vdp_ctrl:                      ; CODE XREF: load_sprites_dma+3A   j
-                move.l  (a0)+,(a1)
-                move.l  (a0)+,(a1)
-                move.l  (a0)+,(a1)
-                move.w  (a0)+,(vdp_dma_cmd_temp).l
-                move.w  (vdp_dma_cmd_temp).l,(a1)
-                dbf     d4,write_to_vdp_ctrl
-                move.w  #$8164,(VDP_CTRL).l ; GENESIS_DISPLAY_MODE_BIT2
-                                        ; SET_NTSC_MODE
-                                        ; DISABLE_DMA
-                                        ; ENABLE_VBLANK
-                                        ; ENABLE_DISPLAY
-                                        ; GENESIS_DISPLAY_MODE_BIT7
-                move.w  d0,-(sp)
-load_sprites_dma_loop_load_vdp_ctrl_into_d0:  ; CODE XREF: load_sprites_dma+52   j
-                move.w  (VDP_CTRL).l,d0
-                btst    #1,d0
-                bne.s   load_sprites_dma_loop_load_vdp_ctrl_into_d0
-                move.w  (sp)+,d0
-                jsr     (gems_dma_end).l
-locret_249166:                          ; CODE XREF: load_sprites_dma+12   j
-                                        ; update_objects_anim_odd_frame+E   j
-                rts
-; End of function load_sprites_dma
+    include "engine/graphics/code/load_sprites_dma.s" ; code
 
 
-update_objects_anim_odd_frame:                             ; CODE XREF: game_main+294   p
-                                        ; prefill_level_view+8A   p ...
-                clr.b   (vdp_ctrl_counter+1).l
-                btst    #0,(frame_counter).l
-                beq.s   locret_249166
-; End of function update_objects_anim_odd_frame
+    include "engine/scripts/update_animation.s" ; code
 
 
-update_objects_anim:                             ; CODE XREF: game_main+16A   p
-                                        ; handle_jim_death_and_respawn+1C4   p ...
-                clr.b   (whip_hitbox_active).l
-                clr.b   (jim_skip_idle_reset).l
-                clr.b   (is_move_script).l
-                move.l  #update_objects_anim_save_script,(script_yield_addr).l ; Это место как-то связано со сменой кадров в спрайте
-                move.l  #update_objects_anim_finish_script,(script_abort_addr).l
-                clr.b   ($FFFBE3).l
-                lea     (sprite_dma_cmd_buf).l,a3
-                lea     (obj_script_cmd_table).w,a4
-                lea     (jim_obj_id).l,a1
-                move.w  #$25,d4 ; '%'
-update_objects_anim_write_dword_ff9922:  ; CODE XREF: update_objects_anim+B4   j
-                move.l  a1,(dword_FF9922).l
-                tst.b   (a1)
-                beq.s   update_objects_anim_finish_script
-                tst.l   $2E(a1)
-                bne.s   update_objects_anim_load_hex20_a1_mem_into_a2
-                bsr.w   alloc_obj_vram
-                tst.b   (a1)
-                beq.w   update_objects_anim_finish_script
-update_objects_anim_load_hex20_a1_mem_into_a2:  ; CODE XREF: update_objects_anim+4E   j
-                movea.l $20(a1),a2
-                cmpa.l  #0,a2
-                beq.w   update_objects_anim_finish_script
-                clr.l   d5
-                move.w  (a2)+,d5        ; Zadampil
-                movea.l d5,a0
-                move.l  (a0),d5
-                movea.l d5,a0
-                cmp.l   $14(a1),d5
-                beq.s   update_objects_anim_test_hex37_a1_mem
-                move.l  d5,$14(a1)
-                bsr.w   load_sprites    ; Процедура отвечает за загрузку спрайтов
-update_objects_anim_test_hex37_a1_mem:  ; CODE XREF: update_objects_anim+76   j
-                tst.b   $37(a1)
-                beq.s   update_objects_anim_loop_clear_d3
-                subq.b  #1,$37(a1)
-                bra.s   update_objects_anim_finish_script
-; ---------------------------------------------------------------------------
-update_objects_anim_loop_clear_d3:      ; CODE XREF: update_objects_anim+84   j
-                                        ; update_objects_anim+AA   j
-                clr.w   d3
-                move.b  (a2),d3
-                cmpi.b  #$EA,d3
-                bcs.s   update_objects_anim_save_script      ; Это место как-то связано со сменой кадров в спрайте
-                cmpi.b  #$FF,d3
-                bcc.s   update_objects_anim_save_script      ; Это место как-то связано со сменой кадров в спрайте
-                subi.b  #$EA,d3
-                add.w   d3,d3
-                add.w   d3,d3
-                movea.l (a4,d3.w),a6    ; Zadampil
-                jsr     (a6)
-                bra.s   update_objects_anim_loop_clear_d3
-; ---------------------------------------------------------------------------
-update_objects_anim_save_script:        ; CODE XREF: update_objects_anim+94   j
-                                        ; update_objects_anim+9A   j
-                                        ; DATA XREF: ...
-                move.l  a2,$20(a1)      ; Это место как-то связано со сменой кадров в спрайте
-update_objects_anim_finish_script:      ; CODE XREF: update_objects_anim+48   j
-                                        ; update_objects_anim+56   j ...
-                adda.w  #$56,a1 ; 'V'
-                dbf     d4,update_objects_anim_write_dword_ff9922
-                rts
-; End of function update_objects_anim
+    include "engine/scripts/commands/goto.s" ; code
 
 
-scmd_00_goto:                             ; DATA XREF: ROM:obj_script_cmd_table   o
-                addq.l  #2,a2
-                movea.l (a2),a2         ; Zadampil
-                rts
-; End of function scmd_00_goto
+    include "engine/scripts/commands/toggle_flip.s" ; code
 
 
-scmd_01_toggle_flip:                             ; DATA XREF: ROM:0000597C   o
-                addq.l  #1,a2
-                move.b  (a2)+,d0
-                beq.s   scmd_01_toggle_flip_eori_hexff_9_a1_mem
-                eori.b  #$FF,$35(a1)
-                rts
-; ---------------------------------------------------------------------------
-scmd_01_toggle_flip_eori_hexff_9_a1_mem:  ; CODE XREF: scmd_01_toggle_flip+4   j
-                eori.b  #$FF,9(a1)
-                rts
-; End of function scmd_01_toggle_flip
+    include "engine/scripts/commands/end.s" ; code
 
 
-scmd_02_end:                             ; DATA XREF: ROM:00005980   o
-                addq.l  #1,a2
-                move.b  (a2)+,d0
-                beq.s   scmd_02_end_clear_hexa_a1_mem
-                clr.l   $20(a1)
-                tst.b   (is_move_script).l
-                bne.s   locret_249266
-                move.l  (script_abort_addr).l,(sp)
-locret_249266:                          ; CODE XREF: scmd_02_end+10   j
-                                        ; scmd_02_end+24   j
-                rts
-; ---------------------------------------------------------------------------
-scmd_02_end_clear_hexa_a1_mem:          ; CODE XREF: scmd_02_end+4   j
-                clr.l   $A(a1)
-                tst.b   (is_move_script).l
-                beq.s   locret_249266
-                move.l  (script_abort_addr).l,(sp)
-                rts
-; End of function scmd_02_end
-
-
-scmd_03_set_var:                             ; DATA XREF: ROM:00005984   o
-                addq.l  #1,a2
-                move.b  (a2)+,d0
-                move.w  (a2)+,d3
-                bclr    #4,d0
-                beq.s   scmd_03_set_var_set_d7_to_m68k_ram
-                movea.l a1,a6
-                adda.w  d3,a6
-                cmpi.b  #1,d0
-                beq.s   scmd_03_set_var_load_a2_mem_into_d0_3
-                cmpi.b  #2,d0
-                beq.s   scmd_03_set_var_load_a2_mem_into_d0_2
-                bra.s   scmd_03_set_var_load_a2_mem_into_d0
-; ---------------------------------------------------------------------------
-scmd_03_set_var_set_d7_to_m68k_ram:     ; CODE XREF: scmd_03_set_var+A   j
-                move.l  #M68K_RAM,d7
-                move.w  d3,d7
-                movea.l d7,a6
-                cmpi.b  #1,d0
-                beq.s   scmd_03_set_var_load_a2_mem_into_d0_3
-                cmpi.b  #2,d0
-                beq.s   scmd_03_set_var_load_a2_mem_into_d0_2
-scmd_03_set_var_load_a2_mem_into_d0:    ; CODE XREF: scmd_03_set_var+1C   j
-                move.l  (a2)+,d0
-                move.l  d0,(a6)
-                rts
-; ---------------------------------------------------------------------------
-scmd_03_set_var_load_a2_mem_into_d0_2:  ; CODE XREF: scmd_03_set_var+1A   j
-                                        ; scmd_03_set_var+32   j
-                move.w  (a2)+,d0
-                move.w  d0,(a6)
-                rts
-; ---------------------------------------------------------------------------
-scmd_03_set_var_load_a2_mem_into_d0_3:  ; CODE XREF: scmd_03_set_var+14   j
-                                        ; scmd_03_set_var+2C   j
-                move.w  (a2)+,d0
-                move.b  d0,(a6)
-                rts
-; End of function scmd_03_set_var
+    include "engine/scripts/commands/set_var.s" ; code
 
                 align 2,0
-scmd_04_loop_or_hold:                             ; DATA XREF: ROM:00005988   o
-                addq.l  #1,a2
-                move.b  (a2)+,d3
-                bclr    #7,d3
-                beq.s   scmd_04_loop_or_hold_test_is_move_script
-                tst.b   (is_move_script).l
-                bne.s   scmd_04_loop_or_hold_write_hex36_a1_mem
-                move.b  d3,$37(a1) ;d3 - время задержки проигрывания Idle анимации Джима
-                move.l  (script_yield_addr).l,(sp)
-                rts
-; ---------------------------------------------------------------------------
-                align 2,0
-scmd_04_loop_or_hold_write_hex36_a1_mem:  ; CODE XREF: scmd_04_loop_or_hold+10   j
-                move.b  d3,$36(a1)
-                move.l  (script_yield_addr).l,(sp)
-                rts
-; ---------------------------------------------------------------------------
-scmd_04_loop_or_hold_test_is_move_script:  ; CODE XREF: scmd_04_loop_or_hold+8   j
-                tst.b   (is_move_script).l
-                bne.s   scmd_04_loop_or_hold_write_hex12_a1_mem
-                move.b  d3,$28(a1)
-                move.l  a2,$24(a1)
-                rts
-; ---------------------------------------------------------------------------
-scmd_04_loop_or_hold_write_hex12_a1_mem:  ; CODE XREF: scmd_04_loop_or_hold+30   j
-                move.b  d3,$12(a1)
-                move.l  a2,$E(a1)
-                rts
-; End of function scmd_04_loop_or_hold
+    include "engine/scripts/commands/loop_or_hold.s" ; code
 
 
-scmd_05_next:                             ; DATA XREF: ROM:0000598C   o
-                addq.l  #2,a2
-                tst.b   (is_move_script).l
-                bne.s   scmd_05_next_test_hex12_a1_mem
-                tst.b   $28(a1)
-                beq.s   locret_249320
-                subq.b  #1,$28(a1)
-                movea.l $24(a1),a2
-locret_249320:                          ; CODE XREF: scmd_05_next+E   j
-                                        ; scmd_05_next+1E   j
-                rts
-; ---------------------------------------------------------------------------
-scmd_05_next_test_hex12_a1_mem:         ; CODE XREF: scmd_05_next+8   j
-                tst.b   $12(a1)
-                beq.s   locret_249320
-                subq.b  #1,$12(a1)
-                movea.l $E(a1),a2
-                rts
-; End of function scmd_05_next
+    include "engine/scripts/commands/next.s" ; code
 
 
-scmd_06_rand_goto:                             ; DATA XREF: ROM:00005990   o
-                addq.l  #1,a2
-                move.b  (a2)+,d0
-                bsr.w   random_function
-                cmp.b   d0,d7
-                bcc.s   scmd_06_rand_goto_add_4_a2
-                movea.l (a2),a2         ; Zadampil
-                rts
-; ---------------------------------------------------------------------------
-scmd_06_rand_goto_add_4_a2:             ; CODE XREF: scmd_06_rand_goto+A   j
-                addq.l  #4,a2
-                rts
-; End of function scmd_06_rand_goto
+    include "engine/scripts/commands/random_goto.s" ; code
 
 
-scmd_07_add_pos:                             ; DATA XREF: ROM:00005994   o
-                addq.l  #1,a2
-                move.b  (a2)+,d0
-                bne.s   scmd_07_add_pos_load_a2_mem_into_d0
-                move.w  (a2)+,d0
-                tst.b   9(a1)
-                beq.s   scmd_07_add_pos_add_d0_2_a1_mem
-                neg.w   d0
-scmd_07_add_pos_add_d0_2_a1_mem:        ; CODE XREF: scmd_07_add_pos+C   j
-                add.w   d0,2(a1)
-                rts
-; ---------------------------------------------------------------------------
-scmd_07_add_pos_load_a2_mem_into_d0:    ; CODE XREF: scmd_07_add_pos+4   j
-                move.w  (a2)+,d0
-                tst.b   $35(a1)
-                beq.s   scmd_07_add_pos_add_d0_4_a1_mem
-                neg.w   d0
-scmd_07_add_pos_add_d0_4_a1_mem:        ; CODE XREF: scmd_07_add_pos+1C   j
-                add.w   d0,4(a1)
-                rts
-; End of function scmd_07_add_pos
+    include "engine/scripts/commands/add_position.s" ; code
 
 
-scmd_08_if_bit:                             ; DATA XREF: ROM:00005998   o
-                addq.l  #1,a2
-                move.b  (a2)+,d0
-                move.b  d0,d3
-                andi.w  #7,d3
-                bclr    #7,d0
-                beq.s   scmd_08_if_bit_set_d7_to_m68k_ram
-                movea.l a1,a6
-                adda.w  (a2)+,a6
-                bra.s   scmd_08_if_bit_load_a6_mem_into_d7
-; ---------------------------------------------------------------------------
-scmd_08_if_bit_set_d7_to_m68k_ram:      ; CODE XREF: scmd_08_if_bit+E   j
-                move.l  #M68K_RAM,d7
-                move.w  (a2)+,d7
-                movea.l d7,a6
-scmd_08_if_bit_load_a6_mem_into_d7:     ; CODE XREF: scmd_08_if_bit+14   j
-                move.b  (a6),d7
-                bclr    #6,d0
-                beq.s   scmd_08_if_bit_test_bit_d3_in_d7
-                btst    d3,d7
-                bne.s   scmd_08_if_bit_load_a2_mem_into_a2      ; Zadampil
-                addq.l  #4,a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_08_if_bit_test_bit_d3_in_d7:       ; CODE XREF: scmd_08_if_bit+26   j
-                btst    d3,d7
-                beq.s   scmd_08_if_bit_load_a2_mem_into_a2      ; Zadampil
-                addq.l  #4,a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_08_if_bit_load_a2_mem_into_a2:     ; CODE XREF: scmd_08_if_bit+2A   j
-                                        ; scmd_08_if_bit+32   j
-                movea.l (a2),a2         ; Zadampil
-                rts
-; End of function scmd_08_if_bit
+    include "engine/scripts/commands/if_bit.s" ; code
 
 
     include "sound/wave/code/scmd_09_sound.s"
 
 
-scmd_0A_if_cmp:                             ; DATA XREF: ROM:000059A0   o
-                addq.l  #1,a2
-                move.b  (a2)+,d0
-                move.b  d0,d3
-                andi.b  #$87,d0
-                andi.b  #$70,d3 ; 'p'
-                bclr    #7,d0
-                beq.s   scmd_0a_if_cmp_set_d7_to_m68k_ram
-                movea.l a1,a6
-                adda.w  (a2)+,a6
-                bra.s   scmd_0a_if_cmp_compare_d0_with_1
-; ---------------------------------------------------------------------------
-scmd_0a_if_cmp_set_d7_to_m68k_ram:      ; CODE XREF: scmd_0A_if_cmp+12   j
-                move.l  #M68K_RAM,d7
-                move.w  (a2)+,d7
-                movea.l d7,a6
-scmd_0a_if_cmp_compare_d0_with_1:       ; CODE XREF: scmd_0A_if_cmp+18   j
-                cmpi.b  #1,d0
-                beq.w   scmd_0a_if_cmp_load_a2_mem_into_d0_2
-                cmpi.b  #2,d0
-                beq.s   scmd_0a_if_cmp_load_a2_mem_into_d0
-                move.l  (a2)+,d0
-                cmpi.b  #$10,d3
-                beq.s   scmd_0a_if_cmp_compare_d0_with_a6_mem_3
-                cmpi.b  #$20,d3 ; ' '
-                beq.s   scmd_0a_if_cmp_compare_d0_with_a6_mem_2
-                cmpi.b  #$30,d3 ; '0'
-                beq.s   scmd_0a_if_cmp_compare_d0_with_a6_mem
-                cmp.l   (a6),d0
-                bcs.s   scmd_0a_if_cmp_load_a2_mem_into_a2      ; Zadampil
-                addq.l  #4,a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_0a_if_cmp_compare_d0_with_a6_mem:  ; CODE XREF: scmd_0A_if_cmp+44   j
-                cmp.l   (a6),d0
-                bcc.s   scmd_0a_if_cmp_load_a2_mem_into_a2      ; Zadampil
-                addq.l  #4,a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_0a_if_cmp_compare_d0_with_a6_mem_2:  ; CODE XREF: scmd_0A_if_cmp+3E   j
-                cmp.l   (a6),d0
-                bne.s   scmd_0a_if_cmp_load_a2_mem_into_a2      ; Zadampil
-                addq.l  #4,a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_0a_if_cmp_compare_d0_with_a6_mem_3:  ; CODE XREF: scmd_0A_if_cmp+38   j
-                cmp.l   (a6),d0
-                beq.s   scmd_0a_if_cmp_load_a2_mem_into_a2      ; Zadampil
-                addq.l  #4,a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_0a_if_cmp_load_a2_mem_into_a2:     ; CODE XREF: scmd_0A_if_cmp+48   j
-                                        ; scmd_0A_if_cmp+50   j ...
-                movea.l (a2),a2         ; Zadampil
-                rts
-; ---------------------------------------------------------------------------
-scmd_0a_if_cmp_load_a2_mem_into_d0:     ; CODE XREF: scmd_0A_if_cmp+30   j
-                move.w  (a2)+,d0
-                cmpi.b  #$10,d3
-                beq.s   scmd_0a_if_cmp_compare_d0_with_a6_mem_6
-                cmpi.b  #$20,d3 ; ' '
-                beq.s   scmd_0a_if_cmp_compare_d0_with_a6_mem_5
-                cmpi.b  #$30,d3 ; '0'
-                beq.s   scmd_0a_if_cmp_compare_d0_with_a6_mem_4
-                cmp.w   (a6),d0
-                bcs.s   scmd_0a_if_cmp_load_a2_mem_into_a2      ; Zadampil
-                addq.l  #4,a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_0a_if_cmp_compare_d0_with_a6_mem_4:  ; CODE XREF: scmd_0A_if_cmp+7C   j
-                cmp.w   (a6),d0
-                bcc.s   scmd_0a_if_cmp_load_a2_mem_into_a2      ; Zadampil
-                addq.l  #4,a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_0a_if_cmp_compare_d0_with_a6_mem_5:  ; CODE XREF: scmd_0A_if_cmp+76   j
-                cmp.w   (a6),d0
-                bne.s   scmd_0a_if_cmp_load_a2_mem_into_a2      ; Zadampil
-                addq.l  #4,a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_0a_if_cmp_compare_d0_with_a6_mem_6:  ; CODE XREF: scmd_0A_if_cmp+70   j
-                cmp.w   (a6),d0
-                beq.s   scmd_0a_if_cmp_load_a2_mem_into_a2      ; Zadampil
-                addq.l  #4,a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_0a_if_cmp_load_a2_mem_into_d0_2:   ; CODE XREF: scmd_0A_if_cmp+28   j
-                move.w  (a2)+,d0
-                cmpi.b  #$10,d3
-                beq.s   scmd_0a_if_cmp_compare_d0_with_a6_mem_9
-                cmpi.b  #$20,d3 ; ' '
-                beq.s   scmd_0a_if_cmp_compare_d0_with_a6_mem_8
-                cmpi.b  #$30,d3 ; '0'
-                beq.s   scmd_0a_if_cmp_compare_d0_with_a6_mem_7
-                cmp.b   (a6),d0
-                bcs.s   scmd_0a_if_cmp_load_a2_mem_into_a2      ; Zadampil
-                addq.l  #4,a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_0a_if_cmp_compare_d0_with_a6_mem_7:  ; CODE XREF: scmd_0A_if_cmp+B0   j
-                cmp.b   (a6),d0
-                bcc.s   scmd_0a_if_cmp_load_a2_mem_into_a2      ; Zadampil
-                addq.l  #4,a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_0a_if_cmp_compare_d0_with_a6_mem_8:  ; CODE XREF: scmd_0A_if_cmp+AA   j
-                cmp.b   (a6),d0
-                bne.s   scmd_0a_if_cmp_load_a2_mem_into_a2      ; Zadampil
-                addq.l  #4,a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_0a_if_cmp_compare_d0_with_a6_mem_9:  ; CODE XREF: scmd_0A_if_cmp+A4   j
-                cmp.b   (a6),d0
-                beq.s   scmd_0a_if_cmp_load_a2_mem_into_a2      ; Zadampil
-                addq.l  #4,a2
-                rts
-; End of function scmd_0A_if_cmp
+    include "engine/scripts/commands/if_compare.s" ; code
 
 
     include "jim/code/whip_effect.s"
 
 
-obj_prevent_offscreen_despawn:                           ; DATA XREF: ROM:001AC95E   o
-                                        ; ROM:001B55DE   o
-                bset    #1,$3C(a1)
-                rts
-; End of function obj_prevent_offscreen_despawn
+    include "engine/objects/code/offscreen_flags.s" ; code
 
 
-obj_allow_offscreen_despawn:                           ; DATA XREF: ROM:001A4124   o
-                                        ; ROM:001A41C4   o ...
-                bclr    #1,$3C(a1)
-                rts
-; End of function obj_allow_offscreen_despawn
+    include "engine/objects/code/gravity.s" ; code
 
 
-obj_enable_gravity:                           ; DATA XREF: ROM:001A31FC   o
-                                        ; ROM:001A327A   o ...
-                bset    #6,6(a1)
-                rts
-; End of function obj_enable_gravity
+    include "engine/objects/code/visibility.s" ; code
 
 
-obj_disable_gravity:                           ; DATA XREF: ROM:001ACC80   o
-                bclr    #6,6(a1)
-                rts
-; End of function obj_disable_gravity
+    include "engine/objects/code/flags.s" ; code
 
 
-obj_hide_sprite:                           ; DATA XREF: ROM:001A31CE   o
-                                        ; ROM:001A36A0   o ...
-                bset    #5,7(a1)
-                rts
-; End of function obj_hide_sprite
+    include "engine/objects/code/linked_position.s" ; code
 
 
-obj_show_sprite:                           ; DATA XREF: ROM:001A31D8   o
-                                        ; ROM:001A36AA   o ...
-                bclr    #5,7(a1)
-                rts
-; End of function obj_show_sprite
-
-
-obj_draw_in_first_pass:                           ; DATA XREF: ROM:001A3448   o
-                bset    #7,$3C(a1)
-                rts
-; End of function obj_draw_in_first_pass
-
-
-obj_draw_in_second_pass:                           ; DATA XREF: ROM:001A3480   o
-                bclr    #7,$3C(a1)
-                rts
-; End of function obj_draw_in_second_pass
-
-
-; Не найдено ссылок
-obj_set_flag_bit4:
-                bset    #4,6(a1)
-                rts
-; End of function obj_set_flag_bit4
-
-
-obj_clear_flag_bit4:
-                bclr    #4,6(a1)
-                rts
-; End of function obj_clear_flag_bit4
-
-
-obj_copy_linked_position:
-                move.l  $3E(a1),d7
-                beq.s   locret_249566
-                move.l  a0,-(sp)
-                movea.l d7,a0
-                move.w  2(a0),2(a1)
-                move.w  4(a0),4(a1)
-                movea.l (sp)+,a0
-locret_249566:                          ; CODE XREF: obj_copy_linked_position+4   j
-                rts
-; End of function obj_copy_linked_position
-
-
-obj_set_palette_line0:                           ; DATA XREF: ROM:001B127C   o
-                                        ; ROM:001B1286   o ...
-                andi.w  #$9FFF,$1E(a1)
-                ori.w   #0,$1E(a1)
-                rts
-; End of function obj_set_palette_line0
-
-
-obj_set_palette_line1:
-                andi.w  #$9FFF,$1E(a1)
-                ori.w   #$2000,$1E(a1)
-                rts
-; End of function obj_set_palette_line1
-
-
-obj_set_palette_line2:
-                andi.w  #$9FFF,$1E(a1)
-                ori.w   #$4000,$1E(a1)
-                rts
-; End of function obj_set_palette_line2
-
-
-obj_set_palette_line3:
-                andi.w  #$9FFF,$1E(a1)
-                ori.w   #$6000,$1E(a1)
-                rts
-; End of function obj_set_palette_line3
+    include "engine/objects/code/palette.s" ; code
 
 
     include "levels/new_junk_city/code/chuck_hit_reactions.s"
 
 
-obj_enable_ground_stop:                           ; CODE XREF: collision_with_fish_boss+1C   p
-                                        ; box_on_magnet+72   p ...
-                bset    #0,6(a1)
-                rts
-; End of function obj_enable_ground_stop
+    include "engine/objects/code/enable_ground_stop.s" ; code
 
 
     include "jim/code/stationary_whip_effect.s"
 
 
-obj_disable_ground_stop:                           ; DATA XREF: ROM:001A3250   o
-                                        ; ROM:001A3280   o ...
-                bclr    #0,6(a1)
-                rts
-; End of function obj_disable_ground_stop
+    include "engine/objects/code/disable_ground_stop.s" ; code
 
 
-script_fill_palettes_white:
-                bsr.w   fill_palettes_white
-                rts
-; End of function script_fill_palettes_white
+    include "engine/graphics/palettes/script_fill_palettes_white.s" ; code
 
 
-obj_randomize_scatter_velocity:                           ; DATA XREF: ROM:001A36DE   o
-                move.w  d7,-(sp)
-                bsr.w   random_function
-                andi.b  #$F,d7
-                subq.b  #7,d7
-                move.b  d7,$18(a1)
-                bsr.w   random_function
-                andi.b  #$F,d7
-                subi.b  #$F,d7
-                move.b  d7,$1A(a1)
-                move.w  (sp)+,d7
-                rts
-; End of function obj_randomize_scatter_velocity
+    include "engine/objects/code/launch_velocity.s" ; code
 
 
-obj_randomize_launch_speed_bytes:
-                move.w  d7,-(sp)
-                bsr.w   random_function
-                andi.b  #7,d7
-                subq.b  #4,d7
-                move.b  d7,$18(a1)
-                bsr.w   random_function
-                andi.b  #7,d7
-                subq.b  #7,d7
-                move.b  d7,$1A(a1)
-                move.w  (sp)+,d7
-                rts
-; End of function obj_randomize_launch_speed_bytes
+    include "engine/graphics/palettes/fade_step_to_death_palette.s" ; code
 
 
-fade_step_to_death_palette:
-                movem.l d0-d7/a0-a6,-(sp)
-                move.l  #$20,(VDP_CTRL).l ; ' '
-                lea     (cram_work_buf).l,a1
-                move.w  #$3F,d0 ; '?'
-fade_step_to_death_palette_loop_write_a1_mem:  ; CODE XREF: fade_step_to_death_palette+1E   j
-                move.w  (VDP_DATA).l,(a1)+
-                dbf     d0,fade_step_to_death_palette_loop_write_a1_mem
-                lea     (death_palette).l,a0
-                bsr.w   fade_cram_step
-                movem.l (sp)+,d0-d7/a0-a6
-                rts
-; End of function fade_step_to_death_palette
+    include "engine/graphics/palettes/restore_palette_lines_from_sources.s" ; code
 
 
-restore_palette_lines_from_sources:                           ; DATA XREF: ROM:001AD35A   o
-                                        ; ROM:001ADA66   o
-                move.l  a0,-(sp)
-                movea.l (palette_line0_src).l,a0
-                bsr.w   load_palette_line0
-                movea.l (palette_line1_src).l,a0
-                bsr.w   load_palette_line1
-                movea.l (palette_line2_src).l,a0
-                bsr.w   load_palette_line2
-                movea.l (palette_line3_src).l,a0
-                bsr.w   load_palette_line3
-                movea.l (sp)+,a0
-                rts
-; End of function restore_palette_lines_from_sources
+    include "engine/scripts/commands/spawn_object.s" ; code
 
 
-scmd_0B_spawn_obj:                             ; DATA XREF: ROM:000059A4   o
-                addq.l  #1,a2
-                move.b  (a2)+,d0
-                beq.w   scmd_0b_spawn_obj_call_find_free_obj_slot_ad06
-                cmpi.b  #1,d0
-                beq.w   scmd_0b_spawn_obj_call_find_free_obj_slot_ad36
-                cmpi.b  #2,d0
-                beq.w   scmd_0b_spawn_obj_call_find_free_obj_slot_ad66
-                cmpi.b  #3,d0
-                beq.w   scmd_0b_spawn_obj_call_find_free_obj_slot_ad96
-                cmpi.b  #4,d0
-                beq.s   scmd_0b_spawn_obj_test_jim_obj_id
-                bra.w   scmd_0b_spawn_obj_add_hexe_a2
-; ---------------------------------------------------------------------------
-scmd_0b_spawn_obj_test_jim_obj_id:      ; CODE XREF: scmd_0B_spawn_obj+24   j
-                tst.b   (jim_obj_id).l
-                bne.w   scmd_0b_spawn_obj_add_hexe_a2
-                lea     (jim_obj_id).l,a5
-                bra.s   scmd_0b_spawn_obj_load_a2_mem_into_a6      ; Zadampil
-; ---------------------------------------------------------------------------
-scmd_0b_spawn_obj_call_find_free_obj_slot_ad96:  ; CODE XREF: scmd_0B_spawn_obj+1C   j
-                bsr.w   find_free_obj_slot_ad96
-                bne.w   scmd_0b_spawn_obj_add_hexe_a2
-                bra.s   scmd_0b_spawn_obj_load_a2_mem_into_a6      ; Zadampil
-; ---------------------------------------------------------------------------
-scmd_0b_spawn_obj_call_find_free_obj_slot_ad36:  ; CODE XREF: scmd_0B_spawn_obj+C   j
-                bsr.w   find_free_obj_slot_ad36      ; При отключении не рисует огонь, и нет звука стрельбы
-                bne.w   scmd_0b_spawn_obj_add_hexe_a2
-                bra.s   scmd_0b_spawn_obj_load_a2_mem_into_a6      ; Zadampil
-; ---------------------------------------------------------------------------
-scmd_0b_spawn_obj_call_find_free_obj_slot_ad66:  ; CODE XREF: scmd_0B_spawn_obj+14   j
-                bsr.w   find_free_obj_slot_ad66
-                bne.w   scmd_0b_spawn_obj_add_hexe_a2
-                bra.s   scmd_0b_spawn_obj_load_a2_mem_into_a6      ; Zadampil
-; ---------------------------------------------------------------------------
-scmd_0b_spawn_obj_call_find_free_obj_slot_ad06:  ; CODE XREF: scmd_0B_spawn_obj+4   j
-                bsr.w   find_free_obj_slot_ad06
-                bne.w   scmd_0b_spawn_obj_add_hexe_a2
-scmd_0b_spawn_obj_load_a2_mem_into_a6:  ; CODE XREF: scmd_0B_spawn_obj+3A   j
-                                        ; scmd_0B_spawn_obj+44   j ...
-                movea.l (a2)+,a6        ; Zadampil
-                bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.b  (a2)+,d0
-                tst.b   9(a1)
-                beq.s   scmd_0b_spawn_obj_ext_d0
-                neg.b   d0
-scmd_0b_spawn_obj_ext_d0:               ; CODE XREF: scmd_0B_spawn_obj+6E   j
-                ext.w   d0
-                add.w   2(a1),d0
-                move.w  d0,2(a5)
-                move.b  (a2)+,d0
-                tst.b   $35(a1)
-                beq.s   scmd_0b_spawn_obj_ext_d0_2
-                neg.b   d0
-scmd_0b_spawn_obj_ext_d0_2:             ; CODE XREF: scmd_0B_spawn_obj+82   j
-                ext.w   d0
-                add.w   4(a1),d0
-                move.w  d0,4(a5)
-                move.b  9(a1),9(a5)
-                move.b  $35(a1),$35(a5)
-                move.l  (a2)+,d0
-                beq.s   scmd_0b_spawn_obj_load_a2_mem_into_d0
-                move.l  d0,$20(a5)
-scmd_0b_spawn_obj_load_a2_mem_into_d0:  ; CODE XREF: scmd_0B_spawn_obj+9E   j
-                move.l  (a2)+,d0
-                beq.w   locret_249740
-                move.l  d0,$A(a5)
-locret_249740:                          ; CODE XREF: scmd_0B_spawn_obj+A6   j
-                rts
-; ---------------------------------------------------------------------------
-scmd_0b_spawn_obj_add_hexe_a2:          ; CODE XREF: scmd_0B_spawn_obj+26   j
-                                        ; scmd_0B_spawn_obj+30   j ...
-                adda.l  #$E,a2
-                rts
-; End of function scmd_0B_spawn_obj
+    include "engine/scripts/commands/delete.s" ; code
 
 
-scmd_0C_delete:                             ; DATA XREF: ROM:000059A8   o
-                addq.l  #2,a2
-                clr.b   (a1)
-                bsr.w   free_obj_vram_a1
-                move.l  (script_abort_addr).l,(sp)
-                rts
-; End of function scmd_0C_delete
-
-
-scmd_0D_face_jim:                             ; DATA XREF: ROM:000059AC   o
-                addq.l  #2,a2
-                clr.b   9(a1)
-                move.w  (jim_x).l,d0
-                cmp.w   2(a1),d0
-                bcc.s   locret_249770
-                st      9(a1)
-locret_249770:                          ; CODE XREF: scmd_0D_face_jim+10   j
-                rts
-; End of function scmd_0D_face_jim
+    include "engine/scripts/commands/face_jim.s" ; code
 
 
     include "jim/code/default_animation.s"
 
 
-scmd_0F_chase_jim:                             ; CODE XREF: update_psycrow+11E   p
-                                        ; DATA XREF: ROM:000059B4   o
-                addq.w  #1,a2
-                move.b  (a2)+,d0
-                move.b  d0,d3
-                lsr.b   #1,d0
-                add.b   d3,d0
-                move.b  (a2)+,d1
-                neg.b   d1
-                ext.w   d1
-                add.w   4(a1),d1
-                bmi.s   scmd_0f_chase_jim_compare_hex1a_a1_mem_with_hex10
-                cmp.w   (jim_y).l,d1
-                bcs.s   scmd_0f_chase_jim_compare_hex1a_a1_mem_with_hex10
-                cmpi.b  #$F0,$1A(a1)
-                blt.s   scmd_0f_chase_jim_load_a2_mem_into_d1
-                neg.b   d0
-                bra.s   scmd_0f_chase_jim_add_d0_hex1a_a1_mem
-; ---------------------------------------------------------------------------
-scmd_0f_chase_jim_compare_hex1a_a1_mem_with_hex10:  ; CODE XREF: scmd_0F_chase_jim+14   j
-                                        ; scmd_0F_chase_jim+1C   j
-                cmpi.b  #$10,$1A(a1)
-                bgt.s   scmd_0f_chase_jim_load_a2_mem_into_d1
-scmd_0f_chase_jim_add_d0_hex1a_a1_mem:  ; CODE XREF: scmd_0F_chase_jim+28   j
-                add.b   d0,$1A(a1)
-scmd_0f_chase_jim_load_a2_mem_into_d1:  ; CODE XREF: scmd_0F_chase_jim+24   j
-                                        ; scmd_0F_chase_jim+30   j
-                move.b  (a2)+,d1
-                neg.b   d1
-                ext.w   d1
-                add.w   2(a1),d1
-                bmi.s   scmd_0f_chase_jim_compare_hex18_a1_mem_with_6
-                cmp.w   (jim_x).l,d1
-                bcs.s   scmd_0f_chase_jim_compare_hex18_a1_mem_with_6
-                cmpi.b  #$FA,$18(a1)
-                blt.s   locret_249934
-                neg.b   d3
-                bra.s   scmd_0f_chase_jim_add_d3_hex18_a1_mem
-; ---------------------------------------------------------------------------
-scmd_0f_chase_jim_compare_hex18_a1_mem_with_6:  ; CODE XREF: scmd_0F_chase_jim+40   j
-                                        ; scmd_0F_chase_jim+48   j
-                cmpi.b  #6,$18(a1)
-                bgt.s   locret_249934
-scmd_0f_chase_jim_add_d3_hex18_a1_mem:  ; CODE XREF: scmd_0F_chase_jim+54   j
-                add.b   d3,$18(a1)
-locret_249934:                          ; CODE XREF: scmd_0F_chase_jim+50   j
-                                        ; scmd_0F_chase_jim+5C   j
-                rts
-; End of function scmd_0F_chase_jim
+    include "engine/scripts/commands/chase_jim.s" ; code
 
 
-scmd_10_add_var:                             ; DATA XREF: ROM:000059B8   o
-                addq.l  #1,a2
-                move.b  (a2)+,d0
-                move.w  (a2)+,d3
-                bclr    #6,d0
-                beq.s   scmd_10_add_var_set_d7_to_m68k_ram
-                movea.l a1,a6
-                adda.w  d3,a6
-                bra.s   scmd_10_add_var_clear_bit_7_in_d0
-; ---------------------------------------------------------------------------
-scmd_10_add_var_set_d7_to_m68k_ram:     ; CODE XREF: scmd_10_add_var+A   j
-                move.l  #M68K_RAM,d7
-                move.w  d3,d7
-                movea.l d7,a6
-scmd_10_add_var_clear_bit_7_in_d0:      ; CODE XREF: scmd_10_add_var+10   j
-                bclr    #7,d0
-                bne.s   scmd_10_add_var_compare_d0_with_1
-                cmpi.b  #1,d0
-                beq.s   scmd_10_add_var_load_a2_mem_into_d0_2
-                cmpi.b  #2,d0
-                beq.s   scmd_10_add_var_load_a2_mem_into_d0
-                move.l  (a2)+,d0
-                add.l   d0,(a6)
-                rts
-; ---------------------------------------------------------------------------
-scmd_10_add_var_load_a2_mem_into_d0:    ; CODE XREF: scmd_10_add_var+2C   j
-                move.w  (a2)+,d0
-                add.w   d0,(a6)
-                rts
-; ---------------------------------------------------------------------------
-scmd_10_add_var_load_a2_mem_into_d0_2:  ; CODE XREF: scmd_10_add_var+26   j
-                move.w  (a2)+,d0
-                add.b   d0,(a6)
-                rts
-; ---------------------------------------------------------------------------
-scmd_10_add_var_compare_d0_with_1:      ; CODE XREF: scmd_10_add_var+20   j
-                cmpi.b  #1,d0
-                beq.s   scmd_10_add_var_load_a2_mem_into_d0_4
-                cmpi.b  #2,d0
-                beq.s   scmd_10_add_var_load_a2_mem_into_d0_3
-                move.l  (a2)+,d0
-                sub.l   d0,(a6)
-                rts
-; ---------------------------------------------------------------------------
-scmd_10_add_var_load_a2_mem_into_d0_3:  ; CODE XREF: scmd_10_add_var+4A   j
-                move.w  (a2)+,d0
-                sub.w   d0,(a6)
-                rts
-; ---------------------------------------------------------------------------
-scmd_10_add_var_load_a2_mem_into_d0_4:  ; CODE XREF: scmd_10_add_var+44   j
-                move.w  (a2)+,d0
-                sub.b   d0,(a6)
-                rts
-; End of function scmd_10_add_var
+    include "engine/scripts/commands/add_var.s" ; code
 
 
-scmd_11_call:                           ; DATA XREF: ROM:000059BC   o
-                addq.l  #2,a2
-                move.l  (a2)+,-(sp)     ; zadampil
-                rts
-; End of function scmd_11_call
+    include "engine/scripts/commands/call.s" ; code
 
 
-scmd_12_gosub_return:                           ; DATA XREF: ROM:000059C0   o
-                tst.b   (is_move_script).l
-                bne.s   scmd_12_gosub_return_add_1_a2
-                addq.l  #1,a2
-                move.b  (a2)+,d0
-                bclr    #7,d0
-                beq.s   scmd_12_gosub_return_load_a2_mem_into_d0      ; zadampil
-                movea.l $38(a1),a2      ; addr from ram to a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_12_gosub_return_load_a2_mem_into_d0:  ; CODE XREF: scmd_12_gosub_return+10   j
-                move.l  (a2)+,d0        ; zadampil
-                move.l  a2,$38(a1)
-                movea.l d0,a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_12_gosub_return_add_1_a2:          ; CODE XREF: scmd_12_gosub_return+6   j
-                addq.l  #1,a2
-                move.b  (a2)+,d0
-                bclr    #7,d0
-                beq.s   scmd_12_gosub_return_load_a2_mem_into_d0_2      ; zadampil
-                movea.l $4C(a1),a2      ; addr from ram to a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_12_gosub_return_load_a2_mem_into_d0_2:  ; CODE XREF: scmd_12_gosub_return+2A   j
-                move.l  (a2)+,d0        ; zadampil
-                move.l  a2,$4C(a1)
-                movea.l d0,a2
-                rts
-; End of function scmd_12_gosub_return
+    include "engine/scripts/commands/gosub_return.s" ; code
 
 
-scmd_13_if_jim_near_x:                             ; DATA XREF: ROM:000059C4   o
-                addq.l  #1,a2
-                clr.w   d0
-                move.b  (a2)+,d0
-                cmpi.b  #$FF,d0
-                bne.s   scmd_13_if_jim_near_x_load_jim_x_into_d3
-                move.w  #$140,d0
-scmd_13_if_jim_near_x_load_jim_x_into_d3:  ; CODE XREF: scmd_13_if_jim_near_x+A   j
-                move.w  (jim_x).l,d3
-                sub.w   2(a1),d3
-                bcc.w   scmd_13_if_jim_near_x_compare_d0_with_d3
-                neg.w   d3
-scmd_13_if_jim_near_x_compare_d0_with_d3:  ; CODE XREF: scmd_13_if_jim_near_x+1A   j
-                cmp.w   d3,d0
-                bcc.s   scmd_13_if_jim_near_x_load_a2_mem_into_a2      ; Zadampil
-                addq.l  #4,a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_13_if_jim_near_x_load_a2_mem_into_a2:  ; CODE XREF: scmd_13_if_jim_near_x+22   j
-                movea.l (a2),a2         ; Zadampil
-                rts
-; End of function scmd_13_if_jim_near_x
+    include "engine/scripts/commands/if_jim_near_x.s" ; code
 
 
-scmd_14_if_jim_near_y:                             ; DATA XREF: ROM:000059C8   o
-                addq.l  #1,a2
-                clr.w   d0
-                move.b  (a2)+,d0
-                move.w  (jim_y).l,d3
-                sub.w   4(a1),d3
-                bcc.w   scmd_14_if_jim_near_y_compare_d0_with_d3
-                neg.w   d3
-scmd_14_if_jim_near_y_compare_d0_with_d3:  ; CODE XREF: scmd_14_if_jim_near_y+10   j
-                cmp.w   d3,d0
-                bcc.s   scmd_14_if_jim_near_y_load_a2_mem_into_a2
-                addq.l  #4,a2
-                rts
-; ---------------------------------------------------------------------------
-scmd_14_if_jim_near_y_load_a2_mem_into_a2:  ; CODE XREF: scmd_14_if_jim_near_y+18   j
-                movea.l (a2),a2
-                rts
-; End of function scmd_14_if_jim_near_y
+    include "engine/scripts/commands/if_jim_near_y.s" ; code
 
 
-; выделение VRAM объекту a1: ищет в vram_alloc_table obj+$29 (+1) подряд свободных блоков, помечает $FF,
-; obj+$2A = указатель на первый блок, obj+$2E = адрес из vram_block_addr_table; нет места - restore_obj_spawner_a1 и объект удаляется
-alloc_obj_vram:                             ; CODE XREF: update_objects_anim+50   p
-                                        ; alloc_missing_obj_vram+18   p
-                                        ; DATA XREF: ...
-                movem.l d0-d1,-(sp)
-                lea     (vram_alloc_table).l,a6
-                clr.w   d1
-                move.b  $29(a1),d1
-                move.w  #$7F,d0
-                sub.w   d1,d0
-alloc_obj_vram_test_a6_mem:             ; CODE XREF: alloc_obj_vram:alloc_obj_vram_loop_d0   j
-                tst.b   (a6)+
-                beq.s   alloc_obj_vram_test_d1
-alloc_obj_vram_loop_d0:                 ; CODE XREF: alloc_obj_vram+34   j
-                                        ; alloc_obj_vram+42   j ...
-                dbf     d0,alloc_obj_vram_test_a6_mem
-                jsr     (restore_obj_spawner_a1).l
-                clr.b   (a1)
-                movem.l (sp)+,d0-d1
-                rts
-; ---------------------------------------------------------------------------
-alloc_obj_vram_test_d1:                 ; CODE XREF: alloc_obj_vram+18   j
-                tst.b   d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   (a6)
-                bne.s   alloc_obj_vram_loop_d0
-                cmpi.b  #1,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   1(a6)
-                bne.s   alloc_obj_vram_loop_d0
-                cmpi.b  #2,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   2(a6)
-                bne.s   alloc_obj_vram_loop_d0
-                cmpi.b  #3,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   3(a6)
-                bne.s   alloc_obj_vram_loop_d0
-                cmpi.b  #4,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   4(a6)
-                bne.s   alloc_obj_vram_loop_d0
-                cmpi.b  #5,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   5(a6)
-                bne.s   alloc_obj_vram_loop_d0
-                cmpi.b  #6,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   6(a6)
-                bne.s   alloc_obj_vram_loop_d0
-                cmpi.b  #7,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   7(a6)
-                bne.s   alloc_obj_vram_loop_d0
-                cmpi.b  #8,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   8(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #9,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   9(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$A,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $A(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$B,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $B(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$C,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $C(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$D,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $D(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$E,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $E(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$F,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $F(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$10,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $10(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$11,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $11(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$12,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $12(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$13,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $13(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$14,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $14(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$15,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $15(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$16,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $16(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$17,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $17(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$18,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $18(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$19,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $19(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$1A,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $1A(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$1B,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $1B(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$1C,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $1C(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$1D,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $1D(a6)
-                bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$1E,d1
-                beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $1E(a6)
-                bne.w   alloc_obj_vram_loop_d0
-alloc_obj_vram_sub_1_a6:                ; CODE XREF: alloc_obj_vram+2E   j
-                                        ; alloc_obj_vram+3A   j ...
-                subq.l  #1,a6
-                move.l  a6,$2A(a1)
-                move.l  a6,d0
-alloc_obj_vram_loop_set_a6_mem:         ; CODE XREF: alloc_obj_vram+212   j
-                st      (a6)+
-                dbf     d1,alloc_obj_vram_loop_set_a6_mem
-                subi.l  #vram_alloc_table,d0
-                add.w   d0,d0
-                add.w   d0,d0
-                lea     (vram_block_addr_table).l,a6
-                move.l  (a6,d0.w),$2E(a1)
-                movem.l (sp)+,d0-d1
-                rts
-; End of function alloc_obj_vram
+    include "engine/objects/code/alloc_vram.s" ; code
 
 
     include "jim/code/wall_collision.s"
 
 
-draw_view_map_with_frame_offset:
-                movem.l d0-d7/a0-a6,-(sp)
-                clr.w   d7
-                move.b  (frame_counter).l,d7
-                lsl.w   #3,d7
-                move.w  (a0),d0
-                move.w  d7,(a0)
-                movem.l d0/a0,-(sp)
-                bsr.w   draw_view_map_direct
-                movem.l (sp)+,d0/a0
-                move.w  d0,(a0)
-                movem.l (sp)+,d0-d7/a0-a6
-                rts
-; End of function draw_view_map_with_frame_offset
+    include "engine/level/draw_view_map_with_frame_offset.s" ; code
 
 
     include "levels/snot_a_problem/code/ropejump_gravity.s"
@@ -3931,11 +774,7 @@ draw_view_map_with_frame_offset:
     include "jim/code/platform_collision.s"
 
 
-draw_view_map_with_frame_offset_a4:
-                movem.l d0-d7/a0-a6,-(sp)
-                movea.l a4,a0
-                bra.s   draw_view_map_with_frame_offset_a0_clear_d7
-; End of function draw_view_map_with_frame_offset_a4
+    include "engine/level/draw_view_map_with_frame_offset_a4.s" ; code
 
 
 nullsub_1:                              ; CODE XREF: jim_platform_collision+E6   p
@@ -3944,972 +783,51 @@ nullsub_1:                              ; CODE XREF: jim_platform_collision+E6  
 ; End of function nullsub_1
 
 
-draw_view_map_with_frame_offset_a0:
-                movem.l d0-d7/a0-a6,-(sp)
-draw_view_map_with_frame_offset_a0_clear_d7:  ; CODE XREF: draw_view_map_with_frame_offset_a4+6   j
-                clr.w   d7
-                move.b  (frame_counter).l,d7
-                lsl.w   #3,d7
-                move.w  (a0),d0
-                move.w  d7,(a0)
-                movem.l d0/a0,-(sp)
-                bsr.w   draw_view_map_direct
-                movem.l (sp)+,d0/a0
-                move.w  d0,(a0)
-                movem.l (sp)+,d0-d7/a0-a6
-                rts
-; End of function draw_view_map_with_frame_offset_a0
+    include "engine/level/draw_view_map_with_frame_offset_a0.s" ; code
 
-; AI Враги читают карту уровня
-enemy_read_map:                             ; CODE XREF: game_main+1F4   p
-                                        ; update_teleport_frame+16   p
-                                        ; DATA XREF: ...
-                lea     (platforms).w,a2
-                lea     (level_map_pointers).l,a3
-                lea     (obj_01).l,a0
-                move.w  #$24,d4 ; '$'
-enemy_read_map_test_a0_mem:             ; CODE XREF: enemy_read_map+26C   j
-                tst.b   (a0)
-                beq.w   enemy_read_map_add_hex56_a0
-                tst.l   $14(a0)
-                beq.w   enemy_read_map_add_hex56_a0
-                clr.b   $3D(a0)
-                bclr    #4,7(a0)
-                btst    #3,$3C(a0)
-                beq.w   enemy_read_map_test_bit_0_in_6_a0_mem
-                move.w  (map_height_x16).l,d0
-                subi.w  #$80,d0
-                cmp.w   4(a0),d0
-                beq.w   enemy_read_map_add_hex56_a0
-                bcs.w   enemy_read_map_add_hex56_a0
-                lea     (objects_map_memory).l,a1
-                move.w  4(a0),d6
-                move.w  d6,d7
-                subi.w  #$10,d7
-                subi.w  #$F0,d6
-                andi.w  #$FFF0,d6
-                lsr.w   #2,d6
-                movea.l (a3,d6.w),a4
-                move.w  2(a0),d0
-                move.w  d0,d2
-                addi.w  #$10,d0
-                andi.w  #$F,d2
-                lsr.w   #4,d0
-                adda.w  d0,a4
-                adda.w  d0,a4
-                move.w  a4,d0
-                cmp.w   (map_size_x2).l,d0
-                bcc.w   enemy_read_map_test_bit_1_in_hex3c_a0_mem
-                move.w  (a4),d3
-                lsr.w   #1,d3
-                adda.w  d3,a1
-                clr.w   d5
-                move.b  (a1)+,d5
-                lsl.w   #4,d5
-                add.w   d2,d5
-                move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
-                bne.w   enemy_read_map_load_a0_into_a1
-                clr.w   d5
-                move.b  (a1)+,d5
-                lsl.w   #4,d5
-                add.w   d2,d5
-                move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
-                bne.w   enemy_read_map_load_a0_into_a1
-                move.b  (a1)+,d0
-                move.b  d0,$3D(a0)
-                cmpi.b  #$F0,d0
-                bcc.w   enemy_read_map_load_a0_into_a1
-                bra.w   enemy_read_map_add_hex56_a0
-; ---------------------------------------------------------------------------
-enemy_read_map_load_a0_into_a1:         ; CODE XREF: enemy_read_map+A0   j
-                                        ; enemy_read_map+B4   j ...
-                movea.l a0,a1
-                bsr.w   free_obj_vram_a1
-                jsr     (replace_obj_with_whip_fx_a1).l
-                bra.w   enemy_read_map_add_hex56_a0
-; ---------------------------------------------------------------------------
-enemy_read_map_test_bit_0_in_6_a0_mem:  ; CODE XREF: enemy_read_map+32   j
-                btst    #0,6(a0)
-                beq.w   enemy_read_map_add_hex56_a0
-                tst.l   $14(a0)
-                beq.w   enemy_read_map_add_hex56_a0
-                move.w  (map_height_x16).l,d0
-                addi.w  #$100,d0
-                cmp.w   4(a0),d0
-                bcs.w   enemy_read_map_test_bit_1_in_hex3c_a0_mem
-                lea     (objects_map_memory).l,a1
-                move.w  4(a0),d6
-                cmpi.w  #$100,d6
-                bcs.w   enemy_read_map_test_bit_7_in_6_a0_mem
-                move.w  d6,d7
-                subi.w  #$10,d7
-                subi.w  #$F0,d6
-                andi.w  #$FFF0,d6
-                lsr.w   #2,d6
-                movea.l (a3,d6.w),a4
-                move.w  2(a0),d0
-                move.w  d0,d2
-                addi.w  #$10,d0
-                andi.w  #$F,d2
-                lsr.w   #4,d0
-                adda.w  d0,a4
-                adda.w  d0,a4
-                move.w  a4,d0
-                cmp.w   (map_size_x2).l,d0
-                bcc.w   enemy_read_map_test_bit_1_in_hex3c_a0_mem
-                move.w  (a4),d3
-                lsr.w   #1,d3
-                move.b  2(a1,d3.w),$3D(a0)
-                clr.w   d5
-                move.b  (a1,d3.w),d5
-                move.b  d5,8(a0)
-                lsl.w   #4,d5
-                add.w   d2,d5
-                move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
-                bne.w   enemy_read_map_write_hex3d_a0_mem
-                clr.w   d5
-                move.b  1(a1,d3.w),d5
-                move.b  d5,8(a0)
-                lsl.w   #4,d5
-                add.w   d2,d5
-                move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
-                bne.w   enemy_read_map_write_hex3d_a0_mem
-                adda.w  (map_width_x2).l,a4
-                addi.w  #$10,d7
-                move.w  a4,d0
-                cmp.w   (map_size_x2).l,d0
-                bcc.w   enemy_read_map_test_bit_1_in_hex3c_a0_mem
-                move.w  (a4),d3
-                lsr.w   #1,d3
-                clr.w   d5
-                move.b  (a1,d3.w),d5
-                move.b  d5,8(a0)
-                lsl.w   #4,d5
-                add.w   d2,d5
-                move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
-                bne.s   enemy_read_map_write_hex3d_a0_mem
-                clr.w   d5
-                move.b  1(a1,d3.w),d5
-                move.b  d5,8(a0)
-                lsl.w   #4,d5
-                add.w   d2,d5
-                move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
-                bne.s   enemy_read_map_write_hex3d_a0_mem
-                adda.w  (map_width_x2).l,a4
-                addi.w  #$10,d7
-                move.w  a4,d0
-                cmp.w   (map_size_x2).l,d0
-                bcc.w   enemy_read_map_test_bit_1_in_hex3c_a0_mem
-                move.w  (a4),d3
-                lsr.w   #1,d3
-                clr.w   d5
-                move.b  (a1,d3.w),d5
-                move.b  d5,8(a0)
-                lsl.w   #4,d5
-                add.w   d2,d5
-                move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
-                bne.s   enemy_read_map_write_hex3d_a0_mem
-                clr.w   d5
-                move.b  1(a1,d3.w),d5
-                move.b  d5,8(a0)
-                lsl.w   #4,d5
-                add.w   d2,d5
-                move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
-                beq.s   enemy_read_map_test_bit_7_in_6_a0_mem
-enemy_read_map_write_hex3d_a0_mem:      ; CODE XREF: enemy_read_map+164   j
-                                        ; enemy_read_map+17E   j ...
-                move.b  2(a1,d3.w),$3D(a0)
-                tst.w   $1A(a0)
-                bmi.w   enemy_read_map_add_hex56_a0
-                clr.w   $1A(a0)
-                andi.w  #$FF,d0
-                subq.b  #1,d0
-                andi.w  #$FFF0,d7
-                add.w   d0,d7
-                move.w  d7,4(a0)
-                bset    #4,7(a0)
-                bra.s   enemy_read_map_add_hex56_a0
-; ---------------------------------------------------------------------------
-enemy_read_map_test_bit_1_in_hex3c_a0_mem:  ; CODE XREF: enemy_read_map+86   j
-                                        ; enemy_read_map+FA   j ...
-                btst    #1,$3C(a0)
-                bne.s   enemy_read_map_test_bit_7_in_6_a0_mem
-                bclr    #0,6(a0)
-                bset    #6,6(a0)
-                bra.s   enemy_read_map_add_hex56_a0
-; ---------------------------------------------------------------------------
-enemy_read_map_test_bit_7_in_6_a0_mem:  ; CODE XREF: enemy_read_map+10C   j
-                                        ; enemy_read_map+214   j ...
-                btst    #7,6(a0)
-                bne.s   enemy_read_map_add_hex56_a0
-                addq.w  #1,4(a0)
-                addi.w  #$78,$1A(a0) ; 'x'
-enemy_read_map_add_hex56_a0:            ; CODE XREF: enemy_read_map+16   j
-                                        ; enemy_read_map+1E   j ...
-                adda.w  #$56,a0 ; 'V'
-                dbf     d4,enemy_read_map_test_a0_mem
-                rts
-; End of function enemy_read_map
+    include "engine/collision/code/enemy_read_map.s" ; code
 
 
-update_objects_motion:                             ; CODE XREF: game_main+1F0   p
-                                        ; handle_jim_death_and_respawn+1CC   p ...
-                clr.b   (active_objects_count).l
-                st      (is_move_script).l
-                move.l  #movement_save_script,(script_yield_addr).l
-                move.l  #movement_finish_script,(script_abort_addr).l
-                lea     (obj_script_cmd_table).w,a4
-                lea     (jim_obj_id).l,a1
-                move.w  #$25,d4 ; '%'
-update_objects_motion_test_a1_mem:      ; CODE XREF: update_objects_motion+3AA   j
-                tst.b   (a1)
-                beq.w   update_objects_motion_add_hex56_a1
-                addq.b  #1,(active_objects_count).l
-                move.w  2(a1),(obj_prev_x).l
-                move.w  4(a1),(obj_prev_y).l
-                tst.l   $14(a1)
-                beq.w   movement_finish_script
-                move.l  $42(a1),d0
-                beq.s   update_objects_motion_compare_a1_mem_with_hex85
-                movea.l d0,a0
-                jsr     (a0)
-                tst.b   (a1)
-                beq.w   update_objects_motion_add_hex56_a1
-update_objects_motion_compare_a1_mem_with_hex85:  ; CODE XREF: update_objects_motion+56   j
-                cmpi.b  #$85,(a1)
-                beq.w   update_objects_motion_load_hexa_a1_mem_into_a2
-                move.b  6(a1),d0
-                btst    #3,d0
-                bne.w   update_objects_motion_compare_a1_mem_with_hex40
-                move.w  4(a1),d0
-                addi.w  #-$88,d0
-                cmp.w   (camera_y).l,d0
-                bcs.s   update_objects_motion_test_bit_1_in_hex3c_a1_mem
-                move.w  (camera_y).l,d0
-                addi.w  #$158,d0
-                move.w  4(a1),d1
-                subi.w  #$100,d1
-                cmp.w   d1,d0
-                bcs.s   update_objects_motion_test_bit_1_in_hex3c_a1_mem
-                move.w  2(a1),d0
-                addi.w  #$78,d0 ; 'x'
-                cmp.w   (camera_x).l,d0
-                bcs.s   update_objects_motion_test_bit_1_in_hex3c_a1_mem
-                move.w  (camera_x).l,d0
-                addi.w  #$1B8,d0
-                cmp.w   2(a1),d0
-                bcc.w   update_objects_motion_compare_a1_mem_with_hex40
-update_objects_motion_test_bit_1_in_hex3c_a1_mem:  ; CODE XREF: update_objects_motion+84   j
-                                        ; update_objects_motion+9A   j ...
-                btst    #1,$3C(a1)
-                bne.w   update_objects_motion_compare_a1_mem_with_hex40
-                btst    #6,$3C(a1)
-                bne.s   update_objects_motion_push_a1
-                bsr.w   despawn_obj_and_linked_obj
-                bra.w   movement_finish_script
-; ---------------------------------------------------------------------------
-    include "levels/down_the_tubes/code/submarine_motion.s"
-update_objects_motion_load_hex18_a1_mem_into_d0:  ; CODE XREF: update_objects_motion+14C   j
-                move.w  $18(a1),d0
-                beq.w   update_objects_motion_test_bit_6_in_6_a1_mem
-                bmi.s   update_objects_motion_negate_d0_3
-                cmpi.w  #$28,d0 ; '('
-                bcs.s   update_objects_motion_clear_hex18_a1_mem_2
-                move.b  $18(a1),d0
-                ext.w   d0
-                add.w   d0,2(a1)
-                btst    #0,$3C(a1)
-                bne.s   update_objects_motion_test_bit_6_in_6_a1_mem
-                move.w  $18(a1),d0
-                subi.w  #$28,d0 ; '('
-                move.w  d0,$18(a1)
-                bra.s   update_objects_motion_test_bit_6_in_6_a1_mem
-; ---------------------------------------------------------------------------
-update_objects_motion_negate_d0_3:      ; CODE XREF: update_objects_motion+228   j
-                neg.w   d0
-                cmpi.w  #$28,d0 ; '('
-                bcs.s   update_objects_motion_clear_hex18_a1_mem_2
-                move.b  $18(a1),d0
-                addq.b  #1,d0
-                ext.w   d0
-                add.w   d0,2(a1)
-                btst    #0,$3C(a1)
-                bne.s   update_objects_motion_test_bit_6_in_6_a1_mem
-                move.w  $18(a1),d0
-                addi.w  #$28,d0 ; '('
-                move.w  d0,$18(a1)
-                bra.s   update_objects_motion_test_bit_6_in_6_a1_mem
-; ---------------------------------------------------------------------------
-update_objects_motion_clear_hex18_a1_mem_2:  ; CODE XREF: update_objects_motion+22E   j
-                                        ; update_objects_motion+256   j
-                clr.w   $18(a1)
-update_objects_motion_test_bit_6_in_6_a1_mem:  ; CODE XREF: update_objects_motion+224   j
-                                        ; update_objects_motion+240   j ...
-                btst    #6,6(a1)
-                beq.s   update_objects_motion_load_hex1a_a1_mem_into_d0_2
-                addi.w  #$78,$1A(a1) ; 'x'
-update_objects_motion_load_hex1a_a1_mem_into_d0_2:  ; CODE XREF: update_objects_motion+284   j
-                move.w  $1A(a1),d0
-                beq.s   update_objects_motion_load_hexa_a1_mem_into_a2
-                bmi.s   update_objects_motion_negate_d0_4
-                cmpi.w  #$3C,d0 ; '<'
-                bcs.s   update_objects_motion_clear_hex1a_a1_mem_2
-                move.b  $1A(a1),d0
-                ext.w   d0
-                add.w   d0,4(a1)
-                btst    #0,$3C(a1)
-                bne.s   update_objects_motion_load_hexa_a1_mem_into_a2
-                move.w  $1A(a1),d0
-                subi.w  #$3C,d0 ; '<'
-                move.w  d0,$1A(a1)
-                bra.s   update_objects_motion_load_hexa_a1_mem_into_a2
-; ---------------------------------------------------------------------------
-update_objects_motion_negate_d0_4:      ; CODE XREF: update_objects_motion+292   j
-                neg.w   d0
-                cmpi.w  #$3C,d0 ; '<'
-                bcs.s   update_objects_motion_clear_hex1a_a1_mem_2
-                move.b  $1A(a1),d0
-                addq.b  #1,d0
-                ext.w   d0
-                add.w   d0,4(a1)
-                btst    #0,$3C(a1)
-                bne.s   update_objects_motion_load_hexa_a1_mem_into_a2
-                move.w  $1A(a1),d0
-                addi.w  #$3C,d0 ; '<'
-                move.w  d0,$1A(a1)
-                bra.s   update_objects_motion_load_hexa_a1_mem_into_a2
-; ---------------------------------------------------------------------------
-update_objects_motion_clear_hex1a_a1_mem_2:  ; CODE XREF: update_objects_motion+298   j
-                                        ; update_objects_motion+2C0   j
-                clr.w   $1A(a1)
-update_objects_motion_load_hexa_a1_mem_into_a2:  ; CODE XREF: update_objects_motion+66   j
-                                        ; update_objects_motion+1B8   j ...
-                movea.l $A(a1),a2
-                cmpa.l  #0,a2
-                beq.w   movement_finish_script
-                btst    #1,6(a1)
-                bne.w   movement_finish_script
-                cmpi.b  #$85,(a1)
-                bne.s   update_objects_motion_load_a2_mem_into_d3      ; zadampil
-                move.b  (a2)+,d3
-                ext.w   d3
-                add.w   d3,2(a1)
-                add.w   d3,(jim_collider_x).l
-                move.b  (a2)+,d3
-                ext.w   d3
-                add.w   d3,4(a1)
-                add.w   d3,(jim_collider_y).l
-                bra.s   update_objects_motion_test_hex36_a1_mem
-; ---------------------------------------------------------------------------
-update_objects_motion_load_a2_mem_into_d3:  ; CODE XREF: update_objects_motion+304   j
-                move.b  (a2)+,d3        ; zadampil
-                ext.w   d3
-                tst.b   9(a1)
-                beq.s   update_objects_motion_add_d3_2_a1_mem
-                neg.w   d3
-update_objects_motion_add_d3_2_a1_mem:  ; CODE XREF: update_objects_motion+32C   j
-                add.w   d3,2(a1)
-                move.b  (a2)+,d3
-                ext.w   d3
-                tst.b   $35(a1)
-                beq.s   update_objects_motion_test_d3
-                neg.w   d3
-update_objects_motion_test_d3:          ; CODE XREF: update_objects_motion+33C   j
-                tst.w   d3
-                bmi.w   update_objects_motion_add_d3_4_a1_mem
-                btst    #0,6(a1)
-                beq.s   update_objects_motion_add_d3_4_a1_mem
-                btst    #4,7(a1)
-                bne.s   update_objects_motion_test_hex36_a1_mem
-update_objects_motion_add_d3_4_a1_mem:  ; CODE XREF: update_objects_motion+342   j
-                                        ; update_objects_motion+34C   j
-                add.w   d3,4(a1)
-update_objects_motion_test_hex36_a1_mem:  ; CODE XREF: update_objects_motion+322   j
-                                        ; update_objects_motion+354   j
-                tst.b   $36(a1)
-                beq.s   update_objects_motion_loop_clear_d3
-                subq.b  #1,$36(a1)
-                bra.s   movement_finish_script
-; ---------------------------------------------------------------------------
-update_objects_motion_loop_clear_d3:    ; CODE XREF: update_objects_motion+35E   j
-                                        ; update_objects_motion+384   j
-                clr.w   d3
-                move.b  (a2),d3         ; zadampil
-                cmpi.b  #$80,d3
-                bcs.s   movement_save_script
-                cmpi.b  #$95,d3
-                bcc.s   movement_save_script
-                subi.b  #$80,d3
-                add.w   d3,d3
-                add.w   d3,d3
-                movea.l (a4,d3.w),a6    ; Zadampil
-                jsr     (a6)
-                bra.s   update_objects_motion_loop_clear_d3
-; ---------------------------------------------------------------------------
-movement_save_script:                   ; CODE XREF: update_objects_motion+36E   j
-                                        ; update_objects_motion+374   j
-                                        ; DATA XREF: ...
-                move.l  a2,$A(a1)
-movement_finish_script:                 ; CODE XREF: update_objects_motion+4E   j
-                                        ; update_objects_motion+D4   j ...
-                move.w  2(a1),d7
-                sub.w   (obj_prev_x).l,d7
-                move.b  d7,$1C(a1)
-                move.w  4(a1),d7
-                sub.w   (obj_prev_y).l,d7
-                move.b  d7,$1D(a1)
-update_objects_motion_add_hex56_a1:     ; CODE XREF: update_objects_motion+30   j
-                                        ; update_objects_motion+5E   j
-                adda.w  #$56,a1 ; 'V'
-                dbf     d4,update_objects_motion_test_a1_mem
-                rts
-; End of function update_objects_motion
+    include "engine/scripts/update_motion.s" ; code
 
 
-despawn_obj_and_linked_obj:                             ; CODE XREF: update_objects_motion+D0   p
-                clr.b   (a1)
-                bsr.w   free_obj_vram_a1
-                bsr.w   restore_obj_spawner_a1_if_flagged
-                tst.l   $3E(a1)
-                beq.s   locret_24AB38
-                move.l  a1,-(sp)
-                movea.l $3E(a1),a1
-                clr.b   (a1)
-                bsr.w   free_obj_vram_a1
-                bsr.w   restore_obj_spawner_a1_if_flagged
-                movea.l (sp)+,a1
-locret_24AB38:                          ; CODE XREF: despawn_obj_and_linked_obj+E   j
-                rts
-; End of function despawn_obj_and_linked_obj
+    include "engine/objects/code/despawn.s" ; code
 
 
-restore_obj_spawner_a1_if_flagged:                             ; CODE XREF: update_objects_motion+EE   p
-                                        ; despawn_obj_and_linked_obj+6   p ...
-                btst    #5,6(a1)
-                beq.s   locret_24AB5A
-                move.b  $34(a1),d1
-                beq.s   locret_24AB5A
-                lea     (block_spawner_ids).l,a3
-                move.w  $32(a1),d0
-                move.b  $34(a1),d1
-                move.b  d1,(a3,d0.w)
-locret_24AB5A:                          ; CODE XREF: restore_obj_spawner_a1_if_flagged+6   j
-                                        ; restore_obj_spawner_a1_if_flagged+C   j
-                rts
-; End of function restore_obj_spawner_a1_if_flagged
+    include "engine/level/background_anim.s" ; code
 
 
-; Мусорный конвейр New Junk City
-; Кот зловред на фоне What the heck
-; Эскалатор на Level 5
-background_anim:                        ; CODE XREF: game_main+17E   p
-                                        ; game_main+2B4   p ...
-                tst.b   (conveyor_stop_timer).l
-                bne.w   locret_24AC2A
-                cmpi.b  #2,(demo_mode).l
-                beq.w   locret_24AC2A
-                btst    #0,(frame_counter).l
-                bne.w   locret_24AC2A
-background_anim_load_bg_anim_data_ptr_into_a0:  ; CODE XREF: lvl5_lab_level_init   p
-                                        ; lvl5_lab_level_init+4   p ...
-                movea.l (bg_anim_data_ptr).l,a0
-                cmpa.l  #0,a0
-                beq.w   locret_24AC2A
-                clr.l   d0
-                move.w  (bg_anim_offset).l,d0
-                addi.w  #$E,d0
-                cmp.w   (bg_anim_data_size).l,d0
-                bcs.s   background_anim_write_bg_anim_offset
-                clr.w   d0
-background_anim_write_bg_anim_offset:   ; CODE XREF: background_anim+44   j
-                move.w  d0,(bg_anim_offset).l
-                adda.l  d0,a0
-                move.w  #$8174,(VDP_CTRL).l ; GENESIS_DISPLAY_MODE_BIT2
-                                        ; SET_NTSC_MODE
-                                        ; ENABLE_DMA
-                                        ; ENABLE_VBLANK
-                                        ; ENABLE_DISPLAY
-                                        ; GENESIS_DISPLAY_MODE_BIT7
-                move    sr,-(sp)
-                ori     #$700,sr
-                move.w  #$100,(IO_Z80BUS).l
-background_anim_loop_test_bit_0_in_io_z80bus:  ; CODE XREF: background_anim+6E   j
-                btst    #0,(IO_Z80BUS).l
-                bne.s   background_anim_loop_test_bit_0_in_io_z80bus
-                jsr     (z80_bus_grab).l ; Захватить шины z80
-                move    (sp)+,sr
-                move.l  (a0)+,(vdp_dma_cmd_temp).l
-                move.w  (a0)+,(VDP_CTRL).l
-                move.w  (a0)+,(VDP_CTRL).l
-                move.w  (a0)+,(VDP_CTRL).l
-                move.w  (a0)+,(VDP_CTRL).l
-                move.w  (a0)+,(VDP_CTRL).l
-                move.l  (vdp_dma_cmd_temp).l,(VDP_CTRL).l
-                move.w  #$8164,(VDP_CTRL).l ; GENESIS_DISPLAY_MODE_BIT2
-                                        ; SET_NTSC_MODE
-                                        ; DISABLE_DMA
-                                        ; ENABLE_VBLANK
-                                        ; ENABLE_DISPLAY
-                                        ; GENESIS_DISPLAY_MODE_BIT7
-                move.w  d0,-(sp)
-background_anim_loop_load_vdp_ctrl_into_d0:  ; CODE XREF: background_anim+BA   j
-                move.w  (VDP_CTRL).l,d0
-                btst    #1,d0
-                bne.s   background_anim_loop_load_vdp_ctrl_into_d0
-                move.w  (sp)+,d0
-                move    sr,-(sp)
-                ori     #$700,sr
-                move.w  #0,(IO_Z80BUS).l
-                move    (sp)+,sr
-locret_24AC2A:                          ; CODE XREF: background_anim+6   j
-                                        ; background_anim+12   j ...
-                rts
-; End of function background_anim
+    include "engine/level/load_level_palette.s" ; code
 
 
-load_level_palette:                             ; CODE XREF: game_main+182   p
-                                        ; handle_jim_death_and_respawn+1F2   p ...
-                clr.l   d1
-                move.b  (selectedLevelOption).l,d1
-                mulu.w  #$40,d1 ; '@'
-                lea     (level_config).l,a6 ; Jim start X
-                adda.l  d1,a6
-                movea.l $20(a6),a0      ; Zadampil
-                move.l  a0,(level_palette_ptr).l
-                bsr.w   load_palette_4lines
-                rts
-; End of function load_level_palette
-
-
-call_level_init_proc:                             ; CODE XREF: handle_jim_death_and_respawn+15E   p
-                clr.l   d1
-                move.b  (selectedLevelOption).l,d1
-                mulu.w  #$40,d1 ; '@'
-                lea     (level_config).l,a6 ; Jim start X
-                adda.l  d1,a6
-                move.l  $28(a6),-(sp)
-                rts
-; End of function call_level_init_proc
+    include "engine/level/call_level_init_proc.s" ; code
 
 
     include "sound/music/code/play_level_music.s"
 
 
-clear_obj_array:                             ; CODE XREF: game_main+CA   p
-                                        ; handle_level_end+76   p ...
-                lea     (jim_obj_id).l,a0
-                move.w  #$CC3,d0
-clear_obj_array_loop_clear_a0_mem:      ; CODE XREF: clear_obj_array+C   j
-                clr.b   (a0)+
-                dbf     d0,clear_obj_array_loop_clear_a0_mem
-                rts
-; End of function clear_obj_array
+    include "engine/objects/code/clear.s" ; code
 
 
-clear_obj_array_except_jim:                             ; CODE XREF: handle_jim_death_and_respawn+80   p
-                                        ; load_teleport_destination+C   p
-                                        ; DATA XREF: ...
-                lea     (obj_01).l,a0
-                move.w  #$C6D,d0
-clear_obj_array_except_jim_loop_clear_a0_mem:  ; CODE XREF: clear_obj_array_except_jim+C   j
-                clr.b   (a0)+
-                dbf     d0,clear_obj_array_except_jim_loop_clear_a0_mem
-                rts
-; End of function clear_obj_array_except_jim
+    include "engine/objects/code/destroy.s" ; code
 
 
-destroy_all_objects:                             ; CODE XREF: handle_level_end+72   p
-                                        ; restore_respawn_point+7E   p ...
-                lea     (jim_obj_id).l,a1
-                move.w  #$25,d4 ; '%'
-                bra.s   destroy_objects_except_jim_test_a1_mem
-; End of function destroy_all_objects
+    include "engine/objects/code/find_free_slot.s" ; code
 
 
-destroy_objects_except_jim:                             ; CODE XREF: game_main+114   p
-                                        ; handle_jim_death_and_respawn+7C   p ...
-                lea     (obj_01).l,a1
-                move.w  #$24,d4 ; '$'
-destroy_objects_except_jim_test_a1_mem:  ; CODE XREF: destroy_all_objects+A   j
-                                        ; destroy_objects_except_jim+38   j ...
-                tst.b   (a1)
-                beq.s   destroy_objects_except_jim_add_hex56_a1
-                clr.b   (a1)
-                bsr.w   free_obj_vram_a1
-                btst    #5,6(a1)
-                beq.s   destroy_objects_except_jim_add_hex56_a1
-                move.b  $34(a1),d1
-                beq.s   destroy_objects_except_jim_add_hex56_a1
-                lea     (block_spawner_ids).l,a3
-                move.w  $32(a1),d0
-                move.b  $34(a1),d1
-                move.b  d1,(a3,d0.w)
-destroy_objects_except_jim_add_hex56_a1:  ; CODE XREF: destroy_objects_except_jim+C   j
-                                        ; destroy_objects_except_jim+1A   j ...
-                adda.w  #$56,a1 ; 'V'
-                dbf     d4,destroy_objects_except_jim_test_a1_mem
-                rts
-; End of function destroy_objects_except_jim
+    include "engine/objects/code/find_by_id.s" ; code
 
 
-find_free_obj_slot_ad06:                             ; CODE XREF: andy_control_rocket+4C   p
-                                        ; scmd_0B_spawn_obj:scmd_0b_spawn_obj_call_find_free_obj_slot_ad06   p ...
-                lea     (obj_pool_ad06).l,a5
-                move.w  #$15,d0
-find_free_obj_slot_ad06_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad06+12   j
-                                        ; spawn_ufo+C   p
-                                        ; DATA XREF: ...
-                tst.b   (a5)
-                beq.s   locret_24AD1C
-                adda.w  #$56,a5 ; 'V'
-                dbf     d0,find_free_obj_slot_ad06_loop_test_a5_mem
-locret_24AD1C:                          ; CODE XREF: find_free_obj_slot_ad06+C   j
-                rts
-; End of function find_free_obj_slot_ad06
+    include "engine/objects/code/load_sprite_struct.s" ; code
 
 
-find_free_obj_slot_ad1e:                             ; CODE XREF: spawn_air_refiller_99_sec:spawn_air_refiller_main   p
-                                        ; spawn_plant+2   p ...
-                lea     (obj_pool_ad1e).l,a5
-                move.w  #3,d0
-find_free_obj_slot_ad1e_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad1e+12   j
-                tst.b   (a5)
-                beq.s   locret_24AD34
-                adda.w  #$56,a5 ; 'V'
-                dbf     d0,find_free_obj_slot_ad1e_loop_test_a5_mem
-locret_24AD34:                          ; CODE XREF: find_free_obj_slot_ad1e+C   j
-                rts
-; End of function find_free_obj_slot_ad1e
+    include "engine/objects/code/free_vram.s" ; code
 
 
-; При отключении не рисует огонь, и нет звука стрельбы
-find_free_obj_slot_ad36:                             ; CODE XREF: jim_fire+25A   p
-                                        ; scmd_0B_spawn_obj:scmd_0b_spawn_obj_call_find_free_obj_slot_ad36   p ...
-                lea     (obj_01).l,a5
-                move.w  #$19,d0
-find_free_obj_slot_ad36_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad36+12   j
-                tst.b   (a5)
-                beq.s   locret_24AD4C
-                adda.w  #$56,a5 ; 'V'
-                dbf     d0,find_free_obj_slot_ad36_loop_test_a5_mem
-locret_24AD4C:                          ; CODE XREF: find_free_obj_slot_ad36+C   j
-                rts
-; End of function find_free_obj_slot_ad36
+    include "engine/objects/code/spawn_columns.s" ; code
 
 
-find_free_obj_slot_ad4e:                             ; CODE XREF: spawn_object   p
-                                        ; activity_start_chicken_boss+BA   p ...
-                lea     (obj_pool_ad4e).l,a5
-                move.w  #$19,d0
-find_free_obj_slot_ad4e_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad4e+12   j
-                tst.b   (a5)
-                beq.s   locret_24AD64
-                suba.w  #$56,a5 ; 'V'
-                dbf     d0,find_free_obj_slot_ad4e_loop_test_a5_mem
-locret_24AD64:                          ; CODE XREF: find_free_obj_slot_ad4e+C   j
-                rts
-; End of function find_free_obj_slot_ad4e
-
-
-find_free_obj_slot_ad66:                             ; CODE XREF: scmd_0B_spawn_obj:scmd_0b_spawn_obj_call_find_free_obj_slot_ad66   p
-                                        ; spawn_object:spawn_object_call_find_free_obj_slot_ad66   p ...
-                lea     (obj_pool_ad66).l,a5
-                move.w  #$15,d0
-find_free_obj_slot_ad66_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad66+12   j
-                tst.b   (a5)
-                beq.s   locret_24AD7C
-                suba.w  #$56,a5 ; 'V'
-                dbf     d0,find_free_obj_slot_ad66_loop_test_a5_mem
-locret_24AD7C:                          ; CODE XREF: find_free_obj_slot_ad66+C   j
-                rts
-; End of function find_free_obj_slot_ad66
-
-
-find_free_obj_slot_ad7e:
-                lea     (obj_01).l,a5
-                move.w  #$24,d0 ; '$'
-find_free_obj_slot_ad7e_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad7e+12   j
-                tst.b   (a5)
-                beq.s   locret_24AD94
-                adda.w  #$56,a5 ; 'V'
-                dbf     d0,find_free_obj_slot_ad7e_loop_test_a5_mem
-locret_24AD94:                          ; CODE XREF: find_free_obj_slot_ad7e+C   j
-                rts
-; End of function find_free_obj_slot_ad7e
-
-
-find_free_obj_slot_ad96:                             ; CODE XREF: scmd_0B_spawn_obj:scmd_0b_spawn_obj_call_find_free_obj_slot_ad96   p
-                lea     (obj_pool_ad96).l,a5
-                move.w  #7,d0
-find_free_obj_slot_ad96_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad96+12   j
-                tst.b   (a5)
-                beq.s   locret_24ADAC
-                adda.w  #$56,a5 ; 'V'
-                dbf     d0,find_free_obj_slot_ad96_loop_test_a5_mem
-locret_24ADAC:                          ; CODE XREF: find_free_obj_slot_ad96+C   j
-                rts
-; End of function find_free_obj_slot_ad96
-
-
-find_obj_slot_by_id_ad96:                             ; CODE XREF: jim_fire+112   p
-                lea     (obj_pool_ad96).l,a5
-                move.w  #$A,d1
-                bra.s   find_obj_slot_by_id_loop_compare_d0_with_a5_mem
-; End of function find_obj_slot_by_id_ad96
-
-
-find_obj_slot_by_id:                             ; CODE XREF: handle_map_view_mode+3A   p
-                                        ; handle_map_view_mode+44   p ...
-                lea     (obj_01).l,a5
-                move.w  #$19,d1
-find_obj_slot_by_id_loop_compare_d0_with_a5_mem:  ; CODE XREF: find_obj_slot_by_id_ad96+A   j
-                                        ; find_obj_slot_by_id+12   j
-                cmp.b   (a5),d0
-                beq.s   locret_24ADD0
-                adda.w  #$56,a5 ; 'V'
-                dbf     d1,find_obj_slot_by_id_loop_compare_d0_with_a5_mem
-locret_24ADD0:                          ; CODE XREF: find_obj_slot_by_id+C   j
-                rts
-; End of function find_obj_slot_by_id
-
-
-count_obj_slots_by_id:                             ; CODE XREF: spawn_snot_parts_left+4   p
-                                        ; spawn_snot_parts_right+4   p ...
-                move.l  a5,-(sp)
-                move.w  d1,-(sp)
-                lea     (obj_01).l,a5
-                move.w  #$19,d1
-                clr.w   d7
-count_obj_slots_by_id_compare_d0_with_a5_mem:  ; CODE XREF: count_obj_slots_by_id+1A   j
-                cmp.b   (a5),d0
-                bne.s   count_obj_slots_by_id_add_hex56_a5
-                addq.w  #1,d7
-count_obj_slots_by_id_add_hex56_a5:     ; CODE XREF: count_obj_slots_by_id+12   j
-                adda.w  #$56,a5 ; 'V'
-                dbf     d1,count_obj_slots_by_id_compare_d0_with_a5_mem
-                move.w  (sp)+,d1
-                movea.l (sp)+,a5
-                rts
-; End of function count_obj_slots_by_id
-
-
-; При отключении нет спрайтов и объектов на уровнях
-; Копирует шаблон объекта (master_sprite, $18 байт) из ROM в слот объекта в RAM,
-; остальные поля слота обнуляет.
-; a6 = шаблон master_sprite, a5 = слот объекта
-;
-; master_sprite        шаблон   объект
-;   obj_id          +$00 -> +$00  ID/тип объекта, 0 = слот свободен
-;   health          +$01 -> +$01  здоровье, уменьшается при попадании
-;   obj_flags       +$02 -> +$06  флаги объекта (как jim_obj_flags)
-;   draw_flags      +$03 -> +$07  флаги отрисовки (как jim_obj_draw_flags)
-;   skipped_1       +$04          не копируется
-;   flip_x          +$05 -> +$09  отражение по X / смотрит влево (как is_jim_left_direction)
-;   move_script     +$06 -> +$0A  указатель на move-скрипт (как jim_move_script_ptr)
-;   sprite_attr     +$0A -> +$1E  атрибуты спрайта: бит 15 - приоритет, 13-14 - строка палитры (как jim_obj_sprite_attr)
-;   anim_address    +$0C -> +$20  указатель на анимацию (как jim_anim_offset)
-;   vram_blocks     +$10 -> +$29  число блоков vram_alloc_table минус 1 (alloc_obj_vram занимает $29+1)
-;   flip_y          +$11 -> +$35  отражение по Y (вверх ногами)
-;   behavior_flags  +$12 -> +$3C  битовые флаги поведения (бит 3 - проверка карты под объектом, ...)
-;   skipped_2       +$13          не копируется
-;   update_proc     +$14 -> +$42  обработчик объекта, вызывается каждый кадр из update_objects_motion
-load_sprite_struct:                     ; CODE XREF: jim_fire:load_jim_shot_hitbox   p
-                                        ; jim_fire+266   p ...
-                move.b  (a6)+,(a5)      ; obj_id
-                move.b  (a6)+,1(a5)     ; health
-                move.b  (a6)+,6(a5)     ; obj_flags
-                move.b  (a6)+,7(a5)     ; draw_flags
-                clr.b   8(a5)
-                addq.l  #1,a6           ; skipped_1
-                move.b  (a6)+,9(a5)     ; flip_x
-                move.l  (a6)+,10(a5)    ; move_script
-                clr.b   19(a5)
-                clr.l   20(a5)
-                clr.w   24(a5)
-                clr.w   26(a5)
-                clr.b   28(a5)
-                clr.b   29(a5)
-                move.w  (a6)+,30(a5)    ; sprite_attr
-                move.l  (a6)+,32(a5)    ; anim_address
-                move.b  (a6)+,41(a5)    ; vram_blocks
-                clr.l   42(a5)
-                clr.l   46(a5)
-                clr.w   50(a5)
-                clr.b   52(a5)
-                move.b  (a6)+,53(a5)    ; flip_y
-                clr.b   54(a5)
-                clr.b   55(a5)
-                move.b  (a6)+,60(a5)    ; behavior_flags
-                clr.b   61(a5)
-                clr.l   62(a5)
-                addq.l  #1,a6           ; skipped_2
-                move.l  (a6)+,66(a5)    ; update_proc
-                clr.b   70(a5)
-                clr.l   72(a5)
-                clr.w   80(a5)
-                clr.w   82(a5)
-                clr.b   84(a5)
-                rts
-; End of function load_sprite_struct
-
-
-free_obj_vram_a1:                             ; CODE XREF: handle_jim_death_and_respawn+DA   p
-                                        ; jim_fire+152   p ...
-                move.l  a6,-(sp)
-                move.w  d0,-(sp)
-                movea.l $2A(a1),a6
-                cmpa.l  #0,a6
-                beq.s   free_obj_vram_a1_pop_d0
-                clr.l   $2A(a1)
-                clr.l   $2E(a1)
-                clr.w   d0
-                move.b  $29(a1),d0
-                clr.b   $29(a1)
-free_obj_vram_a1_loop_clear_a6_mem:     ; CODE XREF: free_obj_vram_a1+24   j
-                clr.b   (a6)+
-                dbf     d0,free_obj_vram_a1_loop_clear_a6_mem
-free_obj_vram_a1_pop_d0:                ; CODE XREF: free_obj_vram_a1+E   j
-                move.w  (sp)+,d0
-                movea.l (sp)+,a6
-                rts
-; End of function free_obj_vram_a1
-
-
-free_obj_vram_a0:
-                move.l  a6,-(sp)
-                move.w  d0,-(sp)
-                movea.l $2A(a0),a6
-                cmpa.l  #0,a6
-                beq.s   free_obj_vram_a0_pop_d0
-                clr.l   $2A(a0)
-                clr.l   $2E(a0)
-                clr.w   d0
-                move.b  $29(a0),d0
-                clr.b   $29(a0)
-free_obj_vram_a0_loop_clear_a6_mem:     ; CODE XREF: free_obj_vram_a0+24   j
-                clr.b   (a6)+
-                dbf     d0,free_obj_vram_a0_loop_clear_a6_mem
-free_obj_vram_a0_pop_d0:                ; CODE XREF: free_obj_vram_a0+E   j
-                move.w  (sp)+,d0
-                movea.l (sp)+,a6
-                rts
-; End of function free_obj_vram_a0
-
-
-free_obj_vram_a2:                             ; CODE XREF: fire_to_frog_plasma_only+10   p
-                                        ; fire_to_frog+10   p ...
-                move.l  a6,-(sp)
-                move.w  d0,-(sp)
-                movea.l $2A(a2),a6
-                cmpa.l  #0,a6
-                beq.s   free_obj_vram_a2_pop_d0
-                clr.l   $2A(a2)
-                clr.l   $2E(a2)
-                clr.w   d0
-                move.b  $29(a2),d0
-                clr.b   $29(a2)
-free_obj_vram_a2_loop_clear_a6_mem:     ; CODE XREF: free_obj_vram_a2+24   j
-                clr.b   (a6)+
-                dbf     d0,free_obj_vram_a2_loop_clear_a6_mem
-free_obj_vram_a2_pop_d0:                ; CODE XREF: free_obj_vram_a2+E   j
-                move.w  (sp)+,d0
-                movea.l (sp)+,a6
-                rts
-; End of function free_obj_vram_a2
-
-
-; спавн объектов по колонке из 16 блоков от scroll_edge_map_ptr вниз, у левого края экрана (spawn_offset_x = $FFF0)
-spawn_column_left:                             ; CODE XREF: draw_map_column_left+F4   p
-                move.w  #$FFF0,(spawn_offset_x).l
-                bra.s   spawn_column_right_set_spawn_offset_y_to_hexf0
-; End of function spawn_column_left
-
-
-; то же у правого края (spawn_offset_x = $150)
-spawn_column_right:                             ; CODE XREF: draw_map_column_right+104   p
-                move.w  #$150,(spawn_offset_x).l
-spawn_column_right_set_spawn_offset_y_to_hexf0:  ; CODE XREF: spawn_column_left+8   j
-                move.w  #$F0,(spawn_offset_y).l
-                move.w  (view_map_x).l,d0
-                andi.b  #$F0,d0
-                move.w  d0,(spawn_block_x).l
-                movea.l (scroll_edge_map_ptr).l,a0
-                lea     (object_spawners).w,a1
-                move.w  (view_map_y).l,d6
-                andi.b  #$F0,d6
-                move.w  (map_width_x2).l,d5
-                lea     (block_spawner_ids).l,a2
-                move.w  #$F,d4
-spawn_column_right_load_a0_mem_into_d2:  ; CODE XREF: spawn_column_right+72   j
-                move.w  (a0),d2
-                lsr.w   #1,d2
-                move.b  (a2,d2.w),d1
-                beq.s   spawn_column_right_add_d5_a0
-                move.b  d1,d3
-                andi.w  #$FF,d1
-                add.w   d1,d1
-                add.w   d1,d1
-                movea.l (a1,d1.w),a4    ; Zadampil
-                move.w  d6,(spawn_block_y).l
-                movem.l d0-d7/a0-a6,-(sp)
-                jsr     (a4)
-                movem.l (sp)+,d0-d7/a0-a6
-spawn_column_right_add_d5_a0:           ; CODE XREF: spawn_column_right+4C   j
-                adda.w  d5,a0
-                addi.w  #$10,d6
-                dbf     d4,spawn_column_right_load_a0_mem_into_d2
-                rts
-; End of function spawn_column_right
-
-
-; спавн объектов по строке из 23 блоков от scroll_edge_map_ptr вправо, у верхнего края экрана (spawn_offset_y = $F0)
-spawn_row_top:                             ; CODE XREF: draw_map_row_top+FA   p
-                move.w  #$F0,(spawn_offset_y).l
-                bra.s   spawn_row_bottom_set_spawn_offset_x_to_fff0
-; End of function spawn_row_top
-
-
-; то же у нижнего края (spawn_offset_y = $1E0)
-spawn_row_bottom:                             ; CODE XREF: draw_map_row_bottom+102   p
-                move.w  #$1E0,(spawn_offset_y).l
-spawn_row_bottom_set_spawn_offset_x_to_fff0:  ; CODE XREF: spawn_row_top+8   j
-                move.w  #$FFF0,(spawn_offset_x).l
-                move.w  (view_map_y).l,d0
-                andi.b  #$F0,d0
-                move.w  d0,(spawn_block_y).l
-                movea.l (scroll_edge_map_ptr).l,a0
-                lea     (object_spawners).w,a1
-                move.w  (view_map_x).l,d6
-                andi.b  #$F0,d6
-                lea     (block_spawner_ids).l,a2
-                move.w  #$16,d4
-spawn_row_bottom_load_a0_mem_into_d2:   ; CODE XREF: spawn_row_bottom+6A   j
-                move.w  (a0)+,d2
-                lsr.w   #1,d2
-                move.b  (a2,d2.w),d1
-                beq.s   spawn_row_bottom_add_hex10_d6
-                move.b  d1,d3
-                andi.w  #$FF,d1
-                add.w   d1,d1
-                add.w   d1,d1
-                movea.l (a1,d1.w),a4    ; Zadampil
-                move.w  d6,(spawn_block_x).l
-                movem.l d0-d7/a0-a6,-(sp)
-                jsr     (a4)
-                movem.l (sp)+,d0-d7/a0-a6
-spawn_row_bottom_add_hex10_d6:          ; CODE XREF: spawn_row_bottom+46   j
-                addi.w  #$10,d6
-                dbf     d4,spawn_row_bottom_load_a0_mem_into_d2
-                rts
-; End of function spawn_row_bottom
+    include "engine/objects/code/spawn_rows.s" ; code
 
 
     include "jim/code/enemy_damage.s"
@@ -4935,32 +853,7 @@ nullsub_44:
     include "jim/code/health.s"
 
 
-; копия write_3x_value: трёхзначное число d3 (сотни, десятки, единицы - проваливается в write_number_value_b); ссылок нет
-write_3x_value_b:
-                moveq   #$64,d4 ; 'd'
-                bsr.w   write_number_value_b
-                moveq   #$A,d4
-                bsr.w   write_number_value_b
-                moveq   #1,d4
-; End of function write_3x_value_b
-
-
-; копия write_number_value: цифра разряда d4 числа d3 (d3 -= цифра*d4) через write_char, d0+1
-write_number_value_b:                             ; CODE XREF: write_3x_value_b+2   p
-                                        ; write_3x_value_b+8   p
-                move.w  #$10,d2
-write_number_value_b_loop_compare_d3_with_d4:  ; CODE XREF: write_number_value_b+C   j
-                cmp.l   d4,d3
-                bcs.s   write_number_value_b_call_write_char
-                addq.b  #1,d2
-                sub.l   d4,d3
-                bra.s   write_number_value_b_loop_compare_d3_with_d4
-; ---------------------------------------------------------------------------
-write_number_value_b_call_write_char:   ; CODE XREF: write_number_value_b+6   j
-                bsr.w   write_char
-                addq.b  #1,d0
-                rts
-; End of function write_number_value_b
+    include "engine/hud/code/write_number_alt.s" ; code
 
 
     include "jim/code/checkpoint.s"
@@ -4979,27 +872,7 @@ write_number_value_b_call_write_char:   ; CODE XREF: write_number_value_b+6   j
     include "levels/andy_asteroids/code/race_result.s"
 
 
-dispatch_first_object_activity:
-                lea     (activity_handler_table).w,a2
-                lea     (obj_01).l,a0
-                move.w  #$19,d4
-dispatch_first_object_activity_test_a0_mem:  ; CODE XREF: dispatch_first_object_activity+28   j
-                tst.b   (a0)
-                beq.s   dispatch_first_object_activity_add_hex56_a0
-                clr.w   d0
-                move.b  $3D(a0),d0
-                beq.s   dispatch_first_object_activity_add_hex56_a0
-                add.w   d0,d0
-                add.w   d0,d0
-                move.l  (a2,d0.w),-(sp)
-                rts
-; ---------------------------------------------------------------------------
-dispatch_first_object_activity_add_hex56_a0:  ; CODE XREF: dispatch_first_object_activity+10   j
-                                        ; dispatch_first_object_activity+18   j
-                adda.w  #$56,a0 ; 'V'
-                dbf     d4,dispatch_first_object_activity_test_a0_mem
-                rts
-; End of function dispatch_first_object_activity
+    include "engine/objects/code/activity_dispatch.s" ; code
 
 
     include "jim/code/activity_collision.s"
@@ -5023,65 +896,13 @@ dispatch_first_object_activity_add_hex56_a0:  ; CODE XREF: dispatch_first_object
     include "screens/continue_award/code/show.s"
 
 
-reset_vscroll:                             ; CODE XREF: game_main+C4   p
-                                        ; handle_level_end+C0   p ...
-                move.l  #$40000010,(VDP_CTRL).l ; DO_WRITE_TO_VSRAM_AT_$0000_ADDR
-                                        ; DO_OPERATION_WITHOUT_DMA
-                move.w  #0,(VDP_DATA).l
-                move.l  #$40020010,(VDP_CTRL).l ; DO_WRITE_TO_VSRAM_AT_$0002_ADDR
-                                        ; DO_OPERATION_WITHOUT_DMA
-                move.w  #0,(VDP_DATA).l
-                rts
-; End of function reset_vscroll
+    include "engine/camera/code/reset_vscroll.s" ; code
 
 
-build_row_addr_table:                             ; CODE XREF: set_planes_32x64+C   p
-                                        ; set_planes_64x32+C   p
-                movem.l d0-d2/a0-a1,-(sp)
-                lea     (map_row_vram_cmd).l,a0
-                lea     (map_row_vram_cmd_copy).l,a1
-                move.l  #$C000,d2
-                tst.b   (level_map_on_plane_b).l
-                beq.s   build_row_addr_table_set_d0_to_hex1f
-                move.l  #$E000,d2
-build_row_addr_table_set_d0_to_hex1f:   ; CODE XREF: build_row_addr_table+1C   j
-                move.w  #$1F,d0
-build_row_addr_table_loop_push_d2:      ; CODE XREF: build_row_addr_table+3A   j
-                move.l  d2,-(sp)
-                rol.l   #2,d2
-                lsr.w   #2,d2
-                ori.w   #$4000,d2
-                move.l  d2,(a0)+
-                move.l  d2,(a1)+
-                move.l  (sp)+,d2
-                add.w   d1,d2
-                dbf     d0,build_row_addr_table_loop_push_d2
-                movem.l (sp)+,d0-d2/a0-a1
-                rts
-; End of function build_row_addr_table
+    include "engine/level/build_row_addr_table.s" ; code
 
 
-; вывод символа шрифта в nametable карты: d0 = x, d1 = y (тайлы), d2 = символ-$20; тайл $7C0+d2 с приоритетом, палитра из font_params;
-; адрес строки из map_row_vram_cmd. Курсор не двигает, регистры сохраняет
-write_char:                             ; CODE XREF: write_number_value_b:write_number_value_b_call_write_char   p
-                                        ; write_text:write_text_call_write_char   p ...
-                movem.w d0/d2,-(sp)
-                movem.l d1/a0,-(sp)
-                add.w   d1,d1
-                add.w   d1,d1
-                add.w   d0,d0
-                lea     (map_row_vram_cmd).l,a0
-                move.l  (a0,d1.w),d1
-                or.w    d0,d1
-                swap    d1
-                move.l  d1,(VDP_CTRL).l
-                or.w    (font_params).l,d2
-                addi.w  #-$7840,d2
-                move.w  d2,(VDP_DATA).l
-                movem.l (sp)+,d1/a0
-                movem.w (sp)+,d0/d2
-                rts
-; End of function write_char
+    include "engine/hud/code/write_char.s" ; code
 
 
     include "screens/shared/code/write_text.s"
@@ -5096,592 +917,106 @@ write_char:                             ; CODE XREF: write_number_value_b:write_
     include "screens/shared/code/clear_funchar.s"
 
 
-VBLANK:                                 ; DATA XREF: ROM:00000078   o
-                st      (vblank_flag).l
-                tst.b   (joypad_poll_disabled).l
-                bne.s   vblank_compare_demo_mode_with_1
-                movem.l d0-d2/a0-a1,-(sp)
-                move.b  (joypad_state).l,(saved_joypad_state).l
-                bsr.w   joypad_update_device_id
-                bsr.w   joypad_update_state
-                movem.l (sp)+,d0-d2/a0-a1
-                tst.b   (skip_enabled).l
-                beq.s   vblank_compare_demo_mode_with_1
-                bsr.w   is_joypad_button_start
-                beq.s   vblank_set_skip_requested
-                bsr.w   is_joypad_button_a
-                beq.s   vblank_set_skip_requested
-                bsr.w   is_joypad_button_b
-                beq.s   vblank_set_skip_requested
-                bsr.w   is_joypad_button_c
-                bne.s   vblank_compare_demo_mode_with_1
-vblank_set_skip_requested:              ; CODE XREF: VBLANK+34   j
-                                        ; VBLANK+3A   j ...
-                st      (skip_requested).l
-vblank_compare_demo_mode_with_1:        ; CODE XREF: VBLANK+C   j
-                                        ; VBLANK+2E   j ...
-                cmpi.b  #1,(demo_mode).l
-                bne.s   locret_24C9BE
-                move.b  (saved_joypad_state).l,(joypad_state).l
-locret_24C9BE:                          ; CODE XREF: VBLANK+56   j
-                rte
-; End of function VBLANK
+    include "engine/interrupts/vblank.s" ; code
 
 
-irq_test_skip_enabled:
-                tst.b   (skip_enabled).l
-; End of function irq_test_skip_enabled
+    include "engine/interrupts/hblank.s" ; code
 
 
-HBLANK:                                 ; DATA XREF: ROM:00000070   o
-                rte
-; End of function HBLANK
+    include "engine/timing/wait_for_vblank.s" ; code
 
 
-wait_for_vblank:                           ; CODE XREF: game_main+29C   p
-                                        ; handle_jim_death_and_respawn+1BE   p ...
-                tst.b   (freezeability).l
-                beq.s   wait_for_vblank_clear_vblank_flag
-wait_for_vblank_loop_call_is_joypad_button_start:  ; CODE XREF: wait_for_vblank+C   j
-                bsr.w   is_joypad_button_start
-                beq.s   wait_for_vblank_loop_call_is_joypad_button_start
-wait_for_vblank_clear_vblank_flag:      ; CODE XREF: wait_for_vblank+6   j
-                clr.b   (vblank_flag).l
-wait_for_vblank_loop_test_vblank_flag:  ; CODE XREF: wait_for_vblank+1A   j
-                tst.b   (vblank_flag).l
-                beq.s   wait_for_vblank_loop_test_vblank_flag
-                rts
-; End of function wait_for_vblank
+    include "engine/interrupts/irq7.s" ; code
 
 
-IRQ7:                                   ; DATA XREF: ROM:00000060   o
-                                        ; ROM:off_64   o ...
-                rte
-; End of function IRQ7
+    include "engine/interrupts/trap15.s" ; code
 
 
-Trap15:                                 ; DATA XREF: ROM:00000030   o
-                                        ; ROM:off_34   o ...
-                clr.w   d0
-trap15_loop_call_wait_for_vblank:       ; CODE XREF: Trap15+16   j
-                bsr.s   wait_for_vblank
-                move.l  #$C0000000,(VDP_CTRL).l
-                move.w  d0,(VDP_DATA).l
-                addq.w  #1,d0
-                bra.s   trap15_loop_call_wait_for_vblank
-; End of function Trap15
+    include "engine/vdp/clear_plane_a.s" ; code
 
 
-clear_plane_a:                             ; CODE XREF: game_main+AE   p
-                                        ; game_main+FC   p ...
-                lea     ($C000).l,a0
-                move.w  #$800,d0
-                move.w  #0,d1
-                bra.w   clear_plane_b_save_registers
-; End of function clear_plane_a
+    include "engine/vdp/clear_plane_b.s" ; code
 
 
-clear_plane_b:                             ; CODE XREF: game_main+B4   p
-                                        ; game_main+102   p ...
-                lea     ($E000).l,a0
-                move.w  #$800,d0
-                move.w  #0,d1
-                bra.w   *+4
-; ---------------------------------------------------------------------------
-clear_plane_b_save_registers:           ; CODE XREF: clear_plane_a+E   j
-                                        ; clear_plane_b+E   j
-                movem.l d0/d2,-(sp)
-                subq.w  #1,d0
-                move.l  a0,d2
-                rol.l   #2,d2
-                lsr.w   #2,d2
-                ori.w   #$4000,d2
-                swap    d2
-                move.l  d2,(VDP_CTRL).l
-clear_plane_b_loop_write_vdp_data:      ; CODE XREF: clear_plane_b+30   j
-                move.w  d1,(VDP_DATA).l
-                dbf     d0,clear_plane_b_loop_write_vdp_data
-                movem.l (sp)+,d0/d2
-                rts
-; End of function clear_plane_b
+    include "engine/graphics/code/load_data_to_vdp.s" ; code
 
 
-; a0 = source
-; d0 = count
-load_data_to_vdp:                       ; CODE XREF: clear_sprite_table+E   p
-                                        ; load_ascii_font+10   p ...
-                movem.l d0-d1/a0-a1,-(sp)
-                subq.w  #1,d0
-                move.l  a1,d1
-                rol.l   #2,d1
-                lsr.w   #2,d1
-                ori.w   #$4000,d1
-                swap    d1
-                move.l  d1,(VDP_CTRL).l
-load_data_to_vdp_loop_write_vdp_data:   ; CODE XREF: load_data_to_vdp+1E   j
-                move.w  (a0)+,(VDP_DATA).l
-                dbf     d0,load_data_to_vdp_loop_write_vdp_data
-                movem.l (sp)+,d0-d1/a0-a1
-                rts
-; End of function load_data_to_vdp
+    include "engine/camera/code/load_hscroll_table.s" ; code
 
 
-load_hscroll_table:                             ; CODE XREF: game_main+BE   p
-                                        ; show_groovy_screen+50   p ...
-                move.l  #$70000003,(VDP_CTRL).l ; DO_WRITE_TO_VRAM_AT_$F000_ADDR
-                                        ; DO_OPERATION_WITHOUT_DMA
-                move.w  #$1FF,d0
-load_hscroll_table_load_a1_mem_into_d1:  ; CODE XREF: load_hscroll_table+22   j
-                move.w  (a1)+,d1
-                cmpi.w  #$FFFF,d1
-                bne.w   load_hscroll_table_write_vdp_data
-                movea.l (a1),a1
-                move.w  (a1)+,d1
-load_hscroll_table_write_vdp_data:      ; CODE XREF: load_hscroll_table+14   j
-                move.w  d1,(VDP_DATA).l
-                dbf     d0,load_hscroll_table_load_a1_mem_into_d1
-                rts
-; End of function load_hscroll_table
+    include "engine/graphics/palettes/load_palette_4lines.s" ; code
 
 
-load_palette_4lines:                             ; CODE XREF: load_level_palette+1E   p
-                move.w  d0,-(sp)
-                move.l  a0,d0
-                move.l  d0,(palette_line0_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line1_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line2_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line3_src).l
-                move.w  #$3F,d0 ; '?'
-                bra.s   load_palette_line0_shared_set_vdp_ctrl_to_c0000000
-; End of function load_palette_4lines
+    include "engine/graphics/palettes/load_palette.s" ; code
 
 
-load_palette:                           ; CODE XREF: handle_jim_death_and_respawn+78   p
-                                        ; show_groovy_screen+A6   p
-                move.w  d0,-(sp)
-                move.l  a0,d0
-                move.l  d0,(palette_line0_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line1_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line2_src).l
-                move.w  #$2F,d0 ; '/'
-                bra.s   load_palette_line0_shared_set_vdp_ctrl_to_c0000000
-; End of function load_palette
+    include "engine/graphics/palettes/load_palette_lines_0_1.s" ; code
 
 
-load_palette_lines_0_1:                             ; CODE XREF: restore_respawn_point+106   p
-                                        ; ure_the_best_screen+1DA   p ...
-                move.w  d0,-(sp)
-                move.l  a0,d0
-                move.l  d0,(palette_line0_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line1_src).l
-                move.w  #$1F,d0
-                bra.s   load_palette_line0_shared_set_vdp_ctrl_to_c0000000
-; End of function load_palette_lines_0_1
+    include "engine/graphics/palettes/load_palette_line0_shared.s" ; code
 
 
-load_palette_line0_shared:                             ; CODE XREF: show_continue_screen+B6   p
-                                        ; award_continue_and_show_screen+70   p
-                move.w  d0,-(sp)
-                move.l  a0,(palette_line0_src).l
-                move.w  #$F,d0
-load_palette_line0_shared_set_vdp_ctrl_to_c0000000:  ; CODE XREF: load_palette_4lines+2C   j
-                                        ; load_palette+22   j ...
-                move.l  #$C0000000,(VDP_CTRL).l ; DO_WRITE_TO_CRAM_AT_$0000_ADDR
-                                        ; DO_OPERATION_WITHOUT_DMA
-load_palette_line0_shared_loop_write_vdp_data:  ; CODE XREF: load_palette_line0_shared+1C   j
-                move.w  (a0)+,(VDP_DATA).l
-                dbf     d0,load_palette_line0_shared_loop_write_vdp_data
-                move.w  (sp)+,d0
-                rts
-; End of function load_palette_line0_shared
+    include "engine/graphics/palettes/load_palette_line3.s" ; code
 
 
-load_palette_line3:                           ; CODE XREF: handle_jim_death_and_respawn+90   p
-                                        ; pause_handler+D0   p ...
-                move.l  a0,(palette_line3_src).l
-                move.w  d0,-(sp)
-                move.l  #$C0600000,(VDP_CTRL).l
-                bra.s   load_palette_line0_set_d0_to_hexf
-; End of function load_palette_line3
+    include "engine/graphics/palettes/load_palette_line2.s" ; code
 
 
-load_palette_line2:                           ; CODE XREF: update_palette_line2_if_changed+2C   p
-                                        ; pause_handler+C4   p ...
-                move.l  a0,(palette_line2_src).l
-                move.w  d0,-(sp)
-                move.l  #$C0400000,(VDP_CTRL).l
-                bra.s   load_palette_line0_set_d0_to_hexf
-; End of function load_palette_line2
+    include "engine/graphics/palettes/load_palette_line1.s" ; code
 
 
-load_palette_line1:                           ; CODE XREF: pause_handler+B8   p
-                                        ; restore_palette_lines_from_sources+12   p ...
-                move.l  a0,(palette_line1_src).l
-                move.w  d0,-(sp)
-                move.l  #$C0200000,(VDP_CTRL).l
-                bra.s   load_palette_line0_set_d0_to_hexf
-; End of function load_palette_line1
+    include "engine/graphics/palettes/load_palette_line0.s" ; code
 
 
-load_palette_line0:                           ; CODE XREF: pause_handler+AC   p
-                                        ; restore_palette_lines_from_sources+8   p ...
-                move.l  a0,(palette_line0_src).l
-                move.w  d0,-(sp)
-                move.l  #$C0000000,(VDP_CTRL).l
-load_palette_line0_set_d0_to_hexf:      ; CODE XREF: load_palette_line3+12   j
-                                        ; load_palette_line2+12   j ...
-                move.w  #$F,d0
-load_palette_line0_loop_write_vdp_data:  ; CODE XREF: load_palette_line0+1C   j
-                move.w  (a0)+,(VDP_DATA).l
-                dbf     d0,load_palette_line0_loop_write_vdp_data
-                move.w  (sp)+,d0
-                rts
-; End of function load_palette_line0
+    include "engine/graphics/code/clear_sprite_table.s" ; code
 
 
-clear_sprite_table:                             ; CODE XREF: game_main+CE   p
-                                        ; handle_level_end+D8   p ...
-                lea     (vdp_data_3ae4).w,a0
-                lea     ($F400).l,a1
-                move.w  #4,d0
-                bsr.w   load_data_to_vdp ; a0 = source
-                                        ; d0 = count
-                rts
-; End of function clear_sprite_table
+    include "engine/graphics/palettes/fill_palettes_black.s" ; code
 
 
-fill_palettes_black:                             ; CODE XREF: game_main+A2   p
-                                        ; restore_respawn_point:game_over_screen   p ...
-                move.w  d0,-(sp)
-                clr.b   (palette2_index_loaded).l
-                move.l  #$C0000000,(VDP_CTRL).l
-                move.w  #$3F,d0 ; '?'
-fill_palettes_black_loop_set_vdp_data_to_0:  ; CODE XREF: fill_palettes_black+1E   j
-                move.w  #0,(VDP_DATA).l
-                dbf     d0,fill_palettes_black_loop_set_vdp_data_to_0
-                move.w  (sp)+,d0
-                rts
-; End of function fill_palettes_black
+    include "engine/graphics/palettes/fill_palettes_white.s" ; code
 
 
-fill_palettes_white:                    ; CODE XREF: script_fill_palettes_white   p
-                                        ; record_demo_input_frame+10E   p ...
-                move.w  d0,-(sp)
-                move.l  #$C0000000,(VDP_CTRL).l
-                move.w  #$3F,d0 ; '?'
-fill_palettes_white_loop_set_vdp_data_to_eee:  ; CODE XREF: fill_palettes_white+18   j
-                move.w  #$EEE,(VDP_DATA).l
-                dbf     d0,fill_palettes_white_loop_set_vdp_data_to_eee
-                move.w  (sp)+,d0
-                rts
-; End of function fill_palettes_white
+    include "engine/graphics/palettes/read_cram_to_work_buf.s" ; code
 
 
-read_cram_to_work_buf:                             ; CODE XREF: run_title_and_options_menu+38A   p
-                move.l  #$20,(VDP_CTRL).l ; ' '
-                lea     (cram_work_buf).l,a1
-                move.w  #$3F,d0 ; '?'
-read_cram_to_work_buf_loop_write_a1_mem:  ; CODE XREF: read_cram_to_work_buf+1A   j
-                move.w  (VDP_DATA).l,(a1)+
-                dbf     d0,read_cram_to_work_buf_loop_write_a1_mem
-                rts
-; End of function read_cram_to_work_buf
+    include "engine/graphics/palettes/fade_palettes_progressively_with_shake.s" ; code
 
 
-fade_palettes_progressively_with_shake:
-                move.l  a0,(fade_target_palette_ptr).l
-                move.l  a0,d0
-                move.l  d0,(palette_line0_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line1_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line2_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line3_src).l
-                move.l  #$20,(VDP_CTRL).l ; ' '
-                lea     (cram_work_buf).l,a1
-                move.w  #$3F,d0 ; '?'
-fade_palettes_progressively_with_shake_loop_write_a1_mem:  ; CODE XREF: fade_palettes_progressively_with_shake+46   j
-                move.w  (VDP_DATA).l,(a1)+
-                dbf     d0,fade_palettes_progressively_with_shake_loop_write_a1_mem
-                move.w  #0,(palette_fade_last_index).l
-                move.w  #$2E,d0 ; '.'
-fade_palettes_progressively_with_shake_loop_push_d0:  ; CODE XREF: fade_palettes_progressively_with_shake+8E   j
-                move.w  d0,-(sp)
-                bsr.w   wait_for_vblank
-                move.b  (frame_counter).l,d0
-                andi.w  #1,d0
-                move.l  #$70000003,(VDP_CTRL).l
-                move.w  d0,(VDP_DATA).l
-                movea.l (fade_target_palette_ptr).l,a0
-                bsr.w   fade_cram_step_to_last_index
-                addq.w  #1,(palette_fade_last_index).l
-                addq.b  #1,(frame_counter).l
-                move.w  (sp)+,d0
-                dbf     d0,fade_palettes_progressively_with_shake_loop_push_d0
-                rts
-; End of function fade_palettes_progressively_with_shake
+    include "engine/graphics/palettes/fade_palettes_to_black.s" ; code
 
 
-fade_palettes_to_black:                             ; CODE XREF: handle_level_end:handle_level_end_call_fade_palettes_to_black   p
-                                        ; handle_jim_death_and_respawn+CC   p ...
-                lea     (black_palette).l,a0
-; End of function fade_palettes_to_black
-
-
-fade_palettes_to:                             ; CODE XREF: cheat_menu+106   p
-                                        ; show_level_zero_splash+74   p ...
-                move.l  a0,(fade_target_palette_ptr).l
-                move.l  a0,d0
-                move.l  d0,(palette_line0_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line1_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line2_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line3_src).l
-                move.l  #$20,(VDP_CTRL).l ; ' '
-                lea     (cram_work_buf).l,a1
-                move.w  #$3F,d0 ; '?'
-fade_palettes_to_loop_write_a1_mem:     ; CODE XREF: fade_palettes_to+46   j
-                move.w  (VDP_DATA).l,(a1)+
-                dbf     d0,fade_palettes_to_loop_write_a1_mem
-                move.w  #$F,d0
-fade_palettes_to_push_d0:               ; CODE XREF: fade_palettes_to+72   j
-                move.w  d0,-(sp)
-                tst.b   (run_frame_during_fade).l
-                beq.s   fade_palettes_to_call_wait_for_vblank
-                move.l  a0,-(sp)
-                bsr.w   run_one_frame
-                movea.l (sp)+,a0
-                bra.s   fade_palettes_to_load_fade_target_palette_ptr_into_a0
-; ---------------------------------------------------------------------------
-fade_palettes_to_call_wait_for_vblank:  ; CODE XREF: fade_palettes_to+56   j
-                bsr.w   wait_for_vblank
-fade_palettes_to_load_fade_target_palette_ptr_into_a0:  ; CODE XREF: fade_palettes_to+60   j
-                movea.l (fade_target_palette_ptr).l,a0
-                bsr.w   fade_cram_step_4_lines
-                move.w  (sp)+,d0
-                dbf     d0,fade_palettes_to_push_d0
-                rts
-; End of function fade_palettes_to
+    include "engine/graphics/palettes/fade_palettes_to.s" ; code
 
 
     include "jim/code/death_animation.s"
 
 
-run_first_frame:                             ; CODE XREF: handle_jim_death_and_respawn+84   p
-                                        ; restore_respawn_point+DA   p ...
-                st      (frame_counter).l
-                bra.s   run_one_frame_call_update_objects_motion
-; End of function run_first_frame
+    include "engine/timing/run_first_frame.s" ; code
 
 
-run_one_frame:                             ; CODE XREF: restore_respawn_point+13C   p
-                                        ; show_continue_screen+EA   p ...
-                addq.b  #1,(frame_counter).l
-run_one_frame_call_update_objects_motion:  ; CODE XREF: run_first_frame+6   j
-                bsr.w   update_objects_motion
-                bsr.w   update_objects_anim_odd_frame
-                bsr.w   build_sprite_table_no_hud
-                bsr.w   wait_for_vblank
-                bsr.w   load_sprites_dma
-                bsr.w   flush_sprite_table
-                rts
-; End of function run_one_frame
+    include "engine/timing/run_one_frame.s" ; code
 
 
-fade_cram_step_1_line:                             ; CODE XREF: show_level_zero_splash+94   p
-                move.l  a0,d0
-                move.l  d0,(palette_line0_src).l
-                move.w  #$F,d0
-                bra.s   fade_cram_step_address_of_cram_work_buf
-; End of function fade_cram_step_1_line
+    include "engine/graphics/palettes/fade_cram_step_1_line.s" ; code
 
 
-fade_cram_step_2_lines:
-                move.l  a0,d0
-                move.l  d0,(palette_line0_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line1_src).l
-                move.w  #$1F,d0
-                bra.s   fade_cram_step_address_of_cram_work_buf
-; End of function fade_cram_step_2_lines
+    include "engine/graphics/palettes/fade_cram_step_2_lines.s" ; code
 
 
-fade_cram_step_3_lines:
-                move.l  a0,d0
-                move.l  d0,(palette_line0_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line1_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line2_src).l
-                move.w  #$2F,d0 ; '/'
-                bra.s   fade_cram_step_address_of_cram_work_buf
-; End of function fade_cram_step_3_lines
+    include "engine/graphics/palettes/fade_cram_step_3_lines.s" ; code
 
 
-fade_cram_step_4_lines:                             ; CODE XREF: fade_palettes_to+6C   p
-                move.l  a0,d0
-                move.l  d0,(palette_line0_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line1_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line2_src).l
-                addi.w  #$20,d0 ; ' '
-                move.l  d0,(palette_line3_src).l
-; End of function fade_cram_step_4_lines
+    include "engine/graphics/palettes/fade_cram_step_4_lines.s" ; code
 
 
-; шаг перехода палитры: компоненты B/G/R 64 цветов cram_work_buf на ступень к палитре (a0), результат сразу в CRAM
-fade_cram_step:                           ; CODE XREF: pause_handler+54   p
-                                        ; pause_handler+60   p ...
-                move.w  #$3F,d0 ; '?'
-fade_cram_step_address_of_cram_work_buf:  ; CODE XREF: fade_cram_step_1_line+C   j
-                                        ; fade_cram_step_2_lines+16   j ...
-                lea     (cram_work_buf).l,a1
-                move.l  #$C0000000,(VDP_CTRL).l
-fade_cram_step_load_a0_mem_into_d2:     ; CODE XREF: fade_cram_step+6E   j
-                move.w  (a0),d2
-                move.w  (a1),d3
-                andi.w  #$E,d2
-                andi.w  #$E,d3
-                cmp.w   d2,d3
-                beq.s   fade_cram_step_load_a0_mem_into_d2_2
-                bcs.s   fade_cram_step_add_2_a1_mem
-                subi.w  #2,(a1)
-                bra.s   fade_cram_step_load_a0_mem_into_d2_2
-; ---------------------------------------------------------------------------
-fade_cram_step_add_2_a1_mem:            ; CODE XREF: fade_cram_step+24   j
-                addi.w  #2,(a1)
-fade_cram_step_load_a0_mem_into_d2_2:   ; CODE XREF: fade_cram_step+22   j
-                                        ; fade_cram_step+2A   j
-                move.w  (a0),d2
-                move.w  (a1),d3
-                andi.w  #$E0,d2
-                andi.w  #$E0,d3
-                cmp.w   d2,d3
-                beq.s   fade_cram_step_load_a0_mem_into_d2_3
-                bcs.s   fade_cram_step_add_hex20_a1_mem
-                subi.w  #$20,(a1) ; ' '
-                bra.s   fade_cram_step_load_a0_mem_into_d2_3
-; ---------------------------------------------------------------------------
-fade_cram_step_add_hex20_a1_mem:        ; CODE XREF: fade_cram_step+40   j
-                addi.w  #$20,(a1) ; ' '
-fade_cram_step_load_a0_mem_into_d2_3:   ; CODE XREF: fade_cram_step+3E   j
-                                        ; fade_cram_step+46   j
-                move.w  (a0)+,d2
-                move.w  (a1),d3
-                andi.w  #$E00,d2
-                andi.w  #$E00,d3
-                cmp.w   d2,d3
-                beq.s   fade_cram_step_write_vdp_data
-                bcs.s   fade_cram_step_add_hex200_a1_mem
-                subi.w  #$200,(a1)
-                bra.s   fade_cram_step_write_vdp_data
-; ---------------------------------------------------------------------------
-fade_cram_step_add_hex200_a1_mem:       ; CODE XREF: fade_cram_step+5C   j
-                addi.w  #$200,(a1)
-fade_cram_step_write_vdp_data:          ; CODE XREF: fade_cram_step+5A   j
-                                        ; fade_cram_step+62   j
-                move.w  (a1)+,(VDP_DATA).l
-                dbf     d0,fade_cram_step_load_a0_mem_into_d2
-                rts
-; End of function fade_cram_step
+    include "engine/graphics/palettes/fade_cram_step.s" ; code
 
 
-fade_cram_step_to_last_index:                             ; CODE XREF: fade_palettes_progressively_with_shake+7C   p
-                move.w  (palette_fade_last_index).l,d0
-                lea     (cram_work_buf).l,a1
-                move.l  #$C0000000,(VDP_CTRL).l
-fade_cram_step_to_last_index_load_a0_mem_into_d2:  ; CODE XREF: fade_cram_step_to_last_index+70   j
-                move.w  (a0),d2
-                move.w  (a1),d3
-                andi.w  #$E,d2
-                andi.w  #$E,d3
-                cmp.w   d2,d3
-                beq.s   fade_cram_step_to_last_index_load_a0_mem_into_d2_2
-                bcs.s   fade_cram_step_to_last_index_add_2_a1_mem
-                subi.w  #2,(a1)
-                bra.s   fade_cram_step_to_last_index_load_a0_mem_into_d2_2
-; ---------------------------------------------------------------------------
-fade_cram_step_to_last_index_add_2_a1_mem:  ; CODE XREF: fade_cram_step_to_last_index+26   j
-                addi.w  #2,(a1)
-fade_cram_step_to_last_index_load_a0_mem_into_d2_2:  ; CODE XREF: fade_cram_step_to_last_index+24   j
-                                        ; fade_cram_step_to_last_index+2C   j
-                move.w  (a0),d2
-                move.w  (a1),d3
-                andi.w  #$E0,d2
-                andi.w  #$E0,d3
-                cmp.w   d2,d3
-                beq.s   fade_cram_step_to_last_index_load_a0_mem_into_d2_3
-                bcs.s   fade_cram_step_to_last_index_add_hex20_a1_mem
-                subi.w  #$20,(a1) ; ' '
-                bra.s   fade_cram_step_to_last_index_load_a0_mem_into_d2_3
-; ---------------------------------------------------------------------------
-fade_cram_step_to_last_index_add_hex20_a1_mem:  ; CODE XREF: fade_cram_step_to_last_index+42   j
-                addi.w  #$20,(a1) ; ' '
-fade_cram_step_to_last_index_load_a0_mem_into_d2_3:  ; CODE XREF: fade_cram_step_to_last_index+40   j
-                                        ; fade_cram_step_to_last_index+48   j
-                move.w  (a0)+,d2
-                move.w  (a1),d3
-                andi.w  #$E00,d2
-                andi.w  #$E00,d3
-                cmp.w   d2,d3
-                beq.s   fade_cram_step_to_last_index_write_vdp_data
-                bcs.s   fade_cram_step_to_last_index_add_hex200_a1_mem
-                subi.w  #$200,(a1)
-                bra.s   fade_cram_step_to_last_index_write_vdp_data
-; ---------------------------------------------------------------------------
-fade_cram_step_to_last_index_add_hex200_a1_mem:  ; CODE XREF: fade_cram_step_to_last_index+5E   j
-                addi.w  #$200,(a1)
-fade_cram_step_to_last_index_write_vdp_data:  ; CODE XREF: fade_cram_step_to_last_index+5C   j
-                                        ; fade_cram_step_to_last_index+64   j
-                move.w  (a1)+,(VDP_DATA).l
-                dbf     d0,fade_cram_step_to_last_index_load_a0_mem_into_d2
-                rts
-; End of function fade_cram_step_to_last_index
+    include "engine/graphics/palettes/fade_cram_step_to_last_index.s" ; code
 
 
-brighten_palette_line0_step:
-                move.w  #$F,d0
-                lea     (cram_work_buf).l,a1
-                move.l  #$C0000000,(VDP_CTRL).l
-brighten_palette_line0_step_load_a0_mem_into_d2:  ; CODE XREF: brighten_palette_line0_step+56   j
-                move.w  (a0),d2
-                move.w  (a1),d3
-                andi.w  #$E,d2
-                andi.w  #$E,d3
-                cmp.w   d2,d3
-                beq.s   brighten_palette_line0_step_load_a0_mem_into_d2_2
-                addi.w  #2,(a1)
-brighten_palette_line0_step_load_a0_mem_into_d2_2:  ; CODE XREF: brighten_palette_line0_step+22   j
-                move.w  (a0),d2
-                move.w  (a1),d3
-                andi.w  #$E0,d2
-                andi.w  #$E0,d3
-                cmp.w   d2,d3
-                beq.s   brighten_palette_line0_step_load_a0_mem_into_d2_3
-                addi.w  #$20,(a1) ; ' '
-brighten_palette_line0_step_load_a0_mem_into_d2_3:  ; CODE XREF: brighten_palette_line0_step+36   j
-                move.w  (a0)+,d2
-                move.w  (a1),d3
-                andi.w  #$E00,d2
-                andi.w  #$E00,d3
-                cmp.w   d2,d3
-                beq.s   brighten_palette_line0_step_write_vdp_data
-                addi.w  #$200,(a1)
-brighten_palette_line0_step_write_vdp_data:  ; CODE XREF: brighten_palette_line0_step+4A   j
-                move.w  (a1)+,(VDP_DATA).l
-                dbf     d0,brighten_palette_line0_step_load_a0_mem_into_d2
-                rts
-; End of function brighten_palette_line0_step
+    include "engine/graphics/palettes/brighten_palette_line0_step.s" ; code
 
 
     include "screens/cheats/code/menu.s"
@@ -5690,19 +1025,7 @@ brighten_palette_line0_step_write_vdp_data:  ; CODE XREF: brighten_palette_line0
     include "screens/shared/code/load_ascii_font.s"
 
 
-load_hud_tiles:                             ; CODE XREF: game_main+108   p
-                lea     (num_font_start).l,a0
-                lea     ($D000).l,a1
-                move.w  #2048,d0
-                bsr.w   load_data_to_vdp ; a0 = source
-                                        ; d0 = count
-                lea     (hud_tiles_4bpp).l,a0
-                lea     ($F800).l,a1
-                move.w  #1024,d0
-                bsr.w   load_data_to_vdp ; a0 = source
-                                        ; d0 = count
-                rts
-; End of function load_hud_tiles
+    include "engine/hud/code/load_tiles.s" ; code
 
 
 nullsub_2:                              ; CODE XREF: handle_level_end+DE   p
@@ -5710,47 +1033,16 @@ nullsub_2:                              ; CODE XREF: handle_level_end+DE   p
 ; End of function nullsub_2
 
 
-set_planes_32x64:
-                move.w  #$9010,(VDP_CTRL).l
-                move.w  #$40,d1 ; '@'
-                bsr.w   build_row_addr_table
-                rts
-; End of function set_planes_32x64
+    include "engine/vdp/set_planes_32x64.s" ; code
 
 
-set_planes_64x32:                             ; CODE XREF: game_main:game_main_call_set_planes_64x32   p
-                                        ; show_continue_screen+2E   p ...
-                move.w  #$9001,(VDP_CTRL).l ; SET_PLANEA_PLANEB_WIDTH_TO_64_TILES
-                                        ; SET_PLANEA_PLANEB_HEIGHT_TO_32_TILES
-                move.w  #$80,d1
-                bsr.w   build_row_addr_table
-                rts
-; End of function set_planes_64x32
+    include "engine/vdp/set_planes_64x32.s" ; code
 
 
-wait_frames_skippable:                             ; CODE XREF: handle_jim_death_and_respawn+EC   p
-                                        ; cheat_code+DA   p ...
-                tst.b   (skip_requested).l
-                bne.s   locret_24D2E2
-                bsr.w   wait_for_vblank
-                dbf     d0,wait_frames_skippable
-locret_24D2E2:                          ; CODE XREF: wait_frames_skippable+6   j
-                rts
-; End of function wait_frames_skippable
+    include "engine/timing/wait_frames_skippable.s" ; code
 
 
-run_frames_skippable:                             ; CODE XREF: run_frames_skippable+14   j
-                                        ; run_title_and_options_menu+154   p
-                tst.b   (skip_requested).l
-                bne.s   locret_24D2FC
-                move.w  d0,-(sp)
-                bsr.w   run_one_frame
-                bsr.w   wait_for_vblank
-                move.w  (sp)+,d0
-                dbf     d0,run_frames_skippable
-locret_24D2FC:                          ; CODE XREF: run_frames_skippable+6   j
-                rts
-; End of function run_frames_skippable
+    include "engine/timing/run_frames_skippable.s" ; code
 
 
 nullsub_3:                              ; CODE XREF: write_text+34   p
@@ -5758,98 +1050,13 @@ nullsub_3:                              ; CODE XREF: write_text+34   p
 ; End of function nullsub_3
 
 
-run_frame_skippable:
-                tst.b   (skip_requested).l
-                bne.s   locret_24D318
-                bsr.w   wait_for_vblank
-                movem.l d0-d7/a0-a6,-(sp)
-                bsr.w   run_one_frame
-                movem.l (sp)+,d0-d7/a0-a6
-locret_24D318:                          ; CODE XREF: run_frame_skippable+6   j
-                rts
-; End of function run_frame_skippable
+    include "engine/timing/run_frame_skippable.s" ; code
 
 
-fade_palette_line0_to_white:
-                move.l  #$20,(VDP_CTRL).l ; ' '
-                lea     (cram_work_buf).l,a1
-                move.w  #$F,d0
-fade_palette_line0_to_white_loop_write_a1_mem:  ; CODE XREF: fade_palette_line0_to_white+1A   j
-                move.w  (VDP_DATA).l,(a1)+
-                dbf     d0,fade_palette_line0_to_white_loop_write_a1_mem
-                move.w  #$F,d1
-fade_palette_line0_to_white_set_d0_to_hexf:  ; CODE XREF: fade_palette_line0_to_white+78   j
-                move.w  #$F,d0
-                lea     (cram_work_buf).l,a0
-                move.l  #$C0000000,(VDP_CTRL).l
-                bsr.w   wait_for_vblank
-fade_palette_line0_to_white_load_a0_mem_into_d2:  ; CODE XREF: fade_palette_line0_to_white+74   j
-                move.w  (a0),d2
-                move.w  d2,d3
-                andi.w  #$E,d2
-                cmpi.w  #$E,d2
-                beq.s   fade_palette_line0_to_white_load_a0_mem_into_d2_2
-                addi.w  #2,d3
-fade_palette_line0_to_white_load_a0_mem_into_d2_2:  ; CODE XREF: fade_palette_line0_to_white+46   j
-                move.w  (a0),d2
-                andi.w  #$E0,d2
-                cmpi.w  #$E0,d2
-                beq.s   fade_palette_line0_to_white_load_a0_mem_into_d2_3
-                addi.w  #$20,d3 ; ' '
-fade_palette_line0_to_white_load_a0_mem_into_d2_3:  ; CODE XREF: fade_palette_line0_to_white+56   j
-                move.w  (a0),d2
-                andi.w  #$E00,d2
-                cmpi.w  #$E00,d2
-                beq.s   fade_palette_line0_to_white_write_vdp_data
-                addi.w  #$200,d3
-fade_palette_line0_to_white_write_vdp_data:  ; CODE XREF: fade_palette_line0_to_white+66   j
-                move.w  d3,(VDP_DATA).l
-                move.w  d3,(a0)+
-                dbf     d0,fade_palette_line0_to_white_load_a0_mem_into_d2
-                dbf     d1,fade_palette_line0_to_white_set_d0_to_hexf
-                rts
-; End of function fade_palette_line0_to_white
+    include "engine/graphics/palettes/fade_palette_line0_to_white.s" ; code
 
 
-fade_palettes_to_white:
-                move.l  #$20,(VDP_CTRL).l ; ' '
-                lea     (cram_work_buf).l,a1
-                move.w  #$3F,d0 ; '?'
-fade_palettes_to_white_loop_write_a1_mem:  ; CODE XREF: fade_palettes_to_white+1A   j
-                move.w  (VDP_DATA).l,(a1)+
-                dbf     d0,fade_palettes_to_white_loop_write_a1_mem
-                move.w  #$F,d1
-fade_palettes_to_white_set_d0_to_hex3f:  ; CODE XREF: fade_palettes_to_white+78   j
-                move.w  #$3F,d0 ; '?'
-                lea     (cram_work_buf).l,a0
-                move.l  #$C0000000,(VDP_CTRL).l
-                bsr.w   wait_for_vblank
-fade_palettes_to_white_load_a0_mem_into_d2:  ; CODE XREF: fade_palettes_to_white+74   j
-                move.w  (a0),d2
-                move.w  d2,d3
-                andi.w  #$E,d2
-                cmpi.w  #$E,d2
-                beq.s   fade_palettes_to_white_load_a0_mem_into_d2_2
-                addi.w  #2,d3
-fade_palettes_to_white_load_a0_mem_into_d2_2:  ; CODE XREF: fade_palettes_to_white+46   j
-                move.w  (a0),d2
-                andi.w  #$E0,d2
-                cmpi.w  #$E0,d2
-                beq.s   fade_palettes_to_white_load_a0_mem_into_d2_3
-                addi.w  #$20,d3 ; ' '
-fade_palettes_to_white_load_a0_mem_into_d2_3:  ; CODE XREF: fade_palettes_to_white+56   j
-                move.w  (a0),d2
-                andi.w  #$E00,d2
-                cmpi.w  #$E00,d2
-                beq.s   fade_palettes_to_white_write_vdp_data
-                addi.w  #$200,d3
-fade_palettes_to_white_write_vdp_data:  ; CODE XREF: fade_palettes_to_white+66   j
-                move.w  d3,(VDP_DATA).l
-                move.w  d3,(a0)+
-                dbf     d0,fade_palettes_to_white_load_a0_mem_into_d2
-                dbf     d1,fade_palettes_to_white_set_d0_to_hex3f
-                rts
-; End of function fade_palettes_to_white
+    include "engine/graphics/palettes/fade_palettes_to_white.s" ; code
 
 
     include "engine/math/random.s" ; code
@@ -5876,16 +1083,7 @@ fade_palettes_to_white_write_vdp_data:  ; CODE XREF: fade_palettes_to_white+66  
     include "sound/wave/code/menu_sounds.s"
 
 
-wait_vblank_with_delay:
-                move.w  d0,-(sp)
-                bsr.w   wait_for_vblank
-                move.w  #$A,d0
-wait_vblank_with_delay_loop_nop:        ; CODE XREF: wait_vblank_with_delay+C   j
-                nop
-                dbf     d0,wait_vblank_with_delay_loop_nop
-                move.w  (sp)+,d0
-                rts
-; End of function wait_vblank_with_delay
+    include "engine/timing/wait_vblank_with_delay.s" ; code
 
 
     include "engine/math/additive_rng.s" ; code
@@ -5894,33 +1092,13 @@ wait_vblank_with_delay_loop_nop:        ; CODE XREF: wait_vblank_with_delay+C   
     include "engine/input/joypad_config.s" ; code
 
 
-set_hscroll:                             ; CODE XREF: handle_level_end+CE   p
-                                        ; restore_respawn_point+A6   p ...
-                move.l  #$70000003,(VDP_CTRL).l
-                move.w  d2,(VDP_DATA).l
-                move.l  #$70020003,(VDP_CTRL).l
-                move.w  d3,(VDP_DATA).l
-                rts
-; End of function set_hscroll
+    include "engine/camera/code/set_hscroll.s" ; code
 
 
     include "screens/cheats/code/splash.s"
 
 
-set_vscroll_column_gradient:
-                move.l  #$40000010,(VDP_CTRL).l
-                move.w  #$13,d4
-                move.w  #$FF,d3
-                move.w  #0,d0
-                and.w   d3,d0
-set_vscroll_column_gradient_loop_write_vdp_data:  ; CODE XREF: set_vscroll_column_gradient+28   j
-                move.w  d0,(VDP_DATA).l
-                move.w  d0,(VDP_DATA).l
-                subq.w  #1,d0
-                and.w   d3,d0
-                dbf     d4,set_vscroll_column_gradient_loop_write_vdp_data
-                rts
-; End of function set_vscroll_column_gradient
+    include "engine/camera/code/column_gradient.s" ; code
 
 
 nullsub_24:
@@ -5931,65 +1109,13 @@ nullsub_24:
     include "engine/compression/unpack_assets.s" ; code
 
 
-write_10x_value:
-                move.l  #1000000000,d4
-                bsr.w   write_number_value
-write_9x_value:
-                move.l  #100000000,d4
-                bsr.w   write_number_value
-write_8x_value:
-                move.l  #10000000,d4
-                bsr.w   write_number_value
-write_7x_value:
-                move.l  #1000000,d4
-                bsr.w   write_number_value
-write_6x_value:
-                move.l  #100000,d4
-                bsr.w   write_number_value
-write_5x_value:
-                move.l  #10000,d4
-                bsr.w   write_number_value
-write_4x_value:
-                move.l  #1000,d4
-                bsr.w   write_number_value
-write_3x_value:
-                moveq   #100,d4
-                bsr.w   write_number_value
-write_2x_value:
-                moveq   #10,d4
-                bsr.w   write_number_value
-write_1x_value:                
-                moveq   #1,d4
-write_number_value:
-                move.w  #$10,d2
-write_number_value_loop_compare_d3_with_d4:
-                cmp.l   d4,d3
-                bcs.s   write_number_value_call_write_char
-                addq.b  #1,d2
-                sub.l   d4,d3
-                bra.s   write_number_value_loop_compare_d3_with_d4
-; ---------------------------------------------------------------------------
-write_number_value_call_write_char:     ; CODE XREF: write_number_value+6   j
-                bsr.w   write_char
-                addq.b  #1,d0
-                rts
-; End of function write_number_value
+    include "engine/hud/code/write_number.s" ; code
 
 
     include "engine/input/joypad_any.s" ; code
 
 
-run_frames_skippable_d4:                             ; CODE XREF: run_frames_skippable_d4+12   j
-                                        ; run_title_and_options_menu+1E6   p
-                move.w  d4,-(sp)
-                bsr.w   run_one_frame
-                move.w  (sp)+,d4
-                tst.b   (skip_requested).l
-                bne.w   locret_24D9B8
-                dbf     d4,run_frames_skippable_d4
-locret_24D9B8:                          ; CODE XREF: run_frames_skippable_d4+E   j
-                rts
-; End of function run_frames_skippable_d4
+    include "engine/timing/run_frames_skippable_d4.s" ; code
 
 
     include "engine/input/joypad_update.s" ; code
@@ -6010,63 +1136,7 @@ nullsub_5:                              ; CODE XREF: spawn_continue_conditionall
 ; End of function nullsub_5
 
 
-spawn_object_ad36:
-                jsr     find_free_obj_slot_ad36(pc)  ; При отключении не рисует огонь, и нет звука стрельбы
-                bne.s   locret_24DB50
-                bra.s   spawn_object_call_load_sprite_struct
-; End of function spawn_object_ad36
-
-
-spawn_object:                             ; CODE XREF: spawn_sea_gate+E   p
-                                        ; spawn_petes_home_door+6   p ...
-                jsr     find_free_obj_slot_ad4e(pc)
-                bne.s   locret_24DB50
-                bra.s   spawn_object_call_load_sprite_struct
-; ---------------------------------------------------------------------------
-spawn_object_call_find_free_obj_slot_ad66:  ; CODE XREF: spawn_tree_trampoline+6   p
-                                        ; spawn_minicow_to_right+20   p ...
-                jsr     find_free_obj_slot_ad66(pc)
-                bne.s   locret_24DB50
-                bra.s   spawn_object_call_load_sprite_struct
-; ---------------------------------------------------------------------------
-spawn_object_call_find_free_obj_slot_ad06:  ; CODE XREF: spawn_cow+10   p
-                                        ; spawn_crow_dragging+14   p ...
-                jsr     find_free_obj_slot_ad06(pc)
-                bne.s   locret_24DB50
-spawn_object_call_load_sprite_struct:   ; CODE XREF: spawn_object_ad36+6   j
-                                        ; spawn_object+6   j ...
-                jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  d2,$32(a5)
-                move.b  d3,$34(a5)
-                move.w  (spawn_offset_x).l,d0
-                add.w   (spawn_block_x).l,d0
-                move.w  d0,2(a5)
-                move.w  (spawn_offset_y).l,d0
-                add.w   (spawn_block_y).l,d0
-                move.w  d0,4(a5)
-                clr.b   (a2,d2.w)
-                eor.b   d0,d0
-locret_24DB50:                          ; CODE XREF: spawn_object_ad36+4   j
-                                        ; spawn_object+4   j ...
-                rts
-; End of function spawn_object
-
-
-spawn_object_keep_map_entry:
-                jsr     find_free_obj_slot_ad06(pc)
-                bne.s   locret_24DB50
-                jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  d2,$32(a5)
-                move.b  d3,$34(a5)
-                move.w  (spawn_offset_x).l,d0
-                add.w   (spawn_block_x).l,d0
-                move.w  d0,2(a5)
-                move.w  (spawn_offset_y).l,d0
-                add.w   (spawn_block_y).l,d0
-                move.w  d0,4(a5)
-                eor.b   d0,d0
-                rts
-; End of function spawn_object_keep_map_entry
+    include "engine/objects/code/spawn.s" ; code
 
 
 nullsub_25:                             ; DATA XREF: ROM:00005878   o
@@ -6080,37 +1150,13 @@ nullsub_25:                             ; DATA XREF: ROM:00005878   o
     include "levels/what_the_heck/code/evilcat_map_update.s"
 
 
-activity_set_flag_FDFC:                 ; DATA XREF: ROM:00005880   o
-                st      (flag_FDFC).l
-                rts
-; End of function activity_set_flag_FDFC
-
-
-activity_set_flag_FDFD:                 ; DATA XREF: ROM:00005884   o
-                st      (flag_FDFD).l
-                rts
-; End of function activity_set_flag_FDFD
-
-
-activity_set_flag_FDFE:                 ; DATA XREF: ROM:00005888   o
-                st      (flag_FDFE).l
-                rts
-; End of function activity_set_flag_FDFE
-
-
-activity_set_flag_FDFF:                 ; DATA XREF: ROM:0000588C   o
-                st      (flag_FDFF).l
-                rts
-; End of function activity_set_flag_FDFF
+    include "engine/objects/code/activity_flags.s" ; code
 
 
     include "levels/buttville/code/queen_map_update.s"
 
 
-activity_set_flag_FE01:                 ; DATA XREF: ROM:00005894   o
-                st      (flag_FE01).l
-                rts
-; End of function activity_set_flag_FE01
+    include "engine/objects/code/activity_flag_FE01.s" ; code
 
 
 nullsub_6:                              ; DATA XREF: ROM:00005764   o
@@ -6179,28 +1225,13 @@ nullsub_6:                              ; DATA XREF: ROM:00005764   o
     include "jim/code/select_layer.s"
 
 
-activity_level_finish:                             ; DATA XREF: ROM:0000557C   o
-                cmpi.b  #$F,(selectedLevelOption).l
-                beq.s   activity_level_finish_set_d0_to_hex46
-activity_level_finish_set_level_finish_enable:  ; CODE XREF: activity_level_finish+1A   j
-                st      (level_finish_enable).l
-                rts
-; ---------------------------------------------------------------------------
-activity_level_finish_set_d0_to_hex46:  ; CODE XREF: activity_level_finish+8   j
-                move.b  #$46,d0 ; 'F'
-                bsr.w   find_obj_slot_by_id
-                bne.s   activity_level_finish_set_level_finish_enable
-                rts
-; End of function activity_level_finish
+    include "engine/objects/code/activity_level_finish.s" ; code
 
 
     include "jim/code/chains_and_conveyors.s"
 
 
-activity_teleport_toilet:                             ; DATA XREF: ROM:000055A0   o
-                move.l  #teleport_toilet_data,(teleport_data_offset).l ; Унитазный телепорт
-                bra.w   teleport
-; ---------------------------------------------------------------------------
+    include "engine/objects/code/activity_teleport_toilet.s" ; code
     include "levels/what_the_heck/code/unused_teleports.s"
     include "levels/darkness/code/teleports.s"
     include "levels/level_5/code/teleports.s"
@@ -6219,29 +1250,7 @@ nullsub_26:
 ; End of function nullsub_26
 
 
-move_matching_obj_to_previous_free_slot:
-                lea     (obj_01).l,a5
-                move.w  #$18,d0
-move_matching_obj_to_previous_free_slot_test_a5_mem:  ; CODE XREF: move_matching_obj_to_previous_free_slot+12   j
-                tst.b   (a5)
-                beq.s   move_matching_obj_to_previous_free_slot_compare_d7_with_hex56_a5_mem
-move_matching_obj_to_previous_free_slot_add_hex56_a5:  ; CODE XREF: move_matching_obj_to_previous_free_slot+1C   j
-                adda.w  #$56,a5 ; 'V'
-                dbf     d0,move_matching_obj_to_previous_free_slot_test_a5_mem
-                rts
-; ---------------------------------------------------------------------------
-move_matching_obj_to_previous_free_slot_compare_d7_with_hex56_a5_mem:  ; CODE XREF: move_matching_obj_to_previous_free_slot+C   j
-                cmp.b   $56(a5),d7
-                bne.s   move_matching_obj_to_previous_free_slot_add_hex56_a5
-                movea.l a5,a0
-                adda.l  #$56,a0 ; 'V'
-                move.w  #$2A,d0 ; '*'
-move_matching_obj_to_previous_free_slot_loop_write_a5_mem:  ; CODE XREF: move_matching_obj_to_previous_free_slot+2C   j
-                move.w  (a0)+,(a5)+
-                dbf     d0,move_matching_obj_to_previous_free_slot_loop_write_a5_mem
-                clr.b   (a5)
-                rts
-; End of function move_matching_obj_to_previous_free_slot
+    include "engine/objects/code/move_to_free_slot.s" ; code
 
 
     include "levels/new_junk_city/code/events.s"
@@ -6327,21 +1336,7 @@ nullsub_46:
     include "levels/snot_a_problem/code/init.s"
 
 
-alloc_missing_obj_vram:                             ; CODE XREF: snot_init_bungee_round:snot_init_bungee_round_allocate_vram   p
-                lea     (jim_obj_id).l,a1
-                move.w  #$25,d2 ; '%'
-alloc_missing_obj_vram_test_a1_mem:     ; CODE XREF: alloc_missing_obj_vram+20   j
-                tst.b   (a1)
-                beq.w   alloc_missing_obj_vram_add_hex56_a1
-                tst.l   $2E(a1)
-                bne.w   alloc_missing_obj_vram_add_hex56_a1
-                jsr     alloc_obj_vram(pc)
-alloc_missing_obj_vram_add_hex56_a1:    ; CODE XREF: alloc_missing_obj_vram+C   j
-                                        ; alloc_missing_obj_vram+14   j
-                adda.w  #$56,a1 ; 'V'
-                dbf     d2,alloc_missing_obj_vram_test_a1_mem
-                rts
-; End of function alloc_missing_obj_vram
+    include "engine/objects/code/alloc_missing_vram.s" ; code
 
 
     include "levels/for_petes_sake/code/init.s"
@@ -6625,48 +1620,7 @@ nullsub_30:
     include "levels/new_junk_city/code/scroll.s"
 
 
-update_vscroll_with_shake:                             ; CODE XREF: wth_level_scroll+206   p
-                clr.w   d0
-                move.l  #$40020010,(VDP_CTRL).l
-                move.w  d0,(VDP_DATA).l
-                move.w  (camera_y).l,d0
-                addi.w  #$10,d0
-                move.l  #$40000010,(VDP_CTRL).l
-                clr.w   (screen_shake_sprite_offset).l
-                tst.b   (screen_shake_phase).l
-                beq.s   update_vscroll_with_shake_write_vdp_data
-                clr.w   d7
-                move.b  (screen_shake_phase).l,d7
-                lea     (screen_shake_table).l,a0
-                move.b  (a0,d7.w),d1    ; zadampil
-                ext.w   d1
-                addq.b  #1,d7
-                cmpi.b  #$10,d7
-                beq.s   update_vscroll_with_shake_clear_d7
-                cmpi.b  #$30,d7 ; '0'
-                beq.s   update_vscroll_with_shake_clear_d7
-                cmpi.b  #$40,d7 ; '@'
-                bne.s   update_vscroll_with_shake_compare_d7_with_hex20
-                move.b  #$20,d7 ; ' '
-                bra.s   update_vscroll_with_shake_write_screen_shake_phase
-; ---------------------------------------------------------------------------
-update_vscroll_with_shake_compare_d7_with_hex20:  ; CODE XREF: update_vscroll_with_shake+5A   j
-                cmpi.b  #$20,d7 ; ' '
-                bne.s   update_vscroll_with_shake_write_screen_shake_phase
-update_vscroll_with_shake_clear_d7:     ; CODE XREF: update_vscroll_with_shake+4E   j
-                                        ; update_vscroll_with_shake+54   j
-                clr.w   d7
-update_vscroll_with_shake_write_screen_shake_phase:  ; CODE XREF: update_vscroll_with_shake+60   j
-                                        ; update_vscroll_with_shake+66   j
-                move.b  d7,(screen_shake_phase).l
-                add.w   d1,d0
-                neg.w   d1
-                move.w  d1,(screen_shake_sprite_offset).l
-                andi.w  #$FF,d0
-update_vscroll_with_shake_write_vdp_data:  ; CODE XREF: update_vscroll_with_shake+32   j
-                move.w  d0,(VDP_DATA).l
-                rts
-; End of function update_vscroll_with_shake
+    include "engine/camera/code/screen_shake.s" ; code
 
 
     include "levels/andy_asteroids/code/scroll.s"
@@ -6731,12 +1685,7 @@ update_vscroll_with_shake_write_vdp_data:  ; CODE XREF: update_vscroll_with_shak
     include "levels/buttville/code/frog.s"
 
 
-collision_with_mechanism:                             ; DATA XREF: ROM:000037B0   o
-                jsr     do_damage_from_enemy(pc)
-                subq.w  #2,(jim_collider_x).l
-                move.w  #$FF00,(jim_delta_x_speed).l
-                rts
-; End of function collision_with_mechanism
+    include "levels/level_5/code/gears_collision.s" ; code
 
 
     include "levels/andy_asteroids/code/bubble_collision.s"
@@ -6748,8 +1697,7 @@ collision_with_mechanism:                             ; DATA XREF: ROM:000037B0 
 
     include "sound/wave/queen_death_sound_ids.inc"
 
-locret_252594:                          ; DATA XREF: ROM:0000363C   o
-                rts
+    include "engine/collision/code/ignore_object_16.s" ; code
 
 
     include "levels/for_petes_sake/code/machine_collision.s"
@@ -6778,11 +1726,7 @@ nullsub_14:                             ; DATA XREF: ROM:00003648   o
     include "jim/code/recover_spacesuit.s"
 
 
-flip_obj_and_set_id_86:
-                eori.b  #$FF,9(a1)
-                move.b  #$86,(a1)
-                rts
-; End of function flip_obj_and_set_id_86
+    include "engine/objects/code/flip_and_set_id_86.s" ; code
 
 
     include "levels/level_5/code/brain_collision.s"
@@ -6930,164 +1874,22 @@ nullsub_34:                             ; DATA XREF: ROM:000035FC   o
     include "levels/what_the_heck/code/diamond_collision.s"
     include "levels/for_petes_sake/code/spring_collision.s"
     include "levels/for_petes_sake/code/counterpoise_collision.s"
-collision_with_diamond_static:                             ; DATA XREF: ROM:0000374C   o
-                tst.w   (jim_y_speed).l
-                bmi.w   collision_with_diamond_set_skip_platform_landing
-                move.b  6(a1),d0
-                btst    #4,d0
-                beq.w   collision_with_diamond_set_skip_platform_landing
-                move.w  (jim_collider_y).l,d7
-                move.b  $1D(a1),d6
-                ext.w   d6
-                add.w   d6,d7
-                move.w  4(a1),d5
-                sub.w   (camera_y).l,d5
-                subi.w  #$1C,d5
-                move.w  d5,d6
-                cmp.w   d7,d5
-                bcs.w   collision_with_diamond_set_skip_platform_landing
-                sub.w   d7,d5
-                cmpi.w  #$20,d5 ; ' '
-                bcc.w   collision_with_diamond_set_skip_platform_landing
-                move.w  d6,(jim_collider_y).l
-                rts
+    include "levels/what_the_heck/code/emerald_collision.s" ; code
 ; ---------------------------------------------------------------------------
-collision_with_diamond_2:                             ; DATA XREF: ROM:00003750   o
-                                        ; ROM:00003754   o ...
-                tst.w   (jim_y_speed).l
-                bmi.w   collision_with_diamond_set_skip_platform_landing
-                move.b  6(a1),d0
-                btst    #4,d0
-                beq.w   collision_with_diamond_set_skip_platform_landing
-                move.w  (jim_collider_y).l,d7
-                move.b  $1D(a1),d6
-                ext.w   d6
-                add.w   d6,d7
-                move.w  4(a1),d5
-                sub.w   (camera_y).l,d5
-                subi.w  #$1C,d5
-                move.w  d5,d6
-                cmp.w   d7,d5
-                bcs.w   collision_with_diamond_set_skip_platform_landing
-                sub.w   d7,d5
-                cmpi.w  #$20,d5 ; ' '
-                bcc.w   collision_with_diamond_set_skip_platform_landing
-                move.w  d6,(jim_collider_y).l
-                clr.w   d7
-                move.b  $47(a1),d7
-                tst.b   9(a1)
-                beq.s   collision_with_diamond_add_d7_jim_collider_x_2
-                neg.w   d7
-collision_with_diamond_add_d7_jim_collider_x_2:  ; CODE XREF: collision_with_diamond+254   j
-                add.w   d7,(jim_collider_x).l
-                tst.w   (jim_y_speed).l
-                beq.s   locret_253978
-                move.l  #diamond_platform_bounce,$A(a1)
-                clr.b   $36(a1)
-locret_253978:                          ; CODE XREF: collision_with_diamond+264   j
-                rts
-; ---------------------------------------------------------------------------
-locret_25397A:                          ; DATA XREF: ROM:00003688   o
-                rts
+    include "engine/collision/code/ignore_object_29.s" ; code
 ; ---------------------------------------------------------------------------
     include "levels/down_the_tubes/code/bob_cat_collision.s"
     include "levels/new_junk_city/code/fridge_collision.s"
-collision_with_diamond_load_jim_x_into_d7:  ; CODE XREF: collision_with_diamond+348   j
-                                        ; collision_with_diamond+34A   j
-                move.w  (jim_x).l,d7
-                cmp.w   2(a1),d7
-                bcs.s   collision_with_diamond_set_is_wall_right
-                st      (is_wall_left).l
-                rts
-; ---------------------------------------------------------------------------
-collision_with_diamond_set_is_wall_right:  ; CODE XREF: collision_with_diamond+330   j
-                st      (is_wall_right).l
-                rts
-; ---------------------------------------------------------------------------
-collision_with_diamond_test_jim_y_speed:  ; CODE XREF: collision_with_diamond+314   j
-                tst.w   (jim_y_speed).l
-                bmi.s   collision_with_diamond_load_jim_x_into_d7
-                beq.s   collision_with_diamond_load_jim_x_into_d7
-                rts
-; ---------------------------------------------------------------------------
-collision_with_diamond_set_is_wall_up:  ; CODE XREF: collision_with_diamond+324   j
-                st      (is_wall_up).l
-                cmpi.b  #1,(cow_scene_state).l
-                bne.s   locret_253A84
-                tst.b   1(a1)
-                bne.s   collision_with_diamond_sub_1_1_a1_mem
-                move.w  #$FD00,$1A(a1)
-                bset    #6,6(a1)
-                move.b  #2,(cow_scene_state).l
-                bra.s   locret_253A84
-; ---------------------------------------------------------------------------
-collision_with_diamond_sub_1_1_a1_mem:  ; CODE XREF: collision_with_diamond+362   j
-                subq.b  #1,1(a1)
-locret_253A84:                          ; CODE XREF: collision_with_diamond+302   j
-                                        ; collision_with_diamond+35C   j ...
-                rts
+    include "levels/new_junk_city/code/fridge_collision_response.s" ; code
 ; ---------------------------------------------------------------------------
     include "levels/what_the_heck/code/lawyer_collision.s"
     include "levels/for_petes_sake/code/plant_collision.s"
     include "levels/down_the_tubes/code/fox_collision.s"
     include "levels/for_petes_sake/code/ufo_collision.s"
-collision_with_diamond_set_skip_platform_landing:  ; CODE XREF: collision_with_zipline_tandem_pulley+6   j
-                                        ; collision_with_zipline_tandem_pulley+12   j ...
-                st      (skip_platform_landing).l
-                rts
-; End of function collision_with_diamond
+    include "engine/collision/code/skip_platform_landing.s" ; code
 
 
-; то же, что restore_obj_spawner_a1, для объекта a2
-restore_obj_spawner_a2:
-                tst.b   $34(a2)
-                beq.s   locret_253D1E
-                move.l  a3,-(sp)
-                move.w  d1,-(sp)
-                lea     (block_spawner_ids).l,a3
-                move.w  $32(a2),d0
-                move.b  $34(a2),d1
-                move.b  d1,(a3,d0.w)
-                move.w  (sp)+,d1
-                movea.l (sp)+,a3
-locret_253D1E:                          ; CODE XREF: restore_obj_spawner_a2+4   j
-                rts
-; End of function restore_obj_spawner_a2
-
-
-; возвращает спавнер объекта a1 в карту: block_spawner_ids[obj+$32] = obj+$34 (если != 0), чтобы удалённый объект снова появился из своего блока
-restore_obj_spawner_a1:                             ; CODE XREF: alloc_obj_vram+1E   p
-                                        ; spawn_monkey_head+16   p ...
-                tst.b   $34(a1)
-                beq.s   locret_253D40
-                move.l  a3,-(sp)
-                move.w  d1,-(sp)
-                lea     (block_spawner_ids).l,a3
-                move.w  $32(a1),d0
-                move.b  $34(a1),d1
-                move.b  d1,(a3,d0.w)
-                move.w  (sp)+,d1
-                movea.l (sp)+,a3
-locret_253D40:                          ; CODE XREF: restore_obj_spawner_a1+4   j
-                rts
-; End of function restore_obj_spawner_a1
-
-
-; то же, что restore_obj_spawner_a1, для объекта a5
-restore_obj_spawner_a5:
-                tst.b   $34(a5)
-                beq.s   locret_253D62
-                move.l  a3,-(sp)
-                move.w  d1,-(sp)
-                lea     (block_spawner_ids).l,a3
-                move.w  $32(a5),d0
-                move.b  $34(a5),d1
-                move.b  d1,(a3,d0.w)
-                move.w  (sp)+,d1
-                movea.l (sp)+,a3
-locret_253D62:                          ; CODE XREF: restore_obj_spawner_a5+4   j
-                rts
-; End of function restore_obj_spawner_a5
+    include "engine/objects/code/restore_spawner.s" ; code
 
 
     include "jim/code/collision_damage.s"
@@ -7105,14 +1907,7 @@ locret_253D62:                          ; CODE XREF: restore_obj_spawner_a5+4   
     include "jim/code/whip_hit.s"
 
 
-obj_enable_gravity_and_flip_once:
-                btst    #6,6(a1)
-                bne.s   locret_253EF8
-                bset    #6,6(a1)
-                eori.b  #$FF,9(a1)
-locret_253EF8:                          ; CODE XREF: obj_enable_gravity_and_flip_once+6   j
-                rts
-; End of function obj_enable_gravity_and_flip_once
+    include "engine/objects/code/gravity_and_flip.s" ; code
 
 
     include "jim/code/whip_target.s"
@@ -7150,11 +1945,7 @@ nullsub_35:                             ; DATA XREF: ROM:00003704   o
     include "levels/buttville/code/hazard_collision.s"
 
 
-fire_to_obj_4A:                             ; DATA XREF: ROM:000038F4   o
-                move.b  #$86,(a2)
-                move.b  #$40,6(a2) ; '@'
-                rts
-; End of function fire_to_obj_4A
+    include "levels/level_5/code/fire_to_obj_4A.s" ; code
 
 
     include "levels/buttville/code/crab_hits.s"
@@ -7228,17 +2019,7 @@ nullsub_19:                             ; DATA XREF: ROM:000039C8   o
     include "levels/what_the_heck/code/lawyer_papers.s"
 
 
-obj_random_launch_upward:
-                jsr     random_function(pc)
-                andi.w  #$7FF,d7
-                subi.w  #$400,d7
-                move.w  d7,$18(a1)
-                jsr     random_function(pc)
-                andi.w  #$7FF,d7
-                neg.w   d7
-                move.w  d7,$1A(a1)
-                rts
-; End of function obj_random_launch_upward
+    include "engine/objects/code/launch_upward.s" ; code
 
 
 nullsub_38:                             ; DATA XREF: ROM:000036C8   o
@@ -7401,35 +2182,16 @@ nullsub_42:                             ; DATA XREF: ROM:00003978   o
 
     include "levels/new_junk_city/code/whip_crow.s"
 ; ---------------------------------------------------------------------------
-                rts
+    include "engine/stubs/return_2561CC.s" ; code
 
 
-debris_random_launch_up:                           ; DATA XREF: ROM:001A3A74   o
-                move.w  d7,-(sp)
-                jsr     (random_function).l
-                andi.w  #$3FF,d7
-                addi.w  #$200,d7
-                neg.w   d7
-                move.w  d7,$1A(a1)
-                move.w  (sp)+,d7
-                rts
-; End of function debris_random_launch_up
+    include "engine/objects/code/debris_launch.s" ; code
 
 
     include "jim/code/casing.s"
 
 
-debris_random_bounce_up:                           ; DATA XREF: ROM:001A3A84   o
-                                        ; ROM:001A3AB0   o ...
-                move.w  d7,-(sp)
-                jsr     (random_function).l
-                andi.w  #$3FF,d7
-                addi.w  #$100,d7
-                neg.w   d7
-                move.w  d7,$1A(a1)
-                move.w  (sp)+,d7
-                rts
-; End of function debris_random_bounce_up
+    include "engine/objects/code/debris_bounce.s" ; code
 
 
     include "levels/intestinal_distress/code/chips.s"
@@ -7522,14 +2284,7 @@ debris_random_bounce_up:                           ; DATA XREF: ROM:001A3A84   o
     include "levels/snot_a_problem/code/snot_collision.s"
 
 
-spawn_hit_effect_every_8_frames:
-                move.b  (frame_counter).l,d7
-                andi.b  #7,d7
-                bne.w   locret_2579D0
-                jsr     spawn_hit_effect(pc)
-locret_2579D0:                          ; CODE XREF: spawn_hit_effect_every_8_frames+A   j
-                rts
-; End of function spawn_hit_effect_every_8_frames
+    include "jim/code/hit_effect_every_8_frames.s" ; code
 
 
     include "levels/snot_a_problem/code/spawn_snot_parts.s"
@@ -7547,10 +2302,7 @@ locret_2579D0:                          ; CODE XREF: spawn_hit_effect_every_8_fr
     include "levels/snot_a_problem/code/snot_movement.s"
 
 
-set_FFFD6F_to_8:
-                move.b  #8,(byte_FFFD6F).l
-                rts
-; End of function set_FFFD6F_to_8
+    include "levels/snot_a_problem/code/set_FFFD6F_to_8.s" ; code
 
 
     include "levels/snot_a_problem/code/snot_rope.s"
@@ -7593,13 +2345,7 @@ set_FFFD6F_to_8:
     include "levels/level_5/code/spawn_eye.s"
 
 
-lock_camera_at_current_position:                           ; CODE XREF: wth_evl_level_init+A   p
-                                        ; DATA XREF: ROM:001AC6BC   o
-                move.w  (camera_x).l,(camera_target_x).l
-                move.w  (camera_y).l,(camera_target_y).l
-                st      (camera_disable_value).l
-                rts
-; End of function lock_camera_at_current_position
+    include "engine/camera/code/camera_lock.s" ; code
 
 
     include "levels/new_junk_city/code/fridge_and_cow.s"
@@ -7635,21 +2381,7 @@ nullsub_4:                              ; CODE XREF: andy_check_tunnel_collision
 ; End of function nullsub_4
 
 
-center_camera_anchor_x:
-                tst.b   (is_jim_ropejumper).l
-                beq.s   center_camera_anchor_x_set_d0_to_hexd0
-                move.w  #$B0,(camera_anchor_x).l
-                rts
-; ---------------------------------------------------------------------------
-center_camera_anchor_x_set_d0_to_hexd0:  ; CODE XREF: center_camera_anchor_x+6   j
-                move.w  #$D0,d0
-                tst.b   (is_jim_left_direction).l
-                bne.s   center_camera_anchor_x_set_camera_anchor_x_to_hexb0
-                move.w  #$90,d0
-center_camera_anchor_x_set_camera_anchor_x_to_hexb0:  ; CODE XREF: center_camera_anchor_x+1C   j
-                move.w  #$B0,(camera_anchor_x).l
-                rts
-; End of function center_camera_anchor_x
+    include "engine/camera/code/center_anchor.s" ; code
 
 
     include "jim/code/start_level_exit.s"
@@ -7728,19 +2460,7 @@ center_camera_anchor_x_set_camera_anchor_x_to_hexb0:  ; CODE XREF: center_camera
     include "levels/snot_a_problem/code/launch_snot_parts.s"
 
 
-randomize_obj_velocity_xy:
-                jsr     (random_function).l
-                andi.w  #$FFF,d7
-                addi.w  #$400,d7
-                subi.w  #$A00,d7
-                move.w  d7,$18(a1)
-                jsr     (random_function).l
-                andi.w  #$FFF,d7
-                addi.w  #$400,d7
-                subi.w  #$A00,d7
-                move.w  d7,$1A(a1)
-                rts
-; End of function randomize_obj_velocity_xy
+    include "engine/objects/code/random_velocity.s" ; code
 
 
     include "levels/andy_asteroids/code/finish.s"

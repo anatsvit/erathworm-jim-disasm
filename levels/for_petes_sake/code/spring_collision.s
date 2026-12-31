@@ -1,0 +1,38 @@
+collision_with_spring_platform:                             ; DATA XREF: ROM:00003740   o
+                                        ; ROM:00003744   o
+                cmpi.b  #$E,(pete_state).l
+                beq.w   collision_with_diamond_set_skip_platform_landing
+                move.b  6(a1),d0
+                btst    #4,d0
+                beq.w   collision_with_diamond_set_skip_platform_landing
+                move.w  (jim_collider_y).l,d7
+                move.w  4(a1),d5
+                sub.w   (camera_y).l,d5
+                clr.w   d6
+                move.b  $47(a1),d6
+                sub.w   d6,d5
+                move.w  d5,d6
+                sub.w   d7,d5
+                tst.w   (jim_y_speed).l
+                bmi.w   collision_with_diamond_test_d5
+                addi.w  #$A,d5
+                cmpi.w  #$32,d5 ; '2'
+                bcc.w   collision_with_diamond_set_skip_platform_landing
+                move.w  d6,(jim_collider_y).l
+                tst.w   (jim_y_speed).l
+                beq.s   locret_2537DE
+                move.l  #anim_spring_platform_compress,$20(a1)
+                clr.b   $36(a1)
+locret_2537DE:                          ; CODE XREF: collision_with_diamond+CA   j
+                rts
+; ---------------------------------------------------------------------------
+collision_with_diamond_test_d5:         ; CODE XREF: collision_with_diamond+AE   j
+                tst.w   d5
+                bpl.s   diamond_jump_to_skip_platform_landing
+                tst.l   $48(a1)
+                beq.s   diamond_jump_to_skip_platform_landing
+                move.w  d6,(jim_collider_y).l
+diamond_jump_to_skip_platform_landing:  ; CODE XREF: collision_with_diamond+DC   j
+                                        ; collision_with_diamond+E2   j
+                bra.w   collision_with_diamond_set_skip_platform_landing
+; ---------------------------------------------------------------------------

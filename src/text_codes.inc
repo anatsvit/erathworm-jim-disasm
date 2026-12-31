@@ -16,7 +16,7 @@ TXT_PAL2        equ $0A ; font_params = $4000
 TXT_PAL3        equ $0B ; font_params = $6000
 TXT_SET_MOTION  equ $0C ; +3 байта: адрес скрипта движения букв (a4), см. txt_motion
 TXT_NOP         equ $0D ; Ничего не делает
-TXT_CLS         equ $0E ; Затемнение палитр, очистка plane A, палитра word_1B88A2 в линию 3
+TXT_CLS         equ $0E ; Затемнение палитр, очистка plane A, палитра level_zero_palette в линию 3
 TXT_SPAWN_OBJ   equ $0F ; +8 байт: dc.l struct, dc.w x, dc.w y - создать объект
 
 TITLES_END      equ $FD ; Конец финальных титров (end_titles), проверяет scroll_end_titles в начале строки

@@ -1,0 +1,96 @@
+activity_start_chicken_boss:                             ; DATA XREF: ROM:0000575C   o
+                tst.b   (chicken_boss_started).l
+                bne.w   locret_24DE7A
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                pea     (3).w
+                jsr     (gems_stop_song).l
+                addq.l  #4,sp
+                movem.l (sp)+,d0-d1/a0-a1/a6
+                tst.b   (sound_fx_enable).l
+                beq.s   activity_start_chicken_boss_set_camera_target_x_to_f90
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                pea     ($F).w
+                jsr     (gems_stop_song).l
+                jsr     (gems_start_song).l
+                addq.l  #4,sp
+                movem.l (sp)+,d0-d1/a0-a1/a6
+activity_start_chicken_boss_set_camera_target_x_to_f90:  ; CODE XREF: activity_start_chicken_boss+24   j
+                move.w  #$F90,(camera_target_x).l
+                move.w  #$2A8,(camera_target_y).l
+                st      (camera_disable_value).l
+                st      (chicken_boss_started).l
+                bsr.w   destroy_objects_except_jim
+                lea     (obj_pool_ad4e).l,a5
+                lea     (object_lever_chicken_boss).l,a6
+                jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
+                move.w  #$1052,2(a5)
+                move.w  #$3F0,4(a5)
+                lea     (unk_FFAF38).l,a5
+                lea     (object_small_explode).l,a6
+                jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
+                move.w  #$1052,2(a5)
+                move.w  #$3F0,4(a5)
+                move.b  #5,(palette2_index).l
+                lea     (chicken_boss_pose_01).l,a0
+                clr.w   d4
+                move.b  (a0)+,d4
+                subq.b  #1,d4
+                lea     (obj_01).l,a1
+                move.b  #0,(chicken_boss_anim_id).l
+                jsr     find_free_obj_slot_ad4e(pc)
+                bne.w   locret_24DE7A
+                lea     (object_chicken_boss).l,a6
+                jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
+                move.w  #$10B9,2(a5)
+                move.w  #$46F,4(a5)
+                movea.l a5,a2
+                lea     (chicken_boss_pose_01).l,a0
+                lea     (chicken_boss_part_anims).l,a1
+                clr.w   d4
+                move.b  (a0)+,d4
+                subq.b  #1,d4
+                lea     (obj_01).l,a5
+activity_start_chicken_boss_test_a5_mem:  ; CODE XREF: activity_start_chicken_boss+15E   j
+                tst.b   (a5)
+                beq.s   activity_start_chicken_boss_address_of_object_chicken_boss_part
+                move.l  a1,-(sp)
+                movea.l a5,a1
+                jsr     free_obj_vram_a1(pc)
+                movea.l (sp)+,a1
+activity_start_chicken_boss_address_of_object_chicken_boss_part:  ; CODE XREF: activity_start_chicken_boss+F4   j
+                lea     (object_chicken_boss_part).l,a6
+                jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
+                clr.w   d7
+                move.b  (a0)+,d7
+                add.w   2(a2),d7
+                subi.w  #$80,d7
+                move.w  d7,2(a5)
+                clr.w   d7
+                move.b  (a0)+,d7
+                add.w   4(a2),d7
+                subi.w  #$80,d7
+                move.w  d7,4(a5)
+                clr.w   d7
+                move.b  (a0)+,d7
+                beq.s   activity_start_chicken_boss_load_a0_mem_into_d7
+                add.w   d7,d7
+                add.w   d7,d7
+                move.l  (a1,d7.w),$20(a5)
+activity_start_chicken_boss_load_a0_mem_into_d7:  ; CODE XREF: activity_start_chicken_boss+12E   j
+                move.b  (a0)+,d7
+                clr.b   9(a5)
+                btst    #0,d7
+                beq.s   activity_start_chicken_boss_clear_hex35_a5_mem
+                st      9(a5)
+activity_start_chicken_boss_clear_hex35_a5_mem:  ; CODE XREF: activity_start_chicken_boss+144   j
+                clr.b   $35(a5)
+                btst    #1,d7
+                beq.s   activity_start_chicken_boss_add_hex56_a5
+                st      $35(a5)
+activity_start_chicken_boss_add_hex56_a5:  ; CODE XREF: activity_start_chicken_boss+152   j
+                adda.l  #$56,a5 ; 'V'
+                dbf     d4,activity_start_chicken_boss_test_a5_mem
+locret_24DE7A:                          ; CODE XREF: activity_start_chicken_boss+6   j
+                                        ; activity_start_chicken_boss+BE   j
+                rts
+; End of function activity_start_chicken_boss

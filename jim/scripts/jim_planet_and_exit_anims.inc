@@ -1,0 +1,191 @@
+anim_jim_death_bitten_in_half:     dc.w frame_jim_death_bitten_in_half_0           ; DATA XREF: collision_with_butt_crab_32+6C   o
+                                        ; collision_with_water_monster+5A   o
+                fa_set_b rope_anim_index, $A
+                dc.w frame_jim_death_bitten_in_half_0
+                dc.w frame_jim_death_bitten_in_half_0
+                dc.w frame_jim_death_bitten_in_half_1
+                fa_set_b rope_anim_index, $B
+                dc.w frame_jim_death_bitten_in_half_1
+                dc.w frame_jim_death_bitten_in_half_1
+                dc.w frame_jim_death_bitten_in_half_2
+                fa_set_b rope_anim_index, $C
+                dc.w frame_jim_death_bitten_in_half_2
+                dc.w frame_jim_death_bitten_in_half_2
+                dc.w frame_jim_death_bitten_in_half_3
+                fa_set_b rope_anim_index, $D
+                dc.w frame_jim_death_bitten_in_half_3
+                dc.w frame_jim_death_bitten_in_half_3
+                dc.w frame_jim_death_bitten_in_half_4
+                fa_set_b rope_anim_index, $A
+                dc.w frame_jim_death_bitten_in_half_4
+                dc.w frame_jim_death_bitten_in_half_4
+anim_jim_death_bitten_in_half_loop:     dc.w frame_jim_death_bitten_in_half_5           ; DATA XREF: ROM:001AFCA2   o
+                fa_set_b rope_anim_index, $B
+                dc.w frame_jim_death_bitten_in_half_5
+                dc.w frame_jim_death_bitten_in_half_5
+                dc.w frame_jim_death_bitten_in_half_5
+                fa_set_b rope_anim_index, $C
+                dc.w frame_jim_death_bitten_in_half_5
+                dc.w frame_jim_death_bitten_in_half_5
+                dc.w frame_jim_death_bitten_in_half_5
+                fa_set_b rope_anim_index, $D
+                dc.w frame_jim_death_bitten_in_half_5
+                dc.w frame_jim_death_bitten_in_half_5
+                dc.w frame_jim_death_bitten_in_half_5
+                fa_set_b rope_anim_index, $A
+                dc.w frame_jim_death_bitten_in_half_5
+                dc.w frame_jim_death_bitten_in_half_5
+                fa_goto anim_jim_death_bitten_in_half_loop
+anim_jim_legs:  dc.w frame_jim_legs_0           ; DATA XREF: ROM:001AFCD8   o
+                                        ; ROM:object_jim_legs   o
+                dc.w frame_jim_legs_0
+                dc.w frame_jim_legs_0
+                dc.w frame_jim_legs_1
+                dc.w frame_jim_legs_1
+                dc.w frame_jim_legs_1
+                dc.w frame_jim_legs_2
+                dc.w frame_jim_legs_2
+                dc.w frame_jim_legs_2
+                dc.w frame_jim_legs_3
+                dc.w frame_jim_legs_3
+                dc.w frame_jim_legs_3
+                dc.w frame_jim_legs_4
+                dc.w frame_jim_legs_4
+                dc.w frame_jim_legs_4
+                dc.w frame_jim_legs_5
+                dc.w frame_jim_legs_5
+                dc.w frame_jim_legs_5
+                dc.w frame_jim_legs_6
+                dc.w frame_jim_legs_6
+                dc.w frame_jim_legs_6
+                dc.w frame_jim_legs_7
+                dc.w frame_jim_legs_7
+                dc.w frame_jim_legs_7
+                fa_goto anim_jim_legs
+anim_jim_level_exit_rocket:     dc.w frame_jim_level_exit_rocket_1           ; DATA XREF: level_finish+26   o
+                fa_set_b is_jim_left_direction, $0
+                dc.w frame_jim_level_exit_rocket_1
+                dc.w frame_jim_level_exit_rocket_2
+                dc.w frame_jim_level_exit_rocket_2
+                dc.w frame_jim_level_exit_rocket_3
+                dc.w frame_jim_level_exit_rocket_3
+                dc.w frame_jim_level_exit_rocket_3
+                dc.w frame_jim_level_exit_rocket_3
+                dc.w frame_jim_level_exit_rocket_4
+                dc.w frame_jim_level_exit_rocket_4
+                dc.w frame_jim_level_exit_rocket_5
+                dc.w frame_jim_level_exit_rocket_5
+                dc.w frame_jim_level_exit_rocket_6
+                dc.w frame_jim_level_exit_rocket_6
+                dc.w frame_jim_level_exit_rocket_7
+                dc.w frame_jim_level_exit_rocket_7
+                dc.w frame_jim_level_exit_rocket_8
+                dc.w frame_jim_level_exit_rocket_8
+                dc.w frame_jim_level_exit_rocket_8
+                dc.w frame_jim_level_exit_rocket_9
+                dc.w frame_jim_level_exit_rocket_9
+                dc.w frame_jim_level_exit_rocket_10
+                dc.w frame_jim_level_exit_rocket_10
+                dc.w frame_jim_level_exit_rocket_11
+                dc.w frame_jim_level_exit_rocket_11
+                dc.w frame_jim_level_exit_rocket_12
+                dc.w frame_jim_level_exit_rocket_13
+                dc.w frame_jim_level_exit_rocket_13
+                dc.w frame_jim_level_exit_rocket_14
+                dc.w frame_jim_level_exit_rocket_14
+                dc.w frame_jim_level_exit_rocket_14
+                dc.w frame_jim_level_exit_rocket_15
+                dc.w frame_jim_level_exit_rocket_15
+                dc.w frame_jim_level_exit_rocket_15
+                dc.w frame_jim_level_exit_rocket_16
+                dc.w frame_jim_level_exit_rocket_16
+                dc.w frame_jim_level_exit_rocket_16
+                dc.w frame_jim_level_exit_rocket_17
+                dc.w frame_jim_level_exit_rocket_17
+                dc.w frame_jim_level_exit_rocket_18
+                dc.w frame_jim_level_exit_rocket_18
+                dc.w frame_jim_level_exit_rocket_19
+                dc.w frame_jim_level_exit_rocket_19
+                dc.w frame_jim_level_exit_rocket_20
+                dc.w frame_jim_level_exit_rocket_20
+                dc.w frame_jim_level_exit_rocket_21
+                dc.w frame_jim_level_exit_rocket_21
+                dc.w frame_jim_level_exit_rocket_22
+                dc.w frame_jim_level_exit_rocket_22
+                dc.w frame_jim_level_exit_rocket_23
+                dc.w frame_jim_level_exit_rocket_23
+                dc.w frame_jim_level_exit_rocket_24
+                dc.w frame_jim_level_exit_rocket_24
+                dc.w frame_jim_level_exit_rocket_25
+                dc.w frame_jim_level_exit_rocket_25
+                dc.w frame_jim_level_exit_rocket_26
+                dc.w frame_jim_level_exit_rocket_26
+                dc.w frame_jim_level_exit_rocket_26
+                fa_hold 5
+                dc.w frame_jim_level_exit_rocket_27
+                dc.w frame_jim_level_exit_rocket_28
+                dc.w frame_jim_level_exit_rocket_28
+                dc.w frame_jim_level_exit_rocket_29
+                dc.w frame_jim_level_exit_rocket_29
+                dc.w frame_jim_level_exit_rocket_30
+                dc.w frame_jim_level_exit_rocket_30
+                dc.w frame_jim_level_exit_rocket_31
+                dc.w frame_jim_level_exit_rocket_31
+                dc.w frame_jim_level_exit_rocket_32
+                dc.w frame_jim_level_exit_rocket_32
+                dc.w frame_jim_level_exit_rocket_33
+                dc.w frame_jim_level_exit_rocket_33
+                dc.w frame_jim_level_exit_rocket_34
+                dc.w frame_jim_level_exit_rocket_34
+                fa_sound $41
+                dc.w frame_jim_level_exit_rocket_35
+                dc.w frame_jim_level_exit_rocket_35
+                dc.w frame_jim_level_exit_rocket_36
+                dc.w frame_jim_level_exit_rocket_36
+                dc.w frame_jim_level_exit_rocket_37
+                dc.w frame_jim_level_exit_rocket_37
+                dc.w frame_jim_level_exit_rocket_38
+                dc.w frame_jim_level_exit_rocket_38
+                dc.w frame_jim_level_exit_rocket_39
+                dc.w frame_jim_level_exit_rocket_39
+                dc.w frame_jim_level_exit_rocket_40
+                dc.w frame_jim_level_exit_rocket_40
+                dc.w frame_jim_level_exit_rocket_41
+                dc.w frame_jim_level_exit_rocket_41
+                dc.w frame_jim_level_exit_rocket_42
+                dc.w frame_jim_level_exit_rocket_42
+                dc.w frame_jim_level_exit_rocket_43
+                dc.w frame_jim_level_exit_rocket_43
+                dc.w frame_jim_level_exit_rocket_44
+                dc.w frame_jim_level_exit_rocket_44
+                dc.w frame_jim_level_exit_rocket_45
+                dc.w frame_jim_level_exit_rocket_45
+                dc.w frame_jim_level_exit_rocket_46
+                dc.w frame_jim_level_exit_rocket_46
+                dc.w frame_jim_level_exit_rocket_47
+                dc.w frame_jim_level_exit_rocket_47
+                dc.w frame_jim_level_exit_rocket_48
+                dc.w frame_jim_level_exit_rocket_48
+                fa_hold 9
+                dc.w frame_jim_level_exit_rocket_49
+                fa_sound $62
+                dc.w frame_jim_level_exit_rocket_50
+                dc.w frame_jim_level_exit_rocket_50
+                dc.w frame_jim_level_exit_rocket_51
+                dc.w frame_jim_level_exit_rocket_51
+                dc.w frame_jim_level_exit_rocket_52
+                dc.w frame_jim_level_exit_rocket_52
+                dc.w frame_jim_level_exit_rocket_53
+                dc.w frame_jim_level_exit_rocket_53
+                dc.w frame_jim_level_exit_rocket_54
+                dc.w frame_jim_level_exit_rocket_54
+                dc.w frame_jim_level_exit_rocket_54
+                dc.w frame_jim_level_exit_rocket_55
+                dc.w frame_jim_level_exit_rocket_55
+                dc.w frame_jim_level_exit_rocket_55
+                dc.w frame_jim_level_exit_rocket_56
+                dc.w frame_jim_level_exit_rocket_56
+                dc.w frame_jim_level_exit_rocket_57
+                dc.w frame_jim_level_exit_rocket_57
+                fa_set_obj_l $A, jim_level_exit_script
+                fa_end

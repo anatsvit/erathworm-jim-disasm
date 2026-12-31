@@ -1,5 +1,5 @@
 ; ------------- Level config macros -------------
-; Описание уровня в jiminc/level_config.inc: запись $40 байт на уровень, номер записи = selectedLevelOption.
+; Описание уровня в levels/level_config.inc: запись $40 байт на уровень, номер записи = selectedLevelOption.
 ; Читают load_level (всё), load_level_palette (+$20), play_level_music (+$1A), sub_24AC50 (+$28).
 ; Записи переведены в макросы утилитой level_config_to_macros.py. Макросы надо писать
 ; в этом порядке - каждый кладёт свои поля по смещению, указанному в комментарии.

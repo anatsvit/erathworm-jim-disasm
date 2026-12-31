@@ -1,0 +1,35 @@
+; ---------------------------------------------------------------------------
+run_title_and_options_menu_call_fade_palettes_to_black:  ; CODE XREF: run_title_and_options_menu+2F6   j
+                jsr     (fade_palettes_to_black).l
+                jsr     (destroy_all_objects).l
+                jsr     (clear_sprite_table).l
+                jsr     (set_planes_64x32).l
+                jsr     (reset_game_state).l
+                jsr     (clear_level_vars).l
+                jsr     (clear_vram_alloc_and_vars).l
+                clr.b   (frame_counter).l
+                move.l  #$BC614E,(random_seed).l
+                move.b  #1,(demo_mode).l
+                clr.w   d7
+                move.w  (demo_index).l,d7
+                mulu.w  #6,d7
+                lea     (demo_table).l,a0
+                move.l  (a0,d7.w),(demo_stream_ptr).l
+                move.b  4(a0,d7.w),(selectedLevelOption).l
+                clr.b   (demo_repeat_count).l
+                movea.l (demo_stream_ptr).l,a0
+                move.w  (a0)+,(demo_start_jim_x).l
+                move.w  (a0)+,(demo_start_jim_y).l
+                move.w  (a0)+,(demo_start_camera_x).l
+                move.w  (a0)+,(demo_start_camera_y).l
+                move.l  a0,(demo_stream_ptr).l
+                jsr     (enable_skip).l
+                addq.w  #1,(demo_index).l
+                cmpi.w  #8,(demo_index).l
+                bne.w   run_title_and_options_menu_call_fill_palettes_white
+                clr.w   (demo_index).l
+                move.b  #0,(demo_mode).l
+                jsr     (show_end_credits).l
+                jsr     (enable_skip).l
+                bra.w   run_title_and_options_menu_call_fill_palettes_white
+; End of function run_title_and_options_menu

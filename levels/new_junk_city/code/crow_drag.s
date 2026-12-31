@@ -1,0 +1,10 @@
+update_crow_dragging_jim:                             ; DATA XREF: collision_with_dragging_crow+CE   o
+                move.w  d7,-(sp)
+                move.w  (jim_x).l,d7
+                move.w  d7,2(a1)
+                move.w  (jim_y).l,d7
+                subi.w  #$30,d7 ; '0'
+                move.w  d7,4(a1)
+                move.w  (sp)+,d7
+                rts
+; End of function update_crow_dragging_jim

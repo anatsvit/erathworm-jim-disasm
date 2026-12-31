@@ -1,0 +1,82 @@
+spawn_cow:                             ; DATA XREF: ROM:00005270   o
+                cmpi.b  #2,(cow_scene_state).l
+                bcc.s   locret_250618
+                lea     (object_cow).l,a6
+                jsr     spawn_object_call_find_free_obj_slot_ad06(pc)
+                subq.w  #2,2(a5)
+                addq.w  #2,4(a5)
+locret_250618:                          ; CODE XREF: spawn_cow+8   j
+                rts
+; End of function spawn_cow
+
+
+spawn_tree_trampoline:                             ; DATA XREF: ROM:000052B0   o
+                lea     (object_tree_trampoline).l,a6
+                jsr     spawn_object_call_find_free_obj_slot_ad66(pc)
+                subi.w  #$10,2(a5)
+                addq.w  #7,4(a5)
+                st      9(a5)
+                cmpi.b  #2,(cow_scene_state).l
+                bcs.s   spawn_tree_trampoline_return
+                move.l  #anim_tree_trampoline_final,$20(a5)
+                subi.w  #$A,2(a5)
+                addi.w  #$2A,4(a5) ; '*'
+spawn_tree_trampoline_return:                          ; CODE XREF: spawn_tree_trampoline+20   j
+                rts
+; End of function spawn_tree_trampoline
+
+
+spawn_minicow_to_right:                             ; DATA XREF: ROM:00005234   o
+                move.w  #0,d7
+                bra.s   minicow_check_spawned
+; ---------------------------------------------------------------------------
+spawn_minicow_to_left:                             ; DATA XREF: ROM:00005230   o
+                move.w  #1,d7
+minicow_check_spawned:                             ; CODE XREF: spawn_minicow_to_right+4   j
+                tst.b   (minicow_spawned).l
+                bne.s   spawn_minicow_return
+                st      (minicow_spawned).l
+                move.w  d7,-(sp)
+                lea     (object_minicow).l,a6
+                jsr     spawn_object_call_find_free_obj_slot_ad66(pc)
+                tst.b   (sound_fx_enable).l
+                beq.s   minicow_set_position
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                pea     ($19).w
+                jsr     (gems_stop_song).l
+                jsr     (gems_start_song).l
+                addq.l  #4,sp
+                movem.l (sp)+,d0-d1/a0-a1/a6
+minicow_set_position:                             ; CODE XREF: spawn_minicow_to_right+2A   j
+                move.w  (sp)+,d7
+                move.w  #$6E,2(a5) ; 'n'
+                move.w  #$17C,4(a5)
+                tst.w   d7
+                beq.s   spawn_minicow_return
+                addi.w  #$164,2(a5)
+                st      9(a5)
+spawn_minicow_return:                          ; CODE XREF: spawn_minicow_to_right+10   j
+                                        ; spawn_minicow_to_right+56   j
+                rts
+; End of function spawn_minicow_to_right
+
+
+spawn_crow_dragging:                             ; DATA XREF: ROM:00005260   o
+                movem.l d0-d1/a5,-(sp)
+                move.b  #5,d0
+                jsr     find_obj_slot_by_id(pc)
+                beq.s   spawn_crow_dragging_restore_registers
+                lea     (object_crow_dragging).l,a6
+                jsr     spawn_object_call_find_free_obj_slot_ad06(pc)
+                move.b  #5,$47(a5)
+spawn_crow_dragging_restore_registers:  ; CODE XREF: spawn_crow_dragging+C   j
+                movem.l (sp)+,d0-d1/a5
+                rts
+; End of function spawn_crow_dragging
+
+spawn_crow:                             ; DATA XREF: ROM:00005264   o
+                lea     (object_crow).l,a6
+                jsr     spawn_object_call_find_free_obj_slot_ad06(pc)
+                move.b  #$3E,$47(a5) ; '>'
+                rts
+; End of function spawn_crow

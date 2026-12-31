@@ -1,0 +1,44 @@
+whip_to_green_goose_caterpillar:                             ; DATA XREF: ROM:0000397C   o
+                move.w  #$600,d7
+                tst.b   (is_jim_left_direction).l
+                beq.s   whip_to_green_goose_caterpillar_write_hex18_a2_mem
+                neg.w   d7
+whip_to_green_goose_caterpillar_write_hex18_a2_mem:  ; CODE XREF: whip_to_green_goose_caterpillar+A   j
+                move.w  d7,$18(a2)
+                move.b  #$86,(a2)
+                jsr     (random_function).l
+                andi.w  #$3FF,d7
+                addi.w  #$200,d7
+                neg.w   d7
+                move.w  d7,$1A(a2)
+                move.b  #$40,6(a2) ; '@'
+                move.l  #anim_larva_death,$20(a2)
+                clr.b   $37(a2)
+                clr.l   $A(a2)
+                jsr     (find_free_obj_slot_ad06).l
+                bne.s   locret_25576E
+                lea     (object_whip_air_fx).l,a6
+                jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
+                move.w  2(a2),2(a5)
+                move.w  4(a2),4(a5)
+locret_25576E:                          ; CODE XREF: whip_to_green_goose_caterpillar+46   j
+                rts
+; End of function whip_to_green_goose_caterpillar
+
+
+fire_to_green_goose_caterpillar:                             ; DATA XREF: ROM:00003840   o
+                jsr     spawn_hit_effect(pc)
+                tst.b   (is_current_gun_plasma).l
+                beq.s   fire_to_green_goose_caterpillar_set_a2_mem_to_hex86
+                clr.b   (a2)
+                jsr     (free_obj_vram_a2).l
+                rts
+; ---------------------------------------------------------------------------
+fire_to_green_goose_caterpillar_set_a2_mem_to_hex86:  ; CODE XREF: fire_to_green_goose_caterpillar+A   j
+                move.b  #$86,(a2)
+                move.b  #$40,6(a2) ; '@'
+                move.l  #anim_larva_death,$20(a2)
+                clr.b   $37(a2)
+                clr.l   $A(a2)
+                rts
+; End of function fire_to_green_goose_caterpillar

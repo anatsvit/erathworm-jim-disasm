@@ -1,0 +1,15 @@
+dark_monster_knockback:                             ; CODE XREF: collision_with_dark_monster   p
+                tst.b   (platform_type_under_jim).l
+                bne.s   dark_monster_knockback_test_9_a1_mem
+                move.l  #anim_jim_knockback,(jim_anim_offset).l
+                clr.b   (jim_idle_anim_delay).l
+dark_monster_knockback_test_9_a1_mem:   ; CODE XREF: dark_monster_knockback+6   j
+                tst.b   9(a1)
+                bmi.s   dark_monster_knockback_set_jim_delta_x_speed_to_fa00
+                move.w  #$600,(jim_delta_x_speed).l
+                rts
+; ---------------------------------------------------------------------------
+dark_monster_knockback_set_jim_delta_x_speed_to_fa00:  ; CODE XREF: dark_monster_knockback+1C   j
+                move.w  #$FA00,(jim_delta_x_speed).l
+                rts
+; End of function dark_monster_knockback

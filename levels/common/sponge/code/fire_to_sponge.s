@@ -1,0 +1,27 @@
+fire_to_sponge:                             ; DATA XREF: ROM:000038D8   o
+                jsr     (spawn_hit_effect).l
+                tst.b   (is_current_gun_plasma).l
+                beq.s   whip_to_sponge
+                clr.b   (a2)
+                jsr     (free_obj_vram_a2).l
+                rts
+; ---------------------------------------------------------------------------
+whip_to_sponge:                             ; CODE XREF: fire_to_sponge+C   j
+                                        ; DATA XREF: ROM:00003A14   o
+                move.b  #$86,(a2)
+                move.l  #anim_sponge_explode_loop,$20(a2)
+                clr.b   $37(a2)
+                move.l  #sponge_whip_move,$A(a2)
+                clr.b   $37(a2)
+                move.b  #1,6(a2)
+                tst.b   (sound_fx_enable).l
+                beq.s   locret_253FC0
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                pea     ($38).w
+                jsr     (gems_stop_song).l
+                jsr     (gems_start_song).l
+                addq.l  #4,sp
+                movem.l (sp)+,d0-d1/a0-a1/a6
+locret_253FC0:                          ; CODE XREF: fire_to_sponge+40   j
+                rts
+; End of function fire_to_sponge

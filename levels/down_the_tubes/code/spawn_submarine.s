@@ -1,0 +1,79 @@
+spawn_submarine:                             ; DATA XREF: ROM:00005514   o
+                movem.l d0-d1/a5,-(sp)
+                move.b  #$40,d0 ; '@'
+                jsr     find_obj_slot_by_id(pc)
+                beq.w   spawn_submarine_restore_registers
+                move.b  #$F,(submarine_turbines_angle).l
+                clr.b   (submarine_turbines_angle_prev).l
+                move.w  #$1E,(submarine_air_seconds_left).l
+                move.b  #$41,(submarine_air_tick_timer).l ; 'A'
+                lea     (obj_submarine).l,a6
+                jsr     spawn_object(pc)
+                bne.w   spawn_submarine_restore_registers_2
+                clr.b   $50(a5)
+                move.l  a5,(submarine_obj_ptr).l
+                move.l  a1,-(sp)
+                movea.l a5,a1
+                jsr     find_free_obj_slot_ad36(pc)  ; При отключении не рисует огонь, и нет звука стрельбы
+                bne.w   spawn_submarine_pop_a1
+                lea     (obj_submarine_air).l,a6
+                jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
+                move.l  a5,(submarine_air_left_ptr).l
+                move.w  2(a1),d7
+                addi.w  #-$2A,d7
+                move.w  d7,2(a5)
+                move.w  4(a1),d7
+                addi.w  #$1B,d7
+                move.w  d7,4(a5)
+                jsr     find_free_obj_slot_ad36(pc)  ; При отключении не рисует огонь, и нет звука стрельбы
+                bne.w   spawn_submarine_pop_a1
+                lea     (obj_submarine_air).l,a6
+                jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
+                move.l  a5,(submarine_air_right_ptr).l
+                move.w  2(a1),d7
+                addi.w  #$2A,d7 ; '*'
+                move.w  d7,2(a5)
+                move.w  4(a1),d7
+                addi.w  #$1B,d7
+                move.w  d7,4(a5)
+                st      9(a5)
+                jsr     find_free_obj_slot_ad36(pc)  ; При отключении не рисует огонь, и нет звука стрельбы
+                bne.w   spawn_submarine_pop_a1
+                lea     (obj_submarine_turbine).l,a6
+                jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
+                move.l  a5,(submarine_turbine_left_ptr).l
+                move.b  #$96,(a5)
+                move.w  2(a1),d7
+                addi.w  #-$2A,d7
+                move.w  d7,2(a5)
+                move.w  4(a1),d7
+                addi.w  #$1B,d7
+                move.w  d7,4(a5)
+                jsr     find_free_obj_slot_ad36(pc)  ; При отключении не рисует огонь, и нет звука стрельбы
+                bne.w   spawn_submarine_pop_a1
+                lea     (obj_submarine_turbine).l,a6
+                jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
+                move.l  a5,(submarine_turbine_right_ptr).l
+                move.b  #$97,(a5)
+                move.w  2(a1),d7
+                addi.w  #$2A,d7 ; '*'
+                move.w  d7,2(a5)
+                move.w  4(a1),d7
+                addi.w  #$1B,d7
+                move.w  d7,4(a5)
+                st      9(a5)
+                bsr.w   submarine_update_turbines
+                bsr.w   submarine_show_air
+                movea.l (sp)+,a1
+spawn_submarine_restore_registers:      ; CODE XREF: spawn_submarine+C   j
+                movem.l (sp)+,d0-d1/a5
+                rts
+; ---------------------------------------------------------------------------
+spawn_submarine_pop_a1:                 ; CODE XREF: spawn_submarine+4E   j
+                                        ; spawn_submarine+7E   j ...
+                movea.l (sp)+,a1
+spawn_submarine_restore_registers_2:    ; CODE XREF: spawn_submarine+38   j
+                movem.l (sp)+,d0-d1/a5
+spawn_submarine_halt:                   ; CODE XREF: spawn_submarine:spawn_submarine_halt   j
+                jmp     spawn_submarine_halt(pc)
+; End of function spawn_submarine

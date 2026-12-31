@@ -1,0 +1,53 @@
+anim_explosion: dc.w frame_explosion_0           ; DATA XREF: object_explosion+C   o
+                dc.w frame_explosion_0
+                dc.w frame_explosion_1
+                dc.w frame_explosion_2
+                dc.w frame_explosion_2
+                dc.w frame_explosion_3
+                dc.w frame_explosion_3
+                dc.w frame_explosion_4
+                dc.w frame_explosion_4
+                dc.w frame_explosion_5
+                dc.w frame_explosion_5
+                dc.w frame_explosion_6
+                dc.w frame_explosion_6
+                dc.w frame_explosion_7
+                dc.w frame_explosion_7
+                dc.w frame_explosion_8
+                dc.w frame_explosion_8
+                dc.w frame_explosion_9
+                dc.w frame_explosion_9
+                dc.w frame_explosion_9
+                fa_delete
+anim_sparks:    dc.w frame_sparks_0           ; DATA XREF: object_sparks+C   o
+                dc.w frame_sparks_0
+                dc.w frame_sparks_1
+                dc.w frame_sparks_1
+                dc.w frame_sparks_2
+                dc.w frame_sparks_2
+                dc.w frame_sparks_3
+                dc.w frame_sparks_3
+                dc.w frame_sparks_4
+                dc.w frame_sparks_4
+                dc.w frame_sparks_5
+                dc.w frame_sparks_5
+                dc.w frame_sparks_6
+                dc.w frame_sparks_6
+                dc.w frame_sparks_7
+                dc.w frame_sparks_7
+                dc.w frame_sparks_8
+                dc.w frame_sparks_8
+                dc.w frame_sparks_9
+                dc.w frame_sparks_9
+                dc.w frame_sparks_10
+                dc.w frame_sparks_10
+                dc.w frame_sparks_11
+                dc.w frame_sparks_11
+                dc.w frame_sparks_0
+                dc.w frame_sparks_0
+                dc.w frame_sparks_1
+                dc.w frame_sparks_1
+                dc.w frame_sparks_2
+                dc.w frame_sparks_2
+                dc.w frame_sparks_2
+                fa_delete

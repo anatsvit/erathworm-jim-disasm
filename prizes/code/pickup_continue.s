@@ -1,0 +1,30 @@
+pickup_continue:                             ; DATA XREF: ROM:00003720   o
+                tst.b   (platform_type_under_jim).l
+                beq.s   locret_252F5A
+                move.w  d7,-(sp)
+                move.w  (jim_collider_x).l,-(sp)
+                move.w  2(a1),d7
+                sub.w   (camera_x).l,d7
+                move.w  d7,(jim_collider_x).l
+                move.b  #$89,(a1)
+                move.b  #$FF,$34(a1)
+                move.l  #anim_continue_active,$20(a1)
+                clr.b   $37(a1)
+                move.l  #continue_bob,$A(a1)
+                clr.b   $36(a1)
+                jsr     save_respawn_point(pc)
+                st      (continue_picked).l
+                tst.b   (sound_fx_enable).l
+                beq.s   pickup_continue_pop_jim_collider_x
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                pea     ($6A).w
+                jsr     (gems_stop_song).l
+                jsr     (gems_start_song).l
+                addq.l  #4,sp
+                movem.l (sp)+,d0-d1/a0-a1/a6
+pickup_continue_pop_jim_collider_x:     ; CODE XREF: pickup_continue+52   j
+                move.w  (sp)+,(jim_collider_x).l
+                move.w  (sp)+,d7
+locret_252F5A:                          ; CODE XREF: pickup_continue+6   j
+                rts
+; End of function pickup_continue

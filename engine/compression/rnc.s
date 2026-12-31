@@ -1,0 +1,277 @@
+unpack_rnc:                             ; CODE XREF: load_level+F8   p
+                                        ; pre_unpack_rnc+18   p
+                movem.l d0-d7/a0-a4,-(sp)
+                lea     -$180(sp),sp
+                movea.l sp,a2
+                lea     $11(a0),a3
+                moveq   #0,d4
+                move.b  (a3)+,d4
+                subq.w  #1,d4
+                movea.l a1,a4
+                moveq   #0,d5
+                moveq   #0,d7
+                move.b  1(a3),d6
+                rol.w   #8,d6
+                move.b  (a3),d6
+                moveq   #2,d0
+                moveq   #2,d1
+                bsr.w   input_bits
+unpack_rnc_swap_d4:                     ; CODE XREF: unpack_rnc+158   j
+                swap    d4
+                movea.l a2,a0
+                bsr.w   make_huftable
+                lea     $80(a2),a0
+                bsr.w   make_huftable
+                lea     $100(a2),a0
+                bsr.w   make_huftable
+                moveq   #-1,d0
+                moveq   #$10,d1
+                bsr.w   input_bits
+                move.w  d0,d4
+                subq.w  #1,d4
+                bra.w   unpack_rnc_load_a2_into_a0
+; ---------------------------------------------------------------------------
+unpack_rnc_address_of_hex80_a2_mem:     ; CODE XREF: unpack_rnc:unpack_rnc_loop_d4   j
+                lea     $80(a2),a0
+                moveq   #0,d0
+                bsr.w   input_value
+                move.w  d5,d3
+                addq.w  #1,d0
+                sub.w   d0,d3
+                lea     $100(a2),a0
+                bsr.w   input_value
+                addq.w  #2,d0
+unpack_rnc_mask_hex3fff_d3:             ; CODE XREF: unpack_rnc+DC   j
+                andi.w  #$3FFF,d3
+                lea     (a4,d3.w),a0
+                lea     (a4,d5.w),a1
+                btst    #0,d5
+                beq.s   unpack_rnc_load_d5_into_d2
+                move.b  (a0)+,(a1)+
+                move.w  -2(a1),(VDP_DATA).l
+                addq.w  #1,d5
+                andi.w  #$3FFF,d5
+                subq.w  #1,d0
+                beq.s   unpack_rnc_load_a2_into_a0
+                addq.w  #1,d3
+                andi.w  #$3FFF,d3
+                lea     (a4,d3.w),a0
+                lea     (a4,d5.w),a1
+unpack_rnc_load_d5_into_d2:             ; CODE XREF: unpack_rnc+7C   j
+                move.w  d5,d2
+                cmp.w   d2,d3
+                bcs.s   unpack_rnc_set_d1_to_hex4000
+                move.w  d3,d2
+unpack_rnc_set_d1_to_hex4000:           ; CODE XREF: unpack_rnc+A4   j
+                move.l  #$4000,d1
+                sub.w   d2,d1
+                cmp.w   d0,d1
+                bcs.s   unpack_rnc_add_d1_d5
+                move.w  d0,d1
+unpack_rnc_add_d1_d5:                   ; CODE XREF: unpack_rnc+B2   j
+                add.w   d1,d5
+                sub.w   d1,d0
+                add.w   d1,d3
+                ror.l   #1,d1
+                bra.s   unpack_rnc_loop_d1
+; ---------------------------------------------------------------------------
+unpack_rnc_write_a1_mem:                ; CODE XREF: unpack_rnc:unpack_rnc_loop_d1   j
+                move.b  (a0)+,(a1)+
+                move.b  (a0)+,(a1)+
+                move.w  -2(a1),(VDP_DATA).l
+unpack_rnc_loop_d1:                     ; CODE XREF: unpack_rnc+BE   j
+                dbf     d1,unpack_rnc_write_a1_mem
+                add.l   d1,d1
+                bcc.s   unpack_rnc_mask_hex3fff_d5
+                move.b  (a0)+,(a1)+
+unpack_rnc_mask_hex3fff_d5:             ; CODE XREF: unpack_rnc+D2   j
+                andi.w  #$3FFF,d5
+                tst.w   d0
+                bne.s   unpack_rnc_mask_hex3fff_d3
+unpack_rnc_load_a2_into_a0:             ; CODE XREF: unpack_rnc+4E   j
+                                        ; unpack_rnc+90   j
+                movea.l a2,a0
+                bsr.w   input_value
+                tst.w   d0
+                beq.s   unpack_rnc_loop_d4
+unpack_rnc_address_of_a4_d5_mem:        ; CODE XREF: unpack_rnc+13C   j
+                lea     (a4,d5.w),a1
+                btst    #0,d5
+                beq.s   unpack_rnc_set_d1_to_hex4000_2
+                move.b  (a3)+,(a1)+
+                move.w  -2(a1),(VDP_DATA).l
+                addq.w  #1,d5
+                andi.w  #$3FFF,d5
+                subq.w  #1,d0
+                beq.s   unpack_rnc_load_1_a3_mem_into_d0
+                lea     (a4,d5.w),a1
+unpack_rnc_set_d1_to_hex4000_2:         ; CODE XREF: unpack_rnc+F0   j
+                move.l  #$4000,d1
+                sub.w   d5,d1
+                cmp.w   d1,d0
+                bcc.s   unpack_rnc_add_d1_d5_2
+                move.w  d0,d1
+unpack_rnc_add_d1_d5_2:                 ; CODE XREF: unpack_rnc+114   j
+                add.w   d1,d5
+                sub.w   d1,d0
+                ror.l   #1,d1
+                bra.s   unpack_rnc_loop_d1_2
+; ---------------------------------------------------------------------------
+unpack_rnc_write_a1_mem_2:              ; CODE XREF: unpack_rnc:unpack_rnc_loop_d1_2   j
+                move.b  (a3)+,(a1)+
+                move.b  (a3)+,(a1)+
+                move.w  -2(a1),(VDP_DATA).l
+unpack_rnc_loop_d1_2:                   ; CODE XREF: unpack_rnc+11E   j
+                dbf     d1,unpack_rnc_write_a1_mem_2
+                add.l   d1,d1
+                bcc.s   unpack_rnc_mask_hex3fff_d5_2
+                move.b  (a3)+,(a1)+
+unpack_rnc_mask_hex3fff_d5_2:           ; CODE XREF: unpack_rnc+132   j
+                andi.w  #$3FFF,d5
+                tst.w   d0
+                bne.s   unpack_rnc_address_of_a4_d5_mem
+unpack_rnc_load_1_a3_mem_into_d0:       ; CODE XREF: unpack_rnc+104   j
+                move.b  1(a3),d0
+                rol.w   #8,d0
+                move.b  (a3),d0
+                lsl.l   d7,d0
+                moveq   #1,d1
+                lsl.w   d7,d1
+                subq.w  #1,d1
+                and.l   d1,d6
+                or.l    d0,d6
+unpack_rnc_loop_d4:                     ; CODE XREF: unpack_rnc+E6   j
+                dbf     d4,unpack_rnc_address_of_hex80_a2_mem
+                swap    d4
+                dbf     d4,unpack_rnc_swap_d4
+                lea     $180(sp),sp
+                movem.l (sp)+,d0-d7/a0-a4
+                rts
+; End of function unpack_rnc
+
+
+input_value:                             ; CODE XREF: unpack_rnc+58   p
+                                        ; unpack_rnc+66   p ...
+                move.w  (a0)+,d0
+                and.w   d6,d0
+                sub.w   (a0)+,d0
+                bne.s   input_value
+                move.b  $3C(a0),d1
+                sub.b   d1,d7
+                bge.s   input_value_shift_right_d1_d6
+                bsr.s   do_input_bits
+input_value_shift_right_d1_d6:          ; CODE XREF: input_value+E   j
+                lsr.l   d1,d6
+                move.b  $3D(a0),d0
+                cmpi.b  #2,d0
+                blt.s   locret_259B78
+                subq.b  #1,d0
+                move.b  d0,d1
+                move.b  d0,d2
+                move.w  $3E(a0),d0
+                and.w   d6,d0
+                sub.b   d1,d7
+                bge.s   input_value_shift_right_d1_d6_2
+                bsr.s   do_input_bits
+input_value_shift_right_d1_d6_2:        ; CODE XREF: input_value+2C   j
+                lsr.l   d1,d6
+                bset    d2,d0
+locret_259B78:                          ; CODE XREF: input_value+1C   j
+                rts
+; End of function input_value
+
+
+input_bits:                             ; CODE XREF: unpack_rnc+26   p
+                                        ; unpack_rnc+46   p ...
+                and.w   d6,d0
+                sub.b   d1,d7
+                bge.s   input_bits_shift_right_d1_d6
+                bsr.s   do_input_bits
+input_bits_shift_right_d1_d6:           ; CODE XREF: input_bits+4   j
+                lsr.l   d1,d6
+                rts
+; End of function input_bits
+
+
+do_input_bits:                             ; CODE XREF: input_value+10   p
+                                        ; input_value+2E   p ...
+                add.b   d1,d7
+                lsr.l   d7,d6
+                swap    d6
+                addq.w  #4,a3
+                move.b  -(a3),d6
+                rol.w   #8,d6
+                move.b  -(a3),d6
+                swap    d6
+                sub.b   d7,d1
+                moveq   #$10,d7
+                sub.b   d1,d7
+                rts
+; End of function do_input_bits
+
+
+make_huftable:                             ; CODE XREF: unpack_rnc+2E   p
+                                        ; unpack_rnc+36   p ...
+                moveq   #$1F,d0
+                moveq   #5,d1
+                bsr.s   input_bits
+                subq.w  #1,d0
+                bmi.s   locret_259C24
+                move.w  d0,d2
+                move.w  d0,d3
+                lea     -$10(sp),sp
+                movea.l sp,a1
+make_huftable_loop_set_d0_to_hexf:      ; CODE XREF: make_huftable+1C   j
+                moveq   #$F,d0
+                moveq   #4,d1
+                bsr.s   input_bits
+                move.b  d0,(a1)+
+                dbf     d2,make_huftable_loop_set_d0_to_hexf
+                moveq   #1,d0
+                ror.l   #1,d0
+                moveq   #1,d1
+                moveq   #0,d2
+                movem.l d5-d7,-(sp)
+make_huftable_load_d3_into_d4:          ; CODE XREF: make_huftable+7C   j
+                move.w  d3,d4
+                lea     $C(sp),a1
+make_huftable_compare_d1_with_a1_mem:   ; CODE XREF: make_huftable:make_huftable_loop_d4   j
+                cmp.b   (a1)+,d1
+                bne.s   make_huftable_loop_d4
+                moveq   #1,d5
+                lsl.w   d1,d5
+                subq.w  #1,d5
+                move.w  d5,(a0)+
+                move.l  d2,d5
+                swap    d5
+                move.w  d1,d7
+                subq.w  #1,d7
+make_huftable_loop_roxl_1_d5:           ; CODE XREF: make_huftable+4A   j
+                roxl.w  #1,d5
+                roxr.w  #1,d6
+                dbf     d7,make_huftable_loop_roxl_1_d5
+                moveq   #$10,d5
+                sub.b   d1,d5
+                lsr.w   d5,d6
+                move.w  d6,(a0)+
+                move.b  d1,$3C(a0)
+                move.b  d3,d5
+                sub.b   d4,d5
+                move.b  d5,$3D(a0)
+                moveq   #1,d6
+                subq.b  #1,d5
+                lsl.w   d5,d6
+                subq.w  #1,d6
+                move.w  d6,$3E(a0)
+                add.l   d0,d2
+make_huftable_loop_d4:                  ; CODE XREF: make_huftable+34   j
+                dbf     d4,make_huftable_compare_d1_with_a1_mem
+                lsr.l   #1,d0
+                addq.b  #1,d1
+                cmpi.b  #$11,d1
+                bne.s   make_huftable_load_d3_into_d4
+                movem.l (sp)+,d5-d7
+                lea     $10(sp),sp
+locret_259C24:                          ; CODE XREF: make_huftable+8   j
+                rts
+; End of function make_huftable

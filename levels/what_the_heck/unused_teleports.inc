@@ -1,0 +1,16 @@
+teleport_unused_wth_0B_data:                  ; DATA XREF: activity_teleport_unused_wth_0B   o
+                teleport_dest $01, $0360, $0600, $00B0, $01A7
+teleport_unused_wth_0C_data:                  ; DATA XREF: activity_teleport_unused_wth_0C   o
+                teleport_dest $01, $0320, $0700, $00B5, $01A8
+teleport_unused_evilcat_0D_data:              ; DATA XREF: activity_teleport_unused_evilcat_0D   o
+                teleport_dest $03, $0010, $02D0, $0075, $019D
+teleport_unused_wth_0E_data:                  ; DATA XREF: activity_teleport_unused_wth_0E   o
+                teleport_dest $01, $0310, $0360, $00BF, $01A8
+teleport_unused_wth_0F_data:                  ; DATA XREF: activity_teleport_unused_wth_0F   o
+                teleport_dest $01, $0010, $0390, $005B, $0191
+teleport_unused_wth_1B_data:                  ; DATA XREF: activity_teleport_unused_wth_1B   o
+                teleport_dest $01, $04C0, $0030, $00E2, $01B7
+teleport_unused_wth_1C_data:                  ; DATA XREF: activity_teleport_unused_wth_1C   o
+                teleport_dest $01, $00A0, $0180, $00B7, $0171
+teleport_unused_wth_1D_data:                  ; DATA XREF: activity_teleport_unused_wth_1D   o
+                teleport_dest $01, $00A0, $0180, $00B7, $0171

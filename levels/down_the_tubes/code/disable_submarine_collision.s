@@ -1,0 +1,10 @@
+activity_disable_submarine_collision:   ; DATA XREF: ROM:000056C0   o
+                clr.b   (timer_whip_blocking).l
+                move.b  #1,(is_jim_fire).l
+                movea.l (submarine_obj_ptr).l,a5
+                cmpi.b  #$40,(a5) ; '@'
+                bne.s   locret_24E85A
+                move.b  #$86,(a5)
+locret_24E85A:                          ; CODE XREF: activity_disable_submarine_collision+18   j
+                rts
+; End of function activity_disable_submarine_collision

@@ -1,0 +1,64 @@
+update_snot_boss:                             ; DATA XREF: ROM:object_snot_boss   o
+                tst.w   (snot_bump_cooldown).l
+                beq.w   update_snot_boss_compare_snot_state_with_4
+                subq.w  #1,(snot_bump_cooldown).l
+update_snot_boss_compare_snot_state_with_4:  ; CODE XREF: update_snot_boss+6   j
+                cmpi.w  #4,(snot_state).l
+                bne.s   update_snot_boss_load_snot_state_request_into_d7
+                subq.w  #1,(snot_rage_timer).l
+                bne.w   update_snot_boss_call_snot_on_rope
+                move.w  #$FF,(snot_state).l
+update_snot_boss_load_snot_state_request_into_d7:  ; CODE XREF: update_snot_boss+18   j
+                move.w  (snot_state_request).l,d7
+                cmp.w   (snot_state).l,d7
+                beq.w   update_snot_boss_call_snot_on_rope
+                cmpi.w  #0,d7
+                bne.w   update_snot_boss_compare_d7_with_1
+                move.w  d7,(snot_state).l
+                move.l  #anim_snot_boss,$20(a1)
+                clr.b   $37(a1)
+                bra.w   update_snot_boss_call_snot_on_rope
+; ---------------------------------------------------------------------------
+update_snot_boss_compare_d7_with_1:     ; CODE XREF: update_snot_boss+40   j
+                cmpi.w  #1,d7
+                bne.w   update_snot_boss_compare_d7_with_2
+                move.w  d7,(snot_state).l
+                move.l  #anim_snot_to_hanging,$20(a1)
+                clr.b   $37(a1)
+                bra.w   update_snot_boss_call_snot_on_rope
+; ---------------------------------------------------------------------------
+update_snot_boss_compare_d7_with_2:     ; CODE XREF: update_snot_boss+5E   j
+                cmpi.w  #2,d7
+                bne.w   update_snot_boss_compare_d7_with_3
+                move.w  d7,(snot_state).l
+                move.l  #anim_snot_legs_down,$20(a1)
+                clr.b   $37(a1)
+                bra.w   update_snot_boss_call_snot_on_rope
+; ---------------------------------------------------------------------------
+update_snot_boss_compare_d7_with_3:     ; CODE XREF: update_snot_boss+7C   j
+                cmpi.w  #3,d7
+                bne.w   update_snot_boss_call_snot_on_rope
+                move.w  d7,(snot_state).l
+                move.l  #anim_snot_to_legs_down,$20(a1)
+                clr.b   $37(a1)
+                bra.w   *+4
+; ---------------------------------------------------------------------------
+update_snot_boss_call_snot_on_rope:     ; CODE XREF: update_snot_boss+20   j
+                                        ; update_snot_boss+38   j ...
+                jsr     (snot_on_rope).l
+                move.w  #$C80,d7
+                cmp.w   4(a1),d7
+                bcs.w   update_snot_boss_clear_a1_mem
+                jsr     (snot_collided_with_walls).l
+                rts
+; ---------------------------------------------------------------------------
+update_snot_boss_clear_a1_mem:          ; CODE XREF: update_snot_boss+C2   j
+                clr.b   (a1)
+                jsr     (free_obj_vram_a1).l
+                movea.l a1,a5
+                lea     (object_bungee_splash).l,a6
+                jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
+                move.b  #$3C,(level_end_timer).l ; '<'
+                move.b  #1,(is_snot_defeated).l
+                rts
+; End of function update_snot_boss

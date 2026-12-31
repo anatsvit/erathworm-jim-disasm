@@ -1,0 +1,34 @@
+update_hell_gates:                             ; DATA XREF: ROM:object_hell_gates   o
+                move.w  (jim_x).l,d7
+                cmp.w   2(a1),d7
+                bcs.s   update_hell_gates_clear_bit_7_in_hex3c_a1_mem
+                bset    #7,$3C(a1)
+                bra.s   update_hell_gates_clear_d7
+; ---------------------------------------------------------------------------
+update_hell_gates_clear_bit_7_in_hex3c_a1_mem:  ; CODE XREF: update_hell_gates+A   j
+                bclr    #7,$3C(a1)
+update_hell_gates_clear_d7:             ; CODE XREF: update_hell_gates+12   j
+                clr.w   d7
+                move.b  (hell_gate_motion).l,d7
+                cmpi.b  #$FF,d7
+                beq.s   update_hell_gates_load_hex52_a1_mem_into_d7
+                cmpi.w  #$64,$52(a1) ; 'd'
+                bcc.s   locret_257266
+                btst    #0,(frame_counter).l
+                beq.s   locret_257266
+                sub.w   d7,4(a1)
+                add.w   d7,$52(a1)
+locret_257266:                          ; CODE XREF: update_hell_gates+2E   j
+                                        ; update_hell_gates+38   j
+                rts
+; ---------------------------------------------------------------------------
+update_hell_gates_load_hex52_a1_mem_into_d7:  ; CODE XREF: update_hell_gates+26   j
+                move.w  $52(a1),d7
+                cmpi.b  #8,d7
+                bcs.s   update_hell_gates_add_d7_4_a1_mem
+                move.b  #8,d7
+update_hell_gates_add_d7_4_a1_mem:      ; CODE XREF: update_hell_gates+4C   j
+                add.w   d7,4(a1)
+                sub.w   d7,$52(a1)
+                rts
+; End of function update_hell_gates

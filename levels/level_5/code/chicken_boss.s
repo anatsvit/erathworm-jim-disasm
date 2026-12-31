@@ -1,0 +1,215 @@
+update_chicken_boss:                             ; DATA XREF: ROM:object_chicken_boss   o
+                                        ; ROM:object_chicken_boss_flying   o
+                btst    #0,(frame_counter).l
+                beq.w   update_chicken_boss_save_registers
+                tst.w   (chicken_boss_pose).l
+                beq.w   update_chicken_boss_save_registers
+                movem.l d0-d7/a0-a6,-(sp)
+                move.w  2(a1),d2
+                move.w  4(a1),d3
+                move.w  (chicken_boss_pose).l,d0
+                add.w   d0,d0
+                add.w   d0,d0
+                lea     (chicken_boss_pose_tbl).l,a0
+                movea.l (a0,d0.w),a0
+                lea     (chicken_boss_part_anims).l,a4
+                clr.w   d4
+                move.b  (a0)+,d4
+                subq.b  #1,d4
+                lea     (obj_01).l,a5
+update_chicken_boss_clear_d7:           ; CODE XREF: update_chicken_boss+C6   j
+                clr.w   d7
+                move.b  (a0)+,d7
+                movea.l $14(a5),a2
+                tst.b   9(a1)
+                beq.s   update_chicken_boss_add_d2_d7
+                neg.b   d7
+update_chicken_boss_add_d2_d7:          ; CODE XREF: update_chicken_boss+54   j
+                add.w   d2,d7
+                subi.w  #$80,d7
+                move.w  d7,2(a5)
+                clr.w   d7
+                move.b  (a0)+,d7
+                add.w   d3,d7
+                subi.w  #$70,d7 ; 'p'
+                move.w  d7,4(a5)
+                bset    #5,7(a5)
+                clr.w   d7
+                move.b  (a0)+,d7
+                beq.s   update_chicken_boss_load_a0_mem_into_d7
+                add.w   d7,d7
+                add.w   d7,d7
+                move.l  (a4,d7.w),$20(a5)
+                bclr    #5,7(a5)
+update_chicken_boss_load_a0_mem_into_d7:  ; CODE XREF: update_chicken_boss+7A   j
+                move.b  (a0)+,d7
+                tst.b   9(a1)
+                bne.s   update_chicken_boss_clear_9_a5_mem
+                clr.b   9(a5)
+                btst    #0,d7
+                beq.s   chicken_boss_jump_to_clear_field_35
+                st      9(a5)
+chicken_boss_jump_to_clear_field_35:    ; CODE XREF: update_chicken_boss+9C   j
+                bra.s   update_chicken_boss_clear_hex35_a5_mem
+; ---------------------------------------------------------------------------
+update_chicken_boss_clear_9_a5_mem:     ; CODE XREF: update_chicken_boss+92   j
+                clr.b   9(a5)
+                btst    #0,d7
+                bne.s   update_chicken_boss_clear_hex35_a5_mem
+                st      9(a5)
+update_chicken_boss_clear_hex35_a5_mem:  ; CODE XREF: update_chicken_boss:chicken_boss_jump_to_clear_field_35   j
+                                        ; update_chicken_boss+AC   j
+                clr.b   $35(a5)
+                btst    #1,d7
+                beq.s   update_chicken_boss_add_hex56_a5
+                st      $35(a5)
+update_chicken_boss_add_hex56_a5:       ; CODE XREF: update_chicken_boss+BA   j
+                adda.l  #$56,a5 ; 'V'
+                dbf     d4,update_chicken_boss_clear_d7
+                clr.w   (chicken_boss_pose).l
+                movem.l (sp)+,d0-d7/a0-a6
+                bra.s   update_chicken_boss_test_is_chicken_boss_fight
+; ---------------------------------------------------------------------------
+update_chicken_boss_save_registers:     ; CODE XREF: update_chicken_boss+8   j
+                                        ; update_chicken_boss+12   j
+                movem.l d4/d6-d7/a0/a5,-(sp)
+                lea     (chicken_boss_pose_01).l,a0
+                clr.w   d4
+                move.b  (a0),d4
+                subq.b  #1,d4
+                lea     (obj_01).l,a5
+                move.b  $1C(a1),d6
+                ext.w   d6
+                move.b  $1D(a1),d7
+                ext.w   d7
+update_chicken_boss_loop_add_d6_2_a5_mem:  ; CODE XREF: update_chicken_boss+106   j
+                add.w   d6,2(a5)
+                add.w   d7,4(a5)
+                adda.l  #$56,a5 ; 'V'
+                dbf     d4,update_chicken_boss_loop_add_d6_2_a5_mem
+                movem.l (sp)+,d4/d6-d7/a0/a5
+update_chicken_boss_test_is_chicken_boss_fight:  ; CODE XREF: update_chicken_boss+D4   j
+                tst.b   (is_chicken_boss_fight).l
+                bne.w   update_chicken_boss_compare_chicken_boss_anim_id_with_hexa
+                cmpi.b  #$83,$3D(a1)
+                bne.s   update_chicken_boss_compare_hex3d_a1_mem_with_hex84
+                cmpi.b  #$F,(chicken_boss_anim_id).l
+                beq.s   update_chicken_boss_compare_chicken_boss_anim_id_with_1
+                move.b  #$F,(chicken_boss_anim_id).l
+                move.l  #byte_1A4B98,$A(a1)
+                clr.b   $36(a1)
+                bra.s   update_chicken_boss_compare_chicken_boss_anim_id_with_1
+; ---------------------------------------------------------------------------
+update_chicken_boss_compare_hex3d_a1_mem_with_hex84:  ; CODE XREF: update_chicken_boss+11E   j
+                cmpi.b  #$84,$3D(a1)
+                bne.s   update_chicken_boss_compare_chicken_boss_anim_id_with_1
+                cmpi.b  #$10,(chicken_boss_anim_id).l
+                beq.s   update_chicken_boss_compare_chicken_boss_anim_id_with_1
+                move.b  #$10,(chicken_boss_anim_id).l
+                move.l  #byte_1A4B3A,$A(a1)
+                clr.b   $36(a1)
+update_chicken_boss_compare_chicken_boss_anim_id_with_1:  ; CODE XREF: update_chicken_boss+128   j
+                                        ; update_chicken_boss+13E   j ...
+                cmpi.b  #1,(chicken_boss_anim_id).l
+                bne.s   locret_2569FA
+                move.w  (jim_x).l,d7
+                tst.b   9(a1)
+                beq.s   update_chicken_boss_compare_d7_with_2_a1_mem
+                cmp.w   2(a1),d7
+                bcc.s   update_chicken_boss_set_hexa_a1_mem_to_byte_1a5402
+                bra.s   locret_2569F8
+; ---------------------------------------------------------------------------
+update_chicken_boss_compare_d7_with_2_a1_mem:  ; CODE XREF: update_chicken_boss+17A   j
+                cmp.w   2(a1),d7
+                bcs.s   update_chicken_boss_set_hexa_a1_mem_to_byte_1a5402
+                bra.s   locret_2569F8
+; ---------------------------------------------------------------------------
+update_chicken_boss_set_hexa_a1_mem_to_byte_1a5402:  ; CODE XREF: update_chicken_boss+180   j
+                                        ; update_chicken_boss+188   j
+                move.l  #byte_1A5402,$A(a1)
+                clr.b   $36(a1)
+                move.b  #8,(chicken_boss_anim_id).l
+                rts
+; ---------------------------------------------------------------------------
+locret_2569F8:                          ; CODE XREF: update_chicken_boss+182   j
+                                        ; update_chicken_boss+18A   j
+                rts
+; ---------------------------------------------------------------------------
+locret_2569FA:                          ; CODE XREF: update_chicken_boss+16E   j
+                rts
+; ---------------------------------------------------------------------------
+update_chicken_boss_compare_chicken_boss_anim_id_with_hexa:  ; CODE XREF: update_chicken_boss+114   j
+                cmpi.b  #$A,(chicken_boss_anim_id).l
+                bne.s   update_chicken_boss_compare_2_a1_mem_with_hex94
+                move.w  (jim_x).l,d7
+                tst.b   9(a1)
+                beq.s   update_chicken_boss_compare_d7_with_2_a1_mem_2
+                cmp.w   2(a1),d7
+                bcc.s   update_chicken_boss_set_hexa_a1_mem_to_byte_1a51fc
+                bra.s   update_chicken_boss_compare_2_a1_mem_with_hex94
+; ---------------------------------------------------------------------------
+update_chicken_boss_compare_d7_with_2_a1_mem_2:  ; CODE XREF: update_chicken_boss+1BA   j
+                cmp.w   2(a1),d7
+                bcs.s   update_chicken_boss_set_hexa_a1_mem_to_byte_1a51fc
+                bra.s   update_chicken_boss_compare_2_a1_mem_with_hex94
+; ---------------------------------------------------------------------------
+update_chicken_boss_set_hexa_a1_mem_to_byte_1a51fc:  ; CODE XREF: update_chicken_boss+1C0   j
+                                        ; update_chicken_boss+1C8   j
+                move.l  #byte_1A51FC,$A(a1)
+                clr.b   $36(a1)
+                move.b  #$C,(chicken_boss_anim_id).l
+                rts
+; ---------------------------------------------------------------------------
+update_chicken_boss_compare_2_a1_mem_with_hex94:  ; CODE XREF: update_chicken_boss+1AE   j
+                                        ; update_chicken_boss+1C2   j ...
+                cmpi.w  #$94,2(a1)
+                bcs.s   update_chicken_boss_clear_hex18_a1_mem
+                cmpi.w  #$27B,2(a1)
+                bcs.w   locret_256AFA
+                clr.w   $18(a1)
+                move.w  #$27A,2(a1)
+                jsr     (find_free_obj_slot_ad06).l
+                bne.w   locret_256AFA
+                lea     (object_small_explode).l,a6
+                jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
+                move.w  2(a1),d7
+                addi.w  #$1E,d7
+                move.w  d7,2(a5)
+                move.w  4(a1),4(a5)
+                jsr     drop_health_atom_from_a2(pc)
+                tst.b   (sound_fx_enable).l
+                beq.s   update_chicken_boss_jump_locret_256afa
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                pea     ($4A).w
+                jsr     (gems_stop_song).l
+                jsr     (gems_start_song).l
+                addq.l  #4,sp
+                movem.l (sp)+,d0-d1/a0-a1/a6
+update_chicken_boss_jump_locret_256afa:  ; CODE XREF: update_chicken_boss+230   j
+                bra.s   locret_256AFA
+; ---------------------------------------------------------------------------
+update_chicken_boss_clear_hex18_a1_mem:  ; CODE XREF: update_chicken_boss+1E8   j
+                clr.w   $18(a1)
+                move.w  #$94,2(a1)
+                jsr     (find_free_obj_slot_ad06).l
+                bne.s   locret_256AFA
+                lea     (object_small_explode).l,a6
+                jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
+                move.w  2(a1),d7
+                subi.w  #$1E,d7
+                move.w  d7,2(a5)
+                move.w  4(a1),4(a5)
+                tst.b   (sound_fx_enable).l
+                beq.s   update_chicken_boss_call_drop_health_atom_from_a2
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                pea     ($4A).w
+                jsr     (gems_stop_song).l
+                jsr     (gems_start_song).l
+                addq.l  #4,sp
+                movem.l (sp)+,d0-d1/a0-a1/a6
+update_chicken_boss_call_drop_health_atom_from_a2:  ; CODE XREF: update_chicken_boss+284   j
+                jsr     drop_health_atom_from_a2(pc)
+locret_256AFA:                          ; CODE XREF: update_chicken_boss+1F0   j
+                                        ; update_chicken_boss+204   j ...
+                rts
+; End of function update_chicken_boss

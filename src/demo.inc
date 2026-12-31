@@ -1,5 +1,5 @@
 ; ------------- Demo (attract mode) macros -------------
-; Демо-записи jiminc/demo_table.inc, переведены утилитой demo_to_macros.py.
+; Демо-записи levels/demo_table.inc, переведены утилитой demo_to_macros.py.
 ; Состояние джойпада (joypad_state) хранится инверсно: 0 в бите = кнопка нажата.
 
 PAD_NONE equ 0

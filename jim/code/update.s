@@ -1,0 +1,24 @@
+                clr.b   (is_jim_downing).l
+                jsr     (is_joypad_button_down).l
+                seq     (is_jim_downing).l
+                clr.b   (is_jim_upping).l
+                jsr     (is_joypad_button_up).l
+                seq     (is_jim_upping).l
+                clr.b   (is_jim_move_left).l
+                jsr     (is_joypad_button_left).l
+                seq     (is_jim_move_left).l
+                clr.b   (is_jim_move_right).l
+                jsr     (is_joypad_button_right).l
+                seq     (is_jim_move_right).l
+                jsr     (jim_activities_collision).l
+                bsr.w   andy_control_rocket_test_map_view_mode
+                bsr.w   handle_jim_jump
+                bsr.w   chain_main
+                bsr.w   handle_jim_heli_hover
+                bsr.w   update_jim_world_pos
+                bsr.w   update_camera_position
+                bsr.w   jim_fire        ; Стрельба из автомата
+                bsr.w   handle_jim_whip_attack
+                bsr.w   jim_projectile_collision
+                bsr.w   jim_whip_collision
+                bsr.w   handle_jim_death_and_respawn

@@ -1,0 +1,88 @@
+fire_to_chicken_fly_boss:                             ; DATA XREF: ROM:00003868   o
+                jsr     spawn_hit_effect(pc)
+whip_to_chicken_boss_flying:                             ; DATA XREF: ROM:000039A4   o
+                tst.b   (chicken_fly_boss_invul_timer).l
+                beq.s   fire_to_chicken_fly_boss_compare_ammo_adding_buffer_with_hexa
+                rts
+; ---------------------------------------------------------------------------
+fire_to_chicken_fly_boss_compare_ammo_adding_buffer_with_hexa:  ; CODE XREF: fire_to_chicken_fly_boss+A   j
+                cmpi.w  #$A,(ammo_adding_buffer).l
+                bcc.s   chicken_fly_boss_choose_egg_or_bomb
+                cmpi.l  #'0100',(bullets_count).l
+                bcc.s   chicken_fly_boss_choose_egg_or_bomb
+                move.b  #$53,d0 ; 'S'
+                jsr     (find_obj_slot_by_id).l
+                beq.s   chicken_fly_boss_choose_egg_or_bomb
+                jsr     (find_free_obj_slot_ad66).l
+                bne.s   fire_to_chicken_fly_boss_set_chicken_fly_boss_invul_timer_to_hex3c
+                lea     (object_gun).l,a6
+                jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
+                move.l  #chicken_boss_pickup_hover,$A(a5)
+                bra.s   fire_to_chicken_fly_boss_write_2_a5_mem
+; ---------------------------------------------------------------------------
+chicken_fly_boss_choose_egg_or_bomb:                             ; CODE XREF: fire_to_chicken_fly_boss+16   j
+                                        ; fire_to_chicken_fly_boss+22   j ...
+                cmpi.b  #5,1(a2)
+                bcc.s   fire_to_chicken_fly_boss_call_find_free_obj_slot_ad66
+                jsr     (find_free_obj_slot_ad66).l
+                bne.s   fire_to_chicken_fly_boss_set_chicken_fly_boss_invul_timer_to_hex3c
+                lea     (object_chicken_egg_rocket).l,a6
+                jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
+                move.b  #$86,(a5)
+                bra.s   fire_to_chicken_fly_boss_write_2_a5_mem
+; ---------------------------------------------------------------------------
+fire_to_chicken_fly_boss_call_find_free_obj_slot_ad66:  ; CODE XREF: fire_to_chicken_fly_boss+54   j
+                jsr     (find_free_obj_slot_ad66).l
+                bne.s   fire_to_chicken_fly_boss_set_chicken_fly_boss_invul_timer_to_hex3c
+                lea     (object_bomb).l,a6
+                jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
+                bset    #1,$3C(a5)
+                move.l  #chicken_boss_pickup_hover,$A(a5)
+fire_to_chicken_fly_boss_write_2_a5_mem:  ; CODE XREF: fire_to_chicken_fly_boss+4C   j
+                                        ; fire_to_chicken_fly_boss+6E   j
+                move.w  2(a2),2(a5)
+                move.w  4(a2),4(a5)
+fire_to_chicken_fly_boss_set_chicken_fly_boss_invul_timer_to_hex3c:  ; CODE XREF: fire_to_chicken_fly_boss+36   j
+                                        ; fire_to_chicken_fly_boss+5C   j ...
+                move.b  #$3C,(chicken_fly_boss_invul_timer).l ; '<'
+                tst.b   1(a2)
+                beq.s   fire_to_chicken_fly_boss_set_chicken_fly_boss_death_timer_to_hex25
+                subq.b  #1,1(a2)
+                move.l  #byte_1A4CC0,$A(a2)
+                clr.b   $36(a2)
+                move.b  #$12,(chicken_boss_anim_id).l
+                rts
+; ---------------------------------------------------------------------------
+fire_to_chicken_fly_boss_set_chicken_fly_boss_death_timer_to_hex25:  ; CODE XREF: fire_to_chicken_fly_boss+AA   j
+                move.b  #$25,(chicken_fly_boss_death_timer).l ; '%'
+                clr.b   (a2)
+                jsr     (free_obj_vram_a2).l
+                tst.b   (sound_fx_enable).l
+                beq.s   fire_to_chicken_fly_boss_address_of_chicken_boss_pose_01
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                pea     ($23).w
+                jsr     (gems_stop_song).l
+                jsr     (gems_start_song).l
+                addq.l  #4,sp
+                movem.l (sp)+,d0-d1/a0-a1/a6
+fire_to_chicken_fly_boss_address_of_chicken_boss_pose_01:  ; CODE XREF: fire_to_chicken_fly_boss+DC   j
+                lea     (chicken_boss_pose_01).l,a5
+                clr.w   d4
+                move.b  (a5),d4
+                subq.b  #1,d4
+                lea     (obj_01).l,a5
+fire_to_chicken_fly_boss_test_a5_mem:   ; CODE XREF: fire_to_chicken_fly_boss+130   j
+                tst.b   (a5)
+                beq.s   fire_to_chicken_fly_boss_add_hex56_a5
+                btst    #5,7(a5)
+                bne.s   fire_to_chicken_fly_boss_add_hex56_a5
+                move.l  #byte_1A4FC0,$A(a5)
+                clr.b   $36(a5)
+                clr.l   $20(a5)
+                clr.b   $37(a5)
+fire_to_chicken_fly_boss_add_hex56_a5:  ; CODE XREF: fire_to_chicken_fly_boss+10C   j
+                                        ; fire_to_chicken_fly_boss+114   j
+                adda.l  #$56,a5 ; 'V'
+                dbf     d4,fire_to_chicken_fly_boss_test_a5_mem
+                rts
+; End of function fire_to_chicken_fly_boss

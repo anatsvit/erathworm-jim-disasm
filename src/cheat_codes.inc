@@ -1,5 +1,5 @@
 ; ------------- Cheat code macros -------------
-; Таблица jiminc/cheat_codes.inc, проверяет cheat_code после 8 шагов ввода в паузе.
+; Таблица screens/cheats/cheat_codes.inc, проверяет cheat_code после 8 шагов ввода в паузе.
 ; Кнопки - PAD_* из src/demo.inc (в буфере ввода хранятся прямо: 1 = нажата).
 
 ; действие записи (байт 0); $00..$1C - переход на уровень selectedLevelOption

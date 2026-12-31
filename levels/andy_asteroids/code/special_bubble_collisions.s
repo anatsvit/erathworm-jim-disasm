@@ -1,0 +1,33 @@
+collision_with_super_bubble:                             ; DATA XREF: ROM:00003624   o
+                clr.b   (a1)
+                jsr     free_obj_vram_a1(pc)
+                addq.b  #1,(super_bubble_count).l
+                tst.b   (sound_fx_enable).l
+                beq.s   locret_252CD2
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                pea     ($58).w
+                jsr     (gems_stop_song).l
+                jsr     (gems_start_song).l
+                addq.l  #4,sp
+                movem.l (sp)+,d0-d1/a0-a1/a6
+locret_252CD2:                          ; CODE XREF: collision_with_super_bubble+12   j
+                rts
+; End of function collision_with_super_bubble
+
+
+collision_with_speed_bubble:                             ; DATA XREF: ROM:0000362C   o
+                clr.b   (a1)
+                jsr     free_obj_vram_a1(pc)
+                move.b  #$C0,(invincibility_timer).l
+                move.b  #$22,(andy_flight_speed).l ; '"'
+                tst.b   (sound_fx_enable).l
+                beq.s   locret_252D0C
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                pea     ($61).w
+                jsr     (gems_stop_song).l
+                jsr     (gems_start_song).l
+                addq.l  #4,sp
+                movem.l (sp)+,d0-d1/a0-a1/a6
+locret_252D0C:                          ; CODE XREF: collision_with_speed_bubble+1C   j
+                rts
+; End of function collision_with_speed_bubble

@@ -1,0 +1,21 @@
+spawn_water_monster:                             ; DATA XREF: ROM:000052BC   o
+                lea     (object_water_monster).l,a6
+                jsr     spawn_object_call_find_free_obj_slot_ad06(pc)
+                bne.s   spawn_water_monster_return
+                move.b  (selectedLevelOption).l,d0
+                cmpi.b  #4,d0
+                bne.s   water_monster_check_spawn_mode_6
+                move.l  #anim_water_monster_chase_loop,$20(a5)
+                bra.s   spawn_water_monster_return
+; ---------------------------------------------------------------------------
+water_monster_check_spawn_mode_6:                             ; CODE XREF: spawn_water_monster+16   j
+                cmpi.b  #6,d0
+                bne.s   spawn_water_monster_return
+                move.w  #$100,d7
+                jsr     random_in_range(pc)
+                addi.w  #$D0,d7
+                move.w  d7,2(a5)
+spawn_water_monster_return:                          ; CODE XREF: spawn_water_monster+A   j
+                                        ; spawn_water_monster+20   j ...
+                rts
+; End of function spawn_water_monster

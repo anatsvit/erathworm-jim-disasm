@@ -1,0 +1,37 @@
+crow_check_dive_height:                           ; DATA XREF: ROM:001A424A   o
+                move.w  (jim_y).l,d7
+                subi.w  #$32,d7 ; '2'
+                cmpi.b  #$23,(jim_state).l ; '#'
+                bne.w   crow_check_dive_height_compare_d7_with_4_a1_mem
+                addi.w  #$18,d7
+crow_check_dive_height_compare_d7_with_4_a1_mem:  ; CODE XREF: crow_check_dive_height+12   j
+                cmp.w   4(a1),d7
+                bcc.s   locret_25228C
+                lea     (crow_dive).l,a2
+                move.l  #anim_crow,$20(a1)
+locret_25228C:                          ; CODE XREF: crow_check_dive_height+1E   j
+                rts
+; End of function crow_check_dive_height
+
+
+crow_check_takeoff_or_rise:                           ; DATA XREF: anim_crow_flight+16   o
+                move.w  (jim_y).l,d7
+                subi.w  #$20,d7 ; ' '
+                cmp.w   4(a1),d7
+                bcs.s   crow_check_takeoff_or_rise_add_neg_hex300_hex1a_a1_mem
+                move.w  (jim_x).l,d7
+                subi.w  #$20,d7 ; ' '
+                cmp.w   2(a1),d7
+                bcc.s   locret_2522BE
+                addi.w  #$40,d7 ; '@'
+                cmp.w   2(a1),d7
+                bcs.s   locret_2522BE
+                lea     (anim_crow_takeoff).l,a2
+locret_2522BE:                          ; CODE XREF: crow_check_takeoff_or_rise+1E   j
+                                        ; crow_check_takeoff_or_rise+28   j
+                rts
+; ---------------------------------------------------------------------------
+crow_check_takeoff_or_rise_add_neg_hex300_hex1a_a1_mem:  ; CODE XREF: crow_check_takeoff_or_rise+E   j
+                addi.w  #-$300,$1A(a1)
+                rts
+; End of function crow_check_takeoff_or_rise

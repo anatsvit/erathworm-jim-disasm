@@ -1,0 +1,82 @@
+fire_to_butt_sub_boss:                             ; DATA XREF: ROM:0000385C   o
+                tst.b   (is_current_gun_plasma).l
+                beq.s   fire_to_butt_sub_boss_load_frame_counter_into_d7
+                jsr     (spawn_hit_effect).l
+                tst.b   1(a2)
+                beq.w   whip_to_butt_sub_boss_set_is_queen_butt_defeated
+                cmpi.b  #5,1(a2)
+                bcs.w   whip_to_butt_sub_boss_set_is_queen_butt_defeated
+                subq.b  #5,1(a2)
+locret_2543AE:                          ; CODE XREF: fire_to_butt_sub_boss+30   j
+                rts
+; ---------------------------------------------------------------------------
+fire_to_butt_sub_boss_load_frame_counter_into_d7:  ; CODE XREF: fire_to_butt_sub_boss+6   j
+                move.b  (frame_counter).l,d7
+                andi.b  #7,d7
+                bne.s   locret_2543AE
+                jsr     (spawn_hit_effect).l
+                cmpi.w  #0,(shot_angle_current).l
+                bne.s   whip_to_butt_sub_boss_set_butt_boss_counterattack
+; End of function fire_to_butt_sub_boss
+
+
+whip_to_butt_sub_boss:                             ; DATA XREF: ROM:00003998   o
+                tst.b   1(a2)
+                beq.s   whip_to_butt_sub_boss_set_is_queen_butt_defeated
+                subq.b  #1,1(a2)
+                tst.b   (screen_shake_phase).l
+                bne.s   locret_25442E
+                move.b  #$20,(screen_shake_phase).l ; ' '
+                tst.b   (sound_fx_enable).l
+                beq.s   whip_to_butt_sub_boss_call_find_free_obj_slot_ad06
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                pea     ($74).w
+                jsr     (gems_stop_song).l
+                jsr     (gems_start_song).l
+                addq.l  #4,sp
+                movem.l (sp)+,d0-d1/a0-a1/a6
+whip_to_butt_sub_boss_call_find_free_obj_slot_ad06:  ; CODE XREF: whip_to_butt_sub_boss+20   j
+                jsr     (find_free_obj_slot_ad06).l
+                bne.s   locret_25442E
+                lea     (object_spiral_explode).l,a6
+                jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
+                move.w  2(a2),2(a5)
+                move.w  4(a2),4(a5)
+                addi.w  #$10,4(a5)
+locret_25442E:                          ; CODE XREF: whip_to_butt_sub_boss+10   j
+                                        ; whip_to_butt_sub_boss+42   j
+                rts
+; ---------------------------------------------------------------------------
+whip_to_butt_sub_boss_set_butt_boss_counterattack:  ; CODE XREF: fire_to_butt_sub_boss+40   j
+                st      (butt_boss_counterattack).l
+                rts
+; ---------------------------------------------------------------------------
+whip_to_butt_sub_boss_set_is_queen_butt_defeated:  ; CODE XREF: fire_to_butt_sub_boss+12   j
+                                        ; fire_to_butt_sub_boss+1C   j ...
+                st      (is_queen_butt_defeated).l
+                st      (queen_butt_map_update_pending).l
+                clr.b   (a2)
+                jsr     (free_obj_vram_a2).l
+                movea.l a2,a5
+                lea     (object_spiral_explode).l,a6
+                jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
+                clr.b   (camera_disable_value).l
+                move.l  a1,-(sp)
+                lea     (obj_01).l,a1
+                move.w  #$19,d0
+whip_to_butt_sub_boss_compare_a1_mem_with_hex75:  ; CODE XREF: whip_to_butt_sub_boss+BE   j
+                cmpi.b  #$75,(a1) ; 'u'
+                beq.s   whip_to_butt_sub_boss_set_6_a1_mem_to_hex40
+                cmpi.b  #$61,(a1) ; 'a'
+                bne.s   whip_to_butt_sub_boss_add_hex56_a1
+whip_to_butt_sub_boss_set_6_a1_mem_to_hex40:  ; CODE XREF: whip_to_butt_sub_boss+A4   j
+                move.b  #$40,6(a1) ; '@'
+                move.b  #$86,(a1)
+                clr.l   $42(a1)
+whip_to_butt_sub_boss_add_hex56_a1:     ; CODE XREF: whip_to_butt_sub_boss+AA   j
+                adda.w  #$56,a1 ; 'V'
+                dbf     d0,whip_to_butt_sub_boss_compare_a1_mem_with_hex75
+                movea.l (sp)+,a1
+                move.b  #$1E,(butt_boss_debris_timer).l
+                rts
+; End of function whip_to_butt_sub_boss

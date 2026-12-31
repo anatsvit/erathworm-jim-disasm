@@ -1,0 +1,19 @@
+update_dark_enemy_2_facing:                             ; DATA XREF: ROM:object_dark_enemy_2   o
+                cmpi.b  #$83,$3D(a1)
+                beq.s   update_dark_enemy_2_facing_set_9_a1_mem_to_0
+                cmpi.b  #$84,$3D(a1)
+                beq.s   update_dark_enemy_2_facing_set_9_a1_mem_to_hexff
+                rts
+; ---------------------------------------------------------------------------
+update_dark_enemy_2_facing_set_9_a1_mem_to_hexff:  ; CODE XREF: update_dark_enemy_2_facing+E   j
+                move.b  #$FF,9(a1)
+                move.l  #anim_dark_enemy_2_loop,$20(a1)
+                clr.b   $37(a1)
+                rts
+; ---------------------------------------------------------------------------
+update_dark_enemy_2_facing_set_9_a1_mem_to_0:  ; CODE XREF: update_dark_enemy_2_facing+6   j
+                move.b  #0,9(a1)
+                move.l  #anim_dark_enemy_2_loop,$20(a1)
+                clr.b   $37(a1)
+                rts
+; End of function update_dark_enemy_2_facing

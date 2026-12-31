@@ -1,0 +1,3 @@
+funchar_palette:    dc.w     0,   $E, $228, $28E,  $4E, $2CE,  $8C, $2C2,  $80, $A82, $C20, $A2C, $808, $8A6, $EEE,    0
+                                        ; DATA XREF: show_funchar_text+C   o
+                                        ; show_level_title_screen+A2   o ...

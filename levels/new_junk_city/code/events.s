@@ -1,0 +1,109 @@
+; New Junk City, события уровня каждый кадр (level_events_proc): взрывы объектов $8D после ведробосса,
+; капли из кранов при jim_x $8A0..$ADB, подброс Джима в конце уровня (jim_x >= $157D)
+njc_level_events:                             ; DATA XREF: ROM:0025BBF0   o
+                tst.b   (is_bucket_boss_destroyed).l ; При отключении нет very cool ведробосс не уничтожается, пружина на боссе не прыгает
+                beq.w   njc_level_events_load_frame_counter_into_d0
+                move.b  (frame_counter).l,d7
+                andi.b  #7,d7
+                bne.w   njc_level_events_load_frame_counter_into_d0
+njc_level_events_loop_set_d0_to_hex8d:  ; CODE XREF: njc_level_events+32   j
+                move.b  #$8D,d0
+                jsr     find_obj_slot_by_id(pc)
+                bne.w   njc_level_events_set_bucket_boss_cleared
+                movea.l a5,a1
+                clr.b   (a1)
+                jsr     free_obj_vram_a1(pc)
+                btst    #5,7(a1)
+                bne.s   njc_level_events_loop_set_d0_to_hex8d
+                lea     (object_small_explode).l,a6
+                jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
+                jsr     find_free_obj_slot_ad06(pc)
+                bne.s   njc_level_events_test_sound_fx_enable
+                lea     (object_spiral_explode).l,a6
+                jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
+                move.w  2(a1),d0
+                addi.w  #$18,d0
+                move.w  d0,2(a5)
+                move.w  4(a1),d0
+                addi.w  #$18,d0
+                move.w  d0,4(a5)
+                jsr     find_free_obj_slot_ad06(pc)
+                bne.s   njc_level_events_test_sound_fx_enable
+                lea     (object_small_explode).l,a6
+                jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
+                move.w  2(a1),d0
+                subi.w  #$18,d0
+                move.w  d0,2(a5)
+                move.w  4(a1),d0
+                subi.w  #$18,d0
+                move.w  d0,4(a5)
+njc_level_events_test_sound_fx_enable:  ; CODE XREF: njc_level_events+42   j
+                                        ; njc_level_events+6A   j
+                tst.b   (sound_fx_enable).l
+                beq.s   njc_level_events_jump_to_frame_check
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                pea     ($4A).w
+                jsr     (gems_stop_song).l
+                jsr     (gems_start_song).l
+                addq.l  #4,sp
+                movem.l (sp)+,d0-d1/a0-a1/a6
+njc_level_events_jump_to_frame_check:   ; CODE XREF: njc_level_events+94   j
+                bra.s   njc_level_events_load_frame_counter_into_d0
+; ---------------------------------------------------------------------------
+njc_level_events_set_bucket_boss_cleared:  ; CODE XREF: njc_level_events+20   j
+                st      (bucket_boss_cleared).l
+                clr.b   (is_bucket_boss_destroyed).l
+                clr.b   (camera_disable_value+1).l
+                move.w  #$190,(camera_anchor_y).l
+                move.b  #$23,(funchar_text_id).l ; '#'
+                jsr     show_funchar_text(pc)
+njc_level_events_load_frame_counter_into_d0:  ; CODE XREF: njc_level_events+6   j
+                                        ; njc_level_events+14   j ...
+                move.b  (frame_counter).l,d0
+                andi.b  #$7F,d0
+                bne.s   njc_level_events_compare_jim_x_with_hex157d
+                move.w  (jim_x).l,d6
+                cmpi.w  #$8A0,d6
+                bcs.s   njc_level_events_compare_jim_x_with_hex157d
+                cmpi.w  #$ADB,d6
+                bcc.s   njc_level_events_compare_jim_x_with_hex157d
+                jsr     find_free_obj_slot_ad06(pc)
+                bne.s   njc_level_events_compare_jim_x_with_hex157d
+                lea     (object_njc_garbage).l,a6
+                jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
+njc_level_events_call_random_function:  ; CODE XREF: njc_level_events+11E   j
+                jsr     random_function(pc)
+                btst    #7,d7
+                beq.s   njc_level_events_mask_hex78_d7
+                move.b  #$FF,9(a5)
+njc_level_events_mask_hex78_d7:         ; CODE XREF: njc_level_events+10E   j
+                andi.w  #$78,d7 ; 'x'
+                cmpi.w  #$58,d7 ; 'X'
+                bcc.s   njc_level_events_call_random_function
+                addi.w  #$9AC,d7
+                move.w  d7,2(a5)
+                move.w  #$1FA,4(a5)
+                jsr     random_function(pc)
+                andi.w  #$1C,d7
+                lea     (njc_garbage_anims).l,a0
+                move.l  (a0,d7.w),$20(a5)
+njc_level_events_compare_jim_x_with_hex157d:  ; CODE XREF: njc_level_events+E2   j
+                                        ; njc_level_events+EE   j ...
+                cmpi.w  #$157D,(jim_x).l
+                bcs.s   locret_24F1D6
+                cmpi.w  #$338,(jim_y).l
+                bcs.s   locret_24F1D6
+                cmpi.w  #$360,(jim_y).l
+                bcc.s   locret_24F1D6
+                move.w  #$F600,(jim_y_speed).l
+                clr.b   (jim_walking_direction).l
+                st      (is_jim_jumping).l
+                lea     (unk_FFB340).l,a1
+                cmpi.b  #$7C,(a1) ; '|'
+                bne.s   locret_24F1D6
+                move.l  #anim_jump_spring_bounce,$20(a1)
+                clr.b   $37(a1)
+locret_24F1D6:                          ; CODE XREF: njc_level_events+14A   j
+                                        ; njc_level_events+154   j ...
+                rts
+; End of function njc_level_events

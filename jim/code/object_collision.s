@@ -1,0 +1,157 @@
+jim_object_collision:                             ; CODE XREF: game_main+1F8   p
+                tst.b   (is_tunnel_level).l
+                bne.w   andy_check_tunnel_collisions
+                clr.l   (butt_sub_boss_platform_ptr).l
+                clr.b   (jim_at_air_refiller).l
+                clr.b   (jim_walk_right_override).l
+                clr.b   (jim_walk_left_override).l
+                tst.b   (invincibility_timer).l
+                beq.s   jim_object_collision_write_jim_ride_obj_id_prev
+                subq.b  #1,(invincibility_timer).l
+jim_object_collision_write_jim_ride_obj_id_prev:  ; CODE XREF: jim_object_collision+28   j
+                move.b  (jim_ride_obj_id).l,(jim_ride_obj_id_prev).l
+                clr.b   (jim_ride_obj_id).l
+                clr.b   (jim_contact_obj_id).l
+                clr.b   (is_jim_hanging).l
+                tst.l   (jim_current_sprite_offset).l
+                beq.w   locret_248E56
+                lea     (jim_obj_id).l,a2
+                movea.l (jim_current_sprite_offset).l,a3
+                tst.b   (a2)
+                beq.w   locret_248E56
+                clr.w   d0
+                clr.w   d2
+                tst.b   (is_jim_left_direction).l
+                beq.s   jim_object_collision_load_2_a3_mem_into_d0
+                move.b  4(a3),d0
+                neg.b   d0
+                move.b  2(a3),d2
+                neg.b   d2
+                bra.s   jim_object_collision_add_2_a2_mem_d0
+; ---------------------------------------------------------------------------
+jim_object_collision_load_2_a3_mem_into_d0:  ; CODE XREF: jim_object_collision+72   j
+                move.b  2(a3),d0
+                move.b  4(a3),d2
+jim_object_collision_add_2_a2_mem_d0:   ; CODE XREF: jim_object_collision+80   j
+                add.w   2(a2),d0
+                move.w  d0,(jim_hitbox_left).l
+                add.w   2(a2),d2
+                move.w  d2,(jim_hitbox_right).l
+                lea     (obj_01).l,a1
+                move.w  #$19,d4
+jim_object_collision_test_a1_mem:       ; CODE XREF: jim_object_collision+218   j
+                tst.b   (a1)
+                beq.w   jim_object_collision_add_hex56_a1
+                clr.b   $54(a1)
+                cmpi.b  #$7A,(a1) ; 'z'
+                bcc.w   jim_object_collision_add_hex56_a1
+                tst.l   $14(a1)
+                beq.w   jim_object_collision_add_hex56_a1
+                movea.l $14(a1),a0
+                move.w  (jim_hitbox_right).l,d0
+                tst.b   9(a1)
+                beq.s   jim_object_collision_clear_d2
+                clr.w   d2
+                move.b  4(a0),d2
+                neg.b   d2
+                add.w   2(a1),d2
+                bra.s   jim_object_collision_compare_d0_with_d2
+; ---------------------------------------------------------------------------
+jim_object_collision_clear_d2:          ; CODE XREF: jim_object_collision+D0   j
+                clr.w   d2
+                move.b  2(a0),d2
+                add.w   2(a1),d2
+jim_object_collision_compare_d0_with_d2:  ; CODE XREF: jim_object_collision+DE   j
+                cmp.w   d2,d0
+                bcs.w   jim_object_collision_add_hex56_a1
+                clr.w   d1
+                move.b  5(a3),d1
+                add.w   4(a2),d1
+                clr.w   d3
+                move.b  3(a0),d3
+                add.w   4(a1),d3
+                cmp.w   d3,d1
+                bcs.w   jim_object_collision_add_hex56_a1
+                move.w  (jim_hitbox_left).l,d0
+                tst.b   9(a1)
+                beq.s   jim_object_collision_clear_d2_2
+                clr.w   d2
+                move.b  2(a0),d2
+                neg.b   d2
+                add.w   2(a1),d2
+                bra.s   jim_object_collision_compare_d0_with_d2_2
+; ---------------------------------------------------------------------------
+jim_object_collision_clear_d2_2:        ; CODE XREF: jim_object_collision+114   j
+                clr.w   d2
+                move.b  4(a0),d2
+                add.w   2(a1),d2
+jim_object_collision_compare_d0_with_d2_2:  ; CODE XREF: jim_object_collision+122   j
+                cmp.w   d2,d0
+                bcc.w   jim_object_collision_add_hex56_a1
+                clr.w   d1
+                move.b  3(a3),d1
+                add.w   4(a2),d1
+                clr.w   d3
+                move.b  5(a0),d3
+                add.w   4(a1),d3
+                cmp.w   d3,d1
+                bcc.w   jim_object_collision_add_hex56_a1
+                clr.b   (skip_platform_landing).l
+                lea     (jim_collision_table).w,a4
+                clr.w   d1
+                move.b  (a1),d1
+                move.b  d1,(jim_contact_obj_id).l
+                add.w   d1,d1
+                add.w   d1,d1
+                movea.l (a4,d1.w),a4    ; Zadampil
+                movea.l d4,a0
+                jsr     (a4)
+                move.l  a0,d4
+                move.b  6(a1),d0
+                btst    #4,d0
+                bne.w   jim_object_collision_test_skip_platform_landing
+                st      $54(a1)
+                bra.w   jim_object_collision_add_hex56_a1
+; ---------------------------------------------------------------------------
+jim_object_collision_test_skip_platform_landing:  ; CODE XREF: jim_object_collision+178   j
+                tst.b   (skip_platform_landing).l
+                bne.w   jim_object_collision_add_hex56_a1
+                st      $54(a1)
+                cmpi.b  #$57,(a1) ; 'W'
+                beq.s   select_jim_object_landing
+                cmpi.b  #$58,(a1) ; 'X'
+                beq.s   select_jim_object_landing
+                cmpi.b  #$59,(a1) ; 'Y'
+                beq.s   select_jim_object_landing
+                tst.b   (is_jim_blocked_by_enemy).l
+                bne.w   jim_object_collision_add_hex56_a1
+select_jim_object_landing:                             ; CODE XREF: jim_object_collision+196   j
+                                        ; jim_object_collision+19C   j ...
+                tst.w   (jim_y_speed).l
+                beq.s   jim_object_collision_set_platform_type_under_jim
+                clr.b   (is_jim_jumping).l
+                move.l  #anim_jim_land_moving_on_object,(jim_anim_offset).l
+                tst.w   (jim_walking_speed).l
+                bne.s   jim_object_collision_clear_jim_y_speed
+                move.l  #anim_jim_land,(jim_anim_offset).l
+                cmpi.b  #$3C,(jim_timer_in_air).l ; '<'
+                bcs.s   jim_object_collision_clear_jim_y_speed
+                move.l  #anim_jim_land_hard,(jim_anim_offset).l
+jim_object_collision_clear_jim_y_speed:  ; CODE XREF: select_jim_object_landing+1E   j
+                                        ; select_jim_object_landing+32   j
+                clr.w   (jim_y_speed).l
+                clr.b   (jim_idle_anim_delay).l
+                clr.b   (jim_walking_direction).l
+jim_object_collision_set_platform_type_under_jim:  ; CODE XREF: select_jim_object_landing+6   j
+                st      (platform_type_under_jim).l
+                move.b  (a1),(jim_ride_obj_id).l
+                st      (is_jim_hanging).l
+                bsr.w   update_jim_world_pos
+jim_object_collision_add_hex56_a1:      ; CODE XREF: jim_object_collision+AA   j
+                                        ; jim_object_collision+B6   j ...
+                adda.w  #$56,a1 ; 'V'
+                dbf     d4,jim_object_collision_test_a1_mem
+locret_248E56:                          ; CODE XREF: jim_object_collision+52   j
+                                        ; jim_object_collision+64   j
+                rts
+; End of function jim_object_collision

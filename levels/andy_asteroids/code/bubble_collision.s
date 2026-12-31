@@ -1,0 +1,18 @@
+collision_with_bubble:                             ; DATA XREF: ROM:00003630   o
+                addq.b  #1,(bubble_count).l
+                clr.b   (a1)
+                jsr     free_obj_vram_a1(pc)
+                tst.b   (sound_fx_enable).l
+                beq.s   locret_252516
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                jsr     random_function(pc)
+                andi.l  #3,d7
+                addi.l  #$54,d7 ; 'T'
+                move.l  d7,-(sp)
+                jsr     (gems_stop_song).l
+                jsr     (gems_start_song).l
+                addq.l  #4,sp
+                movem.l (sp)+,d0-d1/a0-a1/a6
+locret_252516:                          ; CODE XREF: collision_with_bubble+12   j
+                rts
+; End of function collision_with_bubble

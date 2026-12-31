@@ -1,0 +1,66 @@
+snot_collided_with_walls:                             ; CODE XREF: update_snot_boss+C6   p
+                move.w  2(a1),d7
+                cmpi.w  #$1F0,d7
+                bcs.s   snot_collided_with_left_wall
+                move.w  #$1F0,2(a1)
+                move.w  #$FC00,$18(a1)
+                tst.b   (sound_fx_enable).l
+                beq.s   snot_collided_with_walls_call_spawn_snot_parts_left
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                pea     ($3A).w
+                jsr     (gems_stop_song).l
+                jsr     (gems_start_song).l
+                addq.l  #4,sp
+                movem.l (sp)+,d0-d1/a0-a1/a6
+snot_collided_with_walls_call_spawn_snot_parts_left:  ; CODE XREF: snot_collided_with_walls+1C   j
+                jsr     spawn_snot_parts_left(pc)
+                bra.w   handle_snot_wall_hit
+; ---------------------------------------------------------------------------
+snot_collided_with_left_wall:                             ; CODE XREF: snot_collided_with_walls+8   j
+                cmpi.w  #$B7,d7
+                bcc.w   locret_257CF4
+                tst.b   (sound_fx_enable).l
+                beq.s   snot_collided_with_walls_set_2_a1_mem_to_hexb7
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                pea     ($3A).w
+                jsr     (gems_stop_song).l
+                jsr     (gems_start_song).l
+                addq.l  #4,sp
+                movem.l (sp)+,d0-d1/a0-a1/a6
+snot_collided_with_walls_set_2_a1_mem_to_hexb7:  ; CODE XREF: snot_collided_with_walls+4E   j
+                move.w  #$B7,2(a1)
+                move.w  #$400,$18(a1)
+                jsr     spawn_snot_parts_right(pc)
+handle_snot_wall_hit:                             ; CODE XREF: snot_collided_with_walls+3C   j
+                tst.w   (snot_rage_timer).l
+                bne.w   locret_257CF4
+                move.l  #anim_snot_wall_hit,$20(a1)
+                clr.b   $37(a1)
+                tst.b   1(a1)
+                beq.w   locret_257CF4
+                subq.b  #1,1(a1)
+                bne.w   locret_257CF4
+                tst.b   (is_snot_defeated).l
+                bne.s   locret_257CF4
+                tst.b   (sound_fx_enable).l
+                beq.s   snot_collided_with_walls_test_sound_fx_enable
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                pea     ($3A).w
+                jsr     (gems_stop_song).l
+                addq.l  #4,sp
+                movem.l (sp)+,d0-d1/a0-a1/a6
+snot_collided_with_walls_test_sound_fx_enable:  ; CODE XREF: snot_collided_with_walls+AE   j
+                tst.b   (sound_fx_enable).l
+                beq.s   snot_collided_with_walls_set_is_snot_defeated_to_1
+                movem.l d0-d1/a0-a1/a6,-(sp)
+                pea     ($5C).w
+                jsr     (gems_stop_song).l
+                jsr     (gems_start_song).l
+                addq.l  #4,sp
+                movem.l (sp)+,d0-d1/a0-a1/a6
+snot_collided_with_walls_set_is_snot_defeated_to_1:  ; CODE XREF: snot_collided_with_walls+CA   j
+                move.b  #1,(is_snot_defeated).l
+locret_257CF4:                          ; CODE XREF: snot_collided_with_walls+44   j
+                                        ; snot_collided_with_walls+80   j ...
+                rts
+; End of function snot_collided_with_walls

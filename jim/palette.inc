@@ -1,0 +1,3 @@
+jim_palette:    dc.w     0,  $AE,  $6E,  $2E,   $A, $88E, $66C, $448, $224, $ECC, $C86, $A42, $620, $400, $EEE,    0
+                                        ; DATA XREF: handle_jim_death_and_respawn+8A   o
+                                        ; restore_respawn_point+10A   o ...

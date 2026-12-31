@@ -1,0 +1,31 @@
+spawn_zipline_tandem_pulley_to_left_down:                             ; DATA XREF: ROM:00005238   o
+                lea     (object_zipline_tandem_pulley).l,a6
+                jsr     spawn_object_call_find_free_obj_slot_ad06(pc)
+                bne.s   spawn_zipline_pulley_left_down_return
+                addi.w  #$20,4(a5) ; ' '
+                st      9(a5)
+spawn_zipline_pulley_left_down_return:                          ; CODE XREF: spawn_zipline_tandem_pulley_to_left_down+A   j
+                rts
+; End of function spawn_zipline_tandem_pulley_to_left_down
+
+
+spawn_zipline_tandem_pulley_to_right_down:                             ; DATA XREF: ROM:0000523C   o
+                lea     (object_zipline_tandem_pulley).l,a6
+                jsr     spawn_object_call_find_free_obj_slot_ad06(pc)
+                bne.s   spawn_zipline_pulley_right_down_return
+                addi.w  #$1C,4(a5)
+spawn_zipline_pulley_right_down_return:                          ; CODE XREF: spawn_zipline_tandem_pulley_to_right_down+A   j
+                rts
+; End of function spawn_zipline_tandem_pulley_to_right_down
+
+
+spawn_zipline_tandem_pulley_straight:                             ; DATA XREF: ROM:00005274   o
+                lea     (object_zipline_tandem_pulley).l,a6
+                jsr     spawn_object_call_find_free_obj_slot_ad06(pc)
+                bne.s   spawn_zipline_pulley_straight_return
+                move.b  #$5F,(a5) ; '_'
+                move.l  #anim_zipline_tandem_pulley_straight_idle,$20(a5)
+                addi.w  #$23,4(a5) ; '#'
+spawn_zipline_pulley_straight_return:                          ; CODE XREF: spawn_zipline_tandem_pulley_straight+A   j
+                rts
+; End of function spawn_zipline_tandem_pulley_straight

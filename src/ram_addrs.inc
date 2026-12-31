@@ -25,8 +25,8 @@ title_palette_cycle_offset equ $FFFF9B4A
 cur_joy_cfg_ptr equ $FFFF9B4C ; указатель на текущую раскладку кнопок в joy_cfgs (запись $1C байт: 3 указателя is_joypad_button_* + 3 строки названий). Холодный старт (game_init, нет сигнатуры $294C в settings_init_signature) - default_joy_cfg; в опциях (run_title_and_options_menu) +$1C, при 0 - снова joy_cfgs; применяется через joypad_reconfig
 sprite_table_buf equ $FFFF9B52
 sprite_dma_cmd_buf equ $FFFF9F52
-script_yield_addr equ $FFFFA65A ; адрес возврата для команд скрипта "остановиться на этот кадр": сохраняет указатель скрипта a2 в объект (loc_249224 для анимации, loc_24AAEC для движения). Используют подменой (sp) перед rts
-script_abort_addr equ $FFFFA65E ; адрес возврата для команд скрипта "закончить с объектом": переход к следующему объекту без сохранения указателя (loc_249228 для анимации, loc_24AAF0 для движения)
+script_yield_addr equ $FFFFA65A ; адрес возврата для команд скрипта "остановиться на этот кадр": сохраняет указатель скрипта a2 в объект (update_objects_anim_save_script для анимации, movement_save_script для движения). Используют подменой (sp) перед rts
+script_abort_addr equ $FFFFA65E ; адрес возврата для команд скрипта "закончить с объектом": переход к следующему объекту без сохранения указателя (update_objects_anim_finish_script для анимации, movement_finish_script для движения)
 is_move_script equ $FFFFA662
 level_scroll_proc equ $FFFFA664
 teleport_data_offset equ $FFFFA668
@@ -259,7 +259,7 @@ screen_shake_phase equ $FFFFFD3A
 active_objects_count equ $FFFFFD3D ; число занятых слотов объектов, считается в update_objects_motion; скрипты проверяют $F441,$FD3D,$10 (лимит выстрелов)
 eyes_generator_valve_state equ $FFFFFD3E ; состояние вентиля Monkey Head / генератора глаз: spawn_eyes_generator_closed ставит 1, anim_monkey_head_2 пишет 1/5/6 через $ED01
 pal_flash_delay equ $FFFFFD3F ; счётчик кадров 0..2 между шагами вспышки палитры (btv_sfb_level_events)
-pal_flash_active equ $FFFFFD40 ; вспышка палитры активна: построчная загрузка word_1B7CAC/word_1B7E3C в CRAM, запуск случайный (шанс растёт с jim_x)
+pal_flash_active equ $FFFFFD40 ; вспышка палитры активна: построчная загрузка btv_sfb_flash_palette/btv_sfb_defeated_flash_palette в CRAM, запуск случайный (шанс растёт с jim_x)
 bucket_boss_started equ $FFFFFD41 ; бой с bucket boss запущен (activity_start_bucket_boss), повторно не спавнить
 chuck_boss_started equ $FFFFFD42 ; бой с Chuck (уровень 1) запущен (activity_start_chuck_boss), повторно не спавнить
 chicken_boss_started equ $FFFFFD43 ; арена chicken boss запущена (activity_start_chicken_boss), повторно не спавнить
@@ -307,11 +307,11 @@ rope_anim_index equ $FFFFFD72 ;Snot a Problem: анимация верёвки o
 camera_y_prev equ $FFFFFD74
 butt_boss_debris_timer equ $FFFFFD76 ;Таймер обломков после победы над саб-боссом Buttville. $1E в whip_to_butt_sub_boss, в btv_sfb_level_events -1 за кадр, раз в 4 кадра спавнит обломок object_buttville_debris около X=$17CC
 ure_the_best_state equ $FFFFFD77 ;Фаза финального экрана ure_the_best_screen. Обнуляется при входе, промежуточные значения пишут анимационные скрипты. 7 + Start -> 8 (белая палитра, очистка plane A), $D - выход
-evil_cat_phase1_active equ $FFFFFD78 ;Evil the Cat: 1 при старте первой фазы (wth_evl_level_init), 0 при переходе во вторую (wth_evl_level_events, loc_24FE66). В коде не читается, видимо читается скриптами
+evil_cat_phase1_active equ $FFFFFD78 ;Evil the Cat: 1 при старте первой фазы (wth_evl_level_init), 0 при переходе во вторую (wth_evl_level_events, wth_evl_level_init_set_camera_target_x_to_hex1a0). В коде не читается, видимо читается скриптами
 evil_cat_phase2_state equ $FFFFFD79 ;Evil the Cat, начало второй фазы (wth_evl_level_events): 0 - ещё не было реплики (funchar_text_id=$27), 1 - после реплики, 2 - после таймера evil_cat_soul_spawn_timer (palette2_index=4), дальше спавн огня
 evil_cat_souls_killed equ $FFFFFD7A ;Evil the Cat: число убитых кошачьих душ во второй фазе, 0..9. +1 в whip_to_evil_cat_soul, индекс в evilcat_soul_digit_anims. При 9 - конец боя (wth_evl_level_events)
 evil_cat_invul_timer equ $FFFFFD7B ;Evil the Cat: кулдаун после попадания, $1E кадров. Пока не 0, evil_cat_hit_pending обнуляется (wth_evl_level_events)
-evil_cat_hit_pending equ $FFFFFD7C ;Evil the Cat: попадание. +1 делает скрипт evil_cat_flame_move объекта object_evilcat_moving_flame (anim_fireburn_5) командой $90 (scmd_10_add_var/loc_249970). Если не 0 и нет кулдауна - evil_cat_hp -1
+evil_cat_hit_pending equ $FFFFFD7C ;Evil the Cat: попадание. +1 делает скрипт evil_cat_flame_move объекта object_evilcat_moving_flame (anim_fireburn_5) командой $90 (scmd_10_add_var/scmd_10_add_var_load_a2_mem_into_d0_2). Если не 0 и нет кулдауна - evil_cat_hp -1
 evil_cat_hp equ $FFFFFD7D ;Evil the Cat: здоровье первой фазы, $14 в wth_evl_level_init. -1 за попадание в wth_evl_level_events. При 0 - вторая фаза (update_evil_cat_health)
 evil_cat_hp_shown equ $FFFFFD7E ;Evil the Cat: последнее отображённое evil_cat_hp. update_evil_cat_health при изменении выбирает анимацию evilcat_pillar_damage_anims[hp/4], при 0 ставит is_evil_cat_defeated/evil_cat_map_update_pending/camera_lock_y
 stalactite_spawn_vel_y equ $FFFFFD80 ;Сталактиты: начальная скорость Y (8.8) для следующего сталактита, пишется в $1A объекта в spawn_stalactite. Старт серии $FE00 (подскок вверх), каждый спавн +$80; в режиме 2 сброс в 0 при смене направления. Дальше падение гравитацией ($3C/кадр)

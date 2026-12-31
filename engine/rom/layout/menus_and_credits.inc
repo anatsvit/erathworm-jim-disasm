@@ -1,0 +1,6 @@
+    include "screens/intro/code/show.s"
+    include "screens/title/code/menu.s"
+    include "screens/options/code/menu.s"
+    include "screens/title/code/demo.s"
+    include "screens/options/code/labels.s"
+    include "screens/credits/code/show.s"

@@ -1,4 +1,4 @@
-; Скрипты движения курицы-босса и её снарядов/взрывов ($A(obj)), формат - src/move_script.inc.
+; Скрипты движения курицы-босса и её снарядов/взрывов ($A(obj)), формат - engine/scripts/movement_macros.inc.
 ; Позу пишет fm_chicken_pose (chicken_boss_pose), update_chicken_boss раскладывает её по частям.
 ; Сгенерировано chicken_scripts_to_macros.py.
 chicken_boss_start:                            ; DATA XREF: ROM:object_chicken_boss   o

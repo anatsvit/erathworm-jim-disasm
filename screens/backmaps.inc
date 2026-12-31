@@ -13,7 +13,7 @@ intro_logos_backmap_rnc:
     
     align 2,0
 rnc_1BDC32:
-    binclude "binaries/rnc_archives/rnc_1BDC32.bin"
+    binclude "screens/shared/assets/rnc_archives/rnc_1BDC32.bin"
     
     align 2,0
 options_backmap_rnc:

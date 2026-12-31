@@ -1,0 +1,47 @@
+    include "jim/code/level_exit.s"
+    include "levels/down_the_tubes/code/submarine_damage.s"
+    include "levels/level_5/code/spawn_eye.s"
+    include "engine/camera/code/camera_lock.s" ; code
+    include "levels/new_junk_city/code/fridge_and_cow.s"
+    include "levels/what_the_heck/code/snowman_position.s"
+    include "levels/andy_asteroids/code/psycrow_flame.s"
+    include "levels/andy_asteroids/code/psycrow.s"
+
+    include "levels/andy_asteroids/code/scale.s"
+    include "levels/andy_asteroids/code/asteroid.s"
+    include "levels/andy_asteroids/code/collision_explosion.s"
+    include "levels/andy_asteroids/code/bubble.s"
+    include "levels/andy_asteroids/code/psycrow_collision.s"
+    include "levels/andy_asteroids/code/nullsub_4.s" ; code
+    include "engine/camera/code/center_anchor.s" ; code
+    include "jim/code/start_level_exit.s"
+    include "levels/level_5/code/egg_direction.s"
+    include "levels/andy_asteroids/code/projection.s"
+    include "levels/andy_asteroids/code/rocket_flame.s"
+    include "levels/down_the_tubes/code/submarine_air_digits.s"
+
+    include "levels/buttville/code/emerging_frog.s"
+    include "levels/for_petes_sake/code/fish_jump.s"
+    include "levels/level_5/code/spawn_energy_sphere.s"
+    include "levels/intestinal_distress/code/collision_with_wheel.s"
+    include "levels/what_the_heck/code/stalactite_collision.s"
+    include "levels/what_the_heck/code/evilcat_bomber.s"
+    include "levels/what_the_heck/code/spawn_stalactite.s"
+    include "levels/what_the_heck/code/evilcat_equipment.s"
+    include "levels/what_the_heck/code/evilcat_defeat.s"
+    include "levels/what_the_heck/code/evilcat_souls.s"
+
+    include "levels/andy_asteroids/code/asteroid_shard.s"
+    include "levels/psycrow/code/psycrow.s"
+    include "levels/psycrow/code/hook.s"
+    include "levels/intestinal_distress/code/ball_bounce.s"
+    include "levels/intestinal_distress/wheel_anim_table.inc"
+    include "levels/intestinal_distress/code/ball_and_wheel.s"
+    include "levels/intestinal_distress/ball_wheel_spawns.inc"
+    include "levels/level_5/code/larva_launch.s"
+
+    include "levels/what_the_heck/code/lawyer_palette.s"
+    include "levels/buttville/code/queen_explosion.s"
+    include "levels/snot_a_problem/code/launch_snot_parts.s"
+    include "engine/objects/code/random_velocity.s" ; code
+    include "levels/andy_asteroids/code/finish.s"

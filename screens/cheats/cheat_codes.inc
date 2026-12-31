@@ -3,7 +3,7 @@
 ; Внимание: cheat_code проверяет $2F = 47 записей, а в таблице их 42 -
 ; последние 5 сравнений читают данные после таблицы (egg_rocket_direction_anims и далее).
 ; CHEAT_AMMO встречается дважды, CHEAT_AMMO_ONCE ($F5) нет - так в оригинале.
-; Формат и CHEAT_* - src/cheat_codes.inc.
+; Формат и CHEAT_* - screens/cheats/cheat_macros.inc.
 cheat_codes_buttons:
                 cheat_entry CHEAT_OPEN_MENU,    PAD_A+PAD_L, PAD_B, PAD_B, PAD_A, PAD_A+PAD_R, PAD_B, PAD_B, PAD_A
                 cheat_entry CHEAT_LEVEL_SKIP,   PAD_A, PAD_B, PAD_B, PAD_A, PAD_A+PAD_C, PAD_B+PAD_C, PAD_B+PAD_C, PAD_A+PAD_C

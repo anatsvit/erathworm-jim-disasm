@@ -1,5 +1,5 @@
 ; Раскладки поз курицы-босса: указатели в chicken_boss_pose_tbl, номер позы - chicken_boss_pose.
-; Формат и макросы - src/boss_pose.inc. Сгенерировано boss_poses_to_macros.py.
+; Формат и макросы - levels/common/boss_pose_macros.inc. Сгенерировано boss_poses_to_macros.py.
 chicken_boss_pose_01:
                 bp_parts 17
                 bp_part  -25,  -30, 37, 0           ; 0

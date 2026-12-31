@@ -1,0 +1,17 @@
+    include "engine/hardware/ports.inc"
+    include "engine/hardware/status_bits.inc"
+    include "screens/shared/text_codes.inc"
+
+    include "engine/scripts/movement_macros.inc"
+    include "levels/snot_a_problem/scripts/ropejump_swing_macros.inc"
+    include "engine/scripts/animation_macros.inc"
+    include "levels/andy_asteroids/track_macros.inc"
+    include "levels/common/boss_pose_macros.inc"
+    include "engine/input/buttons.inc"
+    include "engine/demo/demo_macros.inc"
+    include "screens/cheats/cheat_macros.inc"
+    include "levels/level_config_macros.inc"
+    include "levels/teleport_macros.inc"
+
+    include "sound/gems.inc"
+    include "engine/memory/ram_addrs.inc"

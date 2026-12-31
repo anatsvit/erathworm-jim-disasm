@@ -1,5 +1,5 @@
 ; Описание уровней: запись $40 байт, номер записи = selectedLevelOption ($00..$1C).
-; Формат и порядок макросов - src/level_config.inc.
+; Формат и порядок макросов - levels/level_config_macros.inc.
 level_config:
 
     include "levels/new_junk_city/config.inc"

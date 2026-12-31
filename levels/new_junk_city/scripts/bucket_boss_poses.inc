@@ -1,5 +1,5 @@
 ; Раскладки поз босса-ведра: указатели в bucket_boss_pose_tbl, номер позы - bucket_boss_pose.
-; Формат и макросы - src/boss_pose.inc. Сгенерировано boss_poses_to_macros.py.
+; Формат и макросы - levels/common/boss_pose_macros.inc. Сгенерировано boss_poses_to_macros.py.
 bucket_boss_pose_01:
                 bp_parts 21
                 bp_part   41,  -32, 31, BP_FLIP     ; 0

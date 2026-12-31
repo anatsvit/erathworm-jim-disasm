@@ -1,0 +1,11 @@
+    include "screens/cheats/cheat_menu_texts.inc"
+    include "screens/intro/license_text.inc"
+    include "screens/cheats/status_text.inc"
+    include "screens/cheats/cheat_levels.inc"
+    include "screens/shared/fun_texts.inc"
+    include "screens/credits/end_titles.inc"
+    include "screens/credits/clear_line.inc"
+
+    include "levels/andy_asteroids/tunnel_palettes.inc"
+    include "engine/graphics/palettes.inc"
+    include "screens/shared/ascii_font.inc"

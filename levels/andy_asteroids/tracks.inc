@@ -1,4 +1,4 @@
-; Трассы Andy Asteroids ($71CE-$8D00), макросы atr_* из src/andy_track.inc.
+; Трассы Andy Asteroids ($71CE-$8D00), макросы atr_* из levels/andy_asteroids/track_macros.inc.
 ; Файл генерируется andy_track_to_macros.py.
 andy_track_1:
                                         ; DATA XREF: andy_level_init   o

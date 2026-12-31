@@ -1,6 +1,6 @@
 ; ------------- Cheat code macros -------------
 ; Таблица screens/cheats/cheat_codes.inc, проверяет cheat_code после 8 шагов ввода в паузе.
-; Кнопки - PAD_* из src/demo.inc (в буфере ввода хранятся прямо: 1 = нажата).
+; Кнопки - PAD_* из engine/input/buttons.inc (в буфере ввода хранятся прямо: 1 = нажата).
 
 ; действие записи (байт 0); $00..$1C - переход на уровень selectedLevelOption
 CHEAT_LIFE          equ $F0     ; +1 жизнь

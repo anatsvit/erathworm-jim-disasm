@@ -1,18 +1,35 @@
 ## Инструкция: 
 1. Скачайте AS ассемлер http://john.ccac.rwth-aachen.de:8000/as/download.html 
 2. В файле jimcompile.bat в первой строке пропишите путь bin директории ассемблера 
-3. Распакуйте binaries.7z в каталог binaries/
-4. Запустить jimcompile.bat
+3. Запустите `jimcompile.bat`. Все ресурсы для сборки уже находятся в репозитории.
 
 Во время правок необходимо добавлять выравнивание командой **align 2, 0** (если следующий адрес должен быть четным).
 
 Архивы RNC уровней и экранов лежат в их каталогах `assets/rnc_archives/`. Инструменты для распаковки и упаковки находятся в `rnc_archiver/`.
+
+## Порядок сборки ROM
+
+[jim.s](jim.s) задаёт параметры ассемблера и порядок разделов. Длинные списки подключений вынесены в [engine/rom/layout/](engine/rom/layout/). Каждый список соответствует непрерывному участку ROM, поэтому внутри него могут встречаться файлы разных уровней и подсистем. Пути в `include` отсчитываются от каталога `jim.s`.
+
+Команда `python script_source.py --layout` показывает порядок подключений после раскрытия групп, путь и номер строки каждого `include`. Например, чтобы найти скрипты движения в PowerShell, выполните `python script_source.py --layout | Select-String 'move_scripts'`.
+
+| Где искать | Файлы порядка сборки |
+|---|---|
+| Макросы, загрузка и начальные таблицы | [definitions.inc](engine/rom/layout/definitions.inc), [boot.inc](engine/rom/layout/boot.inc), [tables.inc](engine/rom/layout/tables.inc) |
+| Скрипты и позы боссов | [movement.inc](engine/rom/layout/movement.inc), [animation.inc](engine/rom/layout/animation.inc) |
+| Код движка | [gameplay.inc](engine/rom/layout/gameplay.inc), [level_and_sprites.inc](engine/rom/layout/level_and_sprites.inc), [script_interpreters.inc](engine/rom/layout/script_interpreters.inc) |
+| События, создание объектов и прокрутка | [level_events_and_init.inc](engine/rom/layout/level_events_and_init.inc), [spawners.inc](engine/rom/layout/spawners.inc), [scroll.inc](engine/rom/layout/scroll.inc) |
+| Столкновения и попадания | [collisions.inc](engine/rom/layout/collisions.inc), [projectile_and_whip_hits.inc](engine/rom/layout/projectile_and_whip_hits.inc) |
+
+При добавлении группы в `engine/rom/layout/` пометьте её подключение комментарием `; layout`. Python-утилиты раскрывают такие группы, а для разбора содержимого отдельных файлов используют пометки `; script`, `; code` и `; data`. Сохраняйте порядок подключений и директивы выравнивания, чтобы адреса в ROM оставались прежними.
 
 ## Заголовок ROM и начальная загрузка
 
 За [таблицей векторов](engine/interrupts/vectors.inc) идут [заголовок картриджа](engine/boot/header.inc) по адресу `$100` и [процедура расчёта суммы](engine/boot/checksum.s) по адресу `$200`. Вектор сброса указывает на [Reset](engine/boot/reset.s) по адресу `$216`. [Данные сброса](engine/boot/reset_data.inc) включают настройки VDP и [стартовую программу Z80](engine/boot/z80_bootstrap.inc) размером 38 байт. После проверки региона [j_game_main](engine/boot/entry.s) передаёт управление основному циклу.
 
 Команда `python frame.py --check-boot` сверяет заголовок готового `jim.bin`, границы ROM, вектор сброса, данные Reset и переход к `game_main` по текущим адресам. Утилита вычисляет контрольную сумму по словам с адреса `$200`, поскольку `fixheadr` заменяет исходное значение поля `Checksum` после сборки. Проверку можно запускать вместе с `--check-vdp`.
+
+Две области ROM заполняются байтами `$FF` при сборке. [Перед графикой спрайтов](engine/rom/padding_before_graphics.inc) расположены 13 796 байт по адресам `$CA1C..$FFFF`, [в конце ROM](engine/rom/padding_end.inc) — 1 232 байта по адресам `$2FFB30..$2FFFFF`. Команда `python frame.py --check-boot` сверяет оба диапазона с исходниками. Файлы `ffbytes.bin` и `endrom.bin` для сборки больше не нужны.
 
 ## Главный игровой цикл
 
@@ -36,7 +53,7 @@
 | [levels/graphics.inc](levels/graphics.inc) | 30 кадров фоновой анимации из четырёх `bg_frames.inc`, затем 9 архивов графики |
 | [levels/maps.inc](levels/maps.inc) | 21 архив карт уровней |
 
-Назначение `binaries/rnc_archives/rnc_1BDC32.bin` пока неизвестно. Его подключение в `screens/backmaps.inc` сохраняет положение между ресурсами заставки и меню настроек.
+Назначение `screens/shared/assets/rnc_archives/rnc_1BDC32.bin` пока неизвестно. Его подключение в `screens/backmaps.inc` сохраняет положение между ресурсами заставки и меню настроек.
 
 Команда `python level_config_to_macros.py --check-resources` сверяет с `jim.bin` весь блок, включая выравнивание, и проверяет по пять указателей в каждой из 29 конфигураций уровней. При несовпадении выводится метка ресурса и адрес в ROM либо номер конфигурации и значение указателя.
 
@@ -46,7 +63,7 @@
 
 Для распаковки в RAM служит [unpack_rnc_v2](engine/compression/rnc_v2.s). Его процедуры чтения битов и декодирования Хаффмана вынесены в [rnc_huffman.s](engine/compression/rnc_huffman.s). Например, `unpack_level_object_map` берёт адрес архива из конфигурации текущего уровня и распаковывает карту в `objects_map_memory`.
 
-В [jim.s](jim.s) подключения этих четырёх файлов помечены `; code`. [script_source.py](script_source.py) раскрывает их наравне с подключениями `; script`, сохраняя порядок строк и связь с исходными файлами.
+В [jim.s](jim.s) и [input_and_demo.inc](engine/rom/layout/input_and_demo.inc) подключения этих четырёх файлов помечены `; code`. [script_source.py](script_source.py) раскрывает их наравне с подключениями `; script`, сохраняя порядок строк и связь с исходными файлами.
 
 ## Джим
 
@@ -64,7 +81,7 @@
 
 Чтобы найти графику кадра, возьмите его имя из [анимации](jim/scripts/jim_idle_anims.inc). Для `frame_jim_idle_0` таблица [frame_table.inc](engine/graphics/frame_table.inc) указывает на [spr_jim_idle_0](jim/sprites/spr_jim_idle_0.inc). Первая часть кадра использует `grp_1469E0`. В [graphics.inc](engine/graphics/graphics.inc) по этой метке подключается [jim_idle_0_piece_01.bin](jim/assets/graphics/jim_idle_0_piece_01.bin). Одну часть могут использовать несколько кадров.
 
-Порядок данных в ROM задают `jim.s` и общие таблицы в [engine/graphics/](engine/graphics/). Для правок графики Джима используйте файлы в `jim/assets/graphics/`. Копии из `binaries.7z` по старым путям для этих кадров больше не используются.
+Порядок данных в ROM задают `jim.s` и общие таблицы в [engine/graphics/](engine/graphics/). Для правок графики Джима используйте файлы в `jim/assets/graphics/`.
 
 ## Подбираемые призы
 
@@ -129,9 +146,9 @@
 
 ## Контроллер и демозаписи
 
-[Инициализация портов](engine/input/joypad_init.s), [определение устройства](engine/input/joypad_device.s), [чтение кнопок](engine/input/joypad_read.s) и [обновление состояния](engine/input/joypad_update.s) находятся в `engine/input/`. В `joypad_state` сброшенный бит означает нажатую кнопку. [Проверки кнопок](engine/input/joypad_buttons.s) используют это состояние. [Назначение действий](engine/input/joypad_config.s) использует [варианты из меню](screens/options/joypad_configs.inc).
+[Инициализация портов](engine/input/joypad_init.s), [определение устройства](engine/input/joypad_device.s), [чтение кнопок](engine/input/joypad_read.s) и [обновление состояния](engine/input/joypad_update.s) находятся в `engine/input/`. [Маски кнопок](engine/input/buttons.inc) используются в демозаписях и чит-кодах. В `joypad_state` сброшенный бит означает нажатую кнопку. [Проверки кнопок](engine/input/joypad_buttons.s) используют это состояние. [Назначение действий](engine/input/joypad_config.s) использует [варианты из меню](screens/options/joypad_configs.inc).
 
-При `demo_mode = 2` игра [записывает ввод](engine/demo/record.s), при `demo_mode = 1` — [воспроизводит его](engine/demo/playback.s). [Таблица демозаписей](levels/demo_table.inc) задаёт порядок восьми потоков. После сборки команда `python demo_to_macros.py --check-rom` сверяет потоки, указатели и номера уровней с `jim.bin` без записи файлов.
+При `demo_mode = 2` игра [записывает ввод](engine/demo/record.s), при `demo_mode = 1` — [воспроизводит его](engine/demo/playback.s). [Таблица демозаписей](levels/demo_table.inc) задаёт порядок восьми потоков. [Макросы демозаписей](engine/demo/demo_macros.inc) преобразуют маски нажатых кнопок в формат `joypad_state`. После сборки команда `python demo_to_macros.py --check-rom` сверяет потоки, указатели и номера уровней с `jim.bin` без записи файлов.
 
 ## Математика
 
@@ -161,9 +178,17 @@
 
 Команда `python activity_names_to_inc.py --tables` показывает для каждого ID имя обработчика, его адрес в `jim.bin` и путь к исходнику. Обе таблицы содержат по 256 записей. Перед просмотром адресов соберите ROM из текущих исходников.
 
+## Заглушки обработчиков
+
+Каждая из 41 процедур `nullsub_*` состоит из одной инструкции `rts` и занимает отдельное место в ROM. В [engine/stubs/](engine/stubs/) заглушки сгруппированы по таблицам создания объектов, активностей, столкновений, попаданий пуль и ударов хлыстом. Все пять таблиц используют [nullsub_11](engine/stubs/nullsub_11.s). В [unreferenced/](engine/stubs/unreferenced/) лежат шесть заглушек без найденных прямых ссылок.
+
+Заглушки с прямыми вызовами или переходами из кода находятся рядом с вызывающими процедурами. Это [столкновения с платформами](jim/code/nullsub_1.s), [завершение уровня](engine/level/nullsub_2.s), [вывод текста](screens/shared/code/nullsub_3.s), [Andy Asteroids](levels/andy_asteroids/code/nullsub_4.s) и [создание призов](prizes/code/nullsub_5.s).
+
+Команда `python activity_names_to_inc.py --stubs` находит исходники, проверяет `rts` по адресам контрольного листинга в `jim.bin` и сверяет указатели на заглушки в пяти таблицах. Столбец «В таблицах» учитывает только записи таблиц. Если меняется размещение кода, сверяйте адреса меток с новым листингом ассемблера.
+
 ## Интерпретатор скриптов
 
-[Анимация](engine/scripts/update_animation.s) и [движение](engine/scripts/update_motion.s) используют [общую таблицу](engine/scripts/obj_script_cmd_table.inc) из 21 команды. Старший байт команды анимации лежит в диапазоне `$EA–$FE`, движения — `$80–$94`. Например, `$F5` и `$8B` вызывают [создание объекта](engine/scripts/commands/spawn_object.s). Макросы определены в [anim_script.inc](src/anim_script.inc) и [move_script.inc](src/move_script.inc).
+[Анимация](engine/scripts/update_animation.s) и [движение](engine/scripts/update_motion.s) используют [общую таблицу](engine/scripts/obj_script_cmd_table.inc) из 21 команды. Старший байт команды анимации лежит в диапазоне `$EA–$FE`, движения — `$80–$94`. Например, `$F5` и `$8B` вызывают [создание объекта](engine/scripts/commands/spawn_object.s). Макросы определены в [animation_macros.inc](engine/scripts/animation_macros.inc) и [movement_macros.inc](engine/scripts/movement_macros.inc).
 
 В [commands/](engine/scripts/commands/) находятся 19 обработчиков. [Звук](sound/wave/code/scmd_09_sound.s) и [выбор анимации Джима](jim/code/default_animation.s) находятся в своих подсистемах. Внутри цикла движения подключена [обработка подлодки](levels/down_the_tubes/code/submarine_motion.s).
 
@@ -181,7 +206,7 @@
 
 Команда `python anim_to_macros.py --check-movement` раскрывает макросы `fm_*` в двух указанных файлах и сверяет их и обе таблицы с `jim.bin` по текущим адресам.
 
-Порядок подключений в [jim.s](jim.s) важен. Например, после [движения крана](levels/new_junk_city/scripts/faucet_move_scripts.inc) выполнение продолжается в [скрипте приземления](jim/scripts/dust_landing_move_scripts.inc).
+Порядок подключений в [movement.inc](engine/rom/layout/movement.inc) важен. Например, после [движения крана](levels/new_junk_city/scripts/faucet_move_scripts.inc) выполнение продолжается в [скрипте приземления](jim/scripts/dust_landing_move_scripts.inc).
 
 ## Общие эффекты
 
@@ -199,11 +224,19 @@
 - `sound/wave/` — эффекты $15–$7C, их заголовки, скрипты и код воспроизведения. В `samples.inc` описаны цифровые сэмплы из `assets/`, включая ударные для музыки.
 - `sound/gems.inc` — макросы GEMS. В `sound/code/gems.s` находится код для 68000, в `sound/assets/z80_driver.bin` — драйвер Z80.
 
+[z80_driver.inc](sound/z80_driver.inc) подключает драйвер Z80 и банк GEMS, затем добавляет нулевой байт для выравнивания кода 68000. Загрузчик вычисляет размер драйвера по разности адресов `PATCH_TBL_Z80` и `z80_driver`. В текущей сборке это 6 278 байт.
+
+Команда `python sound_map.py --check-rom` сверяет драйвер с `sound/assets/z80_driver.bin`, проверяет адреса в загрузчике и четыре указателя таблиц GEMS в `game_init`, а также байт выравнивания. Можно указать путь к другому ROM с той же раскладкой.
+
 После сборки запустите из корня проекта `python sound_map.py` для просмотра таблицы звуков. Для экспорта в WAV нужен NumPy. Например, `python play_sound.py 00 --max 10 -o music.wav` сохранит первые 10 секунд музыки, а `python play_patch.py 1A -o patch.wav` — звучание инструмента.
 
 ## Экраны
 
 В [screens/](screens/) у каждого экрана свой каталог. В `code/` лежат обработчики, в `objects/` и `scripts/` — описания объектов, движения и анимации. Спрайты находятся в `sprites/`, их графика — в `assets/graphics/`, сжатые карты и тайлы — в `assets/rnc_archives/`.
+
+[Управляющие коды текста](screens/shared/text_codes.inc) и макрос `txt_motion` используются в [строках экранов](screens/shared/fun_texts.inc). Обработчики кодов перечислены в [funchar_tables.inc](screens/shared/funchar_tables.inc).
+
+[Таблица чит-кодов](screens/cheats/cheat_codes.inc) содержит 42 записи. [Макрос `cheat_entry`](screens/cheats/cheat_macros.inc) записывает байт действия и восемь шагов ввода. Для одновременного нажатия нескольких кнопок сложите их [маски](engine/input/buttons.inc), например `PAD_A+PAD_L`.
 
 | Экран | Где искать |
 |---|---|
@@ -260,6 +293,6 @@
 - В `sprites/` лежат описания спрайтов, в `assets/` — графика, карты, данные объектов и кадры фона.
 - В корне уровня также находятся палитра, таблица анимации фона, название и запись демоигры.
 
-Файлы подключаются из `jim.s` и таблиц в `engine/` и `levels/` в порядке размещения в ROM. Общие таблицы кадров и указателей остаются в [engine/graphics/](engine/graphics/). Для правок ресурсов уровня используйте файлы в `levels/`. В архиве `binaries.7z` ещё есть их исходные копии, но сборка их оттуда не берёт.
+Файлы подключаются из [jim.s](jim.s), [групп сборки](engine/rom/layout/) и таблиц в `engine/` и `levels/` в порядке размещения в ROM. Общие таблицы кадров и указателей остаются в [engine/graphics/](engine/graphics/). Для правок ресурсов уровня используйте файлы в `levels/`.
 
 Тема на форуме emu-land: https://www.emu-land.net/forum/index.php?topic=89189.msg1588110

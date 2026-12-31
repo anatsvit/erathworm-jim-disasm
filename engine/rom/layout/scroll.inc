@@ -1,0 +1,20 @@
+    include "screens/level_zero/code/show.s"
+    include "screens/level_title/code/show.s"
+
+    include "levels/down_the_tubes/code/scroll.s"
+    include "engine/stubs/unreferenced/nullsub_30.s" ; code
+    include "levels/what_the_heck/code/evilcat_scroll.s"
+    include "levels/what_the_heck/code/scroll.s"
+    include "levels/new_junk_city/code/scroll.s"
+    include "engine/camera/code/screen_shake.s" ; code
+    include "levels/andy_asteroids/code/scroll.s"
+    include "levels/psycrow/code/scroll.s"
+    include "levels/buttville/code/slug_scroll.s"
+    include "levels/buttville/code/helicopter_scroll.s"
+    include "levels/darkness/code/scroll.s"
+    include "levels/level_5/code/scroll.s"
+    include "levels/level_5/code/chicken_scroll.s"
+    include "levels/intestinal_distress/code/scroll.s"
+    include "levels/snot_a_problem/code/scroll.s"
+    include "levels/for_petes_sake/code/scroll.s"
+    include "levels/for_petes_sake/screen_shake.inc"

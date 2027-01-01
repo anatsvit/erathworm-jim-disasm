@@ -1,9 +1,9 @@
 scmd_0F_chase_jim:                             ; CODE XREF: update_psycrow+11E   p
                                         ; DATA XREF: ROM:000059B4   o
-                addq.w  #1,a2
+                addq.w  #SCRIPT_OPCODE_BYTES,a2
                 move.b  (a2)+,d0
                 move.b  d0,d3
-                lsr.b   #1,d0
+                lsr.b   #CHASE_HALF_SHIFT,d0
                 add.b   d3,d0
                 move.b  (a2)+,d1
                 neg.b   d1

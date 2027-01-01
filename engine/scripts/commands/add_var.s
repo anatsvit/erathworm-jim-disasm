@@ -1,5 +1,5 @@
 scmd_10_add_var:                             ; DATA XREF: ROM:000059B8   o
-                addq.l  #1,a2
+                addq.l  #SCRIPT_OPCODE_BYTES,a2
                 move.b  (a2)+,d0
                 move.w  (a2)+,d3
                 bclr    #SCRIPT_BIT_ADD_OBJECT,d0

@@ -15,7 +15,7 @@ run_title_and_options_menu_call_fade_palettes_to_black:  ; CODE XREF: run_title_
                 mulu.w  #DEMO_ENTRY_SIZE,d7
                 lea     (demo_table).l,a0
                 move.l  (a0,d7.w),(demo_stream_ptr).l
-                move.b  4(a0,d7.w),(selectedLevelOption).l
+                move.b  DEMO_LEVEL_OFFSET(a0,d7.w),(selectedLevelOption).l
                 clr.b   (demo_repeat_count).l
                 movea.l (demo_stream_ptr).l,a0
                 move.w  (a0)+,(demo_start_jim_x).l
@@ -24,7 +24,7 @@ run_title_and_options_menu_call_fade_palettes_to_black:  ; CODE XREF: run_title_
                 move.w  (a0)+,(demo_start_camera_y).l
                 move.l  a0,(demo_stream_ptr).l
                 jsr     (enable_skip).l
-                addq.w  #1,(demo_index).l
+                addq.w  #DEMO_INDEX_STEP,(demo_index).l
                 cmpi.w  #DEMO_COUNT,(demo_index).l
                 bne.w   run_title_and_options_menu_call_fill_palettes_white
                 clr.w   (demo_index).l

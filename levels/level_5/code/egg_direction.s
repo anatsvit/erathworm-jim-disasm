@@ -1,7 +1,7 @@
 set_egg_anim_by_direction:                             ; DATA XREF: ROM:object_chicken_egg_rocket   o
                 tst.l   OBJ_ANIM_PTR_OFFSET(a1)
                 bne.w   egg_rocket_anim_return
-                move.w  #0,d7
+                move.w  #EGG_DIRECTION_NONE,d7
                 tst.b   OBJ_DELTA_X_OFFSET(a1)
                 beq.s   egg_rocket_check_vertical_motion
                 tst.b   OBJ_DELTA_X_OFFSET(a1)

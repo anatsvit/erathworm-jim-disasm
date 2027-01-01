@@ -17,7 +17,7 @@ btv_sfb_level_events_loop_write_a1_mem:  ; CODE XREF: btv_sfb_level_events+22   
 btv_sfb_level_events_test_butt_boss_debris_timer:  ; CODE XREF: btv_sfb_level_events+6   j
                 tst.b   (butt_boss_debris_timer).l
                 beq.s   btv_sfb_level_events_test_frog_sound_timer
-                subq.b  #1,(butt_boss_debris_timer).l
+                subq.b  #TIMER_COUNTDOWN_STEP,(butt_boss_debris_timer).l
                 move.b  (frame_counter).l,d7
                 andi.b  #FRAME_MOD_4_MASK,d7
                 bne.s   btv_sfb_level_events_test_frog_sound_timer
@@ -26,7 +26,7 @@ btv_sfb_level_events_test_butt_boss_debris_timer:  ; CODE XREF: btv_sfb_level_ev
                 lea     (object_buttville_debris).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
                 bsr.w   random_function
-                btst    #0,d0
+                btst    #BUTT_DEBRIS_FLIP_BIT,d0
                 beq.s   set_butt_boss_debris_position
                 move.b  #OBJ_FLIP_ON,OBJ_FLIP_X_OFFSET(a5)
 set_butt_boss_debris_position:                             ; CODE XREF: btv_sfb_level_events+66   j
@@ -51,14 +51,14 @@ btv_sfb_level_events_test_frog_sound_timer:  ; CODE XREF: btv_sfb_level_events+3
                 pea     (GEMS_ID_EFFECT).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 btv_sfb_level_events_sub_1_frog_sound_timer:  ; CODE XREF: btv_sfb_level_events+A2   j
                                         ; btv_sfb_level_events+AA   j
-                subq.b  #1,(frog_sound_timer).l
+                subq.b  #TIMER_COUNTDOWN_STEP,(frog_sound_timer).l
 btv_sfb_level_events_load_frame_counter_into_d7:  ; CODE XREF: btv_sfb_level_events+98   j
                 move.b  (frame_counter).l,d7
-                andi.b  #1,d7
+                andi.b  #FRAME_MOD_2_MASK,d7
                 bne.s   btv_heli_level_events
                 addq.w  #FROG_ANIM_STEP_BYTES,(frog_anim_pos).l
                 cmpi.w  #FROG_ANIM_END,(frog_anim_pos).l

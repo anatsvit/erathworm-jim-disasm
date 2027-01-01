@@ -13,27 +13,27 @@ queen_butt_platform_accelerate:                             ; CODE XREF: update_
                 move.b  (frame_counter).l,d7
                 andi.b  #FRAME_MOD_8_MASK,d7
                 bne.s   queen_butt_platform_move_left
-                subq.w  #QUEEN_PLATFORM_ACCEL,$50(a1)
+                subq.w  #QUEEN_PLATFORM_ACCEL,QUEEN_PLATFORM_SPEED_OFFSET(a1)
 queen_butt_platform_move_left:                             ; CODE XREF: update_queen_butt_platform+38   j
-                move.b  $50(a1),d0
+                move.b  QUEEN_PLATFORM_SPEED_OFFSET(a1),d0
                 bpl.s   queen_butt_platform_check_wrap
-                addq.b  #1,d0
+                addq.b  #NEGATIVE_SPEED_BYTE_ADJUST,d0
                 ext.w   d0
                 add.w   d0,OBJ_X_OFFSET(a1)
-                move.w  $50(a1),d0
+                move.w  QUEEN_PLATFORM_SPEED_OFFSET(a1),d0
                 neg.w   d0
                 lsl.w   #QUEEN_PLATFORM_FRAC_SHIFT,d0
-                add.w   d0,$52(a1)
+                add.w   d0,QUEEN_PLATFORM_FRAC_OFFSET(a1)
                 bcc.s   queen_butt_platform_check_wrap
-                subq.w  #1,OBJ_X_OFFSET(a1)
+                subq.w  #QUEEN_PLATFORM_CARRY_X,OBJ_X_OFFSET(a1)
 queen_butt_platform_check_wrap:                             ; CODE XREF: update_queen_butt_platform+42   j
                                         ; update_queen_butt_platform+58   j
                 cmpi.w  #QUEEN_PLATFORM_WRAP_X,OBJ_X_OFFSET(a1)
                 bcc.s   queen_butt_platform_update_y
                 addi.w  #QUEEN_PLATFORM_WRAP_WIDTH,OBJ_X_OFFSET(a1)
-                tst.b   $55(a1)
+                tst.b   QUEEN_HAZARD_COUNTER_OFFSET(a1)
                 beq.s   queen_butt_platform_update_y
-                subq.b  #1,$55(a1)
+                subq.b  #QUEEN_HAZARD_WRAP_STEP,QUEEN_HAZARD_COUNTER_OFFSET(a1)
                 bne.s   queen_butt_platform_update_y
                 move.b  #OBJ_ID_QUEEN_HAZARD,(a1) ; 'u'
                 clr.b   OBJ_FLAGS_OFFSET(a1)
@@ -43,7 +43,7 @@ queen_butt_platform_check_wrap:                             ; CODE XREF: update_
 queen_butt_platform_update_y:                             ; CODE XREF: update_queen_butt_platform+64   j
                                         ; update_queen_butt_platform+70   j ...
                 movem.l d7/a6,-(sp)
-                movea.l $48(a1),a6
+                movea.l QUEEN_PLATFORM_WAVE_PTR_OFFSET(a1),a6
 queen_butt_platform_read_offset:                             ; CODE XREF: update_queen_butt_platform+AA   j
                 move.b  (a6)+,d7
                 cmpi.b  #QUEEN_PLATFORM_TABLE_END,d7
@@ -52,7 +52,7 @@ queen_butt_platform_read_offset:                             ; CODE XREF: update
                 bra.s   queen_butt_platform_read_offset
 ; ---------------------------------------------------------------------------
 queen_butt_platform_apply_offset:                             ; CODE XREF: update_queen_butt_platform+A2   j
-                move.l  a6,$48(a1)
+                move.l  a6,QUEEN_PLATFORM_WAVE_PTR_OFFSET(a1)
                 ext.w   d7
                 add.w   (queen_butt_platform_base_y).l,d7
                 move.w  d7,OBJ_Y_OFFSET(a1)

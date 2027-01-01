@@ -1,7 +1,7 @@
 lvl5_lab_level_events:                             ; DATA XREF: ROM:0025BE70   o
                 tst.b   (chicken_lever_cooldown).l
                 beq.s   lab_check_teleport_to_chicken_boss
-                subq.b  #1,(chicken_lever_cooldown).l
+                subq.b  #TIMER_COUNTDOWN_STEP,(chicken_lever_cooldown).l
 lab_check_teleport_to_chicken_boss:                             ; CODE XREF: lvl5_lab_level_events+6   j
                 tst.b   (teleport_request_after_chicken_boss).l
                 beq.s   lvl5_lab_level_events_test_lab_map_update_pending
@@ -16,10 +16,10 @@ lvl5_lab_level_events_test_lab_map_update_pending:  ; CODE XREF: lvl5_lab_level_
                 beq.s   locret_24F86C
                 lea     (unk_FF783A).l,a0
                 lea     (unk_FF5770).l,a1
-                move.w  #$246,d7
-                move.w  #8,d0
+                move.w  #LAB_PATCH_ROW_SKIP_BYTES,d7
+                move.w  #LAB_PATCH_ROWS_DBF,d0
 lvl5_lab_level_events_set_d1_to_hexa:   ; CODE XREF: lvl5_lab_level_events+5A   j
-                move.w  #$A,d1
+                move.w  #LAB_PATCH_WORDS_DBF,d1
 lvl5_lab_level_events_loop_write_a1_mem:  ; CODE XREF: lvl5_lab_level_events+52   j
                 move.w  (a0)+,(a1)+
                 dbf     d1,lvl5_lab_level_events_loop_write_a1_mem

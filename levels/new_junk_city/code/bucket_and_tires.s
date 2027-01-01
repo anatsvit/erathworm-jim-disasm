@@ -4,7 +4,7 @@ activity_start_bucket_boss:                             ; DATA XREF: ROM:0000575
                 tst.b   (bucket_boss_cleared).l
                 bne.w   start_bucket_boss_return
                 move.w  (camera_x).l,(camera_target_x).l
-                st      (camera_disable_value+1).l
+                st      (camera_disable_value+CAMERA_DISABLE_BYTE_OFFSET).l
                 st      (bucket_boss_started).l
                 jsr     save_respawn_point(pc)
                 lea     (obj_01).l,a1
@@ -23,7 +23,7 @@ activity_start_bucket_boss:                             ; DATA XREF: ROM:0000575
                 lea     (bucket_boss_part_anims).l,a1
                 clr.w   d4
                 move.b  (a0)+,d4
-                subq.b  #1,d4
+                subq.b  #BOSS_PART_COUNT_SUB,d4
                 lea     (obj_01).l,a5
 bucket_boss_init_parts_loop:                             ; CODE XREF: activity_start_bucket_boss+F0   j
                 tst.b   (a5)
@@ -115,7 +115,7 @@ activity_spawn_flying_car_tire_set_is_jim_jumping:  ; CODE XREF: activity_spawn_
                 pea     (GEMS_ID_TIRE_JUMP).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 start_jim_tire_bounce:                             ; CODE XREF: activity_spawn_flying_car_tire+7E   j
                 move.l  #anim_jim_vertical_jump,(jim_anim_offset).l

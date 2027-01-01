@@ -163,7 +163,7 @@ update_pete_compare_a4_mem_with_hex7f:  ; CODE XREF: update_pete+25E   j
                 cmpi.b  #OBJ_ID_PETE_BALANCE_MARKER,(a4)
                 bne.s   update_pete_add_hex56_a4
 update_pete_load_hex48_a4_mem_into_a5:  ; CODE XREF: update_pete+230   j
-                movea.l $48(a4),a5
+                movea.l PETE_PLATFORM_PTR_OFFSET(a4),a5
                 tst.b   OBJ_HEALTH_OFFSET(a5)
                 beq.s   update_pete_add_hex56_a4
                 cmpi.b  #OBJ_ID_PETE_BALANCE,(a5) ; 'Y'

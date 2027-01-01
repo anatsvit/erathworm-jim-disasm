@@ -1,7 +1,7 @@
 find_free_obj_slot_ad06:                             ; CODE XREF: andy_control_rocket+4C   p
                                         ; scmd_0B_spawn_obj:scmd_0b_spawn_obj_call_find_free_obj_slot_ad06   p ...
                 lea     (obj_pool_ad06).l,a5
-                move.w  #$15,d0
+                move.w  #OBJ_FREE_SCAN_22_DBF,d0
 find_free_obj_slot_ad06_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad06+12   j
                                         ; spawn_ufo+C   p
                                         ; DATA XREF: ...
@@ -17,7 +17,7 @@ locret_24AD1C:                          ; CODE XREF: find_free_obj_slot_ad06+C  
 find_free_obj_slot_ad1e:                             ; CODE XREF: spawn_air_refiller_99_sec:spawn_air_refiller_main   p
                                         ; spawn_plant+2   p ...
                 lea     (obj_pool_ad1e).l,a5
-                move.w  #3,d0
+                move.w  #OBJ_AD1E_FREE_DBF,d0
 find_free_obj_slot_ad1e_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad1e+12   j
                 tst.b   (a5)
                 beq.s   locret_24AD34
@@ -32,7 +32,7 @@ locret_24AD34:                          ; CODE XREF: find_free_obj_slot_ad1e+C  
 find_free_obj_slot_ad36:                             ; CODE XREF: jim_fire+25A   p
                                         ; scmd_0B_spawn_obj:scmd_0b_spawn_obj_call_find_free_obj_slot_ad36   p ...
                 lea     (obj_01).l,a5
-                move.w  #$19,d0
+                move.w  #OBJ_DISPATCH_DBF,d0
 find_free_obj_slot_ad36_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad36+12   j
                 tst.b   (a5)
                 beq.s   locret_24AD4C
@@ -46,7 +46,7 @@ locret_24AD4C:                          ; CODE XREF: find_free_obj_slot_ad36+C  
 find_free_obj_slot_ad4e:                             ; CODE XREF: spawn_object   p
                                         ; activity_start_chicken_boss+BA   p ...
                 lea     (obj_pool_ad4e).l,a5
-                move.w  #$19,d0
+                move.w  #OBJ_DISPATCH_DBF,d0
 find_free_obj_slot_ad4e_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad4e+12   j
                 tst.b   (a5)
                 beq.s   locret_24AD64
@@ -60,7 +60,7 @@ locret_24AD64:                          ; CODE XREF: find_free_obj_slot_ad4e+C  
 find_free_obj_slot_ad66:                             ; CODE XREF: scmd_0B_spawn_obj:scmd_0b_spawn_obj_call_find_free_obj_slot_ad66   p
                                         ; spawn_object:spawn_object_call_find_free_obj_slot_ad66   p ...
                 lea     (obj_pool_ad66).l,a5
-                move.w  #$15,d0
+                move.w  #OBJ_FREE_SCAN_22_DBF,d0
 find_free_obj_slot_ad66_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad66+12   j
                 tst.b   (a5)
                 beq.s   locret_24AD7C
@@ -86,7 +86,7 @@ locret_24AD94:                          ; CODE XREF: find_free_obj_slot_ad7e+C  
 
 find_free_obj_slot_ad96:                             ; CODE XREF: scmd_0B_spawn_obj:scmd_0b_spawn_obj_call_find_free_obj_slot_ad96   p
                 lea     (obj_pool_ad96).l,a5
-                move.w  #7,d0
+                move.w  #OBJ_AD96_FREE_DBF,d0
 find_free_obj_slot_ad96_loop_test_a5_mem:  ; CODE XREF: find_free_obj_slot_ad96+12   j
                 tst.b   (a5)
                 beq.s   locret_24ADAC

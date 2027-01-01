@@ -10,7 +10,7 @@ spawn_gears_down:                             ; DATA XREF: ROM:0000530C   o
                 jsr     spawn_object(pc)
                 bne.s   locret_250EBC
                 move.b  #OBJ_FLIP_ON,OBJ_FLIP_Y_OFFSET(a5)
-                subi.w  #$10,OBJ_Y_OFFSET(a5)
+                subi.w  #LAB_GEARS_FLIPPED_UP,OBJ_Y_OFFSET(a5)
 locret_250EBC:                          ; CODE XREF: spawn_gears_down+A   j
                 rts
 ; End of function spawn_gears_down

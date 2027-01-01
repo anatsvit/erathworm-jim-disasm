@@ -54,22 +54,22 @@ damage_from_enemy_clear_is_jim_fire:    ; CODE XREF: damage_from_enemy+44   j
                 beq.s   damage_from_enemy_compare_difficulty_level_with_1
                 movem.l d0-d1/a0-a1/a6,-(sp)
                 bsr.w   random_function
-                andi.l  #3,d7
-                cmpi.b  #3,d7
+                andi.l  #JIM_HIT_SOUND_MASK,d7
+                cmpi.b  #JIM_HIT_SOUND_REMAP_FROM,d7
                 bne.s   damage_from_enemy_add_hex6b_d7
-                move.b  #1,d7
+                move.b  #JIM_HIT_SOUND_REMAP_TO,d7
 damage_from_enemy_add_hex6b_d7:         ; CODE XREF: damage_from_enemy+D6   j
-                addi.l  #$6B,d7 ; 'k'
+                addi.l  #JIM_HIT_SOUND_BASE,d7 ; 'k'
                 move.l  d7,-(sp)
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 damage_from_enemy_compare_difficulty_level_with_1:  ; CODE XREF: damage_from_enemy+C2   j
                 cmpi.b  #DIFF_NORMAL,(difficulty_level).l
                 beq.s   damage_from_enemy_call_damage_jim
                 move.w  d0,d7
-                lsr.w   #1,d0
+                lsr.w   #JIM_DAMAGE_HALF_SHIFT,d0
                 cmpi.b  #DIFF_PRACTICE,(difficulty_level).l
                 beq.s   damage_from_enemy_call_damage_jim
                 add.w   d7,d0

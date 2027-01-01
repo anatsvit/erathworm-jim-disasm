@@ -4,7 +4,7 @@ update_camera_position:                 ; CODE XREF: game_main+268   p
                 move.w  (camera_y).l,(camera_y_prev).l
                 move.b  (camera_freeze_timer).l,d0
                 beq.s   update_camera_position_test_is_jim_ropejumper
-                subq.b  #1,d0
+                subq.b  #TIMER_COUNTDOWN_STEP,d0
                 move.b  d0,(camera_freeze_timer).l
                 rts
 ; ---------------------------------------------------------------------------
@@ -15,7 +15,7 @@ update_camera_position_test_is_jim_ropejumper:  ; CODE XREF: update_camera_posit
                 beq.w   update_camera_position_load_jim_collider_x_into_d0_2
                 lea     (camera_step_x_table).w,a0
                 clr.w   d1
-                tst.b   (camera_disable_value+1).l
+                tst.b   (camera_disable_value+CAMERA_DISABLE_BYTE_OFFSET).l
                 bne.s   update_camera_position_clear_d0
                 tst.b   (camera_disable_value).l
                 beq.s   update_camera_position_load_jim_collider_x_into_d0
@@ -36,10 +36,10 @@ update_camera_position_compare_jim_collider_x_with_hex20:  ; CODE XREF: update_c
 update_camera_position_load_d7_into_d0:  ; CODE XREF: update_camera_position+60   j
                                         ; update_camera_position+64   j ...
                 move.w  d7,d0
-                asr.w   #2,d0
+                asr.w   #CAMERA_FOLLOW_QUARTER_SHIFT,d0
                 tst.w   d7
                 ble.s   update_camera_position_test_d0
-                ori.w   #1,d0
+                ori.w   #CAMERA_POSITIVE_STEP_MASK,d0
                 bra.s   update_camera_position_test_d0
 ; ---------------------------------------------------------------------------
 update_camera_position_load_jim_collider_x_into_d0:  ; CODE XREF: update_camera_position+46   j
@@ -91,10 +91,10 @@ update_camera_position_clear_d0_2:      ; CODE XREF: update_camera_position+116 
                 move.w  (camera_target_y).l,d7
                 sub.w   (camera_y).l,d7
                 move.w  d7,d0
-                asr.w   #2,d0
+                asr.w   #CAMERA_FOLLOW_QUARTER_SHIFT,d0
                 tst.w   d7
                 ble.s   update_camera_position_test_d0_2
-                ori.w   #1,d0
+                ori.w   #CAMERA_POSITIVE_STEP_MASK,d0
                 bra.s   update_camera_position_test_d0_2
 ; ---------------------------------------------------------------------------
 update_camera_position_load_jim_collider_y_into_d0:  ; CODE XREF: update_camera_position+11E   j
@@ -251,7 +251,7 @@ update_camera_position_load_d0_into_d1_4:  ; CODE XREF: update_camera_position+2
                 st      (scroll_redraw_right).l
 update_camera_position_set_d1_to_hexe:  ; CODE XREF: update_camera_position+2E6   j
                                         ; update_camera_position+2FA   j ...
-                move.w  #$E,d1
+                move.w  #CAMERA_DOWN_STEP_Y,d1
                 move.w  (view_map_y).l,d0
                 add.w   (scroll_debt_y).l,d0
                 add.w   d1,d0

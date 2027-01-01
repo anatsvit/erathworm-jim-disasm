@@ -25,10 +25,10 @@ activity_dust_load_frame_counter_into_d0:  ; CODE XREF: activity_dust+10   j
                 lea     (object_dust).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 move.w  (jim_x).l,d0
-                addi.w  #-4,d0
+                addi.w  #JIM_DUST_OFFSET_X,d0
                 move.w  d0,OBJ_X_OFFSET(a5)
                 move.w  (jim_y).l,d0
-                addi.w  #$10,d0
+                addi.w  #JIM_DUST_OFFSET_Y,d0
                 move.w  d0,OBJ_Y_OFFSET(a5)
 locret_24EF04:                          ; CODE XREF: activity_dust+26   j
                                         ; activity_dust+42   j ...
@@ -98,13 +98,13 @@ locret_24EFBA:                          ; CODE XREF: activity_rising_main+70   j
 activity_jim_slope_climb:                             ; CODE XREF: activity_rising_main+86   j
                 tst.w   (jim_y_speed).l
                 bmi.s   locret_24EFBA
-                cmpi.b  #$16,(activity_id_under_jim).l
+                cmpi.b  #ACTIVITY_RISING_SECOND,(activity_id_under_jim).l
                 beq.s   locret_24F00A
-                cmpi.b  #$15,(activity_id_under_jim).l
+                cmpi.b  #ACTIVITY_RISING_MAIN_CODE,(activity_id_under_jim).l
                 beq.s   locret_24F00A
-                cmpi.b  #$13,(activity_id_under_jim).l
+                cmpi.b  #ACTIVITY_RISING_BASE_CODE,(activity_id_under_jim).l
                 beq.s   locret_24F00A
-                subq.w  #2,(jim_collider_y).l
+                subq.w  #JIM_SLOPE_CLIMB_STEP_UP,(jim_collider_y).l
                 cmpi.b  #JIM_STATE_SLOPE_CLIMB,(jim_state).l
                 beq.s   locret_24EFBA
                 move.l  #anim_jim_slope_climb,(jim_anim_offset).l

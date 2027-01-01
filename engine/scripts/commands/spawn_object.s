@@ -1,5 +1,5 @@
 scmd_0B_spawn_obj:                             ; DATA XREF: ROM:000059A4   o
-                addq.l  #1,a2
+                addq.l  #SCRIPT_OPCODE_BYTES,a2
                 move.b  (a2)+,d0
                 beq.w   scmd_0b_spawn_obj_call_find_free_obj_slot_ad06
                 cmpi.b  #SCRIPT_SPAWN_POOL_AD36,d0

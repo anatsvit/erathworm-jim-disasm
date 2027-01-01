@@ -1,6 +1,6 @@
 compute_rom_checksum_and_loop:                                ; DATA XREF: compute_rom_checksum_and_loop   o
                 lea     (compute_rom_checksum_and_loop).w,a0
-                move.l  #$17FF00,d1
+                move.l  #ROM_CHECKSUM_WORDS,d1
                 clr.l   d3
 checksum_add_word:                      ; CODE XREF: compute_rom_checksum_and_loop+10   j
                 add.w   (a0)+,d3

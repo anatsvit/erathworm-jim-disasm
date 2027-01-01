@@ -8,7 +8,7 @@ collision_with_snot:                             ; DATA XREF: ROM:000037A8   o
                 move.w  #0,d0
                 tst.w   (snot_bump_cooldown).l
                 beq.s   collision_with_snot_set_snot_bump_cooldown_to_8
-                subq.w  #1,(snot_bump_cooldown).l
+                subq.w  #TIMER_COUNTDOWN_STEP,(snot_bump_cooldown).l
                 rts
 ; ---------------------------------------------------------------------------
 collision_with_snot_set_snot_bump_cooldown_to_8:  ; CODE XREF: collision_with_snot+28   j
@@ -19,7 +19,7 @@ collision_with_snot_set_snot_bump_cooldown_to_8:  ; CODE XREF: collision_with_sn
                 pea     (GEMS_ID_SNOT_2).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 jim_bungee_select_snot_bump_anim:                             ; CODE XREF: collision_with_snot+40   j
                 tst.b   (ropejump_anim_locked).l
@@ -36,7 +36,7 @@ collision_with_snot_load_snot_state_into_d7:  ; CODE XREF: jim_bungee_select_sno
                 move.w  (snot_state).l,d7
                 cmpi.w  #SNOT_STATE_RAGE,d7
                 beq.s   collision_with_snot_load_2_a1_mem_into_d7
-                addq.b  #1,(snot_hits_count).l
+                addq.b  #SNOT_HIT_COUNT_STEP,(snot_hits_count).l
                 move.b  (snot_hits_count).l,d7
                 cmpi.b  #SNOT_RAGE_HIT_THRESHOLD,d7
                 bne.w   snot_check_jim_bungee_swing
@@ -52,7 +52,7 @@ collision_with_snot_load_2_a1_mem_into_d7:  ; CODE XREF: collision_with_snot+8C 
                 bcc.s   collision_with_snot_set_jim_delta_x_speed_to_f600
                 move.w  #SNOT_BUMP_JIM_RIGHT,(jim_delta_x_speed).l
                 move.w  (snot_knockback_speed_x).l,d7
-                lsr.w   #2,d7
+                lsr.w   #SNOT_BUMP_LEFT_SHIFT,d7
                 neg.w   d7
                 move.w  d7,OBJ_SPEED_X_OFFSET(a1)
                 tst.b   (invincibility_timer).l
@@ -71,7 +71,7 @@ locret_257850:                          ; CODE XREF: collision_with_snot+6   j
 collision_with_snot_set_jim_delta_x_speed_to_f600:  ; CODE XREF: collision_with_snot+D0   j
                 move.w  #SNOT_BUMP_JIM_LEFT,(jim_delta_x_speed).l
                 move.w  (snot_knockback_speed_x).l,d7
-                lsr.w   #1,d7
+                lsr.w   #SNOT_BUMP_RIGHT_SHIFT,d7
                 move.w  d7,OBJ_SPEED_X_OFFSET(a1)
                 tst.b   (invincibility_timer).l
                 bne.s   locret_257850
@@ -126,15 +126,15 @@ collision_with_snot_load_snot_knockback_speed_x_into_d7:  ; CODE XREF: collision
 collision_with_snot_load_jim_obj_x_into_d7_2:  ; CODE XREF: collision_with_snot+1C0   j
                 move.w  (jim_obj_x).l,d7
                 add.w   OBJ_X_OFFSET(a1),d7
-                lsr.w   #1,d7
+                lsr.w   #SNOT_IMPACT_MIDPOINT_SHIFT,d7
                 move.w  d7,(ropejump_impact_x).l
                 move.b  #ROPE_IMPACT_DURATION,(ropejump_impact_timer).l
                 move.w  d2,-(sp)
-                move.w  #$500,d2
+                move.w  #SNOT_IMPACT_DOWN_Y,d2
                 move.w  (jim_obj_y).l,d7
                 cmp.w   OBJ_Y_OFFSET(a1),d7
                 bcc.w   collision_with_snot_write_hex1a_a1_mem
-                move.w  #$FB00,d2
+                move.w  #SNOT_IMPACT_UP_Y,d2
 collision_with_snot_write_hex1a_a1_mem:  ; CODE XREF: collision_with_snot+202   j
                 move.w  d2,OBJ_SPEED_Y_OFFSET(a1)
                 move.w  (sp)+,d2
@@ -145,7 +145,7 @@ collision_with_snot_test_sound_fx_enable:  ; CODE XREF: snot_apply_swing_knockba
                 pea     (GEMS_ID_SNOT_2).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 collision_with_snot_load_2_a1_mem_into_d7_2:  ; CODE XREF: collision_with_snot+216   j
                 move.w  OBJ_X_OFFSET(a1),d7

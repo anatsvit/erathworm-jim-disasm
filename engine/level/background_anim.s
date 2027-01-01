@@ -12,11 +12,11 @@ background_anim:                        ; CODE XREF: game_main+17E   p
 background_anim_load_bg_anim_data_ptr_into_a0:  ; CODE XREF: lvl5_lab_level_init   p
                                         ; lvl5_lab_level_init+4   p ...
                 movea.l (bg_anim_data_ptr).l,a0
-                cmpa.l  #0,a0
+                cmpa.l  #NULL_PTR,a0
                 beq.w   locret_24AC2A
                 clr.l   d0
                 move.w  (bg_anim_offset).l,d0
-                addi.w  #$E,d0
+                addi.w  #BG_ANIM_ENTRY_BYTES,d0
                 cmp.w   (bg_anim_data_size).l,d0
                 bcs.s   background_anim_write_bg_anim_offset
                 clr.w   d0
@@ -30,7 +30,7 @@ background_anim_write_bg_anim_offset:   ; CODE XREF: background_anim+44   j
                                         ; ENABLE_DISPLAY
                                         ; GENESIS_DISPLAY_MODE_BIT7
                 move    sr,-(sp)
-                ori     #$700,sr
+                ori     #SR_IRQ_MASK_ALL,sr
                 move.w  #Z80_BUS_CMD_REQUEST,(IO_Z80BUS).l
 background_anim_loop_test_bit_0_in_io_z80bus:  ; CODE XREF: background_anim+6E   j
                 btst    #Z80_BUS_STATUS_BIT,(IO_Z80BUS).l
@@ -53,11 +53,11 @@ background_anim_loop_test_bit_0_in_io_z80bus:  ; CODE XREF: background_anim+6E  
                 move.w  d0,-(sp)
 background_anim_loop_load_vdp_ctrl_into_d0:  ; CODE XREF: background_anim+BA   j
                 move.w  (VDP_CTRL).l,d0
-                btst    #1,d0
+                btst    #VDP_STATUS_DMA_BUSY_BIT,d0
                 bne.s   background_anim_loop_load_vdp_ctrl_into_d0
                 move.w  (sp)+,d0
                 move    sr,-(sp)
-                ori     #$700,sr
+                ori     #SR_IRQ_MASK_ALL,sr
                 move.w  #Z80_BUS_CMD_RELEASE,(IO_Z80BUS).l
                 move    (sp)+,sr
 locret_24AC2A:                          ; CODE XREF: background_anim+6   j

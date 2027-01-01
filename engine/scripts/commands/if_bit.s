@@ -1,5 +1,5 @@
 scmd_08_if_bit:                             ; DATA XREF: ROM:00005998   o
-                addq.l  #1,a2
+                addq.l  #SCRIPT_OPCODE_BYTES,a2
                 move.b  (a2)+,d0
                 move.b  d0,d3
                 andi.w  #SCRIPT_TEST_INDEX_MASK,d3
@@ -19,13 +19,13 @@ scmd_08_if_bit_load_a6_mem_into_d7:     ; CODE XREF: scmd_08_if_bit+14   j
                 beq.s   scmd_08_if_bit_test_bit_d3_in_d7
                 btst    d3,d7
                 bne.s   scmd_08_if_bit_load_a2_mem_into_a2      ; Zadampil
-                addq.l  #4,a2
+                addq.l  #SCRIPT_TARGET_BYTES,a2
                 rts
 ; ---------------------------------------------------------------------------
 scmd_08_if_bit_test_bit_d3_in_d7:       ; CODE XREF: scmd_08_if_bit+26   j
                 btst    d3,d7
                 beq.s   scmd_08_if_bit_load_a2_mem_into_a2      ; Zadampil
-                addq.l  #4,a2
+                addq.l  #SCRIPT_TARGET_BYTES,a2
                 rts
 ; ---------------------------------------------------------------------------
 scmd_08_if_bit_load_a2_mem_into_a2:     ; CODE XREF: scmd_08_if_bit+2A   j

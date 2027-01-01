@@ -13,11 +13,11 @@ collision_with_flying_bomb:                             ; DATA XREF: ROM:0000368
                 pea     (GEMS_ID_PLASMA_FIRE).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 offset_flying_bomb_explosion:                             ; CODE XREF: collision_with_flying_bomb+28   j
-                addq.w  #6,OBJ_X_OFFSET(a5)
-                addi.w  #$5A,OBJ_Y_OFFSET(a5) ; 'Z'
+                addq.w  #BOMB_SPARKS_OFFSET_X,OBJ_X_OFFSET(a5)
+                addi.w  #BOMB_SPARKS_OFFSET_Y,OBJ_Y_OFFSET(a5) ; 'Z'
                 bra.s   flying_bomb_damage_jim
 ; ---------------------------------------------------------------------------
 flying_bomb_spiral_explosion:                             ; CODE XREF: collision_with_flying_bomb+14   j
@@ -28,7 +28,7 @@ flying_bomb_spiral_explosion:                             ; CODE XREF: collision
                 pea     (GEMS_ID_PLASMA_FIRE).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 flying_bomb_start_jim_spin:                             ; CODE XREF: collision_with_flying_bomb+5C   j
                 move.l  #anim_jim_chicken_boss_hit_spin,(jim_anim_offset).l

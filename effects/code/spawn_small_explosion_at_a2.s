@@ -2,7 +2,7 @@ spawn_small_explosion_at_a2:                             ; CODE XREF: whip_to_be
                                         ; fire_to_dark_mini_monster:fire_to_dark_mini_monster_call_spawn_small_explosion_at_a2   p
                                         ; DATA XREF: ...
                 movem.w d0-d1,-(sp)
-                move.b  #$8A,d0
+                move.b  #HIT_FX_BULLET_SEARCH_ID,d0
                 jsr     (find_obj_slot_by_id).l
                 bne.s   spawn_small_explosion_at_a2_call_find_free_obj_slot_ad36
                 move.l  #anim_bullet_explode,OBJ_ANIM_PTR_OFFSET(a5)

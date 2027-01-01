@@ -22,7 +22,7 @@ spawn_spring_platform_load_spawn_offset_x_into_d1:  ; CODE XREF: spawn_spring_pl
                 add.w   d4,OBJ_X_OFFSET(a5)
                 move.w  OBJ_X_OFFSET(a5),OBJ_X_OFFSET(a1)
                 move.w  OBJ_Y_OFFSET(a5),OBJ_Y_OFFSET(a1)
-                move.l  a5,$48(a1)
+                move.l  a5,PETE_PLATFORM_PTR_OFFSET(a1)
 locret_250E00:                          ; CODE XREF: spawn_spring_platform+22   j
                                         ; spawn_spring_platform+28   j
                 rts
@@ -38,7 +38,7 @@ find_platform_by_id_and_x_compare_d5_with_a5_mem:  ; CODE XREF: find_platform_by
                 bne.s   find_platform_by_id_and_x_add_hex56_a5
                 cmp.w   OBJ_X_OFFSET(a5),d1
                 bne.s   find_platform_by_id_and_x_add_hex56_a5
-                move.w  #1,d0
+                move.w  #PETE_PLATFORM_FOUND,d0
                 rts
 ; ---------------------------------------------------------------------------
 find_platform_by_id_and_x_add_hex56_a5:  ; CODE XREF: find_platform_by_id_and_x+C   j
@@ -75,7 +75,7 @@ spawn_spring_platform_2_load_spawn_offset_x_into_d1:  ; CODE XREF: spawn_spring_
                 move.b  #OBJ_ID_PETE_SPRING_ALT,(a5) ; 'X'
                 move.w  OBJ_X_OFFSET(a5),OBJ_X_OFFSET(a1)
                 move.w  OBJ_Y_OFFSET(a5),OBJ_Y_OFFSET(a1)
-                move.l  a5,$48(a1)
+                move.l  a5,PETE_PLATFORM_PTR_OFFSET(a1)
 locret_250E7E:                          ; CODE XREF: spawn_spring_platform_2+20   j
                                         ; spawn_spring_platform_2+26   j
                 rts

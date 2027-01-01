@@ -3,11 +3,11 @@ update_snot_rope:                             ; DATA XREF: ROM:object_snot_rope 
                 movea.l (snot_obj_ptr).l,a2
                 tst.b   (a2)
                 beq.s   delete_snot_rope
-                cmpi.b  #$93,(a2)
+                cmpi.b  #OBJ_ID_BUNGEE_SPLASH,(a2)
                 beq.s   delete_snot_rope
                 move.b  (is_snot_defeated).l,d7
                 beq.s   snot_rope_check_camera
-                cmpi.b  #2,d7
+                cmpi.b  #SNOT_DEFEAT_COPY_Y,d7
                 beq.s   snot_rope_copy_y
                 tst.b   OBJ_FLIP_Y_OFFSET(a1)
                 bne.s   delete_snot_rope
@@ -22,9 +22,9 @@ snot_rope_copy_y:                             ; CODE XREF: update_snot_rope+1E  
 snot_rope_check_camera:                             ; CODE XREF: update_snot_rope+18   j
                 move.w  (camera_y).l,d0
                 sub.w   (camera_y_prev).l,d0
-                addi.w  #$170,d0
+                addi.w  #SNOT_ROPE_CAMERA_BIAS_Y,d0
                 move.w  OBJ_Y_OFFSET(a2),d7
-                subi.w  #$80,d7
+                subi.w  #SNOT_ROPE_OFFSET_UP,d7
                 move.w  d7,OBJ_Y_OFFSET(a1)
                 sub.w   d0,d7
                 bcs.s   snot_rope_copy_x

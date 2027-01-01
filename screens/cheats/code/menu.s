@@ -29,36 +29,36 @@ cheat_menu:                             ; CODE XREF: cheat_code+28C   p
                 clr.b   (map_view_mode).l
                 move.w  #FONT_ATTR_PAL2,(font_params).l ; Параметры отображения цифр по объему данных (используй белый цвет)
                 move.w  #CHEAT_STATS_X,d0                ; X значения для RAM BYTES USED
-                move.w  #$B,d1                 ; Y значения для RAM BYTES USED
-                move.l  #65440,d3              ; значение RAM BYTES USED
+                move.w  #CHEAT_STAT_RAM_USED_Y,d1                 ; Y значения для RAM BYTES USED
+                move.l  #CHEAT_STAT_RAM_USED,d3              ; значение RAM BYTES USED
                 bsr.w   write_5x_value
                 move.w  #CHEAT_STATS_X,d0                ; X значения для RAM BYTES FREE
-                move.w  #$C,d1                 ; Y значения для RAM BYTES FREE
-                move.l  #95,d3                 ; значение RAM BYTES FREE
+                move.w  #CHEAT_STAT_RAM_FREE_Y,d1                 ; Y значения для RAM BYTES FREE
+                move.l  #CHEAT_STAT_RAM_FREE,d3                 ; значение RAM BYTES FREE
                 bsr.w   write_5x_value
                 move.w  #CHEAT_STATS_X,d0                ; X значения ROM BYTES USED
-                move.w  #$D,d1                 ; Y значения ROM BYTES USED
-                move.l  #3144496,d3            ; значение ROM BYTES USED
+                move.w  #CHEAT_STAT_ROM_USED_Y,d1                 ; Y значения ROM BYTES USED
+                move.l  #CHEAT_STAT_ROM_USED,d3            ; значение ROM BYTES USED
                 bsr.w   write_7x_value
                 move.w  #CHEAT_STATS_X,d0                ; X значения ROM BYTES FREE
-                move.w  #$E,d1                 ; Y значения ROM BYTES FREE
-                move.l  #1231,d3               ; значение ROM BYTES FREE
+                move.w  #CHEAT_STAT_ROM_FREE_Y,d1                 ; Y значения ROM BYTES FREE
+                move.l  #CHEAT_STAT_ROM_FREE,d3               ; значение ROM BYTES FREE
                 bsr.w   write_7x_value
                 move.w  #CHEAT_STATS_X,d0                ; X значения MUSIC & SOUND FX USES
-                move.w  #$10,d1                ; Y значения MUSIC & SOUND FX USES
-                move.l  #449258,d3             ; значение MUSIC & SOUND FX USES
+                move.w  #CHEAT_STAT_AUDIO_BYTES_Y,d1                ; Y значения MUSIC & SOUND FX USES
+                move.l  #CHEAT_STAT_AUDIO_BYTES,d3             ; значение MUSIC & SOUND FX USES
                 bsr.w   write_6x_value
                 move.w  #CHEAT_STATS_X,d0                ; X значения WORD ADDRESSES LEFT
-                move.w  #$11,d1                ; Y значения WORD ADDRESSES LEFT
-                move.l  #13797,d3              ; значение WORD ADDRESSES LEFT
+                move.w  #CHEAT_STAT_WORDS_LEFT_Y,d1                ; Y значения WORD ADDRESSES LEFT
+                move.l  #CHEAT_STAT_WORDS_LEFT,d3              ; значение WORD ADDRESSES LEFT
                 bsr.w   write_5x_value
                 move.w  #CHEAT_STATS_X,d0                ; X значения ROOM FOR SPRTLIST.68K
-                move.w  #$12,d1                ; Y значения ROOM FOR SPRTLIST.68K
-                move.l  #46120,d3              ; значение ROOM FOR SPRTLIST.68K
+                move.w  #CHEAT_STAT_SPRTLIST_Y,d1                ; Y значения ROOM FOR SPRTLIST.68K
+                move.l  #CHEAT_STAT_SPRTLIST,d3              ; значение ROOM FOR SPRTLIST.68K
                 bsr.w   write_5x_value
                 move.w  #CHEAT_STATS_X,d0                ; X значения MAX TILES TO MAKE MAP
-                move.w  #$13,d1                ; Y значения MAX TILES TO MAKE MAP
-                move.l  #1024,d3               ; значение MAX TILES TO MAKE MAP
+                move.w  #CHEAT_STAT_MAP_TILES_Y,d1                ; Y значения MAX TILES TO MAKE MAP
+                move.l  #CHEAT_STAT_MAP_TILES,d3               ; значение MAX TILES TO MAKE MAP
                 bsr.w   write_4x_value
                 move.w  #CHEAT_REGION_X,d0
                 move.w  #CHEAT_REGION_Y,d1
@@ -112,7 +112,7 @@ cheat_menu_set_d0_to_hex18_3:           ; CODE XREF: cheat_menu+162   j
 cheat_menu_call_wait_for_vblank:        ; CODE XREF: cheat_menu+236   j
                                         ; cheat_menu+244   j ...
                 bsr.w   wait_for_vblank
-                addq.b  #1,(frame_counter).l
+                addq.b  #FRAME_COUNTER_STEP,(frame_counter).l
                 move.b  (frame_counter).l,d0
                 andi.w  #FRAME_MOD_32_MASK,d0
                 bne.s   cheat_menu_call_is_joypad_button_up
@@ -129,7 +129,7 @@ cheat_menu_call_is_joypad_button_up:    ; CODE XREF: cheat_menu+1B4   j
                 bne.s   cheat_menu_call_is_joypad_button_down
                 tst.b   (cheat_cursor_position).l
                 beq.s   cheat_menu_call_is_joypad_button_start
-                subq.b  #1,(cheat_cursor_position).l
+                subq.b  #CHEAT_CURSOR_STEP,(cheat_cursor_position).l
                 bra.w   cheat_menu_call_write_cheat_menu_cursor
 ; ---------------------------------------------------------------------------
 cheat_menu_call_is_joypad_button_down:  ; CODE XREF: cheat_menu+1DE   j
@@ -137,7 +137,7 @@ cheat_menu_call_is_joypad_button_down:  ; CODE XREF: cheat_menu+1DE   j
                 bne.s   cheat_menu_call_is_joypad_button_start
                 cmpi.b  #CHEAT_CURSOR_LAST,(cheat_cursor_position).l
                 beq.s   cheat_menu_call_is_joypad_button_start
-                addq.b  #1,(cheat_cursor_position).l
+                addq.b  #CHEAT_CURSOR_STEP,(cheat_cursor_position).l
                 bra.w   cheat_menu_call_write_cheat_menu_cursor
 ; ---------------------------------------------------------------------------
 cheat_menu_call_is_joypad_button_start:  ; CODE XREF: cheat_menu+1E6   j
@@ -175,7 +175,7 @@ cheat_menu_call_is_joypad_button_a_2:   ; CODE XREF: cheat_menu+224   j
                 bsr.w   is_joypad_button_b
                 bne.w   cheat_menu_call_wait_for_vblank
                 move.b  (selectedLevelOption).l,d0
-                addq.b  #1,d0
+                addq.b  #CHEAT_LEVEL_STEP,d0
                 cmpi.b  #CHEAT_LEVEL_COUNT,d0
                 bcs.s   cheat_menu_write_selectedleveloption
                 clr.b   d0
@@ -186,7 +186,7 @@ cheat_menu_write_selectedleveloption:   ; CODE XREF: cheat_menu+27E   j
 ; ---------------------------------------------------------------------------
 cheat_menu_load_selectedleveloption_into_d0:  ; CODE XREF: cheat_menu+268   j
                 move.b  (selectedLevelOption).l,d0
-                subq.b  #1,d0
+                subq.b  #CHEAT_LEVEL_STEP,d0
                 cmpi.b  #CHEAT_LEVEL_COUNT,d0
                 bcs.s   cheat_menu_write_selectedleveloption_2
                 move.b  #CHEAT_LEVEL_LAST,d0

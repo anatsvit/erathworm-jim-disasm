@@ -1,5 +1,5 @@
 whip_to_green_goose_caterpillar:                             ; DATA XREF: ROM:0000397C   o
-                move.w  #$600,d7
+                move.w  #LARVA_HIT_SPEED_X,d7
                 tst.b   (is_jim_left_direction).l
                 beq.s   whip_to_green_goose_caterpillar_write_hex18_a2_mem
                 neg.w   d7

@@ -24,8 +24,8 @@ load_sprite_struct:                     ; CODE XREF: jim_fire:load_jim_shot_hitb
                 move.b  (a6)+,OBJ_HEALTH_OFFSET(a5)     ; health
                 move.b  (a6)+,OBJ_FLAGS_OFFSET(a5)     ; obj_flags
                 move.b  (a6)+,OBJ_DRAW_FLAGS_OFFSET(a5)     ; draw_flags
-                clr.b   8(a5)
-                addq.l  #1,a6           ; skipped_1
+                clr.b   OBJ_SLOPE_ID_OFFSET(a5)
+                addq.l  #OBJ_TEMPLATE_PAD_BYTES,a6           ; skipped_1
                 move.b  (a6)+,OBJ_FLIP_X_OFFSET(a5)     ; flip_x
                 move.l  (a6)+,OBJ_MOVE_PTR_OFFSET(a5)    ; move_script
                 clr.b   19(a5)
@@ -47,12 +47,12 @@ load_sprite_struct:                     ; CODE XREF: jim_fire:load_jim_shot_hitb
                 move.b  (a6)+,OBJ_BEHAVIOR_OFFSET(a5)    ; behavior_flags
                 clr.b   OBJ_ACTIVITY_OFFSET(a5)
                 clr.l   OBJ_LINK_PTR_OFFSET(a5)
-                addq.l  #1,a6           ; skipped_2
+                addq.l  #OBJ_TEMPLATE_PAD_BYTES,a6           ; skipped_2
                 move.l  (a6)+,OBJ_UPDATE_PROC_OFFSET(a5)    ; update_proc
-                clr.b   70(a5)
+                clr.b   OBJ_ATTACH_FLAGS_OFFSET(a5)
                 clr.l   72(a5)
                 clr.w   80(a5)
                 clr.w   82(a5)
-                clr.b   84(a5)
+                clr.b   OBJ_JIM_CONTACT_OFFSET(a5)
                 rts
 ; End of function load_sprite_struct

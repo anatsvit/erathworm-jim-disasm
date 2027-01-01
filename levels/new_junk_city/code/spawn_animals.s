@@ -45,7 +45,7 @@ minicow_check_spawned:                             ; CODE XREF: spawn_minicow_to
                 pea     (GEMS_ID_COW).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 minicow_set_position:                             ; CODE XREF: spawn_minicow_to_right+2A   j
                 move.w  (sp)+,d7
@@ -68,7 +68,7 @@ spawn_crow_dragging:                             ; DATA XREF: ROM:00005260   o
                 beq.s   spawn_crow_dragging_restore_registers
                 lea     (object_crow_dragging).l,a6
                 jsr     spawn_object_call_find_free_obj_slot_ad06(pc)
-                move.b  #5,$47(a5)
+                move.b  #DRAGGING_CROW_INIT_VALUE,CROW_INIT_FIELD_OFFSET(a5)
 spawn_crow_dragging_restore_registers:  ; CODE XREF: spawn_crow_dragging+C   j
                 movem.l (sp)+,d0-d1/a5
                 rts
@@ -77,6 +77,6 @@ spawn_crow_dragging_restore_registers:  ; CODE XREF: spawn_crow_dragging+C   j
 spawn_crow:                             ; DATA XREF: ROM:00005264   o
                 lea     (object_crow).l,a6
                 jsr     spawn_object_call_find_free_obj_slot_ad06(pc)
-                move.b  #$3E,$47(a5) ; '>'
+                move.b  #CROW_INIT_VALUE,CROW_INIT_FIELD_OFFSET(a5) ; '>'
                 rts
 ; End of function spawn_crow

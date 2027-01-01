@@ -139,7 +139,7 @@ activity_thorn_clear_is_jim_jumping:    ; CODE XREF: activity_thorn+20   j
                 cmpi.b  #JIM_STATE_HIT,(jim_state).l ; '>'
                 beq.s   locret_24E390
                 jsr     damage_jim_10(pc)
-                cmpi.b  #$3F,(activity_id_under_jim).l ; '?'
+                cmpi.b  #THORN_EXTRA_DAMAGE_FIRST,(activity_id_under_jim).l ; '?'
                 bcs.s   activity_thorn_call_damage_jim_10_invul
                 jsr     damage_jim_10(pc)
                 cmpi.b  #DIFF_PRACTICE,(difficulty_level).l

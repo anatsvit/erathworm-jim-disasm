@@ -10,7 +10,7 @@ spawn_submarine:                             ; DATA XREF: ROM:00005514   o
                 lea     (obj_submarine).l,a6
                 jsr     spawn_object(pc)
                 bne.w   spawn_submarine_restore_registers_2
-                clr.b   $50(a5)
+                clr.b   SUB_DAMAGE_STAGE_OFFSET(a5)
                 move.l  a5,(submarine_obj_ptr).l
                 move.l  a1,-(sp)
                 movea.l a5,a1

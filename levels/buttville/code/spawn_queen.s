@@ -8,7 +8,7 @@ spawn_queen_boss:                             ; DATA XREF: ROM:000054C8   o
                 pea     (GEMS_ID_BTVILLEH).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 spawn_queen_boss_object:                             ; CODE XREF: spawn_queen_boss+14   j
                 lea     (object_queen_boss).l,a6

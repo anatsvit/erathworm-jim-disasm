@@ -49,7 +49,7 @@ collision_with_hamster_use_anim_hamster_run:  ; CODE XREF: collision_with_hamste
                 pea     (GEMS_ID_JIM_SPEED).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 collision_with_hamster_clear_jim_move_script_ptr:  ; CODE XREF: collision_with_hamster+D6   j
                 clr.l   (jim_move_script_ptr).l

@@ -65,7 +65,7 @@ scmd_0e_jim_default_anim_test_is_jim_ropejumper:  ; CODE XREF: scmd_0E_jim_defau
                 tst.b   (is_jim_ropejumper).l
                 beq.s   scmd_0e_jim_default_anim_address_of_anim_jim_idle
                 lea     (anim_jim_ropejumper).l,a2
-                move.b  #0,(jim_state).l
+                move.b  #JIM_STATE_ROPEJUMP_DEFAULT,(jim_state).l
                 rts
 ; ---------------------------------------------------------------------------
 scmd_0e_jim_default_anim_address_of_anim_jim_idle:  ; CODE XREF: scmd_0E_jim_default_anim+E8   j

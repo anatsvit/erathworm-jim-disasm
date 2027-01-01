@@ -44,7 +44,7 @@ fire_to_chicken_boss_load_frame_counter_into_d7:  ; CODE XREF: fire_to_chicken_b
                 pea     (GEMS_ID_RICOCHET).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 locret_2558C2:                          ; CODE XREF: fire_to_chicken_boss+52   j
                                         ; fire_to_chicken_boss+86   j ...
@@ -64,7 +64,7 @@ fire_to_chicken_boss_set_teleport_request_after_chicken_boss:  ; CODE XREF: fire
                 pea     (GEMS_ID_RUMBLE).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 locret_255906:                          ; CODE XREF: fire_to_chicken_boss+D6   j
                 rts

@@ -18,11 +18,11 @@ whip_to_bee_generator:                             ; DATA XREF: ROM:000039D0   o
                 rts
 ; ---------------------------------------------------------------------------
 start_bee_home_break:                             ; CODE XREF: fire_to_bee_generator+22   j
-                move.w  #$FC00,OBJ_SPEED_Y_OFFSET(a2)
+                move.w  #BEE_HOME_BREAK_SPEED_Y,OBJ_SPEED_Y_OFFSET(a2)
                 move.l  #anim_bee_home_break_loop,OBJ_ANIM_PTR_OFFSET(a2)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 move.l  #bee_generator_break,OBJ_MOVE_PTR_OFFSET(a2)
                 clr.b   OBJ_MOVE_DELAY_OFFSET(a2)
-                move.b  #1,OBJ_FLAGS_OFFSET(a2)
+                move.b  #OBJ_GROUND_STOP_MASK,OBJ_FLAGS_OFFSET(a2)
                 rts
 ; End of function fire_to_bee_generator

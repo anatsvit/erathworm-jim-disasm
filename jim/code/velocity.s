@@ -40,7 +40,7 @@ apply_jim_velocity_and_drag_negate_d0:  ; CODE XREF: apply_jim_velocity_and_drag
                 tst.b   (is_wall_left).l
                 bne.s   apply_jim_velocity_and_drag_clear_jim_delta_x_speed
                 move.b  (jim_delta_x_speed).l,d0
-                addq.b  #1,d0
+                addq.b  #NEGATIVE_SPEED_BYTE_ADJUST,d0
                 ext.w   d0
                 add.w   d0,(jim_collider_x).l
 apply_jim_velocity_and_drag_add_hex28_jim_delta_x_speed:  ; CODE XREF: apply_jim_velocity_and_drag+72   j
@@ -65,7 +65,7 @@ apply_jim_velocity_and_drag_negate_d0_2:  ; CODE XREF: apply_jim_velocity_and_dr
                 tst.b   (is_wall_up).l
                 bne.s   apply_jim_velocity_and_drag_test_sound_fx_enable
                 move.b  (jim_y_speed).l,d0
-                addq.b  #1,d0
+                addq.b  #NEGATIVE_SPEED_BYTE_ADJUST,d0
                 ext.w   d0
                 add.w   d0,(jim_collider_y).l
                 addi.w  #JIM_DRAG_Y,(jim_y_speed).l ; '<'
@@ -78,7 +78,7 @@ apply_jim_velocity_and_drag_test_sound_fx_enable:  ; CODE XREF: apply_jim_veloci
                 pea     (GEMS_ID_JIM_HIT).w                 ; Удар головой об потолок
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 apply_jim_velocity_and_drag_clear_is_jim_jumping:  ; CODE XREF: apply_jim_velocity_and_drag+F8   j
                 clr.b   (is_jim_jumping).l
@@ -100,7 +100,7 @@ apply_jim_velocity_and_drag_load_jim_delta_x_speed_into_d0_2:  ; CODE XREF: appl
                 bmi.s   apply_jim_velocity_and_drag_compare_jim_x_with_hex94
                 cmpi.w  #JIM_DRAG_X,d0 ; '('
                 bcs.s   apply_jim_velocity_and_drag_clear_jim_delta_x_speed_2
-                cmpi.w  #$27B,(jim_x).l
+                cmpi.w  #CHICKEN_ARENA_END_X,(jim_x).l
                 bcc.s   apply_jim_velocity_and_drag_sub_hex28_jim_delta_x_speed_2
                 move.b  (jim_delta_x_speed).l,d0
                 ext.w   d0
@@ -115,13 +115,13 @@ apply_jim_velocity_and_drag_clear_jim_delta_x_speed_2:  ; CODE XREF: apply_jim_v
                 bra.s   apply_jim_velocity_and_drag_load_jim_y_speed_into_d0_2
 ; ---------------------------------------------------------------------------
 apply_jim_velocity_and_drag_compare_jim_x_with_hex94:  ; CODE XREF: apply_jim_velocity_and_drag+144   j
-                cmpi.w  #$94,(jim_x).l
+                cmpi.w  #CHICKEN_ARENA_MIN_X,(jim_x).l
                 bcs.s   apply_jim_velocity_and_drag_add_hex28_jim_delta_x_speed_2
                 neg.w   d0
                 cmpi.w  #JIM_DRAG_X,d0 ; '('
                 bcs.s   apply_jim_velocity_and_drag_clear_jim_delta_x_speed_2
                 move.b  (jim_delta_x_speed).l,d0
-                addq.b  #1,d0
+                addq.b  #NEGATIVE_SPEED_BYTE_ADJUST,d0
                 ext.w   d0
                 add.w   d0,(jim_collider_x).l
 apply_jim_velocity_and_drag_add_hex28_jim_delta_x_speed_2:  ; CODE XREF: apply_jim_velocity_and_drag+17E   j
@@ -131,7 +131,7 @@ apply_jim_velocity_and_drag_load_jim_y_speed_into_d0_2:  ; CODE XREF: apply_jim_
                 move.w  (jim_y_speed).l,d0
                 beq.w   locret_246D10
                 bmi.s   apply_jim_velocity_and_drag_compare_jim_collider_y_with_hex120
-                cmpi.w  #$1C0,(jim_collider_y).l
+                cmpi.w  #CHICKEN_JIM_MAX_Y,(jim_collider_y).l
                 bcc.s   apply_jim_velocity_and_drag_sub_hex3c_jim_y_speed
                 cmpi.w  #JIM_DRAG_Y,d0 ; '<'
                 bcs.w   apply_jim_velocity_and_drag_clear_jim_y_speed_2
@@ -143,13 +143,13 @@ apply_jim_velocity_and_drag_sub_hex3c_jim_y_speed:  ; CODE XREF: apply_jim_veloc
                 bra.s   locret_246D10
 ; ---------------------------------------------------------------------------
 apply_jim_velocity_and_drag_compare_jim_collider_y_with_hex120:  ; CODE XREF: apply_jim_velocity_and_drag+1AA   j
-                cmpi.w  #$120,(jim_collider_y).l
+                cmpi.w  #CHICKEN_JIM_MIN_Y,(jim_collider_y).l
                 bcs.s   apply_jim_velocity_and_drag_add_hex3c_jim_y_speed
                 neg.w   d0
                 cmpi.w  #JIM_DRAG_Y,d0 ; '<'
                 bcs.s   apply_jim_velocity_and_drag_clear_jim_y_speed_2
                 move.b  (jim_y_speed).l,d0
-                addq.b  #1,d0
+                addq.b  #NEGATIVE_SPEED_BYTE_ADJUST,d0
                 ext.w   d0
                 add.w   d0,(jim_collider_y).l
 apply_jim_velocity_and_drag_add_hex3c_jim_y_speed:  ; CODE XREF: apply_jim_velocity_and_drag+1DE   j

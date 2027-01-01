@@ -30,7 +30,7 @@ bucket_boss_check_pose:                             ; CODE XREF: update_bucket_b
                 lea     (bucket_boss_part_anims).l,a4
                 clr.w   d4
                 move.b  (a0)+,d4
-                subq.b  #1,d4
+                subq.b  #BOSS_PART_COUNT_SUB,d4
                 lea     (obj_01).l,a5
 bucket_boss_apply_pose_loop:                             ; CODE XREF: update_bucket_boss+F4   j
                 clr.w   d7
@@ -91,7 +91,7 @@ bucket_boss_move_parts:                             ; CODE XREF: update_bucket_b
                 lea     (bucket_boss_pose_01).l,a0
                 clr.w   d4
                 move.b  (a0),d4
-                subq.b  #1,d4
+                subq.b  #BOSS_PART_COUNT_SUB,d4
                 lea     (obj_01).l,a5
                 move.b  OBJ_DELTA_X_OFFSET(a1),d6
                 ext.w   d6

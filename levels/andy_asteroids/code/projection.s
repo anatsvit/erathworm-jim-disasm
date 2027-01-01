@@ -51,9 +51,9 @@ project_tunnel_obj_shift_right_8_d2:    ; CODE XREF: project_tunnel_obj+6A   j
                 move.w  d2,OBJ_Y_OFFSET(a1)        ; экранный Y = точка схода + смещение
                 move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d0      ; мёртвый код: d7 затирается movem в конце
                 bmi.s   project_tunnel_obj_clear_bit_5_in_7_a1_mem
-                cmpi.w  #$800,d0
+                cmpi.w  #TUNNEL_DIST_END_EXCL,d0
                 bcc.s   project_tunnel_obj_clear_bit_5_in_7_a1_mem
-                lsr.w   #4,d0
+                lsr.w   #TUNNEL_DIST_INDEX_SHIFT,d0
                 add.w   d0,d0
                 lea     (word_6926).w,a0
                 move.w  (a0,d0.w),d7

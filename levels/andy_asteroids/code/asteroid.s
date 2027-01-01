@@ -62,18 +62,18 @@ collision_with_asteroid_test_super_bubble_timer:  ; CODE XREF: collision_with_as
                 pea     (GEMS_ID_RUMBLE_2).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 collision_with_asteroid_call_damage_jim_10_invul:  ; CODE XREF: collision_with_asteroid+94   j
                 jsr     (damage_jim_10_invul).l
-                move.b  #1,(andy_flight_speed).l
-                move.w  #$FFFF,(andy_asteroid_hit_active).l
+                move.b  #ANDY_ASTEROID_HIT_SPEED,(andy_flight_speed).l
+                move.w  #ANDY_ASTEROID_HIT_ACTIVE_WORD,(andy_asteroid_hit_active).l
                 clr.w   (andy_side_speed).l
                 move.l  #anim_andy_asteroid_hit_1,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 move.w  (jim_tunnel_angle).l,d7
-                subi.w  #$3000,d7
-                cmpi.w  #$2000,d7
+                subi.w  #ANDY_ASTEROID_HIT_ANGLE_START,d7
+                cmpi.w  #ANDY_ASTEROID_HIT_ANGLE_WIDTH,d7
                 bcs.s   locret_2589DC
                 move.l  #anim_andy_asteroid_hit_2,(jim_anim_offset).l
 locret_2589DC:                          ; CODE XREF: collision_with_asteroid+6   j
@@ -87,7 +87,7 @@ collision_with_asteroid_test_sound_fx_enable:  ; CODE XREF: collision_with_aster
                 pea     (GEMS_ID_DESTROY).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 locret_258A00:                          ; CODE XREF: collision_with_asteroid+FE   j
                 rts

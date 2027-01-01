@@ -46,7 +46,7 @@ andy_level_init_set_vanish_point_x_to_hexb0:  ; CODE XREF: andy_level_init+A   j
 andy_level_init_loop_write_a1_mem:      ; CODE XREF: andy_level_init+A2   j
                 move.l  (a0)+,(a1)+
                 dbf     d4,andy_level_init_loop_write_a1_mem
-                lea     ((andy_palette+$10)).l,a0
+                lea     ((andy_palette+ANDY_PALETTE_OFFSET)).l,a0
                 lea     (unk_FFB4A4).l,a1
                 move.w  #ANDY_PALETTE_LONGS_DBF,d0
 andy_level_init_loop_write_a1_mem_2:    ; CODE XREF: andy_level_init+B8   j
@@ -96,7 +96,7 @@ andy_race_init_clear_andy_track_stack_pos:  ; CODE XREF: andy_race_init+56   j
                 bne.s   andy_race_init_call_find_free_obj_slot_ad06
                 lea     (object_rocket_flame).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.b  #3,$46(a5)
+                move.b  #ATTACH_JIM_XY_FLAGS,OBJ_ATTACH_FLAGS_OFFSET(a5)
 andy_race_init_call_find_free_obj_slot_ad06:  ; CODE XREF: andy_race_init+B8   j
                 jsr     find_free_obj_slot_ad06(pc)
                 bne.s   locret_250434

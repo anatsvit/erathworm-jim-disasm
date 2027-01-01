@@ -1,10 +1,10 @@
 random_in_range:                             ; CODE XREF: pete_level_events+30   p
                                         ; lvl5_chi_level_events+9A   p ...
                 movem.l d1-d3,-(sp)
-                addq.w  #1,d7
+                addq.w  #RANDOM_RANGE_INCLUSIVE_ADD,d7
                 move.l  (random_seed).l,d1
                 move.l  d1,d2
-                addq.l  #7,d2
+                addq.l  #RANDOM_SEED_INCREMENT,d2
                 add.l   d1,d1
                 add.l   d1,d1
                 move.l  d1,d3
@@ -27,7 +27,7 @@ random_function:                             ; CODE XREF: intestinal_boss_random
                 movem.l d1-d3,-(sp)
                 move.l  (random_seed).l,d1
                 move.l  d1,d2
-                addq.l  #7,d2
+                addq.l  #RANDOM_SEED_INCREMENT,d2
                 add.l   d1,d1
                 add.l   d1,d1
                 move.l  d1,d3

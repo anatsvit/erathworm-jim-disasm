@@ -22,11 +22,11 @@ spawn_column_right_set_spawn_offset_y_to_hexf0:  ; CODE XREF: spawn_column_left+
                 move.w  #MAP_COLUMN_DBF,d4
 spawn_column_right_load_a0_mem_into_d2:  ; CODE XREF: spawn_column_right+72   j
                 move.w  (a0),d2
-                lsr.w   #1,d2
+                lsr.w   #SPAWN_BLOCK_INDEX_SHIFT,d2
                 move.b  (a2,d2.w),d1
                 beq.s   spawn_column_right_add_d5_a0
                 move.b  d1,d3
-                andi.w  #$FF,d1
+                andi.w  #SPAWN_ID_BYTE_MASK,d1
                 add.w   d1,d1
                 add.w   d1,d1
                 movea.l (a1,d1.w),a4    ; Zadampil

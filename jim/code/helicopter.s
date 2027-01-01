@@ -34,7 +34,7 @@ check_jim_heli_hover_timer:                             ; CODE XREF: handle_jim_
                 beq.s   locret_24690A
 apply_jim_heli_hover:                             ; CODE XREF: handle_jim_heli_hover+82   j
                 move.b  #HELI_AIR_TIMER,(jim_timer_in_air).l ; '4'
-                subq.b  #1,(heli_hover_frames).l
+                subq.b  #TIMER_COUNTDOWN_STEP,(heli_hover_frames).l
                 move.w  #HELI_SPEED_Y,(jim_y_speed).l
                 rts
 ; ---------------------------------------------------------------------------

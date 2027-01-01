@@ -17,7 +17,7 @@ andy_count_track_segs_compare_d0_with_2:  ; CODE XREF: andy_count_track_segs+1A 
                 bne.s   andy_count_track_segs_compare_d0_with_3
                 move.l  a0,-(sp)
                 move.l  a0,d0
-                move.w  2(a0),d0        ; A0 USE IN Andy asteroids
+                move.w  ANDY_CALL_TARGET_OFFSET(a0),d0        ; A0 USE IN Andy asteroids
                 movea.l d0,a0
                 bra.s   andy_count_track_segs_loop_load_a0_mem_into_d0
 ; ---------------------------------------------------------------------------
@@ -46,7 +46,7 @@ andy_count_track_segs_compare_d0_with_8:  ; CODE XREF: andy_count_track_segs+4C 
 andy_count_track_segs_add_2_a0:         ; CODE XREF: andy_count_track_segs+E   j
                                         ; andy_count_track_segs+14   j
                 addq.w  #ANDY_TRACK_WORD_BYTES,a0
-                addq.w  #1,(andy_track_seg_total).l
+                addq.w  #ANDY_TRACK_SEGMENT_STEP,(andy_track_seg_total).l
                 bra.s   andy_count_track_segs_loop_load_a0_mem_into_d0
 ; ---------------------------------------------------------------------------
 locret_250498:                          ; CODE XREF: andy_count_track_segs+56   j

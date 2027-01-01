@@ -23,7 +23,7 @@ chuck_hit_by_box:                             ; CODE XREF: fire_to_chuck_boss+4 
                 pea     (GEMS_ID_CHUCK_3).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 resolve_chuck_box_damage:                             ; CODE XREF: fire_to_chuck_boss+42   j
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a1)

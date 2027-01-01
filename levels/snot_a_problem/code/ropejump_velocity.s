@@ -21,7 +21,7 @@ ropejump_apply_velocity_and_drag_negate_d0:  ; CODE XREF: ropejump_apply_velocit
                 cmpi.w  #ROPE_DRAG_X,d0 ; 'P'
                 bcs.s   ropejump_apply_velocity_and_drag_clear_jim_delta_x_speed
                 move.b  (jim_delta_x_speed).l,d0
-                addq.b  #1,d0
+                addq.b  #NEGATIVE_SPEED_BYTE_ADJUST,d0
                 ext.w   d0
                 add.w   d0,(jim_collider_x).l
                 addi.w  #ROPE_DRAG_X,(jim_delta_x_speed).l ; 'P'
@@ -43,7 +43,7 @@ ropejump_apply_velocity_and_drag_negate_d0_2:  ; CODE XREF: ropejump_apply_veloc
                 cmpi.w  #ROPE_DRAG_Y,d0 ; '<'
                 bcs.s   ropejump_apply_velocity_and_drag_clear_jim_y_speed
                 move.b  (jim_y_speed).l,d0
-                addq.b  #1,d0
+                addq.b  #NEGATIVE_SPEED_BYTE_ADJUST,d0
                 ext.w   d0
                 add.w   d0,(jim_collider_y).l
                 addi.w  #ROPE_DRAG_Y,(jim_y_speed).l ; '<'

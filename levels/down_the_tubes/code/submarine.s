@@ -49,19 +49,19 @@ collision_with_submarine_test_submarine_air_seconds_left:  ; CODE XREF: collisio
                                         ; collision_with_submarine+88   j ...
                 tst.w   (submarine_air_seconds_left).l
                 beq.s   collision_with_submarine_load_frame_counter_into_d7
-                subq.b  #1,(submarine_air_tick_timer).l
+                subq.b  #TIMER_COUNTDOWN_STEP,(submarine_air_tick_timer).l
                 bne.s   collision_with_submarine_load_frame_counter_into_d7
                 move.b  #SUBMARINE_AIR_TICK_PERIOD,(submarine_air_tick_timer).l ; 'A'
                 tst.b   (cheat_mode).l
                 bne.s   collision_with_submarine_load_frame_counter_into_d7
-                subq.w  #1,(submarine_air_seconds_left).l
+                subq.w  #SUB_AIR_SECOND_STEP,(submarine_air_seconds_left).l
                 bne.s   collision_with_submarine_load_frame_counter_into_d7
                 move.l  #anim_submarine_death,OBJ_ANIM_PTR_OFFSET(a1)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
 collision_with_submarine_load_frame_counter_into_d7:  ; CODE XREF: collision_with_submarine+DE   j
                                         ; collision_with_submarine+E6   j ...
                 move.b  (frame_counter).l,d7
-                andi.b  #$FF,d7
+                andi.b  #SUB_SOUND_FRAME_MASK,d7
                 bne.s   collision_with_submarine_test_is_jim_move_left
                 tst.b   (sound_fx_enable).l
                 beq.s   collision_with_submarine_test_is_jim_move_left
@@ -69,7 +69,7 @@ collision_with_submarine_load_frame_counter_into_d7:  ; CODE XREF: collision_wit
                 pea     (GEMS_ID_UFO).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 collision_with_submarine_test_is_jim_move_left:  ; CODE XREF: collision_with_submarine+116   j
                                         ; collision_with_submarine+11E   j
@@ -98,7 +98,7 @@ collision_with_submarine_call_submarine_show_air:  ; CODE XREF: collision_with_s
                 jsr     (submarine_show_air).l
                 clr.w   d7
                 move.b  (submarine_turbines_angle).l,d7
-                lsr.w   #1,d7
+                lsr.w   #SUB_TURBINE_ANGLE_SHIFT,d7
                 add.w   d7,d7
                 add.w   d7,d7
                 movem.l a0/a6,-(sp)
@@ -119,7 +119,7 @@ collision_with_submarine_compare_d6_with_hex300:  ; CODE XREF: collision_with_su
                 move.w  d6,OBJ_SPEED_X_OFFSET(a1)
 collision_with_submarine_load_2_a0_d7_mem_into_d6:  ; CODE XREF: collision_with_submarine+1B0   j
                                         ; collision_with_submarine+1B8   j ...
-                move.w  2(a0,d7.w),d6
+                move.w  SUB_THRUST_Y_OFFSET(a0,d7.w),d6
                 add.w   OBJ_SPEED_Y_OFFSET(a1),d6
                 bpl.s   collision_with_submarine_compare_d6_with_hex300_2
                 neg.w   d6

@@ -9,10 +9,10 @@ handle_map_view_mode:                             ; CODE XREF: andy_control_rock
                 bsr.w   save_respawn_point
                 cmpi.b  #LEVEL_ID_FOR_PETES_SAKE,(selectedLevelOption).l
                 bne.s   locret_246D8E
-                move.b  #$16,d0
+                move.b  #MAP_VIEW_PETE_SEARCH_FIRST,d0
                 bsr.w   find_obj_slot_by_id
                 beq.s   handle_map_view_mode_load_a5_into_a1
-                move.b  #$6A,d0 ; 'j'
+                move.b  #MAP_VIEW_PETE_SEARCH_SECOND,d0 ; 'j'
                 bsr.w   find_obj_slot_by_id
                 bne.s   handle_map_view_mode_address_of_object_pete
 handle_map_view_mode_load_a5_into_a1:   ; CODE XREF: handle_map_view_mode+3E   j

@@ -22,7 +22,7 @@ spawn_counterpoise_pair:                             ; CODE XREF: spawn_counterp
                 add.w   d4,OBJ_X_OFFSET(a5)
                 move.w  OBJ_X_OFFSET(a5),OBJ_X_OFFSET(a1)
                 move.w  OBJ_Y_OFFSET(a5),OBJ_Y_OFFSET(a1)
-                move.l  a5,$48(a1)
+                move.l  a5,PETE_PLATFORM_PTR_OFFSET(a1)
 spawn_counterpoise_return:                          ; CODE XREF: spawn_counterpoise+22   j
                                         ; spawn_counterpoise+28   j
                 rts

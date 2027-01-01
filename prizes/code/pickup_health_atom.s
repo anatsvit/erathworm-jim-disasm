@@ -10,7 +10,7 @@ pickup_health_atom:                             ; DATA XREF: ROM:00003728   o
                 pea     (SFX_PICKUP_ATOM).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 pickup_health_atom_add_5_health_buffer:  ; CODE XREF: pickup_health_atom+1E   j
                 addq.w  #HP_ATOM_BASE,(health_buffer).l

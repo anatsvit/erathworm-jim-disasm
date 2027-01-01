@@ -6,7 +6,7 @@ fire_to_lawyer:                             ; DATA XREF: ROM:00003888   o
                 pea     (GEMS_ID_RICOCHET).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 fire_to_lawyer_set_a2_mem_to_hex86:     ; CODE XREF: fire_to_lawyer+A   j
                 move.b  #OBJ_ID_GENERIC,(a2)
@@ -17,7 +17,7 @@ fire_to_lawyer_set_a2_mem_to_hex86:     ; CODE XREF: fire_to_lawyer+A   j
 
 
 whip_to_lawyer:                             ; DATA XREF: ROM:000039C4   o
-                move.b  #$30,(a2) ; '0'
+                move.b  #OBJ_ID_WHIPPED_LAWYER,(a2) ; '0'
                 move.l  #anim_lawyer_whipped,OBJ_ANIM_PTR_OFFSET(a2)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 rts
@@ -43,7 +43,7 @@ fire_to_lawyer_with_kill_load_frame_counter_into_d7:  ; CODE XREF: fire_to_lawye
                 pea     (GEMS_ID_RICOCHET).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 fire_to_lawyer_with_kill_use_anim_lawyer_shot_recovery:  ; CODE XREF: fire_to_lawyer_with_kill+2C   j
                 move.l  #anim_lawyer_shot_recovery,OBJ_ANIM_PTR_OFFSET(a2)

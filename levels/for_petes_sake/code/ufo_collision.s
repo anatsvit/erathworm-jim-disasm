@@ -5,7 +5,7 @@ collision_with_ufo:                             ; DATA XREF: ROM:0000368C   o
                 bne.w   locret_253CF4
                 tst.b   (ufo_bump_cooldown).l
                 beq.s   ufo_try_grab_jim
-                subq.b  #1,(ufo_bump_cooldown).l
+                subq.b  #TIMER_COUNTDOWN_STEP,(ufo_bump_cooldown).l
                 bra.w   locret_253CF4
 ; ---------------------------------------------------------------------------
 ufo_try_grab_jim:                             ; CODE XREF: collision_with_ufo+1C   j

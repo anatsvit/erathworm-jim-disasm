@@ -19,7 +19,7 @@ lvl5_chi_level_init:                             ; DATA XREF: ROM:0025BEAC   o
                 lea     (chicken_boss_part_anims).l,a1
                 clr.w   d4
                 move.b  (a0)+,d4
-                subq.b  #1,d4
+                subq.b  #BOSS_PART_COUNT_SUB,d4
                 lea     (obj_01).l,a5
 lvl5_chi_level_init_address_of_object_chicken_boss_part:  ; CODE XREF: lvl5_chi_level_init+D8   j
                 lea     (object_chicken_boss_part).l,a6

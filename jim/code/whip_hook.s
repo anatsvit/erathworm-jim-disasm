@@ -18,7 +18,7 @@ whip_to_hook:                             ; DATA XREF: ROM:00003930   o
                 clr.b   (jim_walking_direction).l
                 move.w  OBJ_Y_OFFSET(a2),d7
                 sub.w   (camera_y).l,d7
-                addi.w  #$3A,d7 ; ':'
+                addi.w  #JIM_SWING_OFFSET_Y,d7 ; ':'
                 move.w  d7,(jim_collider_y).l
                 tst.b   (is_jim_left_direction).l
                 bne.s   start_jim_hook_swing_left
@@ -26,7 +26,7 @@ whip_to_hook:                             ; DATA XREF: ROM:00003930   o
                 clr.b   (jim_obj_script_delay).l
                 move.w  OBJ_X_OFFSET(a2),d7
                 sub.w   (camera_x).l,d7
-                subi.w  #$50,d7 ; 'P'
+                subi.w  #JIM_SWING_OFFSET_X,d7 ; 'P'
                 move.w  d7,(jim_collider_x).l
 locret_2556E6:                          ; CODE XREF: whip_to_hook+8   j
                                         ; whip_to_hook+14   j ...
@@ -37,7 +37,7 @@ start_jim_hook_swing_left:                             ; CODE XREF: whip_to_hook
                 clr.b   (jim_obj_script_delay).l
                 move.w  OBJ_X_OFFSET(a2),d7
                 sub.w   (camera_x).l,d7
-                addi.w  #$50,d7 ; 'P'
+                addi.w  #JIM_SWING_OFFSET_X,d7 ; 'P'
                 move.w  d7,(jim_collider_x).l
                 rts
 ; End of function whip_to_hook

@@ -28,8 +28,8 @@ ropejump_adjust_vertical_position:                             ; CODE XREF: rope
                 cmpi.w  #$140,(camera_anchor_y).l
                 cmpi.w  #ROPEJUMP_ANCHOR_MIN_Y,(camera_anchor_y).l
                 beq.w   ropejump_adjust_vertical_position_test_is_jim_downing
-                subq.w  #1,(camera_anchor_y).l
-                subq.w  #1,(jim_collider_y).l
+                subq.w  #ROPEJUMP_VERTICAL_STEP,(camera_anchor_y).l
+                subq.w  #ROPEJUMP_VERTICAL_STEP,(jim_collider_y).l
                 bra.w   locret_25731E
 ; ---------------------------------------------------------------------------
 ropejump_adjust_vertical_position_test_is_jim_downing:  ; CODE XREF: ropejump_adjust_vertical_position+10   j
@@ -38,8 +38,8 @@ ropejump_adjust_vertical_position_test_is_jim_downing:  ; CODE XREF: ropejump_ad
                 beq.w   locret_25731E
                 cmpi.w  #ROPEJUMP_ANCHOR_MAX_Y,(camera_anchor_y).l
                 beq.w   locret_25731E
-                addq.w  #1,(camera_anchor_y).l
-                addq.w  #1,(jim_collider_y).l
+                addq.w  #ROPEJUMP_VERTICAL_STEP,(camera_anchor_y).l
+                addq.w  #ROPEJUMP_VERTICAL_STEP,(jim_collider_y).l
 locret_25731E:                          ; CODE XREF: ropejump_adjust_vertical_position+6   j
                                         ; ropejump_adjust_vertical_position+34   j ...
                 rts
@@ -57,7 +57,7 @@ ropejump_check_fall_death:                             ; CODE XREF: ropejump_con
                 movea.l a1,a5
                 lea     (object_bungee_splash).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.b  #$78,(jim_dead_enable).l ; 'x'
+                move.b  #BUNGEE_SPLASH_DEATH_TIMER,(jim_dead_enable).l ; 'x'
                 rts
 ; ---------------------------------------------------------------------------
 locret_25734C:                          ; CODE XREF: ropejump_check_fall_death+8   j

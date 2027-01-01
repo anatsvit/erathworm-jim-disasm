@@ -6,8 +6,8 @@ game_over_screen:                             ; CODE XREF: handle_jim_death_and_
                 clr.l   (bg_anim_data_ptr).l
                 clr.w   (bg_anim_data_size).l
                 bsr.w   reset_vscroll
-                move.w  #0,d2
-                move.w  #0,d3
+                move.w  #SCREEN_HSCROLL_RESET,d2
+                move.w  #SCREEN_HSCROLL_RESET,d3
                 bsr.w   set_hscroll
                 move.b  #LEVEL_ID_NEW_JUNK_CITY,(selectedLevelOption).l
                 clr.b   (invincibility_timer).l
@@ -16,7 +16,7 @@ game_over_screen:                             ; CODE XREF: handle_jim_death_and_
                 lea     (VRAM_PLANE_B_BASE).l,a1
                 bsr.w   pre_unpack_rnc
                 lea     (game_over_continue_ending_tiles_rnc).l,a0
-                lea     (0).w,a1
+                lea     (VRAM_PATTERN_START).w,a1
                 bsr.w   pre_unpack_rnc
                 bsr.w   run_first_frame
                 tst.b   (music_enable).l
@@ -25,7 +25,7 @@ game_over_screen:                             ; CODE XREF: handle_jim_death_and_
                 pea     (GEMS_ID_GAME_OVER).w                     ; Game over music (on Game over screen)
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 restore_respawn_point_address_of_game_over_palette:  ; CODE XREF: restore_respawn_point+E4   j
                 lea     (game_over_palette).l,a0
@@ -38,10 +38,10 @@ restore_respawn_point_address_of_game_over_palette:  ; CODE XREF: restore_respaw
                 pea     (GEMS_ID_JIM_SWEARS).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 restore_respawn_point_set_d4_to_hexef:  ; CODE XREF: restore_respawn_point+11A   j
-                move.w  #$EF,d4
+                move.w  #GAME_OVER_WAIT_DBF,d4
 restore_respawn_point_loop_push_d4:     ; CODE XREF: restore_respawn_point+162   j
                 move.w  d4,-(sp)
                 bsr.w   run_one_frame

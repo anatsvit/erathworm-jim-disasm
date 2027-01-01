@@ -13,7 +13,7 @@ write_char:                             ; CODE XREF: write_number_value_b:write_
                 swap    d1
                 move.l  d1,(VDP_CTRL).l
                 or.w    (font_params).l,d2
-                addi.w  #-$7840,d2
+                addi.w  #FONT_TILE_WORD_ADJUST,d2
                 move.w  d2,(VDP_DATA).l
                 movem.l (sp)+,d1/a0
                 movem.w (sp)+,d0/d2

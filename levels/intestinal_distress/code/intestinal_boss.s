@@ -18,7 +18,7 @@ fire_to_intestinal_boss_test_sound_fx_enable:  ; CODE XREF: fire_to_intestinal_b
                 pea     (GEMS_ID_CHUCK_2).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 fire_to_intestinal_boss_call_spawn_hit_effect:  ; CODE XREF: fire_to_intestinal_boss+38   j
                 jsr     spawn_hit_effect(pc)

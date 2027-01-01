@@ -27,7 +27,7 @@ collision_with_butt_crab_32:                             ; DATA XREF: ROM:000036
                 pea     (GEMS_ID_JIM_AAAH).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 collision_with_butt_crab_32_set_is_jim_blocked_by_enemy:  ; CODE XREF: collision_with_butt_crab_32+14   j
                 st      (is_jim_blocked_by_enemy).l

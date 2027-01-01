@@ -5,14 +5,14 @@ collision_with_chicken_boss_flying:                             ; DATA XREF: ROM
                 clr.w   d5
                 move.b  FRAME_RIGHT_OFFSET(a4),d5
                 add.w   d5,d7
-                lsr.w   #1,d7
+                lsr.w   #CHICKEN_FRAME_CENTER_SHIFT,d7
                 add.w   OBJ_X_OFFSET(a1),d7
                 clr.w   d6
                 move.b  FRAME_LEFT_OFFSET(a3),d6
                 clr.w   d5
                 move.b  FRAME_RIGHT_OFFSET(a3),d5
                 add.w   d5,d6
-                lsr.w   #1,d6
+                lsr.w   #CHICKEN_FRAME_CENTER_SHIFT,d6
                 add.w   (jim_x).l,d6
                 sub.w   d6,d7
                 beq.s   collision_with_chicken_boss_flying_clear_d7
@@ -36,14 +36,14 @@ collision_with_chicken_boss_flying_clear_d7:  ; CODE XREF: collision_with_chicke
                 clr.w   d5
                 move.b  FRAME_TOP_OFFSET(a4),d5
                 add.w   d5,d7
-                lsr.w   #1,d7
+                lsr.w   #CHICKEN_FRAME_CENTER_SHIFT,d7
                 add.w   OBJ_Y_OFFSET(a1),d7
                 clr.w   d6
                 move.b  FRAME_BOTTOM_OFFSET(a3),d6
                 clr.w   d5
                 move.b  FRAME_TOP_OFFSET(a3),d5
                 add.w   d5,d6
-                lsr.w   #1,d6
+                lsr.w   #CHICKEN_FRAME_CENTER_SHIFT,d6
                 add.w   (jim_y).l,d6
                 sub.w   d6,d7
                 beq.s   collision_with_chicken_boss_flying_set_d0_to_5

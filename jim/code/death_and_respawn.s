@@ -8,9 +8,9 @@ handle_jim_death_and_respawn:                             ; CODE XREF: game_main
 handle_jim_death_and_respawn_test_jim_dead_enable:  ; CODE XREF: handle_jim_death_and_respawn+6   j
                 tst.b   (jim_dead_enable).l
                 beq.w   locret_245CE4
-                cmpi.b  #$FF,(jim_dead_enable).l
+                cmpi.b  #JIM_DEATH_SKIP_COUNTDOWN,(jim_dead_enable).l
                 beq.s   handle_jim_death_and_respawn_clear_jim_dead_enable
-                subq.b  #1,(jim_dead_enable).l
+                subq.b  #TIMER_COUNTDOWN_STEP,(jim_dead_enable).l
                 bne.w   locret_245CE4
 handle_jim_death_and_respawn_clear_jim_dead_enable:  ; CODE XREF: handle_jim_death_and_respawn+2E   j
                 clr.b   (jim_dead_enable).l
@@ -69,7 +69,7 @@ handle_jim_death_and_respawn_test_cheat_mode:  ; CODE XREF: handle_jim_death_and
                 tst.b   (cheat_mode).l
                 bne.s   handle_jim_death_and_respawn_call_fade_palettes_to_black
                 move.b  (jim_lives_count).l,d0
-                subq.b  #1,d0
+                subq.b  #JIM_DEATH_LIFE_COST,d0
                 move.b  d0,(jim_lives_count).l
 handle_jim_death_and_respawn_call_fade_palettes_to_black:  ; CODE XREF: handle_jim_death_and_respawn+12C   j
                 jsr     (fade_palettes_to_black).l

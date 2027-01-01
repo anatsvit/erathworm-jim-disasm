@@ -9,7 +9,7 @@ collision_with_spring_platform:                             ; DATA XREF: ROM:000
                 move.w  OBJ_Y_OFFSET(a1),d5
                 sub.w   (camera_y).l,d5
                 clr.w   d6
-                move.b  $47(a1),d6
+                move.b  SPRING_HEIGHT_OFFSET(a1),d6
                 sub.w   d6,d5
                 move.w  d5,d6
                 sub.w   d7,d5
@@ -29,7 +29,7 @@ locret_2537DE:                          ; CODE XREF: collision_with_diamond+CA  
 collision_with_diamond_test_d5:         ; CODE XREF: collision_with_diamond+AE   j
                 tst.w   d5
                 bpl.s   diamond_jump_to_skip_platform_landing
-                tst.l   $48(a1)
+                tst.l   PLATFORM_LAUNCH_XY_OFFSET(a1)
                 beq.s   diamond_jump_to_skip_platform_landing
                 move.w  d6,(jim_collider_y).l
 diamond_jump_to_skip_platform_landing:  ; CODE XREF: collision_with_diamond+DC   j

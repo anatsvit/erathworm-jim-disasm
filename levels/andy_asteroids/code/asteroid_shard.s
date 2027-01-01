@@ -2,7 +2,7 @@ update_asteroid_shard:                             ; DATA XREF: ROM:object_aster
                 movem.l d0-d7/a0-a6,-(sp)
                 clr.w   d0
                 move.b  (andy_flight_speed).l,d0
-                addq.w  #8,d0
+                addq.w  #ANDY_SHARD_DIST_BONUS,d0
                 add.w   d0,OBJ_TUNNEL_DIST_OFFSET(a1)
                 move.w  OBJ_SPEED_X_OFFSET(a1),d0
                 add.w   d0,OBJ_TUNNEL_ANGLE_OFFSET(a1)

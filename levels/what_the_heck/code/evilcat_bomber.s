@@ -3,7 +3,7 @@ update_evil_cat_bomber:                             ; DATA XREF: ROM:object_evil
                 beq.s   update_evil_cat_bomber_load_2_a1_mem_into_d0
                 btst    #FRAME_PARITY_BIT,(frame_counter).l
                 beq.w   update_evil_cat_bomber_set_palette2_index_to_4
-                subq.b  #1,(stalactite_rain_cooldown).l
+                subq.b  #TIMER_COUNTDOWN_STEP,(stalactite_rain_cooldown).l
                 bra.w   update_evil_cat_bomber_set_palette2_index_to_4
 ; ---------------------------------------------------------------------------
 update_evil_cat_bomber_load_2_a1_mem_into_d0:  ; CODE XREF: update_evil_cat_bomber+6   j

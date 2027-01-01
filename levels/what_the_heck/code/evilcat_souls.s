@@ -73,7 +73,7 @@ whip_to_evil_cat_soul:                             ; DATA XREF: ROM:00003A24   o
                 beq.w   locret_259298
                 subq.b  #OBJ_HIT_DAMAGE_UNIT,OBJ_HEALTH_OFFSET(a2)
                 bne.w   locret_259298
-                addq.b  #1,(evil_cat_souls_killed).l
+                addq.b  #EVIL_CAT_SOUL_COUNT_STEP,(evil_cat_souls_killed).l
                 clr.b   (a2)
                 jsr     (free_obj_vram_a2).l
                 tst.b   (sound_fx_enable).l
@@ -82,7 +82,7 @@ whip_to_evil_cat_soul:                             ; DATA XREF: ROM:00003A24   o
                 pea     (GEMS_ID_CAT_MEOW).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 fire_to_evil_cat_soul_boss_call_find_free_obj_slot_ad06:  ; CODE XREF: fire_to_evil_cat_soul_boss+28   j
                 jsr     (find_free_obj_slot_ad06).l
@@ -103,7 +103,7 @@ fire_to_evil_cat_soul_boss_call_find_free_obj_slot_ad06:  ; CODE XREF: fire_to_e
                 bset    #OBJ_BEHAVIOR_BIT_FIRST_PASS,OBJ_BEHAVIOR_OFFSET(a5)
                 clr.w   d0
                 move.b  (evil_cat_souls_killed).l,d0
-                subq.w  #1,d0
+                subq.w  #EVIL_CAT_DIGIT_INDEX_SUB,d0
                 lsl.w   #EVIL_CAT_ANIM_PTR_SHIFT,d0
                 lea     (evilcat_soul_digit_anims).l,a6
                 move.l  (a6,d0.w),OBJ_ANIM_PTR_OFFSET(a5)

@@ -1,5 +1,5 @@
 push_jim_right_and_stop_walk:
-                addq.w  #8,(jim_collider_x).l
+                addq.w  #JIM_PUSH_RIGHT_STEP,(jim_collider_x).l
                 clr.w   (jim_walking_speed).l
                 rts
 ; End of function push_jim_right_and_stop_walk
@@ -42,7 +42,7 @@ activity_climbing_from_right:                             ; DATA XREF: ROM:00005
                 move.b  #JIM_STATE_LEDGE_GRAB,(jim_state).l ; 'E'
                 move.w  (jim_x).l,d7
                 andi.w  #MAP_BLOCK_ALIGN_MASK,d7
-                ori.w   #$F,d7
+                ori.w   #MAP_BLOCK_LOCAL_MASK,d7
                 sub.w   (camera_x).l,d7
                 move.w  d7,(jim_collider_x).l
                 move.w  (jim_y).l,d7
@@ -109,12 +109,12 @@ locret_24E5A4:                          ; CODE XREF: activity_climbing_from_left
 
 
 activity_push_left:                             ; DATA XREF: ROM:00005734   o
-                subi.w  #$50,(jim_delta_x_speed).l ; 'P'
+                subi.w  #JIM_PUSH_LEFT_DELTA,(jim_delta_x_speed).l ; 'P'
                 rts
 ; End of function activity_push_left
 
 
 activity_push_right:                             ; DATA XREF: ROM:00005730   o
-                addi.w  #$78,(jim_delta_x_speed).l ; 'x'
+                addi.w  #JIM_PUSH_RIGHT_DELTA,(jim_delta_x_speed).l ; 'x'
                 rts
 ; End of function activity_push_right

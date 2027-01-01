@@ -16,7 +16,7 @@ destroy_objects_except_jim_test_a1_mem:  ; CODE XREF: destroy_all_objects+A   j
                 beq.s   destroy_objects_except_jim_add_hex56_a1
                 clr.b   (a1)
                 bsr.w   free_obj_vram_a1
-                btst    #5,OBJ_FLAGS_OFFSET(a1)
+                btst    #OBJ_FLAG_BIT_RESTORE_SPAWNER,OBJ_FLAGS_OFFSET(a1)
                 beq.s   destroy_objects_except_jim_add_hex56_a1
                 move.b  OBJ_SPAWNER_ID_OFFSET(a1),d1
                 beq.s   destroy_objects_except_jim_add_hex56_a1

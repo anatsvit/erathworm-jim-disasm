@@ -21,17 +21,17 @@ fire_to_psycrow_hook_test_sound_fx_enable:  ; CODE XREF: fire_to_psycrow_hook+A 
                 pea     (GEMS_ID_RICOCHET).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 whip_to_psycrow_hook:                             ; CODE XREF: fire_to_psycrow_hook+1C   j
                                         ; DATA XREF: ROM:000039A0   o
-                move.w  #$600,d7
+                move.w  #PSYCROW_HOOK_SPEED_X,d7
                 tst.b   (is_jim_left_direction).l
                 beq.s   fire_to_psycrow_hook_write_hex18_a2_mem
                 neg.w   d7
 fire_to_psycrow_hook_write_hex18_a2_mem:  ; CODE XREF: fire_to_psycrow_hook+42   j
                 move.w  d7,OBJ_SPEED_X_OFFSET(a2)
-                move.w  #$F800,OBJ_SPEED_Y_OFFSET(a2)
+                move.w  #PSYCROW_HOOK_SPEED_Y,OBJ_SPEED_Y_OFFSET(a2)
                 move.b  #OBJ_ID_GENERIC,(a2)
                 move.b  #OBJ_GRAVITY_MASK,OBJ_FLAGS_OFFSET(a2) ; '@'
                 clr.l   OBJ_MOVE_PTR_OFFSET(a2)

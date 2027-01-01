@@ -49,7 +49,7 @@ spawn_butt_crab_debris:                             ; CODE XREF: fire_to_butt_cr
                 move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
                 move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
                 jsr     random_function(pc)
-                btst    #0,d0
+                btst    #BUTT_DEBRIS_FLIP_BIT,d0
                 beq.s   set_butt_crab_debris_velocity
                 st      OBJ_FLIP_X_OFFSET(a5)
 set_butt_crab_debris_velocity:                             ; CODE XREF: spawn_butt_crab_debris+32   j

@@ -20,7 +20,7 @@ teleport:                             ; CODE XREF: activity_teleport_toilet+A   
                 pea     (GEMS_ID_TELEPORT).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 activity_teleport_toilet_set_jim_obj_sprite_attr_to_hex6000:  ; CODE XREF: activity_teleport_toilet+160   j
                 move.w  #SAT_PALETTE_3,(jim_obj_sprite_attr).l
@@ -41,7 +41,7 @@ activity_teleport_toilet_loop_call_update_teleport_frame:  ; CODE XREF: activity
                 pea     (GEMS_ID_CH_TELEPRT).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 activity_teleport_toilet_loop_call_update_teleport_frame_2:  ; CODE XREF: activity_teleport_toilet+1BA   j
                                         ; activity_teleport_toilet+1E2   j
@@ -70,7 +70,7 @@ activity_teleport_toilet_save_registers:  ; CODE XREF: activity_teleport_toilet+
                 pea     (GEMS_ID_TELEPORT).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 activity_teleport_toilet_loop_call_update_teleport_frame_3:  ; CODE XREF: activity_teleport_toilet+23A   j
                                         ; activity_teleport_toilet+262   j
@@ -91,7 +91,7 @@ activity_teleport_toilet_loop_call_update_teleport_frame_3:  ; CODE XREF: activi
 
 update_teleport_frame:                  ; CODE XREF: activity_teleport_toilet:activity_teleport_toilet_loop_call_update_teleport_frame   p
                                         ; activity_teleport_toilet:activity_teleport_toilet_loop_call_update_teleport_frame_2   p ...
-                addq.b  #1,(frame_counter).l
+                addq.b  #FRAME_COUNTER_STEP,(frame_counter).l
                 jsr     (pause_handler).l
                 jsr     (update_jim_world_pos).l
                 jsr     update_objects_motion(pc)
@@ -128,16 +128,16 @@ load_teleport_destination:              ; CODE XREF: activity_teleport_toilet+1A
                 lea     (level_config).l,a6 ; Jim start X
                 adda.l  d1,a6
                 movea.l (teleport_data_offset).l,a4
-                addq.w  #2,a4
+                addq.w  #TELEPORT_HEADER_BYTES,a4
                 nop
-                move.w  0(a4),(camera_x).l
+                move.w  TELEPORT_CAMERA_X_OFFSET(a4),(camera_x).l
                 nop
-                move.w  0(a4),(view_map_x).l
-                move.w  4(a4),(jim_collider_x).l
+                move.w  TELEPORT_CAMERA_X_OFFSET(a4),(view_map_x).l
+                move.w  TELEPORT_JIM_X_OFFSET(a4),(jim_collider_x).l
                 move.w  #CAMERA_DEFAULT_ANCHOR_X,(camera_anchor_x).l
-                move.w  2(a4),(camera_y).l
-                move.w  2(a4),(view_map_y).l
-                move.w  6(a4),(jim_collider_y).l
+                move.w  TELEPORT_CAMERA_Y_OFFSET(a4),(camera_y).l
+                move.w  TELEPORT_CAMERA_Y_OFFSET(a4),(view_map_y).l
+                move.w  TELEPORT_JIM_Y_OFFSET(a4),(jim_collider_y).l
                 move.w  #CAMERA_DEFAULT_ANCHOR_Y,(camera_anchor_y).l
                 move.b  LEVEL_CFG_PLANE_B(a6),(level_map_on_plane_b).l
                 tst.l   LEVEL_CFG_BACKMAP_RNC(a6)
@@ -163,13 +163,13 @@ load_teleport_destination_write_bg_anim_data_ptr:  ; CODE XREF: load_teleport_de
                 move.b  LEVEL_CFG_LEFT_MASK(a6),(left_edge_mask_enabled).l
                 move.w  LEVEL_CFG_WIDTH(a6),d0
                 move.w  d0,(map_width).l
-                lsl.w   #1,d0
+                lsl.w   #MAP_BLOCK_WORD_SHIFT,d0
                 move.w  d0,(map_width_x2).l
-                lsl.w   #3,d0
+                lsl.w   #MAP_ROW_BYTES_TO_PIXELS_SHIFT,d0
                 move.w  d0,(map_width_x16).l
                 move.w  LEVEL_CFG_HEIGHT(a6),d0
                 move.w  d0,(map_height).l
-                lsl.w   #4,d0
+                lsl.w   #MAP_BLOCK_PIXEL_SHIFT,d0
                 move.w  d0,(map_height_x16).l
                 move.w  (map_width_x2).l,d0
                 mulu.w  (map_height).l,d0

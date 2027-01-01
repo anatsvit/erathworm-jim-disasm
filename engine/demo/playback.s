@@ -6,13 +6,13 @@ play_demo_input_frame:                             ; CODE XREF: game_main+2A2   
                 movea.l (demo_stream_ptr).l,a0
                 move.b  (a0)+,(demo_repeat_count).l
                 move.b  (a0)+,(demo_pad_state).l
-                addq.b  #1,(demo_repeat_count).l
+                addq.b  #DEMO_REPEAT_STEP,(demo_repeat_count).l
                 tst.b   (demo_pad_state).l
                 beq.s   play_demo_input_frame_clear_demo_repeat_count
                 move.l  a0,(demo_stream_ptr).l
 play_demo_input_frame_write_joypad_state:  ; CODE XREF: play_demo_input_frame+10   j
                 move.b  (demo_pad_state).l,(joypad_state).l
-                subq.b  #1,(demo_repeat_count).l
+                subq.b  #DEMO_REPEAT_STEP,(demo_repeat_count).l
 locret_24D608:                          ; CODE XREF: play_demo_input_frame+8   j
                 rts
 ; ---------------------------------------------------------------------------
@@ -30,7 +30,7 @@ play_demo_input_frame_clear_demo_repeat_count:  ; CODE XREF: play_demo_input_fra
                 mulu.w  #DEMO_ENTRY_SIZE,d7
                 lea     (demo_table).l,a0
                 move.l  (a0,d7.w),(demo_stream_ptr).l
-                move.b  4(a0,d7.w),(selectedLevelOption).l
+                move.b  DEMO_LEVEL_OFFSET(a0,d7.w),(selectedLevelOption).l
                 clr.b   (demo_repeat_count).l
                 movea.l (demo_stream_ptr).l,a0
                 move.w  (a0)+,(demo_start_jim_x).l
@@ -38,7 +38,7 @@ play_demo_input_frame_clear_demo_repeat_count:  ; CODE XREF: play_demo_input_fra
                 move.w  (a0)+,(demo_start_camera_x).l
                 move.w  (a0)+,(demo_start_camera_y).l
                 move.l  a0,(demo_stream_ptr).l
-                addq.w  #1,(demo_index).l
+                addq.w  #DEMO_INDEX_STEP,(demo_index).l
                 cmpi.w  #DEMO_COUNT,(demo_index).l
                 bne.w   play_demo_input_frame_call_enable_skip
                 clr.w   (demo_index).l

@@ -12,7 +12,7 @@ gems_dma_start_loop_test_bit_0_in_io_z80bus:  ; CODE XREF: gems_dma_start+16   j
                 move.w  #Z80_BUS_CMD_RELEASE,(IO_Z80BUS).l
                 tst.b   d0
                 beq.s   gems_dma_start_pop_sr
-                moveq   #$44,d0 ; 'D'
+                moveq   #GEMS_DMA_RETRY_DBF,d0 ; 'D'
 gems_dma_start_loop_loop_d0:            ; CODE XREF: gems_dma_start:gems_dma_start_loop_loop_d0   j
                 dbf     d0,gems_dma_start_loop_loop_d0
                 bra.s   gems_dma_start_set_io_z80bus_to_hex100
@@ -65,13 +65,13 @@ load_z80_driver:                        ; CODE XREF: gems_init+4   p
                 lea     (PATCH_TBL_Z80).l,a1
                 move.l  a1,d0
                 sub.l   a0,d0           ; Вычислить размер драйвера
-                subq.w  #1,d0
+                subq.w  #GEMS_DRIVER_SIZE_DBF_SUB,d0
                 lea     (Z80_RAM).l,a1
 write_to_z80:                           ; CODE XREF: load_z80_driver+2E   j
                 move.b  (a0)+,(a1)+     ; Запись драйвера в память Z80
                 dbf     d0,write_to_z80 ; Запись драйвера в память Z80
 fill_zeros_z80:                         ; CODE XREF: load_z80_driver+3C   j
-                move.b  #0,(a1)+        ; Оставшееся место заполнить нулями
+                move.b  #Z80_RAM_FILL_BYTE,(a1)+        ; Оставшееся место заполнить нулями
                 cmpa.l  #Z80_RAM_END_EXCL,a1
                 bne.s   fill_zeros_z80  ; Оставшееся место заполнить нулями
                 move    (sp)+,sr
@@ -101,7 +101,7 @@ gems_start_z80_loop_sub_1_d0:           ; CODE XREF: gems_start_z80+12   j
 init_cmd_fifo_z80:                      ; CODE XREF: gems_put_cbyte   p
                                         ; gems_put_ptr   p ...
                 movea.l (sp)+,a0
-                link    a6,#0
+                link    a6,#GEMS_LOCAL_BYTES
                 movem.l d1/a1,-(sp)
                 move    sr,-(sp)
                 move.l  a0,-(sp)
@@ -133,7 +133,7 @@ end_cmd_fifo_z80:                             ; CODE XREF: gems_put_cbyte+C   j
 put_cmd_start_to_fifo_z80:                             ; CODE XREF: gems_start_song:gems_com1arg   p
                                         ; gems_pause_all+6   p ...
                 move.b  #GEMS_FIFO_START,(a1,d1.w)
-                addq.b  #1,d1
+                addq.b  #GEMS_FIFO_WRITE_STEP,d1
                 andi.b  #GEMS_FIFO_INDEX_MASK,d1 ; '?'
 ; End of function put_cmd_start_to_fifo_z80
 
@@ -143,7 +143,7 @@ put_cmd_start_to_fifo_z80:                             ; CODE XREF: gems_start_s
 put_cmd_byte_to_fifo_z80:               ; CODE XREF: gems_put_cbyte+8   p
                                         ; gems_put_ptr+8   p ...
                 move.b  d0,(a1,d1.w)
-                addq.b  #1,d1
+                addq.b  #GEMS_FIFO_WRITE_STEP,d1
                 andi.b  #GEMS_FIFO_INDEX_MASK,d1 ; '?'   ; 3f - cmd fifo size, d1 = max(0x3f, d1)
                 move.b  d1,(a0)
                 rts
@@ -182,11 +182,11 @@ gems_put_ptr:                             ; CODE XREF: gems_init+20   p
 ; Attributes: bp-based frame
 ; gemsinit(patchbank, envbank, seqbank, sampbank)
 gems_init:                             ; CODE XREF: game_init+18   p
-arg_0           =  8
-arg_4           =  $C
-arg_8           =  $10
-arg_C           =  $14
-                link    a6,#0
+arg_0           =  GEMS_ARG_FIRST
+arg_4           =  GEMS_ARG_SECOND
+arg_8           =  GEMS_ARG_THIRD
+arg_C           =  GEMS_ARG_FOURTH
+                link    a6,#GEMS_LOCAL_BYTES
                 jsr     load_z80_driver(pc)
                 jsr     gems_start_z80(pc)
                 moveq   #$FFFFFFFF,d0
@@ -399,7 +399,7 @@ gems_read_mbox:
                 ori     #M68K_IRQ_MASK,sr
                 jsr     z80_bus_grab(pc) ; Захватить шины z80
                 moveq   #0,d0
-                move.b  $B(sp),d0
+                move.b  GEMS_MBOX_INDEX_STACK_OFFSET(sp),d0
                 lea     (Z80_MBOX_BASE).l,a0
                 move.b  (a0,d0.w),d0
                 jsr     z80_bus_release(pc)

@@ -15,7 +15,7 @@ show_level_title_screen:                             ; CODE XREF: game_main+10E 
                 jsr     load_hscroll_table(pc)
                 jsr     clear_plane_b(pc)
                 lea     (level_title_tiles_rnc).l,a0
-                lea     (0).w,a1
+                lea     (VRAM_PATTERN_START).w,a1
                 jsr     pre_unpack_rnc(pc)
                 lea     (level_title_map_rnc).l,a0
                 lea     (VRAM_PLANE_A_BASE).l,a1
@@ -42,10 +42,10 @@ show_level_title_screen:                             ; CODE XREF: game_main+10E 
                 pea     (GEMS_ID_NJ_CITY).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 show_level_title_screen_set_d4_to_hex12b:  ; CODE XREF: show_level_title_screen+B2   j
-                move.w  #$12B,d4
+                move.w  #LEVEL_TITLE_WAIT_DBF,d4
 show_level_title_screen_loop_push_d4:   ; CODE XREF: show_level_title_screen+E6   j
                                         ; show_level_title_screen+F2   j
                 move.w  d4,-(sp)

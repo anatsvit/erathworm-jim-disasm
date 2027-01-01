@@ -14,7 +14,7 @@ collision_with_space_suit:                             ; DATA XREF: ROM:00003788
                 pea     (GEMS_ID_WTR_PLOP).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 collision_with_space_suit_clear_naked_worm_enable:  ; CODE XREF: collision_with_space_suit+30   j
                 clr.b   (naked_worm_enable).l

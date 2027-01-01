@@ -8,7 +8,7 @@ collision_with_balance_platform:                             ; DATA XREF: ROM:00
                 btst    #OBJ_FLAG_BIT_INTERACTION,d0
                 beq.w   counterpoise_skip_landing
                 clr.l   d6
-                move.b  $47(a1),d6
+                move.b  BALANCE_TILT_OFFSET(a1),d6
                 subq.l  #BALANCE_TILT_MIN,d6
                 lsl.l   #BALANCE_ROW_SHIFT,d6
                 movea.l #balance_platform_height_tbl,a2
@@ -37,14 +37,14 @@ collision_with_balance_platform:                             ; DATA XREF: ROM:00
                 move.w  (jim_x).l,d7
                 cmp.w   OBJ_X_OFFSET(a1),d7
                 bcc.s   counterpoise_check_right_side
-                cmpi.b  #BALANCE_TILT_MAX,$47(a1)
+                cmpi.b  #BALANCE_TILT_MAX,BALANCE_TILT_OFFSET(a1)
                 beq.s   counterpoise_keep_tilt
                 move.l  #anim_counterpoise_left_down,OBJ_ANIM_PTR_OFFSET(a1)
                 clr.b   OBJ_MOVE_DELAY_OFFSET(a1)
                 bra.s   counterpoise_collision_return
 ; ---------------------------------------------------------------------------
 counterpoise_check_right_side:                             ; CODE XREF: collision_with_balance_platform+8E   j
-                cmpi.b  #BALANCE_TILT_MIN,$47(a1)
+                cmpi.b  #BALANCE_TILT_MIN,BALANCE_TILT_OFFSET(a1)
                 beq.s   counterpoise_keep_tilt
                 move.l  #anim_counterpoise_right_down,OBJ_ANIM_PTR_OFFSET(a1)
                 clr.b   OBJ_MOVE_DELAY_OFFSET(a1)

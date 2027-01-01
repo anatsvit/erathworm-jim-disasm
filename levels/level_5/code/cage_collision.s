@@ -16,7 +16,7 @@ collision_with_cage:                             ; DATA XREF: ROM:00003764   o
                 move.w  (jim_collider_y).l,d7
                 move.w  OBJ_Y_OFFSET(a1),d5
                 sub.w   (camera_y).l,d5
-                addi.w  #$1E,d5
+                addi.w  #CAGE_JIM_COLLIDER_Y,d5
                 move.w  d5,d6
                 cmp.w   d7,d5
                 beq.s   locret_2532F8

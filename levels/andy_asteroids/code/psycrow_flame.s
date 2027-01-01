@@ -2,7 +2,7 @@ update_psycrow_rocket_flame:                             ; DATA XREF: ROM:object
                 movem.l d0-d7/a0-a6,-(sp)
                 move.b  (obj_01_draw_flags).l,d0
                 move.b  d0,OBJ_DRAW_FLAGS_OFFSET(a1)
-                andi.b  #$20,d0 ; ' '
+                andi.b  #OBJ_DRAW_HIDDEN_MASK,d0 ; ' '
                 bne.w   update_psycrow_rocket_flame_clear_4_a1_mem
                 move.w  (obj_01_y).l,d0
                 move.w  d0,OBJ_Y_OFFSET(a1)
@@ -19,7 +19,7 @@ update_psycrow_rocket_flame_load_obj_01_flip_h_into_d0:  ; CODE XREF: update_psy
                 move.b  (obj_01_flip_h).l,d0
                 move.b  d0,OBJ_FLIP_X_OFFSET(a1)
                 move.b  (frame_mod6_counter).l,d0
-                lsr.b   #1,d0
+                lsr.b   #ANDY_FLAME_FRAME_SHIFT,d0
                 bne.s   update_psycrow_rocket_flame_clear_bit_5_in_7_a1_mem
                 bset    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a1)
                 bra.s   update_psycrow_rocket_flame_restore_registers
@@ -30,8 +30,8 @@ update_psycrow_rocket_flame_clear_bit_5_in_7_a1_mem:  ; CODE XREF: update_psycro
                 bne.s   update_psycrow_rocket_flame_address_of_psycrow_flame_scale_anims_front
                 lea     (psycrow_flame_scale_anims_side).w,a0
                 move.b  (frame_mod6_counter).l,d0
-                lsr.b   #1,d0
-                andi.b  #1,d0
+                lsr.b   #ANDY_FLAME_FRAME_SHIFT,d0
+                andi.b  #PSYCROW_FLAME_PHASE_MASK,d0
                 bne.s   update_psycrow_rocket_flame_clear_d0
                 lea     (psycrow_flame_scale_anims_side).w,a0
                 bra.s   update_psycrow_rocket_flame_clear_d0
@@ -39,8 +39,8 @@ update_psycrow_rocket_flame_clear_bit_5_in_7_a1_mem:  ; CODE XREF: update_psycro
 update_psycrow_rocket_flame_address_of_psycrow_flame_scale_anims_front:  ; CODE XREF: update_psycrow_rocket_flame+66   j
                 lea     (psycrow_flame_scale_anims_front).w,a0
                 move.b  (frame_mod6_counter).l,d0
-                lsr.b   #1,d0
-                andi.b  #1,d0
+                lsr.b   #ANDY_FLAME_FRAME_SHIFT,d0
+                andi.b  #PSYCROW_FLAME_PHASE_MASK,d0
                 bne.s   update_psycrow_rocket_flame_clear_d0
                 lea     (psycrow_flame_scale_anims_front).w,a0
 update_psycrow_rocket_flame_clear_d0:   ; CODE XREF: update_psycrow_rocket_flame+78   j

@@ -1,6 +1,6 @@
 game_main:                              ; CODE XREF: j_game_main   j
                 lea     (stack_top).l,sp
-                move    #$2000,sr
+                move    #SR_SUPERVISOR_IRQ_ON,sr
                 bsr.w   game_init
 game_main_call_reset_game_state:        ; CODE XREF: restore_respawn_point+16C   j
                                         ; show_continue_screen+198   j ...
@@ -65,7 +65,7 @@ game_main_clear_d0:                     ; CODE XREF: game_main+1C4   j
                 move.b  (byte_FFFDEB).l,d0
                 move.l  d0,-(sp)
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
 game_main_call_wait_all_buttons_released:  ; CODE XREF: game_main+194   j
                 bsr.w   wait_all_buttons_released
 game_main_loop_call_is_joypad_button_any:  ; CODE XREF: game_main+1B2   j
@@ -79,10 +79,10 @@ game_main_loop_call_is_joypad_button_any:  ; CODE XREF: game_main+1B2   j
 ; ---------------------------------------------------------------------------
 game_main_add_1_frame_counter:          ; CODE XREF: game_main+192   j
                                         ; game_main+1C2   j
-                addq.b  #1,(frame_counter).l
-                subq.b  #1,(frame_mod6_counter).l
+                addq.b  #FRAME_COUNTER_STEP,(frame_counter).l
+                subq.b  #FRAME_MOD6_COUNTDOWN_STEP,(frame_mod6_counter).l
                 bpl.s   game_main_call_pause_handler
-                move.b  #5,(frame_mod6_counter).l
+                move.b  #FRAME_MOD6_RELOAD,(frame_mod6_counter).l
 game_main_call_pause_handler:           ; CODE XREF: game_main+1D2   j
                 bsr.w   pause_handler
                 bsr.w   update_jim_world_pos

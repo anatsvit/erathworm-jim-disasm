@@ -15,7 +15,7 @@ update_chicken_boss:                             ; DATA XREF: ROM:object_chicken
                 lea     (chicken_boss_part_anims).l,a4
                 clr.w   d4
                 move.b  (a0)+,d4
-                subq.b  #1,d4
+                subq.b  #BOSS_PART_COUNT_SUB,d4
                 lea     (obj_01).l,a5
 update_chicken_boss_clear_d7:           ; CODE XREF: update_chicken_boss+C6   j
                 clr.w   d7
@@ -76,7 +76,7 @@ update_chicken_boss_save_registers:     ; CODE XREF: update_chicken_boss+8   j
                 lea     (chicken_boss_pose_01).l,a0
                 clr.w   d4
                 move.b  (a0),d4
-                subq.b  #1,d4
+                subq.b  #BOSS_PART_COUNT_SUB,d4
                 lea     (obj_01).l,a5
                 move.b  OBJ_DELTA_X_OFFSET(a1),d6
                 ext.w   d6
@@ -91,21 +91,21 @@ update_chicken_boss_loop_add_d6_2_a5_mem:  ; CODE XREF: update_chicken_boss+106 
 update_chicken_boss_test_is_chicken_boss_fight:  ; CODE XREF: update_chicken_boss+D4   j
                 tst.b   (is_chicken_boss_fight).l
                 bne.w   update_chicken_boss_compare_chicken_boss_anim_id_with_hexa
-                cmpi.b  #$83,OBJ_ACTIVITY_OFFSET(a1)
+                cmpi.b  #CHICKEN_ACTIVITY_A,OBJ_ACTIVITY_OFFSET(a1)
                 bne.s   update_chicken_boss_compare_hex3d_a1_mem_with_hex84
-                cmpi.b  #$F,(chicken_boss_anim_id).l
+                cmpi.b  #CHICKEN_ANIM_PRE_FIGHT_A,(chicken_boss_anim_id).l
                 beq.s   update_chicken_boss_compare_chicken_boss_anim_id_with_1
-                move.b  #$F,(chicken_boss_anim_id).l
+                move.b  #CHICKEN_ANIM_PRE_FIGHT_A,(chicken_boss_anim_id).l
                 move.l  #byte_1A4B98,OBJ_MOVE_PTR_OFFSET(a1)
                 clr.b   OBJ_MOVE_DELAY_OFFSET(a1)
                 bra.s   update_chicken_boss_compare_chicken_boss_anim_id_with_1
 ; ---------------------------------------------------------------------------
 update_chicken_boss_compare_hex3d_a1_mem_with_hex84:  ; CODE XREF: update_chicken_boss+11E   j
-                cmpi.b  #$84,OBJ_ACTIVITY_OFFSET(a1)
+                cmpi.b  #CHICKEN_ACTIVITY_B,OBJ_ACTIVITY_OFFSET(a1)
                 bne.s   update_chicken_boss_compare_chicken_boss_anim_id_with_1
-                cmpi.b  #$10,(chicken_boss_anim_id).l
+                cmpi.b  #CHICKEN_ANIM_PRE_FIGHT_B,(chicken_boss_anim_id).l
                 beq.s   update_chicken_boss_compare_chicken_boss_anim_id_with_1
-                move.b  #$10,(chicken_boss_anim_id).l
+                move.b  #CHICKEN_ANIM_PRE_FIGHT_B,(chicken_boss_anim_id).l
                 move.l  #byte_1A4B3A,OBJ_MOVE_PTR_OFFSET(a1)
                 clr.b   OBJ_MOVE_DELAY_OFFSET(a1)
 update_chicken_boss_compare_chicken_boss_anim_id_with_1:  ; CODE XREF: update_chicken_boss+128   j
@@ -183,7 +183,7 @@ update_chicken_boss_compare_2_a1_mem_with_hex94:  ; CODE XREF: update_chicken_bo
                 pea     (GEMS_ID_DESTROY).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 update_chicken_boss_jump_locret_256afa:  ; CODE XREF: update_chicken_boss+230   j
                 bra.s   locret_256AFA
@@ -205,7 +205,7 @@ update_chicken_boss_clear_hex18_a1_mem:  ; CODE XREF: update_chicken_boss+1E8   
                 pea     (GEMS_ID_DESTROY).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 update_chicken_boss_call_drop_health_atom_from_a2:  ; CODE XREF: update_chicken_boss+284   j
                 jsr     drop_health_atom_from_a2(pc)

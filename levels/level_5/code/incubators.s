@@ -8,9 +8,9 @@ incubator_down_try_egg:                           ; DATA XREF: ROM:001B1C66   o
                 tst.b   d6
                 beq.s   incubator_down_try_egg_restore_registers
                 jsr     (random_function).l
-                andi.w  #7,d7
+                andi.w  #INCUBATOR_EGG_X_MASK,d7
                 add.w   d7,OBJ_X_OFFSET(a5)
-                move.w  #$F600,OBJ_SPEED_Y_OFFSET(a5)
+                move.w  #INCUBATOR_DOWN_EGG_SPEED_Y,OBJ_SPEED_Y_OFFSET(a5)
 incubator_down_try_egg_restore_registers:  ; CODE XREF: incubator_down_try_egg+12   j
                                         ; incubator_down_try_egg+1A   j
                 movem.l (sp)+,d0/d6-d7/a5-a6
@@ -28,7 +28,7 @@ incubator_up_try_egg:                           ; DATA XREF: ROM:001B1C7E   o
                 tst.b   d6
                 beq.s   incubator_up_try_egg_restore_registers
                 jsr     (random_function).l
-                andi.w  #7,d7
+                andi.w  #INCUBATOR_EGG_X_MASK,d7
                 add.w   d7,OBJ_X_OFFSET(a5)
 incubator_up_try_egg_restore_registers:  ; CODE XREF: incubator_up_try_egg+12   j
                                         ; incubator_up_try_egg+1A   j

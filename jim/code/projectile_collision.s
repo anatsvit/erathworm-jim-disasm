@@ -1,7 +1,7 @@
 jim_projectile_collision:                             ; CODE XREF: game_main+274   p
                 clr.b   (is_whip_attack).l
                 lea     (obj_pool_ad96).l,a1
-                move.w  #$A,d5
+                move.w  #OBJ_AD96_SCAN_DBF,d5
 jim_projectile_collision_test_a1_mem:   ; CODE XREF: jim_projectile_collision+120   j
                 tst.b   (a1)
                 beq.w   jim_projectile_collision_add_hex56_a1
@@ -13,7 +13,7 @@ jim_projectile_collision_test_a1_mem:   ; CODE XREF: jim_projectile_collision+12
                 beq.w   jim_projectile_collision_add_hex56_a1
                 movea.l OBJ_FRAME_PTR_OFFSET(a1),a3
                 lea     (obj_01).l,a2
-                move.w  #$19,d4
+                move.w  #OBJ_DISPATCH_DBF,d4
 jim_projectile_collision_test_a2_mem:   ; CODE XREF: jim_projectile_collision+118   j
                 tst.b   (a2)
                 beq.w   jim_projectile_collision_add_hex56_a2

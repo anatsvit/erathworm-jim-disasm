@@ -46,9 +46,9 @@ collision_with_zipline_tandem_pulley_load_2_a1_mem_into_d7:  ; CODE XREF: collis
                 clr.w   (jim_y_speed).l
                 move.b  #JIM_AIR_ZIPLINE_START,(jim_timer_in_air).l ; '7'
                 clr.b   (is_jim_jumping).l
-                cmpi.b  #$22,(jim_state).l ; '"'
+                cmpi.b  #JIM_INPUT_RANGE_END_EXCL,(jim_state).l ; '"'
                 bcc.s   collision_with_zipline_tandem_pulley_set_jim_state_to_hex21
-                cmpi.b  #$19,(jim_state).l
+                cmpi.b  #JIM_INPUT_RANGE_FIRST,(jim_state).l
                 bcc.s   locret_2531E8
 collision_with_zipline_tandem_pulley_set_jim_state_to_hex21:  ; CODE XREF: collision_with_zipline_tandem_pulley+B4   j
                 move.b  #JIM_STATE_ZIPLINE,(jim_state).l ; '!'

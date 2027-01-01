@@ -9,8 +9,8 @@ ure_the_best_screen:                             ; CODE XREF: handle_level_end+A
                 bsr.w   reset_vscroll
                 clr.b   (level_map_on_plane_b).l
                 bsr.w   set_planes_64x32
-                move.w  #0,d2
-                move.w  #0,d3
+                move.w  #SCREEN_HSCROLL_RESET,d2
+                move.w  #SCREEN_HSCROLL_RESET,d3
                 bsr.w   set_hscroll
                 clr.b   (invincibility_timer).l
                 bsr.w   clear_plane_b
@@ -18,7 +18,7 @@ ure_the_best_screen:                             ; CODE XREF: handle_level_end+A
                 lea     (VRAM_PLANE_A_BASE).l,a1
                 bsr.w   pre_unpack_rnc
                 lea     (game_over_continue_ending_tiles_rnc).l,a0
-                lea     (0).w,a1
+                lea     (VRAM_PATTERN_START).w,a1
                 bsr.w   pre_unpack_rnc
                 bsr.w   run_first_frame
                 lea     (ure_the_best_palette).l,a0
@@ -31,10 +31,10 @@ ure_the_best_screen:                             ; CODE XREF: handle_level_end+A
                 pea     (GEMS_ID_LIVEUP).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 ure_the_best_screen_set_d4_to_hexef:    ; CODE XREF: ure_the_best_screen+80   j
-                move.w  #$EF,d4
+                move.w  #ENDING_INTRO_DBF,d4
 ure_the_best_screen_loop_push_d4:       ; CODE XREF: ure_the_best_screen+C8   j
                 move.w  d4,-(sp)
                 bsr.w   run_one_frame
@@ -59,45 +59,45 @@ ure_the_best_screen_call_fade_palettes_to_black:  ; CODE XREF: ure_the_best_scre
                 lea     (VRAM_PLANE_B_BASE).l,a1
                 bsr.w   pre_unpack_rnc
                 lea     (snt_graphic_rnc).l,a0
-                lea     (0).w,a1
+                lea     (VRAM_PATTERN_START).w,a1
                 bsr.w   pre_unpack_rnc
                 lea     (obj_01).l,a5
                 lea     (object_jim_end_screen).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$20,OBJ_X_OFFSET(a5) ; ' '
-                move.w  #$190,OBJ_Y_OFFSET(a5)
+                move.w  #ENDING_JIM_X,OBJ_X_OFFSET(a5) ; ' '
+                move.w  #ENDING_JIM_Y,OBJ_Y_OFFSET(a5)
                 lea     (obj_02).l,a5
                 lea     (object_princess).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$168,OBJ_X_OFFSET(a5)
-                move.w  #$17B,OBJ_Y_OFFSET(a5)
+                move.w  #ENDING_PRINCESS_X,OBJ_X_OFFSET(a5)
+                move.w  #ENDING_PRINCESS_Y,OBJ_Y_OFFSET(a5)
                 lea     (obj_pool_ad06).l,a5
                 lea     (object_cow_end_screen).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$152,OBJ_X_OFFSET(a5)
-                move.w  #$8D,OBJ_Y_OFFSET(a5)
+                move.w  #ENDING_COW_X,OBJ_X_OFFSET(a5)
+                move.w  #ENDING_COW_Y,OBJ_Y_OFFSET(a5)
                 lea     (ending_princess_rock_slot).l,a5
                 lea     (object_ending_princess_rock).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$165,OBJ_X_OFFSET(a5)
-                move.w  #$179,OBJ_Y_OFFSET(a5)
+                move.w  #ENDING_ROCK_X,OBJ_X_OFFSET(a5)
+                move.w  #ENDING_ROCK_Y,OBJ_Y_OFFSET(a5)
                 lea     (ending_rock_slot).l,a5
                 lea     (object_ending_rock_break).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$165,OBJ_X_OFFSET(a5)
-                move.w  #$179,OBJ_Y_OFFSET(a5)
+                move.w  #ENDING_ROCK_X,OBJ_X_OFFSET(a5)
+                move.w  #ENDING_ROCK_Y,OBJ_Y_OFFSET(a5)
                 bsr.w   find_free_obj_slot_ad06
                 lea     (object_ending_waves).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$A0,OBJ_X_OFFSET(a5)
-                move.w  #$1CA,OBJ_Y_OFFSET(a5)
+                move.w  #ENDING_WAVE_LEFT_X,OBJ_X_OFFSET(a5)
+                move.w  #ENDING_WAVE_LEFT_Y,OBJ_Y_OFFSET(a5)
                 bsr.w   find_free_obj_slot_ad06
                 lea     (object_ending_waves).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$117,OBJ_X_OFFSET(a5)
-                move.w  #$1CB,OBJ_Y_OFFSET(a5)
+                move.w  #ENDING_WAVE_RIGHT_X,OBJ_X_OFFSET(a5)
+                move.w  #ENDING_WAVE_RIGHT_Y,OBJ_Y_OFFSET(a5)
                 move.l  #anim_ending_waves_half_cycle,OBJ_ANIM_PTR_OFFSET(a5)
-                move.b  #0,(ure_the_best_state).l
+                move.b  #ENDING_STATE_START,(ure_the_best_state).l
                 bsr.w   run_first_frame
                 lea     (ending_palette).l,a0
                 bsr.w   load_palette_lines_0_1
@@ -109,13 +109,13 @@ ure_the_best_screen_call_fade_palettes_to_black:  ; CODE XREF: ure_the_best_scre
                 pea     (GEMS_ID_END_1).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 ure_the_best_screen_clear_screen_shake_phase:  ; CODE XREF: ure_the_best_screen+1EE   j
                 clr.b   (screen_shake_phase).l
                 lea     (ending_palette_cycle).l,a0
                 lea     (palette_cycle_buf).l,a1
-                move.w  #6,d0
+                move.w  #ENDING_PALETTE_INIT_DBF,d0
 ure_the_best_screen_loop_write_a1_mem:  ; CODE XREF: ure_the_best_screen+222   j
                 move.w  (a0)+,(a1)+
                 dbf     d0,ure_the_best_screen_loop_write_a1_mem
@@ -124,18 +124,18 @@ ure_the_best_screen_loop:                             ; CODE XREF: ure_the_best_
                 bsr.w   run_one_frame
                 bsr.w   cycle_ending_palette
                 bsr.w   ending_apply_vscroll_and_shake
-                cmpi.b  #$D,(ure_the_best_state).l
+                cmpi.b  #ENDING_STATE_EXIT,(ure_the_best_state).l
                 beq.s   ure_the_best_screen_exit
                 jsr     (is_joypad_button_start).l
                 beq.s   ure_the_best_screen_exit
-                cmpi.b  #7,(ure_the_best_state).l
+                cmpi.b  #ENDING_STATE_CREDITS,(ure_the_best_state).l
                 bne.s   ure_the_best_screen_next_frame
                 jsr     (load_ascii_font).l
                 lea     (white_palette).l,a0
                 jsr     (load_palette_line2).l
                 bsr.w   scroll_end_titles
                 bsr.w   clear_plane_a
-                move.b  #8,(ure_the_best_state).l
+                move.b  #ENDING_STATE_AFTER_CREDITS,(ure_the_best_state).l
 ure_the_best_screen_next_frame:                             ; CODE XREF: ure_the_best_screen+254   j
                 bra.s   ure_the_best_screen_loop
 ; ---------------------------------------------------------------------------
@@ -160,12 +160,12 @@ ending_apply_vscroll_and_shake:                             ; CODE XREF: ure_the
                 lea     (screen_shake_table).l,a0
                 move.b  (a0,d7.w),d1
                 ext.w   d1
-                addq.b  #1,d7
-                cmpi.b  #$10,d7
+                addq.b  #SHAKE_PHASE_STEP,d7
+                cmpi.b  #ENDING_SHAKE_END_1,d7
                 beq.s   ending_apply_vscroll_and_shake_clear_d7
-                cmpi.b  #$30,d7 ; '0'
+                cmpi.b  #ENDING_SHAKE_END_3,d7 ; '0'
                 beq.s   ending_apply_vscroll_and_shake_clear_d7
-                cmpi.b  #$20,d7 ; ' '
+                cmpi.b  #ENDING_SHAKE_END_2,d7 ; ' '
                 bne.s   ending_apply_vscroll_and_shake_write_screen_shake_phase
 ending_apply_vscroll_and_shake_clear_d7:  ; CODE XREF: ending_apply_vscroll_and_shake+32   j
                                         ; ending_apply_vscroll_and_shake+38   j
@@ -175,7 +175,7 @@ ending_apply_vscroll_and_shake_write_screen_shake_phase:  ; CODE XREF: ending_ap
                 add.w   d1,d0
                 neg.w   d1
                 move.w  d1,(screen_shake_sprite_offset).l
-                andi.w  #$FF,d0
+                andi.w  #ENDING_VSCROLL_MASK,d0
 ending_apply_vscroll_and_shake_write_vdp_data:  ; CODE XREF: ending_apply_vscroll_and_shake+16   j
                 move.w  d0,(VDP_DATA).l
                 rts
@@ -189,9 +189,9 @@ cycle_ending_palette:                             ; CODE XREF: ure_the_best_scre
                 bne.s   locret_24C448
                 move.l  #VDP_CRAM_WRITE_BYTE_12,(VDP_CTRL).l
                 lea     (palette_cycle_buf).l,a0
-                lea     ((palette_cycle_buf+2)).l,a1
+                lea     ((palette_cycle_buf+PALETTE_COLOR_BYTES)).l,a1
                 move.w  (a0),d1
-                move.w  #5,d0
+                move.w  #ENDING_PALETTE_SHIFT_DBF,d0
 cycle_ending_palette_loop_load_a1_mem_into_d2:  ; CODE XREF: cycle_ending_palette+32   j
                 move.w  (a1)+,d2
                 move.w  d2,(a0)+

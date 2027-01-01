@@ -4,7 +4,7 @@ load_sprites_dma:                       ; CODE XREF: game_main+172   p
                 lea     (VDP_CTRL).l,a1
                 move.w  (vdp_ctrl_counter).l,d4
                 beq.s   locret_249166
-                subq.b  #1,d4
+                subq.b  #VDP_COUNT_TO_DBF_SUB,d4
                 move.w  d0,-(sp)
                 jsr     (gems_dma_start).l
                 move.w  (sp)+,d0

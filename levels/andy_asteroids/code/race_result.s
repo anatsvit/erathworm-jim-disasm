@@ -36,7 +36,7 @@ andy_play_race_result_sequence_call_load_sprite_struct:  ; CODE XREF: andy_play_
                 pea     (GEMS_ID_ANDY_WIN).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 andy_race_result_jump_to_delay:         ; CODE XREF: andy_play_race_result_sequence+68   j
                 bra.s   andy_play_race_result_sequence_set_d0_to_hex258
@@ -48,7 +48,7 @@ andy_play_race_result_sequence_test_music_enable:  ; CODE XREF: andy_play_race_r
                 pea     (GEMS_ID_GAME_OVER).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 andy_play_race_result_sequence_set_d0_to_hex258:  ; CODE XREF: andy_play_race_result_sequence:andy_race_result_jump_to_delay   j
                                         ; andy_play_race_result_sequence+8C   j

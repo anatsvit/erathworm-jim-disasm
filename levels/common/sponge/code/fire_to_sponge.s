@@ -13,14 +13,14 @@ whip_to_sponge:                             ; CODE XREF: fire_to_sponge+C   j
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 move.l  #sponge_whip_move,OBJ_MOVE_PTR_OFFSET(a2)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
-                move.b  #1,OBJ_FLAGS_OFFSET(a2)
+                move.b  #OBJ_GROUND_STOP_MASK,OBJ_FLAGS_OFFSET(a2)
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_253FC0
                 movem.l d0-d1/a0-a1/a6,-(sp)
                 pea     (GEMS_ID_SNOT_2).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 locret_253FC0:                          ; CODE XREF: fire_to_sponge+40   j
                 rts

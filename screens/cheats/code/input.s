@@ -1,6 +1,6 @@
 cheat_code:                             ; CODE XREF: pause_handler+76   p
                 move.b  (joypad_state).l,d0
-                eori.b  #$FF,d0
+                eori.b  #PAD_STATE_INVERT_MASK,d0
                 cmpi.b  #CHEAT_WAIT_RELEASE,(cheat_input_pos).l
                 bne.s   cheat_code_set_a0_to_cheat_input_buf
                 tst.b   d0
@@ -20,7 +20,7 @@ cheat_code_set_a0_to_cheat_input_buf:   ; CODE XREF: cheat_code+12   j
                 bne.s   cheat_code_add_1_cheat_input_pos
                 tst.b   (cheat_input_timer).l
                 beq.s   cheat_code_call_cheat_input_reset
-                subq.b  #1,(cheat_input_timer).l
+                subq.b  #TIMER_COUNTDOWN_STEP,(cheat_input_timer).l
                 rts
 ; ---------------------------------------------------------------------------
 cheat_code_call_cheat_input_reset:      ; CODE XREF: cheat_code+3E   j
@@ -33,7 +33,7 @@ cheat_code_or_d0_a0_d1_mem:             ; CODE XREF: cheat_code+30   j
                 rts
 ; ---------------------------------------------------------------------------
 cheat_code_add_1_cheat_input_pos:       ; CODE XREF: cheat_code+36   j
-                addq.b  #1,(cheat_input_pos).l
+                addq.b  #CHEAT_INPUT_POS_STEP,(cheat_input_pos).l
                 cmpi.b  #CHEAT_INPUT_LENGTH,(cheat_input_pos).l
                 beq.s   cheat_code_set_d0_to_hex2e
                 move.b  #CHEAT_INPUT_TIMEOUT,(cheat_input_timer).l
@@ -69,7 +69,7 @@ cheat_code_call_cheat_input_reset_2:    ; CODE XREF: cheat_code+9C   j
                 pea     (GEMS_ID_CHEATER).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 cheat_code_set_d0_to_hex1e:             ; CODE XREF: cheat_code+BA   j
                 move.w  #CHEAT_ACCEPT_DELAY,d0
@@ -137,7 +137,7 @@ cheat_code_test_sound_fx_enable:        ; CODE XREF: cheat_code+100   j
                 pea     (GEMS_ID_JIM_AMMO).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 cheat_code_set_bullets_count_to_1000:   ; CODE XREF: cheat_code+1AC   j
                 move.l  #AMMO_CHEAT_ASCII,(bullets_count).l
@@ -154,7 +154,7 @@ cheat_code_test_sound_fx_enable_2:      ; CODE XREF: cheat_code+110   j
                 pea     (GEMS_ID_JIM_PLASMA).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 cheat_code_set_plasma_count_ammo_to_9:  ; CODE XREF: cheat_code+1EA   j
                 move.b  #PLASMA_CHEAT_AMOUNT,(plasma_count_ammo).l
@@ -168,17 +168,17 @@ cheat_code_test_cheat_continue_used:    ; CODE XREF: cheat_code+128   j
 cheat_code_compare_continues_count_with_5:  ; CODE XREF: cheat_code+120   j
                 cmpi.b  #CHEAT_CONTINUE_LIMIT,(continues_count).l
                 beq.w   locret_24B85E
-                addq.b  #1,(continues_count).l
+                addq.b  #CONTINUE_AWARD_COUNT,(continues_count).l
                 rts
 ; ---------------------------------------------------------------------------
 cheat_code_eori_hexff_cheat_mode:       ; CODE XREF: cheat_code+130   j
-                eori.b  #$FF,(cheat_mode).l
+                eori.b  #CHEAT_MODE_TOGGLE_MASK,(cheat_mode).l
                 rts
 ; ---------------------------------------------------------------------------
 cheat_code_set_map_view_mode:           ; CODE XREF: cheat_code+138   j
                 st      (map_view_mode).l
                 clr.b   (camera_disable_value).l
-                clr.b   (camera_disable_value+1).l
+                clr.b   (camera_disable_value+CAMERA_DISABLE_BYTE_OFFSET).l
                 clr.b   (camera_lock_y).l
                 clr.b   (game_paused).l
                 rts

@@ -27,9 +27,9 @@ snt3_level_init:                             ; DATA XREF: ROM:0025BD6C   o
 
 snot_init_palette_cycle:                             ; CODE XREF: snt1_level_init+16   p
                                         ; snt2_level_init+16   p ...
-                lea     ((snt_palette+$12)).l,a0
+                lea     ((snt_palette+SNOT_PALETTE_CYCLE_OFFSET)).l,a0
                 lea     (palette_cycle_buf).l,a1
-                move.w  #6,d0
+                move.w  #SNOT_PALETTE_INIT_DBF,d0
 snot_init_palette_cycle_loop_write_a1_mem:  ; CODE XREF: snot_init_palette_cycle+12   j
                 move.w  (a0)+,(a1)+
                 dbf     d0,snot_init_palette_cycle_loop_write_a1_mem
@@ -40,7 +40,7 @@ snot_init_palette_cycle_loop_write_a1_mem:  ; CODE XREF: snot_init_palette_cycle
 snot_init_bungee_round:                             ; CODE XREF: snt1_level_init   p
                                         ; snt2_level_init   p ...
                 clr.b   (camera_disable_value).l
-                move.b  #1,(snot_level_intro_delay).l
+                move.b  #SNOT_INTRO_DELAY_START,(snot_level_intro_delay).l
                 move.w  #SNOT_INITIAL_ANCHOR_Y,(camera_anchor_y).l
                 move.w  #ROPE_SWING_RESET,(ropejump_swing_pos).l
                 st      (is_jim_ropejumper).l
@@ -52,8 +52,8 @@ snot_init_bungee_round:                             ; CODE XREF: snt1_level_init
                 lea     (object_jim_bungee_rope).l,a6
                 lea     (obj_01).l,a5
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.b  #4,$46(a5)
-                move.b  #0,(is_jim_bungee_snapped).l
+                move.b  #BUNGEE_ROPE_ATTACH_FLAGS,OBJ_ATTACH_FLAGS_OFFSET(a5)
+                move.b  #BUNGEE_ROPE_INTACT,(is_jim_bungee_snapped).l
                 jsr     find_free_obj_slot_ad66(pc)
                 bne.w   snot_init_bungee_round_allocate_vram
                 lea     (object_jim_bungee_health_bar).l,a6
@@ -71,9 +71,9 @@ snot_init_bungee_round:                             ; CODE XREF: snt1_level_init
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 move.b  #OBJ_FLIP_ON,OBJ_FLIP_Y_OFFSET(a5)
                 st      (byte_FFFD6B).l
-                move.b  #2,(snot_intro_bungee_phase).l
+                move.b  #SNOT_INTRO_PHASE_INIT,(snot_intro_bungee_phase).l
                 move.w  #SNOT_STATE_RESET,(snot_state).l
-                move.b  #0,(snot_state_request).l
+                move.b  #SNOT_STATE_NORMAL,(snot_state_request).l
                 clr.w   (snot_bump_cooldown).l
                 clr.b   (snot_hits_count).l
                 jsr     find_free_obj_slot_ad66(pc)

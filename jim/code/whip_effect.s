@@ -1,11 +1,11 @@
 replace_obj_with_whip_fx_and_abort:
                 bsr.w   free_obj_vram_a1
-                btst    #3,OBJ_FLAGS_OFFSET(a1)
+                btst    #OBJ_FLAG_BIT_WHIP_AIR_FX,OBJ_FLAGS_OFFSET(a1)
                 beq.s   replace_obj_with_whip_fx_and_abort_load_a1_into_a5
                 movea.l a1,a5
                 lea     (object_whip_air_fx).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                bset    #3,OBJ_FLAGS_OFFSET(a5)
+                bset    #OBJ_FLAG_BIT_WHIP_AIR_FX,OBJ_FLAGS_OFFSET(a5)
                 bra.s   replace_obj_with_whip_fx_and_abort_test_bit_0_in_frame_counter
 ; ---------------------------------------------------------------------------
 replace_obj_with_whip_fx_and_abort_load_a1_into_a5:  ; CODE XREF: replace_obj_with_whip_fx_and_abort+A   j

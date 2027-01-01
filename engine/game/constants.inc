@@ -1633,3 +1633,879 @@ BUTT_BITE_JIM_SPEED_X                equ $FB00      ; Горизонтальна
 BUTT_BITE_LEGS_OFFSET_Y              equ $20        ; Смещение ног вверх относительно Джима
 BUTT_BITE_LEGS_SPEED_Y               equ $FC00      ; Вертикальная скорость ног
 BUTT_BITE_LEGS_SPEED_X               equ $500       ; Горизонтальная скорость ног
+
+; Прокрутка экранов
+SCREEN_HSCROLL_RESET                 equ 0          ; Нулевое горизонтальное смещение плоскостей A и B
+
+; Титры
+CREDITS_INITIAL_SCROLL               equ 0          ; Начальное смещение по вертикали
+CREDITS_FIRST_ROW                    equ $1C        ; Начальный ряд для вывода титров
+CREDITS_COLUMN                       equ 0          ; Столбец очистки и печати строки
+CREDITS_BLANK_CODE                   equ 7          ; Код пропуска вывода строки после очистки
+CREDITS_END_CODE                     equ $FD        ; Маркер окончания титров
+CREDITS_SCROLL_DBF                   equ $F         ; Счётчик DBF для 16 шагов прокрутки на строку
+CREDITS_PIXEL_STEP                   equ 1          ; Шаг вертикальной прокрутки в пикселях
+CREDITS_SCROLL_MASK                  equ $FF        ; Маска смещения в пределах 256 пикселей
+CREDITS_ROW_STEP                     equ 2          ; Переход на два ряда тайлов
+
+; Экран продолжения и награда
+CONTINUE_CAMERA_X                    equ $80        ; Положение камеры по X
+CONTINUE_CENTER_X                    equ $120       ; Координата Джима и центр ряда банок
+CONTINUE_JIM_Y                       equ $1C2       ; Положение Джима по Y
+CONTINUE_CANS_Y                      equ $166       ; Высота банок на экране продолжения
+CONTINUE_CAN_CENTER_SHIFT            equ 4          ; Сдвиг для расчёта половины ширины ряда
+CONTINUE_CAN_SPACING                 equ $20        ; Шаг между центрами банок
+CONTINUE_WALK_WAIT_DBF               equ $190       ; Счётчик DBF для ухода Джима
+CONTINUE_RUN_WAIT_DBF                equ $78        ; Счётчик DBF для бега после выбора продолжения
+CONTINUE_AWARD_CAN_Y                 equ $1B0       ; Высота банок на экране награды
+CONTINUE_AWARD_WAIT_DBF              equ $12C       ; Счётчик DBF для показа награды
+
+; Финальная сцена
+ENDING_INTRO_DBF                     equ $EF        ; Счётчик DBF начальной части финала
+ENDING_JIM_X                         equ $20        ; Координата Джима по X
+ENDING_JIM_Y                         equ $190       ; Координата Джима по Y
+ENDING_PRINCESS_X                    equ $168       ; Координата принцессы по X
+ENDING_PRINCESS_Y                    equ $17B       ; Координата принцессы по Y
+ENDING_COW_X                         equ $152       ; Координата коровы по X
+ENDING_COW_Y                         equ $8D        ; Координата коровы по Y
+ENDING_ROCK_X                        equ $165       ; Общая координата скалы и её разрушения по X
+ENDING_ROCK_Y                        equ $179       ; Общая координата скалы и её разрушения по Y
+ENDING_WAVE_LEFT_X                   equ $A0        ; Координата левой волны по X
+ENDING_WAVE_LEFT_Y                   equ $1CA       ; Координата левой волны по Y
+ENDING_WAVE_RIGHT_X                  equ $117       ; Координата правой волны по X
+ENDING_WAVE_RIGHT_Y                  equ $1CB       ; Координата правой волны по Y
+ENDING_STATE_START                   equ 0          ; Начальное состояние финала
+ENDING_STATE_EXIT                    equ $D         ; Состояние выхода из финальной сцены
+ENDING_STATE_CREDITS                 equ 7          ; Запрос показа титров
+ENDING_STATE_AFTER_CREDITS           equ 8          ; Состояние после завершения титров
+ENDING_PALETTE_INIT_DBF              equ 6          ; Счётчик DBF для копирования семи цветов
+ENDING_PALETTE_SHIFT_DBF             equ 5          ; Счётчик DBF сдвига шести цветов перед возвратом первого
+ENDING_SHAKE_END_1                   equ $10        ; Конец первого участка таблицы тряски
+ENDING_SHAKE_END_2                   equ $20        ; Конец второго участка таблицы тряски
+ENDING_SHAKE_END_3                   equ $30        ; Конец третьего участка таблицы тряски
+ENDING_VSCROLL_MASK                  equ $FF        ; Маска вертикального смещения после тряски
+
+; Заставки и переходы
+GAME_OVER_WAIT_DBF                   equ $EF        ; Счётчик DBF экрана Game Over
+GROOVY_SPRITE_X                      equ $E7        ; Позиция спрайта Groovy по X
+GROOVY_SPRITE_Y                      equ $13B       ; Позиция спрайта Groovy по Y
+GROOVY_WAIT_DBF                      equ $12B       ; Счётчик DBF экрана Groovy
+LEVEL_TITLE_WAIT_DBF                 equ $12B       ; Счётчик DBF экрана названия уровня
+LEVEL_ZERO_FIRST_DBF                 equ $1E        ; Первый цикл заставки Level Zero
+LEVEL_ZERO_SECOND_DBF                equ $3C        ; Второй цикл заставки Level Zero
+LEVEL_ZERO_FINAL_DBF                 equ $384       ; Последний цикл заставки Level Zero
+SEGA_LOGO_COLORS_DBF                 equ $E         ; Счётчик DBF для записи 15 цветов логотипа
+SEGA_LOGO_PALETTE_STEP               equ 2          ; Смещение палитры на одно слово в байтах
+SEGA_LOGO_CYCLE_END                  equ $38        ; Порог сброса смещения палитры логотипа
+TITLE_JIM_X                          equ $120       ; Положение Джима по X в заставке
+TITLE_JIM_Y                          equ $1B8       ; Положение Джима по Y в заставке
+INTRO_JIM_WAIT_DBF                   equ $1A3       ; Счётчик DBF заставки с Джимом
+LICENSE_TEXT_X                       equ 0          ; Столбец текста лицензии
+LICENSE_TEXT_Y                       equ 4          ; Строка текста лицензии
+LICENSE_WAIT_COUNT                   equ $3B        ; Аргумент ожидания на экране лицензии
+INTRO_LOGOS_WAIT_COUNT               equ $77        ; Аргумент ожидания на экране логотипов
+
+; Главное меню и настройки
+FUNCHAR_TEXT_PRESS_START             equ $1D        ; Индекс надписи Press Start
+FUNCHAR_TEXT_TITLE_OPTIONS           equ $1E        ; Индекс надписи Options в главном меню
+FUNCHAR_DIFFICULTY_BASE              equ $1F        ; Индекс первой из трёх надписей сложности
+MENU_PAGE_TITLE                      equ 0          ; Главная страница
+MENU_PAGE_OPTIONS                    equ 1          ; Страница настроек
+TITLE_ITEM_OPTIONS                   equ 1          ; Пункт перехода к настройкам
+MENU_ITEM_TOGGLE_MASK                equ 1          ; Переключение между двумя пунктами
+MENU_ITEM_NONE                       equ $FF        ; Значение выбранного пункта при смене страницы
+MENU_ITEM_DIFFICULTY_CHANGE          equ $FE        ; Состояние перед сменой сложности
+OPTIONS_CHANGE_WAIT_DBF              equ $1F        ; Счётчик DBF ожидания перед сменой сложности
+DIFFICULTY_COUNT                     equ 3          ; Число уровней сложности для циклического выбора
+JOYPAD_CONFIG_BYTES                  equ $1C        ; Размер одной схемы управления в байтах
+JOYPAD_CONFIG_END                    equ 0          ; Нулевой указатель в конце списка схем
+OPTIONS_BUTTONS_X                    equ $144       ; Положение кнопок контроллера по X
+OPTIONS_BUTTONS_Y                    equ $168       ; Положение кнопок контроллера по Y
+OPTIONS_CABLE_X                      equ $11D       ; Положение кабеля по X
+OPTIONS_CABLE_Y                      equ $123       ; Положение кабеля по Y
+OPTIONS_LABEL_FIRST_X                equ $1C        ; Столбец первой подписи кнопок
+OPTIONS_LABEL_NEXT_X                 equ $1D        ; Столбец второй и третьей подписей
+OPTIONS_LABEL_FIRST_Y                equ 2          ; Строка первой подписи
+OPTIONS_LABEL_SECOND_Y               equ 4          ; Строка второй подписи
+OPTIONS_LABEL_THIRD_Y                equ 6          ; Строка третьей подписи
+
+; Шрифты и спрайты Funchar
+FUNCHAR_ATTR_PAL2                    equ $C000      ; Приоритетный спрайт текста с палитрой 2
+FUNCHAR_ATTR_PAL1                    equ $A000      ; Приоритетный спрайт текста с палитрой 1
+FUNCHAR_ENTRY_SHIFT                  equ 3          ; Перевод индекса в смещение записи из восьми байтов
+FUNCHAR_TYPE_DELAY                   equ 1          ; Аргумент ожидания при посимвольной печати
+OBJ_ID_FUNCHAR                       equ $87        ; Идентификатор спрайта символа
+FUNCHAR_Y_MASK                       equ 7          ; Маска случайной поправки высоты буквы
+FUNCHAR_ADVANCE_BIAS                 equ $80        ; Поправка шага печати по данным спрайта
+FUNCHAR_BLANK_ADVANCE                equ $10        ; Шаг по X для символа без спрайта
+ASCII_FONT_WORDS                     equ 1024       ; Размер загружаемого шрифта в словах
+ASCII_FIRST_TILE_WORDS               equ 16         ; Размер копии первого тайла в словах
+
+; Проверка региона и вывод ошибки
+REGION_VERSION_SHIFT                 equ 6          ; Сдвиг двух старших битов регистра версии
+REGION_INDEX_MASK                    equ 3          ; Маска индекса таблицы кодов регионов
+REGION_COUNTRY_DBF                   equ $F         ; Счётчик DBF проверки 16 байтов поля CountryCode
+VDP_VRAM_WRITE_ZERO                  equ $40000000  ; Команда записи с начала VRAM
+REGION_FONT_GLYPHS_DBF               equ $3A        ; Счётчик DBF загрузки 59 знаков
+REGION_FONT_PIXEL_SEED               equ $10000000  ; Начальный шаблон пикселя для преобразования шрифта
+REGION_FONT_ROWS_DBF                 equ 7          ; Счётчик DBF восьми строк символа
+REGION_FONT_PIXELS_DBF               equ 7          ; Счётчик DBF восьми пикселей строки
+REGION_FONT_PIXEL_BITS               equ 4          ; Число бит на пиксель выходного тайла
+REGION_MESSAGE_ROW                   equ 8          ; Начальная строка сообщения
+REGION_COUNTRY_SPACE                 equ $20        ; Пробел в поле кодов регионов
+REGION_COORD_MASK                    equ $FF        ; Выделение младшего байта координаты текста
+REGION_ROW_SHIFT                     equ 7          ; Сдвиг номера ряда для строки из 128 байтов
+REGION_COLUMN_SHIFT                  equ 1          ; Сдвиг номера столбца для двухбайтового тайла
+VDP_VRAM_WRITE_PLANE_A               equ $40000003  ; Команда записи с начала плоскости A по адресу $C000
+REGION_GLYPH_MASK                    equ $FF        ; Выделение младшего байта индекса символа
+
+; Прокрутка уровней · общие параметры
+LEVEL_SCROLL_X_BIAS                  equ $10        ; Поправка к X камеры перед расчётом прокрутки
+LEVEL_SCROLL_Y_BIAS                  equ $10        ; Поправка к Y камеры для плоскости A
+VSCROLL_WRAP_MASK                    equ $FF        ; Ограничение вертикального смещения младшими восемью битами
+VSCROLL_RESET                        equ 0          ; Нулевое смещение обеих плоскостей по вертикали
+BG_HALF_SPEED_SHIFT                  equ 1          ; Деление горизонтального смещения фона на два
+BG_VSCROLL_SLOW_SHIFT                equ 5          ; Сдвиг для медленной вертикальной прокрутки фона
+FRAME_MOD_2_MASK                     equ 1          ; Маска чётности кадра при прокрутке
+LEVEL_SHAKE_END_1                    equ $10        ; Порог сброса первой последовательности тряски
+LEVEL_SHAKE_END_2                    equ $20        ; Порог сброса второй последовательности тряски
+LEVEL_SHAKE_END_3                    equ $30        ; Порог сброса третьей последовательности тряски
+VSCROLL_COLUMNS_DBF                  equ $13        ; Счётчик DBF для 20 пар значений вертикальной прокрутки
+
+; Прокрутка · особенности уровней
+TUBES_WAVE_FRAME_SHIFT               equ 1          ; Сдвиг счётчика кадров для волны прокрутки
+TUBES_WAVE_INDEX_MASK                equ $1E        ; Маска чётного смещения в таблице из 16 слов
+TUBES_WAVE_B_PHASE                   equ 8          ; Начальный сдвиг волны плоскости B в байтах
+TUBES_WAVE_STEP_BYTES                equ 2          ; Шаг по таблице волны для следующего столбца
+PETE_BG_BASE_STEP                    equ 1          ; Основной шаг четырёх полос фона
+PETE_BG_EXTRA_STEP                   equ 1          ; Дополнительный шаг по маске кадров каждой полосы
+PETE_STATIC_ROWS_DBF                 equ $11        ; Счётчик DBF для 18 неподвижных рядов плоскости A
+PETE_MOVING_ROWS_DBF                 equ 9          ; Счётчик DBF для десяти прокручиваемых рядов
+PETE_SHAKE_END                       equ $80        ; Маркер конца последовательности тряски
+CHICKEN_BG_SCROLL_STEP               equ 9          ; Шаг вертикального смещения фона
+NJC_BG_SCROLL_SHIFT                  equ 3          ; Деление горизонтального смещения фона на восемь
+SNOT_SCROLL_A_EXTRA_X                equ $10        ; Дополнительная поправка плоскости A после общей поправки X
+SNOT_SCROLL_B_SUB_X                  equ $60        ; Поправка, вычитаемая из X плоскости B
+SNOT_BG_Y_EXTRA_SHIFT                equ 2          ; Сдвиг для дополнительной четверти смещения камеры по Y
+EVIL_CAT_BG_SCROLL_X                 equ $40        ; Дополнительный сдвиг фона по X
+EVIL_CAT_BG_BASE_Y                   equ $140       ; База для вычитания опорной высоты фона
+
+; Andy Asteroids · тоннель
+ANDY_TUNNEL_COLORS_DBF               equ $E         ; Счётчик DBF вывода 15 цветов тоннеля
+ANDY_TUNNEL_VSCROLL_SHIFT            equ 3          ; Сдвиг накопленной скорости для вертикальной прокрутки
+ANDY_TUNNEL_HSCROLL_SHIFT            equ 2          ; Сдвиг накопленной скорости для горизонтальной прокрутки
+ANDY_TILT_ANGLE_STEP                 equ $1E5       ; Делитель угла для выбора записи наклона
+ANDY_TILT_ENTRY_SHIFT                equ 3          ; Перевод индекса в смещение пары указателей
+ANDY_TILT_END_OFFSET                 equ $138       ; Первое недопустимое байтовое смещение таблицы наклона
+ANDY_SCROLL_ROWS_DBF                 equ $1B        ; Счётчик DBF для 28 рядов каждой плоскости
+
+; Psy-Crow · прицеливание и атака
+PSYCROW_SPAWN_X                      equ $200       ; Координата X босса в начале боя
+PSYCROW_SPAWN_Y                      equ $140       ; Координата Y босса в начале боя
+PSYCROW_LAST_TARGET                  equ 5          ; Последний индекс позиции атаки
+PSYCROW_AIM_DX_BIAS                  equ 3          ; Поправка к смещению X перед выбором позы
+PSYCROW_AIM_DX_LIMIT                 equ 7          ; Верхний порог скорректированного смещения X
+PSYCROW_AIM_DOWN_RANGE               equ $1E        ; Горизонтальная дистанция для прицеливания вниз
+PSYCROW_STATE_AIM_DOWN               equ 1          ; Прицеливание вниз
+PSYCROW_AIM_Y_THRESHOLD              equ $28        ; Порог разницы высот при выборе позы
+PSYCROW_STATE_AIM_HORIZONTAL         equ 3          ; Горизонтальное прицеливание
+PSYCROW_STATE_AIM_DIAGONAL           equ 2          ; Диагональное прицеливание
+PSYCROW_FACE_RIGHT                   equ 0          ; Поворот к Джиму справа
+PSYCROW_FACE_LEFT                    equ $FF        ; Поворот к Джиму слева
+PSYCROW_ANIM_PTR_SHIFT               equ 2          ; Перевод индекса анимации в смещение указателя
+PSYCROW_TARGET_SHIFT                 equ 2          ; Перевод номера цели в смещение четырёхбайтовой записи
+PSYCROW_TARGETS_PER_SIDE             equ 3          ; Число позиций атаки с каждой стороны Джима
+PSYCROW_TARGET_TOLERANCE             equ $11        ; Допуск по каждой оси при достижении цели
+PSYCROW_TARGET_WINDOW                equ $22        ; Ширина интервала проверки позиции по каждой оси
+PSYCROW_NEXT_TARGET_BIT              equ 0          ; Случайный бит выбора соседней цели
+PSYCROW_TARGET_STEP                  equ 1          ; Шаг перехода к соседней цели
+PSYCROW_STUN_SPEED_Y                 equ $FF00      ; Скорость по Y после оглушения выстрелом
+PSYCROW_WHIP_SOUND_MASK              equ 3          ; Маска выбора одного из четырёх звуков
+PSYCROW_WHIP_SOUND_BASE              equ $78        ; Первый индекс диапазона звуков удара хлыстом
+PSYCROW_HOOK_SPEED_X                 equ $600       ; Модуль горизонтальной скорости отбитого крюка
+PSYCROW_HOOK_SPEED_Y                 equ $F800      ; Вертикальная скорость отбитого крюка
+
+; Intestinal Distress · камера, шар и колесо
+INTESTINAL_ANCHOR_FACE_LEFT          equ $F0        ; Целевая опора камеры по X при взгляде влево
+INTESTINAL_ANCHOR_FACE_RIGHT         equ $70        ; Целевая опора камеры по X при взгляде вправо
+INTESTINAL_ANCHOR_STEP               equ 1          ; Шаг движения опоры камеры
+INTESTINAL_WHEEL_ANIM_MASK           equ $C         ; Маска X для выбора кадра колеса
+INTESTINAL_WHEEL_SLOPE_ACCEL         equ $3C        ; Базовая часть ускорения колеса на склоне
+INTESTINAL_WHEEL_FLAT_ACCEL          equ $28        ; Ускорение колеса на ровном участке
+INTESTINAL_WHEEL_NUDGE               equ 1          ; Дополнительный шаг колеса по X
+INTESTINAL_WHEEL_BREAK_ACTIVITY      equ $DD        ; Код активности для разрушения колеса
+INTESTINAL_DESPAWN_BELOW_JIM         equ $64        ; Порог удаления по расстоянию ниже Джима
+INTESTINAL_TURN_LEFT                 equ $7E        ; Код активности для разворота влево
+INTESTINAL_TURN_RIGHT                equ $7F        ; Код активности для разворота вправо
+INTESTINAL_SPAWN_ENTRY_BYTES         equ 6          ; Размер записи таблицы появления шаров и колёс
+INTESTINAL_SPAWN_BALL                equ 1          ; Тип записи для создания шара
+INTESTINAL_BALL_BASE_Y               equ $A         ; Основа вертикальной скорости отскока до поправки на склон
+INTESTINAL_BALL_SLOPE_SHIFT          equ 1          ; Деление модуля наклона на два для скорости по X
+INTESTINAL_BALL_BASE_X               equ 1          ; Базовый модуль горизонтальной скорости отскока
+INTESTINAL_BOSS_START_X              equ $22        ; Начальная позиция босса по X
+INTESTINAL_BOSS_START_Y              equ $23B       ; Начальная позиция босса по Y
+INTESTINAL_AMMO_DROP_Y               equ $100       ; Смещение пистолета по Y относительно камеры
+
+; Пулы объектов и флаги
+OBJ_AD96_SCAN_DBF                    equ $A         ; Счётчик DBF проверки 11 слотов с obj_pool_ad96
+OBJ_FREE_SCAN_22_DBF                 equ $15        ; Счётчик DBF поиска по 22 слотам с ad06 или ad66
+OBJ_AD1E_FREE_DBF                    equ 3          ; Счётчик DBF поиска свободного места в четырёх слотах
+OBJ_AD96_FREE_DBF                    equ 7          ; Счётчик DBF поиска свободного места в восьми слотах
+OBJ_GROUND_STOP_MASK                 equ 1          ; Маска остановки при касании земли для записи всего байта флагов
+
+; Джим · хлыст и эффекты попаданий
+WHIP_HITBOX_RADIUS                   equ 8          ; Половина стороны области удара по обеим осям
+WHIP_HITBOX_SIZE                     equ $10        ; Сторона квадратной области удара
+WHIP_TARGET_ID_LIMIT                 equ $4F        ; Первый исключённый идентификатор при проверке целей
+JIM_SWING_OFFSET_Y                   equ $3A        ; Положение Джима ниже крюка
+JIM_SWING_OFFSET_X                   equ $50        ; Расстояние по X между Джимом и крюком
+HIT_FX_BULLET_SEARCH_ID              equ $8A        ; Идентификатор поиска эффекта попадания пули
+HIT_FX_PLASMA_SEARCH_ID              equ $8B        ; Идентификатор поиска эффекта попадания плазмы
+HIT_FX_WHIP_AIR_SEARCH_ID            equ $90        ; Идентификатор поиска воздушного эффекта хлыста
+HIT_FX_AIR_SEARCH_ID                 equ $91        ; Идентификатор поиска воздушного эффекта
+
+; Джим · границы движения и платформы
+MAP_BLOCK_LOCAL_MASK                 equ $F         ; Младшие биты координат при сохранении точки возврата
+JIM_KNOCK_LEFT_SPEED                 equ $FA00      ; Скорость по X в процедуре отбрасывания влево
+
+; Объекты и чтение карты столкновений
+OBJ_SLOPE_ID_OFFSET                  equ 8          ; Индекс профиля поверхности в слоте объекта
+MAP_SECOND_SLOPE_OFFSET              equ 1          ; Второй профиль в записи карты столкновений
+MAP_ACTIVITY_OFFSET                  equ 2          ; Код активности в записи карты столкновений
+OBJ_JIM_CONTACT_OFFSET               equ $54        ; Признак контакта с Джимом, используемый подъёмником
+WALL_LEFT_NEAR_OFFSET                equ 2          ; Смещение на одно слово карты влево
+WALL_LEFT_FAR_OFFSET                 equ 4          ; Смещение на два слова карты влево
+WALL_RIGHT_NEAR_OFFSET               equ 2          ; Смещение на одно слово карты вправо
+WALL_RIGHT_FAR_OFFSET                equ 4          ; Смещение на два слова карты вправо
+
+; Таблицы телепортации, кадров и текста
+TELEPORT_CAMERA_X_OFFSET             equ 0          ; Позиция камеры и карты по X
+TELEPORT_CAMERA_Y_OFFSET             equ 2          ; Позиция камеры и карты по Y
+TELEPORT_JIM_X_OFFSET                equ 4          ; Положение коллайдера Джима по X
+TELEPORT_JIM_Y_OFFSET                equ 6          ; Положение коллайдера Джима по Y
+FRAME_EYES_X_OFFSET                  equ 8          ; Смещение глаз по X в заголовке кадра
+FRAME_EYES_Y_OFFSET                  equ 9          ; Смещение глаз по Y в заголовке кадра
+DEMO_LEVEL_OFFSET                    equ 4          ; Номер уровня в записи таблицы демонстраций
+FUNCHAR_TEXT_X_OFFSET                equ 4          ; Позиция текста по X в записи fun_texts
+FUNCHAR_TEXT_Y_OFFSET                equ 6          ; Позиция текста по Y в записи fun_texts
+PAD_DATA_BYTE_OFFSET                 equ 1          ; Смещение младшего байта порта контроллера
+
+; For Pete’s Sake · поля платформ и растений
+BALANCE_TILT_OFFSET                  equ $47        ; Индекс наклона балансирующей платформы
+SPRING_HEIGHT_OFFSET                 equ $47        ; Поправка высоты поверхности пружины
+PLATFORM_LAUNCH_XY_OFFSET            equ $48        ; Упакованная пара скоростей запуска по X и Y
+PLATFORM_LAUNCH_X_OFFSET             equ $48        ; Старшее слово пары скоростей запуска
+PLATFORM_LAUNCH_Y_OFFSET             equ $4A        ; Младшее слово пары скоростей запуска
+PETE_PLATFORM_PTR_OFFSET             equ $48        ; Указатель на платформу в её маркере
+PETE_PLANT_PTR_OFFSET                equ $48        ; Указатель на растение в маркере
+PETE_PLANT_MARKER_PTR_OFFSET         equ $48        ; Обратная ссылка растения на маркер
+PETE_PLANT_STATE_OFFSET              equ $47        ; Состояние растения
+
+; Поля объектов и таблиц на уровнях
+QUEEN_HAZARD_COUNTER_OFFSET          equ $55        ; Число оборотов до смены платформы
+QUEEN_PLATFORM_SPEED_OFFSET          equ $50        ; Скорость движения платформы по X
+QUEEN_PLATFORM_WAVE_PTR_OFFSET       equ $48        ; Указатель на текущую высоту в таблице колебаний
+QUEEN_PLATFORM_FRAC_OFFSET           equ $52        ; Накопитель дробной части движения платформы
+SUB_DAMAGE_STAGE_OFFSET              equ $50        ; Индекс стадии повреждений подлодки
+SUB_THRUST_Y_OFFSET                  equ 2          ; Вертикальная составляющая тяги в таблице
+DIAMOND_TRAVEL_OFFSET                equ $52        ; Накопленная высота подъёма кристалла
+GEM_CARRY_X_OFFSET                   equ $47        ; Горизонтальный сдвиг Джима при контакте
+HELL_GATE_TRAVEL_OFFSET              equ $52        ; Текущая высота подъёма ворот
+EVIL_CAT_SOUL_Y_OFFSET               equ 2          ; Поправка Y в таблице появления душ
+EVIL_CAT_SOUL_ANIM_OFFSET            equ 4          ; Указатель на анимацию в таблице появления душ
+INTESTINAL_SPAWN_Y_OFFSET            equ 4          ; Координата Y в записи появления шара или колеса
+INTESTINAL_SPAWN_X_OFFSET            equ 2          ; Координата X в записи появления шара или колеса
+INTESTINAL_SPAWN_FLIP_OFFSET         equ 1          ; Отражение по X в записи появления шара или колеса
+ANDY_TILT_HSCROLL_PTR_OFFSET         equ 4          ; Указатель на горизонтальную прокрутку в записи наклона
+ANDY_CALL_TARGET_OFFSET              equ 2          ; Адрес вызываемого участка в команде трассы
+LEVEL_ORDER_ID_OFFSET                equ 2          ; Номер уровня в записи последовательности уровней
+
+; Карта уровня · адресация и размеры
+MAP_ROW_POINTERS_DBF                 equ $C7        ; Счётчик DBF построения 200 указателей на строки карты
+MAP_TILE_ROW_SHIFT                   equ 3          ; Перевод Y из пикселей в ряды тайлов высотой восемь пикселей
+MAP_TILE_BYTE_SHIFT                  equ 2          ; Перевод X в байтовое смещение перед маскированием
+MAP_TILE_ENTRY_BYTES                 equ 2          ; Размер записи тайла плоскости в байтах
+MAP_ROW_PTR_SHIFT                    equ 2          ; Перевод выровненного Y в смещение четырёхбайтового указателя строки
+MAP_BLOCK_PIXEL_SHIFT                equ 4          ; Сдвиг на четыре разряда для перевода между блоками и пикселями
+MAP_BLOCK_WORD_SHIFT                 equ 1          ; Переход от числа блоков к размеру строки карты в байтах
+MAP_ROW_BYTES_TO_PIXELS_SHIFT        equ 3          ; Перевод ширины карты из байтов в пиксели
+MAP_RIGHT_BLOCK_OFFSET               equ $16        ; Поправка ширины карты для проверки правого края
+MAP_FRAME_OFFSET_SHIFT               equ 3          ; Сдвиг номера кадра для временного смещения при отрисовке
+BG_ANIM_ENTRY_BYTES                  equ $E         ; Шаг по записям анимации фона
+SR_IRQ_MASK_ALL                      equ $700       ; Маска всех трёх битов уровня прерываний в SR
+
+; Карта уровня · проверка столкновений
+MAP_COLLISION_INDEX_SHIFT            equ 1          ; Перевод слова карты в смещение данных столкновений
+MAP_COLLISION_Y_BIAS                 equ $F0        ; Поправка Y перед выбором строки карты столкновений
+
+; VDP · команды и адресация VRAM
+VDP_ADDR_HIGH_BITS                   equ 2          ; Число старших битов адреса VRAM, переносимых в другое слово команды
+VDP_VRAM_WRITE_WORD                  equ $4000      ; Признак записи в VRAM в первом слове команды
+VDP_ADDR_LOW_MASK                    equ $3FFF      ; Маска младших 14 бит адреса VRAM
+VDP_ADDR_HIGH_MASK                   equ 3          ; Маска двух перенесённых битов адреса VRAM
+VDP_DMA_BYTE_ADD                     equ -$80       ; Прибавка к байту команды для включения DMA
+VDP_PLANE_WORDS                      equ $800       ; Количество слов при очистке плоскости
+VDP_PLANE_CLEAR_VALUE                equ 0          ; Значение тайла при очистке плоскости
+VDP_ROW_BYTES_32                     equ $40        ; Размер строки из 32 тайлов в байтах
+VDP_ROW_BYTES_64                     equ $80        ; Размер строки из 64 тайлов в байтах
+VDP_CLEAR_CRAM_DBF                   equ $1F        ; Счётчик DBF очистки CRAM за 32 записи по четыре байта
+VDP_CLEAR_VSRAM_DBF                  equ $13        ; Счётчик DBF очистки VSRAM за 20 записей по четыре байта
+VDP_REGISTER_INIT_DBF                equ $17        ; Счётчик DBF загрузки 24 регистров VDP
+VDP_STATUS_PAL_BIT                   equ 0          ; Бит режима PAL в регистре состояния VDP
+VIDEO_NTSC_HZ                        equ $3C        ; Частота кадров NTSC
+
+; Спрайты и блоки видеопамяти
+OBJ_VRAM_BLOCK_BASE                  equ $8000      ; Начальный адрес блока спрайтов в VRAM
+OBJ_VRAM_BLOCK_BYTES                 equ $80        ; Шаг адресов блоков в байтах
+SAT_CLEAR_WORDS                      equ 4          ; Число слов при очистке начала таблицы спрайтов
+SAT_INDEX_LIMIT                      equ $80        ; Верхняя исключённая граница индекса при выводе спрайтов
+INVINCIBILITY_BLINK_BIT              equ 0          ; Бит таймера неуязвимости для мигания Джима
+
+; Камера и вертикальная прокрутка
+LEVEL_SHAKE_LOOP_END                 equ $40        ; Порог перехода к повтору тряски
+LEVEL_SHAKE_LOOP_START               equ $20        ; Позиция возврата в таблице тряски
+VSCROLL_GRADIENT_START               equ 0          ; Начальное значение вертикального градиента
+VSCROLL_GRADIENT_STEP                equ 1          ; Шаг уменьшения смещения на следующей колонке
+
+; Запуск и очистка памяти
+ROM_CHECKSUM_WORDS                   equ $17FF00    ; Число слов в цикле контрольной суммы
+BOOT_VERSION_MASK                    equ $F         ; Младшие биты версии консоли для проверки TMSS
+TMSS_SIGNATURE                       equ $53454741  ; Сигнатура SEGA для TMSS
+BOOT_Z80_COPY_DBF                    equ $25        ; Счётчик DBF копирования 38 байт программы Z80
+BOOT_PSG_MUTE_DBF                    equ 3          ; Счётчик DBF четырёх записей для отключения звука PSG
+BOOT_PSG_PORT_OFFSET                 equ $11        ; Смещение порта PSG относительно базы VDP в A3
+SR_SUPERVISOR_IRQ_OFF                equ $2700      ; Режим супервизора с маской прерываний 7
+SR_SUPERVISOR_IRQ_ON                 equ $2000      ; Режим супервизора с маской прерываний 0
+FRAME_MOD6_RELOAD                    equ 5          ; Начальное значение обратного счётчика на шесть кадров
+GAME_VARS_CLEAR_DBF                  equ $25        ; Счётчик DBF очистки переменных игры
+LEVEL_VARS_CLEAR_DBF                 equ $1E0       ; Счётчик DBF очистки переменных уровня
+VRAM_VARS_CLEAR_DBF                  equ $19D       ; Счётчик DBF очистки таблицы занятости VRAM и переменных за ней
+OBJ_ARRAY_CLEAR_DBF                  equ $CC3       ; Счётчик DBF побайтовой очистки массива вместе с Джимом
+OBJ_ARRAY_KEEP_JIM_CLEAR_DBF         equ $C6D       ; Счётчик DBF очистки массива без слота Джима
+VBLANK_NOP_DELAY_DBF                 equ $A         ; Счётчик DBF задержки после ожидания VBlank
+
+; Формат команд скриптов
+SCRIPT_OPCODE_BYTES                  equ 1          ; Размер байта кода команды при переходе к параметрам
+SCRIPT_COMMAND_WORD_BYTES            equ 2          ; Размер первого слова команды при пропуске обоих байтов
+SCRIPT_TARGET_BYTES                  equ 4          ; Размер пропускаемого адреса перехода
+SCRIPT_SOUND_STOP_BIT                equ 7          ; Бит остановки звука без повторного запуска
+
+; Распаковка RNC и передача в VRAM
+RNC_SIGNATURE_BYTES                  equ 4          ; Длина сигнатуры RNC с номером метода
+RNC_HEADER_AFTER_SIZE_BYTES          equ $A         ; Остаток заголовка после чтения размера распакованных данных
+RNC_WORD_HIGH_BYTE_OFFSET            equ 1          ; Смещение старшего байта во входном слове
+RNC_BYTE_SHIFT                       equ 8          ; Перенос старшего байта в верхнюю половину слова
+RNC_PREFIX_BITS                      equ 2          ; Число битов, считываемых перед первым блоком
+RNC_HUFF_EXTRA_FIRST                 equ 2          ; Первый код, требующий дополнительных битов
+RNC_REFILL_ADVANCE                   equ 4          ; Смещение A3 перед чтением двух байтов с предекрементом
+RNC_WORD_BITS                        equ $10        ; Разрядность входного слова и слова кода Хаффмана
+RNC_OUTPUT_WORD_BYTES                equ 2          ; Расстояние назад до последнего записанного слова для VDP
+
+; Вывод десятичных чисел
+DECIMAL_BILLIONS                     equ 1000000000 ; Вес разряда миллиардов
+DECIMAL_HUNDRED_MILLIONS             equ 100000000  ; Вес разряда сотен миллионов
+DECIMAL_TEN_MILLIONS                 equ 10000000   ; Вес разряда десятков миллионов
+DECIMAL_MILLIONS                     equ 1000000    ; Вес разряда миллионов
+DECIMAL_HUNDRED_THOUSANDS            equ 100000     ; Вес разряда сотен тысяч
+DECIMAL_TEN_THOUSANDS                equ 10000      ; Вес разряда десятков тысяч
+DECIMAL_THOUSANDS                    equ 1000       ; Вес разряда тысяч
+DECIMAL_HUNDREDS                     equ 100        ; Вес разряда сотен
+DECIMAL_TENS                         equ 10         ; Вес разряда десятков
+DECIMAL_ONES                         equ 1          ; Вес разряда единиц
+HUD_DIGIT_ZERO_CODE                  equ $10        ; Код цифры ноль перед вычислением очередного разряда
+
+; Меню читов · статические показатели
+CHEAT_STAT_RAM_USED_Y                equ $B         ; Строка меню — используемые байты RAM
+CHEAT_STAT_RAM_USED                  equ 65440      ; Выводимое число — используемые байты RAM
+CHEAT_STAT_RAM_FREE_Y                equ $C         ; Строка меню — свободные байты RAM
+CHEAT_STAT_RAM_FREE                  equ 95         ; Выводимое число — свободные байты RAM
+CHEAT_STAT_ROM_USED_Y                equ $D         ; Строка меню — используемые байты ROM
+CHEAT_STAT_ROM_USED                  equ 3144496    ; Выводимое число — используемые байты ROM
+CHEAT_STAT_ROM_FREE_Y                equ $E         ; Строка меню — свободные байты ROM
+CHEAT_STAT_ROM_FREE                  equ 1231       ; Выводимое число — свободные байты ROM
+CHEAT_STAT_AUDIO_BYTES_Y             equ $10        ; Строка меню — объём музыки и звуков
+CHEAT_STAT_AUDIO_BYTES               equ 449258     ; Выводимое число — объём музыки и звуков
+CHEAT_STAT_WORDS_LEFT_Y              equ $11        ; Строка меню — оставшиеся адреса слов
+CHEAT_STAT_WORDS_LEFT                equ 13797      ; Выводимое число — оставшиеся адреса слов
+CHEAT_STAT_SPRTLIST_Y                equ $12        ; Строка меню — место для SPRTLIST.68K
+CHEAT_STAT_SPRTLIST                  equ 46120      ; Выводимое число — место для SPRTLIST.68K
+CHEAT_STAT_MAP_TILES_Y               equ $13        ; Строка меню — максимум тайлов карты
+CHEAT_STAT_MAP_TILES                 equ 1024       ; Выводимое число — максимум тайлов карты
+
+; Объекты, камера и скорость Psy-Crow
+OBJ_RELOCATE_SCAN_DBF                equ $18        ; Счётчик DBF поиска свободного слота перед нужным объектом
+OBJ_FLAG_BIT_RESTORE_SPAWNER         equ 5          ; Бит восстановления записи появления объекта при удалении
+CAMERA_FOLLOW_QUARTER_SHIFT          equ 2          ; Арифметический сдвиг для получения четверти поправки
+PSYCROW_SPEED_BYTE_MASK              equ $FF        ; Выделение байта скорости из конфигурации уровня
+PSYCROW_SPEED_ROUND_BIAS             equ 3          ; Поправка для округления вверх при делении на четыре
+PSYCROW_SPEED_SPLIT_SHIFT            equ 2          ; Сдвиг при распределении скорости по четырём значениям и проверке остатка
+
+; Джим · управление и столкновения
+CHAIN_CLIMB_ENTRY_BYTES              equ 6          ; Размер записи таблицы движения по цепи
+CHAIN_CLIMB_TABLE_BYTES              equ $90        ; Граница возврата к первой записи таблицы
+CHAIN_CLIMB_DX_OFFSET                equ 4          ; Смещение шага по X после указателя анимации
+JIM_INPUT_RANGE_FIRST                equ $19        ; Нижняя граница проверяемого диапазона состояний Джима
+JIM_INPUT_RANGE_END_EXCL             equ $22        ; Верхняя исключённая граница того же диапазона
+JIM_MOVEMENT_STATE_LIMIT             equ $32        ; Порог раннего выхода из обработки движения
+CROW_JIM_STATE_LIMIT                 equ $32        ; Порог состояния Джима при проверке столкновения с вороной
+JIM_RUN_STEP_X                       equ 3          ; Шаг бега при движении влево или вправо
+JIM_WALK_STEP_X                      equ 2          ; Обычный шаг по X в обработчике движения
+JIM_PUSH_RIGHT_STEP                  equ 8          ; Смещение вправо при остановке ходьбы
+JIM_PUSH_LEFT_DELTA                  equ $50        ; Вычитаемая поправка к скорости по X при толчке влево
+JIM_PUSH_RIGHT_DELTA                 equ $78        ; Прибавка к скорости по X при толчке вправо
+JIM_DUST_OFFSET_X                    equ -4         ; Смещение пыли от Джима по X
+JIM_DUST_OFFSET_Y                    equ $10        ; Смещение пыли от Джима по Y
+ACTIVITY_JUMP_RIGHT                  equ $6E        ; Код участка с положительным импульсом по X при прыжке
+ACTIVITY_JUMP_LEFT                   equ $6F        ; Код участка с отрицательным импульсом по X при прыжке
+JIM_DAMAGE_HALF_SHIFT                equ 1          ; Получение половины урона для поправки по сложности
+
+; Звуки попаданий и боссов
+JIM_HIT_SOUND_MASK                   equ 3          ; Маска случайного индекса звука получения урона
+JIM_HIT_SOUND_REMAP_FROM             equ 3          ; Индекс, заменяемый перед выбором звука
+JIM_HIT_SOUND_REMAP_TO               equ 1          ; Индекс подстановки для четвёртого варианта
+JIM_HIT_SOUND_BASE                   equ $6B        ; Начальный номер звука получения урона
+SFX_TABLE_INDEX_MASK                 equ 7          ; Маска выбора одной из восьми записей звуковой таблицы
+SFX_ID_BYTE_MASK                     equ $FF        ; Выделение байта номера звука перед вызовом GEMS
+
+; Level 5 · создание объектов и столкновения
+OBJ_ID_MONKEY_HEAD                   equ 3          ; Идентификатор поиска предыдущей головы обезьяны
+MONKEY_HEAD_SPAWN_Y                  equ 5          ; Поправка по Y для трёх вариантов головы
+MONKEY_STATE_OFFSET                  equ $47        ; Поле головы обезьяны при создании и попадании
+MONKEY_VALVE_SPAWN_X                 equ $C         ; Смещение головы с вентилем вправо
+OBJ_ID_LAB_EYE                       equ 9          ; Идентификатор для подсчёта глаз
+LAB_EYE_LIMIT                        equ 5          ; Максимальное число одновременно существующих глаз
+LAB_EYE_SPAWN_X                      equ -2         ; Поправка по X от позиции родительского объекта
+LAB_ELECTRO_SPAWN_X                  equ 3          ; Общая поправка по X для электрических объектов
+LAB_ELECTRO_DISTANCE_Y               equ $23        ; Модуль смещения по Y для верхнего и нижнего объектов
+LAB_CAGE_SPAWN_UP                    equ $10        ; Смещение клетки вверх
+LAB_GEARS_FLIPPED_UP                 equ $10        ; Смещение перевёрнутых шестерён вверх
+LAB_FAN_SPAWN_Y                      equ 9          ; Поправка по Y для вентилятора
+OBJ_ID_LEVER_ACTIVE                  equ 7          ; Идентификатор уже включённого рычага
+FLASK_HIT_SPEED_Y                    equ $FA00      ; Вертикальная скорость колбы после попадания
+FLASK_HIT_SPEED_X                    equ $600       ; Модуль горизонтальной скорости колбы
+INCUBATOR_EGG_X_MASK                 equ 7          ; Маска случайного смещения яйца по X
+INCUBATOR_DOWN_EGG_SPEED_Y           equ $F600      ; Скорость яйца по Y в обработчике нижнего инкубатора
+FAN_CONTACT_SPEED_X                  equ $400       ; Скорость созданного объекта по X при контакте с вентилятором
+FAN_CAMERA_ANCHOR_Y                  equ $170       ; Опорная координата камеры по Y при контакте
+GEARS_HIT_PUSH_LEFT                  equ 2          ; Сдвиг коллайдера Джима влево
+GEARS_HIT_DELTA_X                    equ $FF00      ; Поправка к скорости Джима по X
+
+; Призы и контрольные точки
+AMMO_DROP_OFFSET_X                   equ $28        ; Базовая поправка по X при выпадении оружия
+AMMO_DROP_FLIP_SUB_X                 equ $50        ; Поправка, вычитаемая при отражении объекта
+AMMO_DROP_CAMERA_Y                   equ $100       ; Смещение от камеры по Y при выпадении оружия
+OBJ_ID_CONTINUE_ACTIVE               equ $89        ; Идентификатор активной контрольной точки
+CONTINUE_ACTIVE_SPAWNER_ID           equ $FF        ; Значение поля спавнера после активации точки
+FAUCET_SPAWN_X                       equ $10        ; Поправка по X при создании крана
+FAUCET_SPAWN_Y                       equ $10        ; Поправка по Y при создании крана
+FAUCET_PRIZE_ATTEMPTS                equ 5          ; Число попыток получить приз до появления демона
+FAUCET_PRIZE_PTR_MASK                equ $1C        ; Маска смещения в таблице восьми указателей на призы
+FAUCET_DROP_LEFT                     equ $20        ; Смещение приза или демона влево от крана
+FAUCET_DROP_DOWN                     equ $30        ; Смещение приза или демона вниз от крана
+
+; Звук и таблица спрайтов
+GEMS_SONG_ARG_BYTES                  equ 4          ; Размер аргумента в стеке после запуска или остановки звука
+SAT_LINK_STEP                        equ 1          ; Шаг индекса следующего спрайта в младшем байте D1
+FRAME_WHIP_COORD_BIAS                equ $80        ; Смещение нуля координат точки хлыста в кадре
+SPRITE_ATTACH_X_ADJUST               equ $67        ; Поправка к X при установленном бите привязки к Джиму
+SAT_PART_Y_SUB                       equ $100       ; Поправка, вычитаемая из Y части спрайта перед отсечением
+SAT_PART_X_SUB                       equ $80        ; Поправка, вычитаемая из X части экранного спрайта
+HUD_EDGE_MASK_START_Y                equ $80        ; Начальная координата Y маски левого края
+HUD_EDGE_MASK_X                      equ $80        ; Координата X спрайтов маски
+HUD_LIVES_ICON_A_Y                   equ $9C        ; Координата Y первой части значка жизней
+HUD_LIVES_ICON_B_Y                   equ $94        ; Координата Y второй части значка жизней
+
+; Видеопамять и текст
+VRAM_PATTERN_START                   equ 0          ; Начальный адрес загрузки графики в VRAM
+VRAM_NUM_FONT_BASE                   equ $D000      ; Адрес загрузки цифрового шрифта в VRAM
+VRAM_HUD_TILES_BASE                  equ $F800      ; Адрес загрузки графики HUD в VRAM
+HUD_NUM_FONT_WORDS                   equ 2048       ; Размер цифрового шрифта в словах
+HUD_TILE_DATA_WORDS                  equ 1024       ; Размер передаваемой графики HUD в словах
+FONT_TILE_WORD_ADJUST                equ -$7840     ; Поправка к слову символа после добавления атрибутов шрифта
+TEXT_PARAM_BYTE_SHIFT                equ 8          ; Сдвиг на один байт при сборке параметров текстовых команд
+
+; Карта и создание объектов
+DARK_SECTION_DESTROY_DBF             equ $23        ; Счётчик DBF удаления объектов начиная со слота 02
+SPAWN_BLOCK_INDEX_SHIFT              equ 1          ; Перевод смещения слова в индекс таблицы появления объектов
+SPAWN_ID_BYTE_MASK                   equ $FF        ; Маска номера обработчика появления перед выбором указателя
+
+; Джим · приземление и оружие
+PLATFORM_ALIGN_BYTE_MASK             equ $F0        ; Очистка младших четырёх битов координаты перед добавлением высоты
+PLATFORM_CONTACT_Y_THRESHOLD         equ $E         ; Порог расстояния до платформы по Y
+JIM_LAND_AIR_MIN                     equ $A         ; Нижний порог таймера полёта для обработки приземления
+JIM_HARD_LAND_AIR_MIN                equ $3C        ; Минимальное время в воздухе для жёсткого приземления
+JIM_HARD_LAND_SPEED_MIN              equ $100       ; Порог скорости по Y для полной анимации жёсткого приземления
+JIM_SLOPE_ACCEL_SHIFT                equ 4          ; Сдвиг перед изменением скорости по X на склоне
+JIM_WEAPON_STATE_LIMIT               equ $3C        ; Верхняя исключённая граница состояния для стрельбы и хлыста
+GUNFIRE_ATTACH_FLAGS                 equ 5          ; Привязка к Джиму по X и к точке кадра
+OBJ_FLAG_BIT_WHIP_AIR_FX             equ 3          ; Бит выбора воздушного эффекта хлыста, переносимый в новый объект
+WHIP_HIT_FLIP_FRAME_BIT              equ 1          ; Бит счётчика кадров, определяющий отражение эффекта по X
+
+; Level 5 и Darkness
+MONKEY_STATE_SPAWN                   equ 4          ; Начальное значение поля головы для трёх вариантов
+MONKEY_STATE_VALVE                   equ 1          ; Значение при создании головы с вентилем
+MONKEY_STATE_HIT                     equ 3          ; Значение после попадания в голову
+MONKEY_VARIANT_FIRST                 equ 0          ; Условие создания первого варианта головы
+MONKEY_VARIANT_SECOND                equ 1          ; Условие создания второго варианта головы
+MONKEY_VARIANT_THIRD                 equ 2          ; Условие создания третьего варианта головы
+LAB_PATCH_ROW_SKIP_BYTES             equ $246       ; Пропуск между концом скопированной строки и началом следующей
+LAB_PATCH_ROWS_DBF                   equ 8          ; Счётчик DBF девяти строк обновляемого участка
+LAB_PATCH_WORDS_DBF                  equ $A         ; Счётчик DBF одиннадцати слов в строке
+CHICKEN_FRAME_CENTER_SHIFT           equ 1          ; Деление суммы границ кадра пополам при расчёте центра
+CHICKEN_ACTIVITY_A                   equ $83        ; Первый код участка для смены движения до боя
+CHICKEN_ACTIVITY_B                   equ $84        ; Второй код участка для смены движения до боя
+CHICKEN_ANIM_PRE_FIGHT_A             equ $F         ; Анимация до боя для первого кода участка
+CHICKEN_ANIM_PRE_FIGHT_B             equ $10        ; Анимация до боя для второго кода участка
+DARK_ACTIVITY_UNFLIP                 equ $83        ; Код участка, снимающий отражение врага
+DARK_ACTIVITY_FLIP                   equ $84        ; Код участка, включающий отражение врага
+
+; Snot a Problem · события и столкновения
+SNOT_PALETTE_SHIFT_DBF               equ 5          ; Счётчик DBF сдвига шести цветов перед возвратом первого цвета
+SNOT_LATCH_FRAME                     equ $70        ; Значение счётчика кадров для установки флага события
+SNOT_INTRO_DELAY_MASK                equ $1F        ; Маска счётчика задержки в начале раунда
+SNOT_INTRO_START_TICK                equ $1E        ; Значение счётчика для запуска движения Джима
+ROPE_ANIM_INDEX_MASK                 equ $7F        ; Индекс анимации троса без признака отражения
+OBJ_ID_SNOT_PART                     equ $94        ; Идентификатор для подсчёта частей соперника
+SNOT_PART_SINGLE_AT                  equ 3          ; Число существующих частей, при котором создаётся ещё одна
+SNOT_PART_LIMIT                      equ 4          ; Максимальное число частей
+WATER_MONSTER_X_RANGE                equ $100       ; Параметр диапазона случайного смещения по X
+WATER_MONSTER_X_BASE                 equ $D0        ; Базовая координата X монстра
+WATER_MONSTER_LEGS_UP                equ $20        ; Смещение ног Джима вверх относительно монстра
+WATER_MONSTER_LEGS_SPEED_Y           equ $F400      ; Начальная скорость ног по Y
+WATER_MONSTER_LEGS_SPEED_X           equ $600       ; Начальная скорость ног по X
+SNOT_IMPACT_MIDPOINT_SHIFT           equ 1          ; Деление суммы координат X пополам для точки удара
+SNOT_IMPACT_DOWN_Y                   equ $500       ; Скорость соперника вниз при ударе
+SNOT_IMPACT_UP_Y                     equ $FB00      ; Скорость соперника вверх при ударе
+SNOT_PALETTE_INIT_DBF                equ 6          ; Счётчик DBF загрузки семи цветов цикла
+SNOT_INTRO_DELAY_START               equ 1          ; Начальное значение задержки перед движением Джима
+BUNGEE_ROPE_ATTACH_FLAGS             equ 4          ; Привязка троса к точке кадра
+BUNGEE_ROPE_INTACT                   equ 0          ; Начальное состояние целого троса
+BUNGEE_ROPE_SNAPPED                  equ $FF        ; Флаг обрыва троса Джима
+BUNGEE_SPLASH_DEATH_TIMER            equ $78        ; Таймер гибели Джима при появлении всплеска
+SNOT_BUMP_LEFT_SHIFT                 equ 2          ; Деление скорости отскока соперника влево на четыре
+SNOT_BUMP_RIGHT_SHIFT                equ 1          ; Деление скорости отскока соперника вправо на два
+
+; Andy Asteroids · движение, столкновения и спрайты
+ATTACH_JIM_XY_FLAGS                  equ 3          ; Привязка пламени ракеты и защитной сферы к обеим координатам Джима
+ANDY_ASTEROID_HIT_SPEED              equ 1          ; Скорость полёта после столкновения с астероидом
+ANDY_ASTEROID_HIT_ACTIVE_WORD        equ $FFFF      ; Активное состояние удара в поле размером в слово
+ANDY_ASTEROID_HIT_ANGLE_START        equ $3000      ; Начало углового сектора первой анимации удара
+ANDY_ASTEROID_HIT_ANGLE_WIDTH        equ $2000      ; Ширина сектора первой анимации удара
+ANDY_MAP_ANGLE_SHIFT_STEP            equ 5          ; Один из двух последовательных сдвигов при переводе номера столбца в угол
+TUNNEL_DIST_END_EXCL                 equ $800       ; Верхняя исключённая граница дистанции для обращения к таблице
+TUNNEL_DIST_INDEX_SHIFT              equ 4          ; Перевод дистанции в номер элемента таблицы
+OBJ_DRAW_HIDDEN_MASK                 equ $20        ; Маска бита скрытого спрайта в поле флагов отрисовки
+PSYCROW_FLAME_PHASE_MASK             equ 1          ; Выделение фазы пламени после сдвига счётчика
+ANDY_SPEED_BUBBLE_CHANCE_MASK        equ 3          ; Маска случайного числа для появления пузыря ускорения
+ANDY_ROCKET_SPEED_NORMAL             equ 4          ; Целевая скорость без ускорения
+ANDY_ROCKET_SPEED_BOOST              equ $10        ; Целевая скорость с ускорением
+
+; Darkness и For Pete’s Sake · координаты и скорости
+DARK_KNOCKBACK_RIGHT                 equ $600       ; Горизонтальный импульс Джима вправо
+DARK_KNOCKBACK_LEFT                  equ $FA00      ; Горизонтальный импульс Джима влево
+FRAME_EYES_COORD_BIAS                equ $80        ; Поправка при переводе координат глаз из кадра в мировые координаты
+PETE_WALK_IN_PLACE_SHOT_X            equ $400       ; Скорость Пита по X после выстрела во время ходьбы на месте
+PETE_WALK_IN_PLACE_SHOT_Y            equ $FD00      ; Скорость Пита по Y после выстрела во время ходьбы на месте
+
+; Запуск, контроллеры и звук
+BOOT_VERSION_BACK_OFFSET             equ $10FF      ; Расстояние назад от IO_Z80BUS до байта версии консоли
+BOOT_TMSS_OFFSET                     equ $2F00      ; Смещение регистра TMSS от IO_Z80BUS
+GEMS_INIT_ARGS_BYTES                 equ $10        ; Размер четырёх адресов таблиц в стеке после вызова gems_init
+AUDIO_OPTION_ENABLED                 equ 1          ; Значение включённых звуков и музыки при запуске
+PAD_PORT1_DATA_BYTE                  equ $A10003    ; Адрес байта данных первого контроллера
+PAD_PORT_DATA_STRIDE                 equ 2          ; Расстояние между байтами данных соседних портов
+PAD_ID_BIT_STEP                      equ 1          ; Сдвиг маски к следующему биту идентификатора устройства
+RANDOM_SEED_INCREMENT                equ 7          ; Добавка к копии начального значения генератора
+
+; Запись демонстрации и переходы между уровнями
+DEMO_VRAM_WORD_BYTES                 equ 2          ; Шаг адреса VRAM после записи слова с числом повторов или состоянием кнопок
+DEMO_INPUT_PAIR_BYTES                equ 2          ; Размер пары из числа повторов и состояния кнопок в итоговой записи
+DEMO_RECORD_SIZE_ADD                 equ $A         ; Поправка к размеру записи при завершении копирования из VRAM
+LEVEL_ORDER_TYPE_NORMAL              equ 0          ; Обычный тип записи перед номером уровня
+LEVEL_ORDER_TYPE_ALT                 equ 2          ; Дополнительный тип записи с чтением следующего слова
+LEVEL_FINISH_BLOCKER_ID              equ $46        ; Идентификатор объекта, препятствующего завершению уровня
+MAP_VIEW_PETE_SEARCH_FIRST           equ $16        ; Первый идентификатор для поиска объекта перед возвратом Пита
+MAP_VIEW_PETE_SEARCH_SECOND          equ $6A        ; Второй идентификатор при неудачном первом поиске
+
+; RNC · входной поток и таблицы Хаффмана
+RNC_MATCH_DISTANCE_BIAS              equ 1          ; Прибавка к закодированному расстоянию при копировании из окна
+RNC_MATCH_LENGTH_BIAS                equ 2          ; Прибавка к закодированной длине совпадения
+RNC_OUTPUT_PARITY_BIT                equ 0          ; Бит чётности позиции вывода перед записью слова в VDP
+RNC_BE32_BYTES_DBF                   equ 3          ; Счётчик DBF чтения четырёх байтов старшим вперёд
+RNC_EXTRA_BITS_SUB                   equ 1          ; Вычитаемое из кода для вычисления числа дополнительных битов
+RNC_HUFF_LENGTHS_STACK_OFFSET        equ $C         ; Смещение до массива длин кодов за сохранёнными D5–D7
+RNC_HUFF_FIRST_LENGTH                equ 1          ; Первая проверяемая длина кода в битах
+RNC_HUFF_REVERSE_STEP                equ 1          ; Число битов, переносимых через X за один шаг разворота кода
+RNC_INITIAL_BITS_LEFT                equ 0          ; Начальное число доступных битов в D7 перед первым чтением
+
+; Спрайты, DMA и палитра
+SPRITE_PART_COUNT_ADDR               equ $FFFBE3    ; Адрес байта счётчика частей спрайтов при подготовке передачи
+SPR_DESC_DMA_WORD2_OFFSET            equ 2          ; Второе слово дескриптора в очереди передачи
+SPR_DESC_VRAM_STEP_OFFSET            equ 4          ; Смещение приращения адреса VRAM в дескрипторе
+FRAME_PART_DMA_WORD1                 equ 4          ; Первое из трёх слов передачи в записи части кадра
+FRAME_PART_DMA_WORD2                 equ 6          ; Второе слово передачи в записи части кадра
+FRAME_PART_DMA_WORD3                 equ 8          ; Третье слово передачи в записи части кадра
+SAT_END_Y                            equ 1          ; Координата Y завершающей записи таблицы спрайтов
+SAT_END_SIZE_LINK                    equ 0          ; Нулевой размерный код и конец цепочки спрайтов
+SAT_END_ATTR                         equ 0          ; Атрибуты тайла завершающей записи
+SAT_END_X                            equ 1          ; Координата X завершающей записи
+VDP_STATUS_DMA_BUSY_BIT              equ 1          ; Бит активности DMA в слове состояния VDP
+FADE_SHAKE_FIRST_INDEX               equ 0          ; Первый индекс цвета при смене палитры с тряской
+FADE_SHAKE_STEPS_DBF                 equ $2E        ; Счётчик DBF для 47 шагов смены палитры
+
+; Здоровье и боезапас Джима
+AMMO_UNITS_ADDR                      equ $FFFBF7    ; Адрес младшей десятичной цифры боезапаса
+HP_UNITS_ADDR                        equ $FFFBFF    ; Адрес младшей десятичной цифры здоровья
+HUD_DIGIT_SENTINEL                   equ 0          ; Нулевой байт на границе последовательности ASCII-цифр
+HUD_DIGIT_STRIDE_BYTES               equ 1          ; Расстояние между соседними цифрами в памяти
+HUD_BUFFER_UNIT                      equ 1          ; Шаг приближения буфера изменения счётчика к нулю
+
+; Карта, столкновения и движение
+ENEMY_MAP_BOTTOM_MARGIN              equ $80        ; Отступ от нижней границы при проверке карты объектов
+ENEMY_GROUND_Y_EXTENSION             equ $100       ; Прибавка к высоте карты при проверке опоры
+ENEMY_GROUND_MIN_Y                   equ $100       ; Минимальная координата Y для чтения опоры
+ENEMY_SURFACE_BYTE_MASK              equ $FF        ; Выделение байта высоты поверхности
+OBJ_FLAG_BIT_SKIP_FALL_STEP          equ 7          ; Бит пропуска смещения вниз и прибавки гравитации
+OBJ_FLAG_BIT_SKIP_MOVE_SCRIPT        equ 1          ; Бит пропуска исполнения скрипта движения
+ACTIVITY_LAYER_TOGGLE                equ $44        ; Код участка, на котором не сбрасывается флаг переключения слоя
+AIR_LIFT_STEP_UP                     equ 2          ; Смещение коллайдера вверх в воздушном потоке
+AIR_LIFT_CENTER_X                    equ 8          ; Смещение центра потока от левого края блока
+JIM_PLATFORM_MAP_Y_SUB               equ $100       ; Поправка к мировой координате Y перед чтением карты
+JIM_PLATFORM_BOTTOM_MARGIN           equ $20        ; Отступ от нижней границы карты при проверке платформы
+THORN_EXTRA_DAMAGE_FIRST             equ $3F        ; Порог кода участка для дополнительного урона от шипов
+JIM_SLOPE_JUMP_UP                    equ 7          ; Смещение вверх при прыжке на подъёме
+WALL_DOWN_CHECK_CODE                 equ $51        ; Код ячейки при дополнительной проверке нижней стенки
+CONVEYOR_STEP_X                      equ 1          ; Шаг коллайдера Джима на движущейся ленте
+
+; Andy Asteroids и Buttville
+ANDY_SHARD_DIST_BONUS                equ 8          ; Прибавка к скорости полёта при изменении дистанции осколка
+ANDY_COLLISION_PTR_SHIFT             equ 2          ; Сдвиг идентификатора объекта в смещение указателя обработчика
+ANDY_PSYCROW_BOB_WORD_SHIFT          equ 1          ; Перевод номера кадра в смещение слова вертикальной поправки
+BEE_HOME_BREAK_SPEED_Y               equ $FC00      ; Вертикальная скорость разрушаемого улья
+BUTT_HAZARD_BOUNCE_Y                 equ $FC00      ; Вертикальная скорость Джима после столкновения с опасностью
+QUEEN_PLATFORM_PHASE_END_EXCL        equ $C900      ; Верхняя исключённая граница указателей фазы колебаний платформ
+BUTT_DEBRIS_FLIP_BIT                 equ 0          ; Проверяемый бит D0 при выборе отражения обломков
+
+; Level 5 и Down the Tubes
+BOMB_SPARKS_OFFSET_X                 equ 6          ; Смещение искр взрыва бомбы по X
+BOMB_SPARKS_OFFSET_Y                 equ $5A        ; Смещение искр взрыва бомбы по Y
+CAGE_JIM_COLLIDER_Y                  equ $1E        ; Поправка к координате клетки для установки коллайдера Джима
+CHICKEN_FIXED_WRAP_THRESHOLD         equ $B         ; Порог перехода к проверке фиксированной границы по Y
+CHICKEN_LONG_WRAP_RANGE              equ 9          ; Параметр случайного выбора длинного падения
+LARVA_HIT_SPEED_X                    equ $600       ; Модуль горизонтальной скорости личинки после удара
+LEVER_HIT_SPAWNER_ID                 equ $FE        ; Код спавнера рычага после удара
+EYE_GENERATOR_OFFSET_X               equ 4          ; Поправка по X для обоих вариантов генератора глаз
+EYE_GENERATOR_OFFSET_Y               equ 1          ; Поправка по Y для обоих вариантов генератора глаз
+EYE_VALVE_CLOSED                     equ 1          ; Состояние вентиля при создании закрытого генератора
+SUB_TURBINE_ANGLE_SHIFT              equ 1          ; Сдвиг угла турбины при выборе записи таблицы скоростей
+
+; Snot a Problem · тросы, индикаторы и движение
+OBJ_ID_BUNGEE_SPLASH                 equ $93        ; Идентификатор всплеска для удаления троса
+SNOT_DEFEAT_START                    equ 1          ; Начальное состояние после поражения соперника
+SNOT_DEFEAT_COPY_Y                   equ 2          ; Состояние поражения с переходом к копированию Y
+SNOT_ROPE_CAMERA_BIAS_Y              equ $170       ; Базовая поправка к изменению координаты камеры
+SNOT_ROPE_OFFSET_UP                  equ $80        ; Смещение троса вверх от объекта соперника
+SNOT_HEALTH_INDEX_MASK               equ $F         ; Маска индекса анимации индикатора здоровья соперника
+BUNGEE_HP_ANIM_OFFSET_MASK           equ $FF        ; Маска байтового смещения в таблице анимаций здоровья Джима
+SNOT_TARGET_X_RANGE                  equ $D2        ; Параметр диапазона случайного выбора цели
+SNOT_TARGET_X_BASE                   equ $F2        ; Базовая координата X случайной цели
+SNOT_SPRING_SHIFT_STEP               equ 4          ; Одна из двух частей сдвига на восемь разрядов при расчёте пружины
+ROPEJUMP_VERTICAL_STEP               equ 1          ; Согласованный шаг камеры и коллайдера Джима по Y
+ROPEJUMP_ANIM_PTR_SHIFT              equ 2          ; Сдвиг индекса в смещение указателя на анимацию раскачивания
+
+; What the Heck · адвокат и прокрутка фона
+LAWYER_SUITCASE_SEARCH_ID            equ $9B        ; Идентификатор для поиска чемодана адвоката
+LAWYER_SUITCASE_SPEED_Y              equ $FA00      ; Вертикальная скорость чемодана при появлении
+OBJ_ID_WHIPPED_LAWYER                equ $30        ; Идентификатор адвоката после удара хлыстом
+WTH_FAR_SCROLL_SHIFT                 equ 4          ; Сдвиг X дальней полосы фона на четыре разряда
+WTH_BG_DRIFT_STEP                    equ 1          ; Прибавка к накопленному смещению фона
+WTH_SCROLL_QUARTER_SHIFT             equ 2          ; Деление промежуточного смещения полосы на четыре
+WTH_SCROLL_HALF_SHIFT                equ 1          ; Деление промежуточного смещения полосы на два
+
+; Меню, регион и шрифт
+CHEAT_MODE_TOGGLE_MASK               equ $FF        ; Инверсия байта режима читов
+CHEAT_SPLASH_TEXT_X                  equ 0          ; Начальный столбец текста заставки
+CHEAT_SPLASH_TEXT_Y                  equ $18        ; Строка текста заставки
+FUNCHAR_ADVANCE_OFFSET               equ 4          ; Смещение байта ширины для расчёта шага символа
+REGION_NEXT_COUNTRY_OFFSET           equ 1          ; Смещение следующего символа в поле региона
+REGION_COUNTRY_START                 equ $1F0       ; Адрес начала поля региона в заголовке ROM
+
+; Обращения к байтам портов и памяти
+IO_VERSION_BYTE_OFFSET               equ 1          ; Смещение байта версии консоли относительно IO_PCBVER
+SAT_LAST_INDEX_BYTE_OFFSET           equ 1          ; Младший байт слова с последним индексом спрайта
+VDP_COUNTER_BYTE_OFFSET              equ 1          ; Смещение сбрасываемого байта счётчика VDP
+CAMERA_DISABLE_BYTE_OFFSET           equ 1          ; Байтовое смещение флага отключения камеры
+ANDY_PALETTE_OFFSET                  equ $10        ; Смещение в исходной палитре гонки
+SNOT_PALETTE_CYCLE_OFFSET            equ $12        ; Начало циклической части палитры уровня
+PALETTE_COLOR_BYTES                  equ 2          ; Шаг к следующему цвету в буфере палитры
+BUNGEE_HP_FIRST_DIGIT_OFFSET         equ 1          ; Первая цифра здоровья для расчёта индекса анимации
+BUNGEE_HP_SECOND_DIGIT_OFFSET        equ 2          ; Вторая цифра здоровья для расчёта индекса анимации
+
+; GEMS · стек и обмен с Z80
+GEMS_ARG_FOURTH                      equ $14        ; Смещение четвёртого аргумента от A6
+GEMS_DMA_RETRY_DBF                   equ $44        ; Счётчик DBF задержки перед повторной проверкой готовности к DMA
+GEMS_LOCAL_BYTES                     equ 0          ; Размер локальной области в кадре стека LINK
+GEMS_FIFO_WRITE_STEP                 equ 1          ; Шаг указателя записи в кольцевой очереди команд
+GEMS_MBOX_INDEX_STACK_OFFSET         equ $B         ; Смещение байта индекса почтового ящика относительно SP после сохранения регистров
+
+; Графика, объекты и скрипты
+NULL_PTR                             equ 0          ; Нулевой указатель при проверке или сбросе адреса
+OBJ_TEMPLATE_PAD_BYTES               equ 1          ; Пропуск одного служебного байта в шаблоне объекта
+OBJ_BEHAVIOR_BIT_SUB_CLEANUP         equ 6          ; Бит перехода к удалению объектов подлодки при выходе за экран
+SCRIPT_LOOP_STEP                     equ 1          ; Уменьшение числа оставшихся повторений при выполнении NEXT
+SCRIPT_DELAY_TICK                    equ 1          ; Шаг обратного отсчёта задержки анимации и движения
+PSYCROW_TARGET_BACK_BYTES            equ 2          ; Смещение A2 назад после вызова команды преследования
+PSYCROW_SPEED_CORRECTION             equ 1          ; Поправка к отдельным скоростям после округления при делении на четыре
+
+; Движение и камера
+NEGATIVE_SPEED_BYTE_ADJUST           equ 1          ; Поправка к старшему байту отрицательной скорости перед знаковым расширением
+SUB_FRACTION_CARRY_PIXELS            equ 1          ; Целый пиксель при переносе из накопителя дробной части
+CAMERA_RIGHT_DEBT_ADJUST             equ 1          ; Поправка к X камеры с обратной поправкой к накопленной прокрутке
+CAMERA_DOWN_STEP_Y                   equ $E         ; Шаг камеры и накопленной прокрутки при движении вниз
+CHAIN_ALIGN_Y_OFFSET                 equ 4          ; Высота точки привязки к цепи внутри блока
+HOOK_INPUT_ACCEL_X                   equ 1          ; Изменение горизонтальной скорости по нажатию направления
+JUMP_HOLD_START                      equ 1          ; Начальное значение таймера удержания прыжка
+CHAIN_DROP_SPEED_Y                   equ 1          ; Вертикальная скорость Джима при отпускании цепи
+NAKED_WORM_WALK_SPEED                equ 1          ; Скорость ходьбы Джима без костюма
+JIM_STATE_ROPEJUMP_DEFAULT           equ 0          ; Состояние Джима при возврате к обычной анимации на тросе
+JIM_DEATH_SKIP_COUNTDOWN             equ $FF        ; Значение флага смерти для обхода обратного отсчёта
+TELEPORT_HEADER_BYTES                equ 2          ; Смещение к координатам после первого слова данных телепортации
+
+; Слои столкновений и адресация карты
+COLLISION_LAYER_PRIMARY              equ 0          ; Первый слой столкновений
+COLLISION_LAYER_SECONDARY            equ 1          ; Второй слой столкновений при переключении и загрузке лаборатории
+COLLISION_LAYER_TOGGLE_MASK          equ 1          ; Маска переключения младшего бита номера слоя
+WALL_PROBE_COLUMN_BYTES              equ 2          ; Смещение на один столбец карты при вертикальных проверках
+WALL_PROBE_SPAN_BYTES                equ 4          ; Расстояние между левой и правой пробами в байтах карты
+
+; Боезапас, здоровье и стрельба
+HUD_DIGIT_VALUE_STEP                 equ 1          ; Шаг изменения одной десятичной цифры при переносе или заимствовании
+AMMO_REGEN_STEP                      equ 1          ; Прибавка к буферу боезапаса за один шаг восстановления
+PLASMA_SHOT_COST                     equ 1          ; Число зарядов плазмы на выстрел
+BULLET_SHOT_COST                     equ 1          ; Списание обычного боезапаса через буфер
+PLASMA_PICKUP_UNITS                  equ 1          ; Прибавка к запасу плазмы при подборе
+GUNFIRE_SPAWN_PHASE                  equ 2          ; Фаза четырёхкадрового цикла создания вспышки выстрела
+SHOT_Y_DISTANCE_SUB                  equ 8          ; Поправка к расстоянию перед вычислением вертикальной составляющей
+
+; Объекты уровней и боссы
+ESCALATOR_STEP_X                     equ 1          ; Горизонтальный шаг эскалатора в обе стороны
+ESCALATOR_STEP_UP                    equ 1          ; Шаг вверх при движении по эскалатору
+BOSS_PART_COUNT_SUB                  equ 1          ; Поправка для получения последнего индекса из числа частей позы босса
+UFO_SLOT_SEARCH_DBF                  equ 2          ; Счётчик DBF поиска свободного места среди трёх слотов
+PETE_SHOT_LINK_PTR_OFFSET            equ $48        ; Смещение указателя в A1 для чтения активности связанного объекта
+PETE_SHOT_LINK_ACTIVITY              equ $81        ; Код активности связанного объекта в обработчике выстрела по Питу
+BUCKET_DAMAGE_BASE                   equ 3          ; Вычитаемая база при расчёте изменения здоровья с учётом сложности
+CROW_INIT_FIELD_OFFSET               equ $47        ; Смещение байта, задаваемого при создании обоих видов ворон
+GARBAGE_HIT_GATE_OFFSET              equ $47        ; Смещение байта разрешения реакции на выстрел и хлыст
+ROPE_SWING_ENTRY_BYTES               equ 2          ; Шаг смещения по таблице раскачивания
+ROPE_SWING_END_CODE                  equ $80        ; Маркер сброса позиции в таблице раскачивания
+SNOT_INTRO_PHASE_INIT                equ 2          ; Начальная фаза троса во вступлении
+EVIL_CAT_PHASE_ONE_ON                equ 1          ; Включение первой фазы боя
+
+; Текст, меню и продолжения
+TEXT_COLUMN_STEP                     equ 1          ; Шаг к следующему столбцу после вывода символа
+TEXT_ROW_STEP                        equ 1          ; Шаг к следующей строке при выводе текста
+TEXT_COUNT_TO_DBF_SUB                equ 1          ; Поправка к длине повтора, размеру прямоугольника или длительности паузы для DBF
+REGION_CODE_PTR_BYTES                equ 4          ; Пропуск длинного смещения в таблице названий регионов
+CHEAT_CURSOR_STEP                    equ 1          ; Шаг курсора на один пункт вверх или вниз
+CHEAT_LEVEL_STEP                     equ 1          ; Шаг выбора уровня в меню читов
+CONTINUE_AWARD_COUNT                 equ 1          ; Число добавляемых продолжений
+CONTINUE_USE_COUNT                   equ 1          ; Число продолжений, расходуемых при возобновлении игры
+DIFFICULTY_OPTION_STEP               equ 1          ; Шаг переключения сложности
+EXTRA_LIFE_COUNT                     equ 1          ; Прибавка к количеству жизней при подборе приза
+
+; Кадры и счётчики
+FRAME_COUNTER_STEP                   equ 1          ; Приращение общего счётчика кадров за один шаг
+DEMO_INDEX_STEP                      equ 1          ; Переход к следующей демонстрации
+DEMO_REPEAT_STEP                     equ 1          ; Изменение счётчика повторов на один кадр при записи и воспроизведении
+VDP_COUNT_TO_DBF_SUB                 equ 1          ; Переход от числа элементов к начальному значению DBF в процедурах VDP
+EGG_DIRECTION_NONE                   equ 0          ; Исходная маска без установленных битов направления
+SUB_AIR_SECOND_STEP                  equ 1          ; Расход запаса воздуха в секундах при срабатывании таймера
+ANDY_BUBBLE_COUNT_STEP               equ 1          ; Прибавка к соответствующему счётчику при сборе пузыря
+CHASE_HALF_SHIFT                     equ 1          ; Получение половины параметра перед прибавлением к исходному значению
+
+; RNC · чтение потока и копирование
+RNC_WINDOW_START                     equ 0          ; Начальная позиция записи в кольцевом окне
+RNC_COUNT_TO_DBF_SUB                 equ 1          ; Поправка к числу блоков или групп при подготовке цикла DBF
+RNC_PREFIX_MASK                      equ 2          ; Маска D0 для первого чтения входного потока
+RNC_ALIGN_BYTE_STEP                  equ 1          ; Продвижение указателя на один байт при выравнивании вывода
+RNC_ALIGN_LENGTH_SUB                 equ 1          ; Уменьшение оставшейся длины после копирования одиночного байта
+RNC_BYTE_COUNT_ROTATE                equ 1          ; Перевод числа байтов в число слов с переносом бита остатка в старший разряд
+RNC_LITERAL_COUNT_SUB                equ 1          ; Подготовка счётчика DBF для серии несжатых байтов
+
+; RNC · таблицы Хаффмана
+RNC_HUFF_COUNT_SUB                   equ 1          ; Переход от числа символов к последнему индексу с проверкой пустой таблицы
+RNC_HUFF_STEP_SEED                   equ 1          ; Исходная единица для формирования старшего бита шага кода
+RNC_HUFF_STEP_ROTATE                 equ 1          ; Циклический сдвиг единицы в старший бит длинного слова
+RNC_HUFF_FIRST_CODE                  equ 0          ; Начальное значение накопителя кода в D2
+RNC_MASK_SEED                        equ 1          ; Единица, сдвигаемая влево на ширину поля для построения маски
+RNC_MASK_SUB                         equ 1          ; Вычитаемая единица в формуле маски из младших битов
+RNC_HUFF_REVERSE_DBF_SUB             equ 1          ; Поправка к числу битов для цикла разворота кода
+RNC_HUFF_STEP_SHIFT                  equ 1          ; Деление шага кода пополам при переходе к следующей длине
+RNC_HUFF_LENGTH_STEP                 equ 1          ; Приращение длины кода в битах
+
+; Инициализация, графика и математика
+SPRITE_PART_COUNT_STEP               equ 1          ; Увеличение счётчика на одну обработанную часть спрайта
+FADE_COLOR_INDEX_STEP                equ 1          ; Расширение области смены палитры на один цвет
+HUD_DIGIT_GLYPH_STEP                 equ 1          ; Переход к следующему символу цифры при вычислении разряда
+D7_BYTE_SHIFT_STEP                   equ 4          ; Один из двух последовательных сдвигов на четыре разряда для переноса байта
+SIGNED_HALF_SHIFT                    equ 1          ; Сдвиг модуля числа при делении знакового слова пополам
+RANDOM_RANGE_INCLUSIVE_ADD           equ 1          ; Поправка к включённой верхней границе диапазона перед умножением
+DEMO_VRAM_READ_START                 equ 0          ; Начальное значение адреса для чтения записи из VRAM
+DEMO_SIZE_TO_DBF_SUB                 equ 1          ; Поправка к длине записи для цикла DBF при чтении из VRAM
+
+; Камера, карта и движение Джима
+SHAKE_PHASE_STEP                     equ 1          ; Шаг индекса в таблице тряски экрана
+CAMERA_POSITIVE_STEP_MASK            equ 1          ; Установка младшего бита положительной поправки после деления на четыре
+MAP_LEFT_MIN_COLUMN                  equ 1          ; Минимальный индекс столбца для отрисовки левого края
+SURFACE_HEIGHT_BIAS                  equ 1          ; Переход от ненулевого кода высоты к смещению от начала блока
+JIM_FALL_STEP_Y                      equ 1          ; Дополнительное смещение коллайдера вниз при падении
+ENEMY_FALL_STEP_Y                    equ 1          ; Смещение объекта вниз перед добавлением ускорения
+ACTIVITY_RISING_SECOND               equ $16        ; Код обработчика activity_rising_2 при проверке подъёма
+ACTIVITY_RISING_MAIN_CODE            equ $15        ; Код $15 для activity_rising_main при проверке подъёма
+ACTIVITY_RISING_BASE_CODE            equ $13        ; Код $13 для activity_rising при проверке подъёма
+JIM_SLOPE_CLIMB_STEP_UP              equ 2          ; Смещение коллайдера вверх при подъёме по склону
+JIM_DEATH_LIFE_COST                  equ 1          ; Число жизней, списываемых при гибели без читов
+HP_BUFFER_ADD_UNIT                   equ 1          ; Прибавка в процедуре add_one_to_health_buffer
+
+; Andy Asteroids · трасса, палитра и ракета
+ANDY_RESULT_BONUS_STEP               equ 1          ; Изменение результата за каждый достигнутый порог пузырей
+ANDY_TRACK_SEGMENT_STEP              equ 1          ; Единица подсчёта пройденных и всех сегментов трассы
+ANDY_HUD_DIGIT_WORD_BYTES            equ 2          ; Расстояние от слова десятков до слова единиц в HUD
+ANDY_MAP_COLUMN_STEP                 equ 1          ; Переход к следующему столбцу строки
+ANDY_FLIGHT_SPEED_STEP               equ 1          ; Шаг приближения скорости ракеты к целевой
+ANDY_FINISH_SPEED_DEC                equ 1          ; Замедление ракеты после завершения гонки
+ANDY_BUBBLE_USE_COUNT                equ 1          ; Число расходуемых защитных пузырей при активации
+ANDY_BUBBLE_CHANCE_MASK              equ 1          ; Маска случайного отбора при создании обычного пузыря
+
+; Остальные уровни
+QUEEN_PLATFORM_CARRY_X               equ 1          ; Сдвиг платформы влево при переносе из дробной части
+QUEEN_HAZARD_WRAP_STEP               equ 1          ; Уменьшение счётчика при возврате платформы за границу арены
+DARK_BG_AUTO_STEP                    equ 1          ; Шаг автоматической прокрутки фона
+DARK_SECTION_STEP                    equ 1          ; Переход к следующему номеру секции
+SUB_DAMAGE_STAGE_STEP                equ 1          ; Приращение стадии повреждения подлодки
+PETE_VSCROLL_COLUMN_STEP             equ 1          ; Прибавка при подготовке значений вертикальной прокрутки двух плоскостей
+DRAGGING_CROW_INIT_VALUE             equ 5          ; Начальное значение поля CROW_INIT_FIELD_OFFSET у уносящей Джима вороны
+CROW_INIT_VALUE                      equ $3E        ; Начальное значение того же поля у обычной вороны
+SNOT_HIT_COUNT_STEP                  equ 1          ; Прибавка к числу попаданий по сопернику
+EVIL_CAT_DIGIT_INDEX_SUB             equ 1          ; Перевод числа уничтоженных душ в индекс анимации цифры
+
+; Текст, меню и звук
+CREDITS_BLANK_CODE_BYTES             equ 1          ; Размер кода пустой строки в титрах
+REGION_FONT_EMPTY_ROW                equ 0          ; Начальное значение строки растра перед сборкой пикселей
+REGION_FONT_SOURCE_STEP              equ 1          ; Сдвиг на один бит исходной строки шрифта на пиксель
+REGION_COUNTRY_CHAR_BYTES            equ 1          ; Шаг по символам поля региона в заголовке
+CHEAT_INPUT_POS_STEP                 equ 1          ; Шаг позиции при записи кнопки в буфер
+GEMS_DRIVER_SIZE_DBF_SUB             equ 1          ; Поправка к размеру драйвера Z80 для побайтового цикла DBF
+Z80_RAM_FILL_BYTE                    equ 0          ; Значение для заполнения оставшейся памяти Z80 после копирования драйвера
+
+; Счётчики, таймеры и игровые события
+TIMER_COUNTDOWN_STEP                 equ 1          ; Уменьшение таймера на единицу при выполнении операции отсчёта
+OBJ_MATCH_COUNT_STEP                 equ 1          ; Прибавка к счётчику объектов с совпавшим идентификатором
+PETE_PLATFORM_FOUND                  equ 1          ; Возвращаемое значение при совпадении идентификатора и координаты X
+PETE_LANDING_SUCCESS                 equ 1          ; Возвращаемое значение после успешной обработки приземления
+SUB_SOUND_FRAME_MASK                 equ $FF        ; Маска проверки нулевого байта счётчика кадров перед воспроизведением звука
+EVIL_CAT_SOUL_COUNT_STEP             equ 1          ; Увеличение счётчика уничтоженных душ
+FAUCET_ATTEMPT_STEP                  equ 1          ; Учёт одной попытки получить приз из крана
+CONTINUE_LAST_CAN_SUB                equ 1          ; Переход от числа продолжений к последнему индексу для центрирования ряда
+FRAME_MOD6_COUNTDOWN_STEP            equ 1          ; Шаг шестикадрового обратного счётчика

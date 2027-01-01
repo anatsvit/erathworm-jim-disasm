@@ -12,7 +12,7 @@ fire_to_hook:                             ; DATA XREF: ROM:000037F4   o
                 pea     (GEMS_ID_RICOCHET).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 fire_to_hook_call_spawn_hit_effect:     ; CODE XREF: fire_to_hook+1A   j
                 jsr     spawn_hit_effect(pc)

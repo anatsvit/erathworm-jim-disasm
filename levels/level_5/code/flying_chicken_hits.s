@@ -63,13 +63,13 @@ fire_to_chicken_fly_boss_set_chicken_fly_boss_death_timer_to_hex25:  ; CODE XREF
                 pea     (GEMS_ID_RUMBLE).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 fire_to_chicken_fly_boss_address_of_chicken_boss_pose_01:  ; CODE XREF: fire_to_chicken_fly_boss+DC   j
                 lea     (chicken_boss_pose_01).l,a5
                 clr.w   d4
                 move.b  (a5),d4
-                subq.b  #1,d4
+                subq.b  #BOSS_PART_COUNT_SUB,d4
                 lea     (obj_01).l,a5
 fire_to_chicken_fly_boss_test_a5_mem:   ; CODE XREF: fire_to_chicken_fly_boss+130   j
                 tst.b   (a5)

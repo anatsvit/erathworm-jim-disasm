@@ -43,7 +43,7 @@ ropejump_update_swing_address_of_ropejump_swing_data:  ; CODE XREF: ropejump_upd
                 tst.b   (ropejump_anim_locked).l
                 bne.w   ropejump_update_swing_add_2_d0
                 subi.w  #ROPEJUMP_ANIM_BASE,d7
-                lsl.w   #2,d7
+                lsl.w   #ROPEJUMP_ANIM_PTR_SHIFT,d7
                 move.w  d7,d1
                 tst.w   (jim_bungee_going_up).l
                 bne.s   ropejump_update_swing_address_of_ropejump_swing_anims_up
@@ -57,13 +57,13 @@ ropejump_update_swing_address_of_ropejump_swing_anims_up:  ; CODE XREF: ropejump
 ropejump_update_swing_write_hex20_a1_mem:  ; CODE XREF: ropejump_update_swing+3E   j
                 move.l  d1,OBJ_ANIM_PTR_OFFSET(a1)
 ropejump_update_swing_add_2_d0:         ; CODE XREF: ropejump_update_swing+20   j
-                addq.w  #2,d0
+                addq.w  #ROPE_SWING_ENTRY_BYTES,d0
                 bra.s   ropejump_update_swing_address_of_ropejump_swing_data
 ; ---------------------------------------------------------------------------
 ropejump_update_swing_compare_d7_with_hex80:  ; CODE XREF: ropejump_update_swing+16   j
-                cmpi.w  #$80,d7
+                cmpi.w  #ROPE_SWING_END_CODE,d7
                 beq.w   ropejump_update_swing_set_ropejump_swing_pos_to_ffff
-                addq.w  #2,d0
+                addq.w  #ROPE_SWING_ENTRY_BYTES,d0
                 move.w  d0,(ropejump_swing_pos).l
                 tst.b   OBJ_FLIP_X_OFFSET(a1)
                 bne.w   ropejump_update_swing_sub_d7_jim_collider_x

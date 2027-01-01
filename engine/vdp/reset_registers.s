@@ -3,7 +3,7 @@ reset_read_vdp_status:                  ; CODE XREF: Reset+24   j
                 moveq   #0,d0
                 movea.l d0,a6
                 move.l  a6,usp
-                moveq   #$17,d1
+                moveq   #VDP_REGISTER_INIT_DBF,d1
 reset_write_vdp_registers:              ; CODE XREF: Reset+3E   j
                 move.b  (a5)+,d5
                 move.w  d5,(a4)

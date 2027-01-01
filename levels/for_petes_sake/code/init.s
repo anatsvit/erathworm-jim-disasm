@@ -17,7 +17,7 @@ pete_level_init_loop_write_vdp_data:    ; CODE XREF: pete_level_init+4A   j
                 lea     (object_pete).l,a6
                 lea     (obj_01).l,a5
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.l  #0,OBJ_ANIM_PTR_OFFSET(a5)
+                move.l  #NULL_PTR,OBJ_ANIM_PTR_OFFSET(a5)
                 tst.w   (pete_return_x).l
                 bne.s   pete_level_init_write_2_a5_mem
                 move.w  #PETE_DEFAULT_RETURN_X,(pete_return_x).l

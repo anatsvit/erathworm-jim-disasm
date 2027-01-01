@@ -23,7 +23,7 @@ andy_level_update_compare_d0_with_2:    ; CODE XREF: andy_level_update+38   j
                 bne.s   andy_level_update_compare_d0_with_3
                 move.w  (andy_track_stack_pos).l,d0
                 move.l  a0,d1
-                addq.l  #2,d1
+                addq.l  #ANDY_TRACK_WORD_BYTES,d1
                 lea     (andy_track_stack).l,a1
                 move.l  d1,(a1,d0.w)
                 addq.w  #ANDY_STACK_ENTRY_BYTES,d0
@@ -64,10 +64,10 @@ andy_level_update_compare_d0_with_8:    ; CODE XREF: andy_level_update+8C   j
                 move.b  #ANDY_RESULT_WIN,(andy_asteroids_race_result).l
                 cmpi.b  #ANDY_BUBBLE_BONUS_1,(bubble_count).l ; '2'
                 bcs.s   andy_level_update_set_jim_move_script_ptr_to_andy_win_script
-                addq.b  #1,(andy_asteroids_race_result).l
+                addq.b  #ANDY_RESULT_BONUS_STEP,(andy_asteroids_race_result).l
                 cmpi.b  #ANDY_BUBBLE_BONUS_2,(bubble_count).l ; '<'
                 bcs.s   andy_level_update_set_jim_move_script_ptr_to_andy_win_script
-                addq.b  #1,(andy_asteroids_race_result).l
+                addq.b  #ANDY_RESULT_BONUS_STEP,(andy_asteroids_race_result).l
 andy_level_update_set_jim_move_script_ptr_to_andy_win_script:  ; CODE XREF: andy_level_update+BC   j
                                         ; andy_level_update+C2   j ...
                 move.l  #andy_win_script,(jim_move_script_ptr).l
@@ -104,7 +104,7 @@ andy_level_update_restart_loop:         ; CODE XREF: andy_level_update+134   j
 andy_level_update_address_of_andy_map:  ; CODE XREF: andy_level_update+12E   j
                 lea     (andy_map).l,a1
                 adda.w  d0,a1
-                addq.w  #1,(andy_track_seg_passed).l
+                addq.w  #ANDY_TRACK_SEGMENT_STEP,(andy_track_seg_passed).l
                 jsr     (andy_parse_map_row).l
                 move.l  a0,(andy_track_ptr).l
                 move.w  (psycrow_path_buf_head).l,d0
@@ -117,7 +117,7 @@ andy_level_update_test_tunnel_pal_fade_timer:  ; CODE XREF: andy_level_update+6 
                                         ; andy_level_update+20   j
                 tst.b   (tunnel_pal_fade_timer).l
                 beq.s   andy_level_update_clear_d0
-                subq.b  #1,(tunnel_pal_fade_timer).l
+                subq.b  #TIMER_COUNTDOWN_STEP,(tunnel_pal_fade_timer).l
                 clr.w   d0
                 move.w  (andy_tunnel_pal_target).l,d0
                 lea     (andy_tunnel_palettes).l,a0
@@ -147,12 +147,12 @@ andy_level_update_write_andy_tunnel_pal_phase:  ; CODE XREF: andy_level_update+1
 andy_level_update_load_a0_d0_mem_into_d7:  ; CODE XREF: andy_level_update+21E   j
                 move.w  (a0,d0.w),d7
                 move.w  d7,(a1,d1.w)
-                addq.w  #2,d0
+                addq.w  #PALETTE_COLOR_BYTES,d0
                 cmpi.w  #ANDY_PAL_CYCLE_BYTES,d0
                 bne.s   andy_level_update_add_2_d1
                 clr.w   d0
 andy_level_update_add_2_d1:             ; CODE XREF: andy_level_update+214   j
-                addq.w  #2,d1
+                addq.w  #PALETTE_COLOR_BYTES,d1
                 cmpi.w  #ANDY_PAL_CYCLE_BYTES,d1
                 bne.s   andy_level_update_load_a0_d0_mem_into_d7
                 rts

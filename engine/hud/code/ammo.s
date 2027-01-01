@@ -7,14 +7,14 @@
                 addi.w  #HUD_AMMO_PLASMA_BASE,d3
                 move.w  d3,(a1)+
                 move.w  #HUD_AMMO_ICON_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 andi.w  #SAT_CLEAR_SIZE_MASK,d1
                 ori.w   #SAT_SIZE_T1X1,d1
                 move.w  #HUD_AMMO_DIGITS_Y,(a1)+
                 move.w  d1,(a1)+
                 move.w  #HUD_MULT_ATTR,(a1)+
                 move.w  #HUD_AMMO_MULT_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 clr.w   d3
                 move.b  (plasma_count_ammo).l,d3
                 move.w  #HUD_AMMO_DIGITS_Y,(a1)+
@@ -22,7 +22,7 @@
                 addi.w  #HUD_DIGIT_BASE,d3
                 move.w  d3,(a1)+
                 move.w  #HUD_AMMO_PLASMA_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 bra.w   build_sprite_table_load_frame_counter_into_d4_2
 ; ---------------------------------------------------------------------------
 build_sprite_table_load_frame_counter_into_d4:  ; CODE XREF: build_sprite_table+210   j
@@ -49,14 +49,14 @@ build_sprite_table_clear_d2:            ; CODE XREF: build_sprite_table+274   j
                 move.w  d1,(a1)+
                 move.w  #HUD_AMMO_BULLET_ATTR,(a1)+
                 move.w  #HUD_AMMO_ICON_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 andi.w  #SAT_CLEAR_SIZE_MASK,d1
                 ori.w   #SAT_SIZE_T1X1,d1
                 move.w  #HUD_AMMO_DIGITS_Y,(a1)+
                 move.w  d1,(a1)+
                 move.w  #HUD_MULT_ATTR,(a1)+
                 move.w  d4,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 addq.w  #HUD_DIGIT_STEP_X,d4
                 clr.w   d3
                 move.b  (a2)+,d3
@@ -68,7 +68,7 @@ build_sprite_table_clear_d2:            ; CODE XREF: build_sprite_table+274   j
                 move.w  d3,(a1)+
                 move.w  d4,(a1)+
                 addq.w  #HUD_DIGIT_STEP_X,d4
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 st      d2
 build_sprite_table_clear_d3_2:          ; CODE XREF: build_sprite_table+2CE   j
                 clr.w   d3
@@ -85,7 +85,7 @@ build_sprite_table_set_a1_mem_to_hex149:  ; CODE XREF: build_sprite_table+2EE   
                 move.w  d3,(a1)+
                 move.w  d4,(a1)+
                 addq.w  #HUD_DIGIT_STEP_X,d4
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 st      d2
 build_sprite_table_clear_d3_3:          ; CODE XREF: build_sprite_table+2F2   j
                 clr.w   d3
@@ -102,7 +102,7 @@ build_sprite_table_set_a1_mem_to_hex149_2:  ; CODE XREF: build_sprite_table+312 
                 move.w  d3,(a1)+
                 move.w  d4,(a1)+
                 addq.w  #HUD_DIGIT_STEP_X,d4
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 st      d2
 build_sprite_table_clear_d3_4:          ; CODE XREF: build_sprite_table+316   j
                 clr.w   d3
@@ -113,4 +113,4 @@ build_sprite_table_clear_d3_4:          ; CODE XREF: build_sprite_table+316   j
                 addi.w  #HUD_DIGIT_BASE,d3
                 move.w  d3,(a1)+
                 move.w  d4,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1

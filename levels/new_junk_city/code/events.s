@@ -45,7 +45,7 @@ njc_level_events_test_sound_fx_enable:  ; CODE XREF: njc_level_events+42   j
                 pea     (GEMS_ID_DESTROY).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 njc_level_events_jump_to_frame_check:   ; CODE XREF: njc_level_events+94   j
                 bra.s   njc_level_events_load_frame_counter_into_d0
@@ -53,7 +53,7 @@ njc_level_events_jump_to_frame_check:   ; CODE XREF: njc_level_events+94   j
 njc_level_events_set_bucket_boss_cleared:  ; CODE XREF: njc_level_events+20   j
                 st      (bucket_boss_cleared).l
                 clr.b   (is_bucket_boss_destroyed).l
-                clr.b   (camera_disable_value+1).l
+                clr.b   (camera_disable_value+CAMERA_DISABLE_BYTE_OFFSET).l
                 move.w  #CAMERA_DEFAULT_ANCHOR_Y,(camera_anchor_y).l
                 move.b  #FUNCHAR_TEXT_BUCKET_END,(funchar_text_id).l ; '#'
                 jsr     show_funchar_text(pc)

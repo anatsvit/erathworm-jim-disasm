@@ -4,7 +4,7 @@ replace_obj_with_whip_fx_a1:                             ; CODE XREF: enemy_read
                 movea.l a1,a5
                 lea     (object_whip_air_fx).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                btst    #1,(frame_counter).l
+                btst    #WHIP_HIT_FLIP_FRAME_BIT,(frame_counter).l
                 beq.s   locret_253EC6
                 st      OBJ_FLIP_X_OFFSET(a5)
 locret_253EC6:                          ; CODE XREF: replace_obj_with_whip_fx_a1+16   j

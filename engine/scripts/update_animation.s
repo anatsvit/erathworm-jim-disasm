@@ -1,6 +1,6 @@
 update_objects_anim_odd_frame:                             ; CODE XREF: game_main+294   p
                                         ; prefill_level_view+8A   p ...
-                clr.b   (vdp_ctrl_counter+1).l
+                clr.b   (vdp_ctrl_counter+VDP_COUNTER_BYTE_OFFSET).l
                 btst    #FRAME_PARITY_BIT,(frame_counter).l
                 beq.s   locret_249166
 ; End of function update_objects_anim_odd_frame
@@ -13,7 +13,7 @@ update_objects_anim:                             ; CODE XREF: game_main+16A   p
                 clr.b   (is_move_script).l
                 move.l  #update_objects_anim_save_script,(script_yield_addr).l ; Это место как-то связано со сменой кадров в спрайте
                 move.l  #update_objects_anim_finish_script,(script_abort_addr).l
-                clr.b   ($FFFBE3).l
+                clr.b   (SPRITE_PART_COUNT_ADDR).l
                 lea     (sprite_dma_cmd_buf).l,a3
                 lea     (obj_script_cmd_table).w,a4
                 lea     (jim_obj_id).l,a1
@@ -29,7 +29,7 @@ update_objects_anim_write_dword_ff9922:  ; CODE XREF: update_objects_anim+B4   j
                 beq.w   update_objects_anim_finish_script
 update_objects_anim_load_hex20_a1_mem_into_a2:  ; CODE XREF: update_objects_anim+4E   j
                 movea.l OBJ_ANIM_PTR_OFFSET(a1),a2
-                cmpa.l  #0,a2
+                cmpa.l  #NULL_PTR,a2
                 beq.w   update_objects_anim_finish_script
                 clr.l   d5
                 move.w  (a2)+,d5        ; Zadampil
@@ -43,7 +43,7 @@ update_objects_anim_load_hex20_a1_mem_into_a2:  ; CODE XREF: update_objects_anim
 update_objects_anim_test_hex37_a1_mem:  ; CODE XREF: update_objects_anim+76   j
                 tst.b   OBJ_ANIM_DELAY_OFFSET(a1)
                 beq.s   update_objects_anim_loop_clear_d3
-                subq.b  #1,OBJ_ANIM_DELAY_OFFSET(a1)
+                subq.b  #SCRIPT_DELAY_TICK,OBJ_ANIM_DELAY_OFFSET(a1)
                 bra.s   update_objects_anim_finish_script
 ; ---------------------------------------------------------------------------
 update_objects_anim_loop_clear_d3:      ; CODE XREF: update_objects_anim+84   j

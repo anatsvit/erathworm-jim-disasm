@@ -1,7 +1,7 @@
 scmd_12_gosub_return:                           ; DATA XREF: ROM:000059C0   o
                 tst.b   (is_move_script).l
                 bne.s   scmd_12_gosub_return_add_1_a2
-                addq.l  #1,a2
+                addq.l  #SCRIPT_OPCODE_BYTES,a2
                 move.b  (a2)+,d0
                 bclr    #SCRIPT_BIT_RETURN,d0
                 beq.s   scmd_12_gosub_return_load_a2_mem_into_d0      ; zadampil
@@ -15,7 +15,7 @@ scmd_12_gosub_return_load_a2_mem_into_d0:  ; CODE XREF: scmd_12_gosub_return+10 
                 rts
 ; ---------------------------------------------------------------------------
 scmd_12_gosub_return_add_1_a2:          ; CODE XREF: scmd_12_gosub_return+6   j
-                addq.l  #1,a2
+                addq.l  #SCRIPT_OPCODE_BYTES,a2
                 move.b  (a2)+,d0
                 bclr    #SCRIPT_BIT_RETURN,d0
                 beq.s   scmd_12_gosub_return_load_a2_mem_into_d0_2      ; zadampil

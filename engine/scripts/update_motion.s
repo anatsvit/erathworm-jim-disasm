@@ -49,7 +49,7 @@ update_objects_motion_test_bit_1_in_hex3c_a1_mem:  ; CODE XREF: update_objects_m
                                         ; update_objects_motion+9A   j ...
                 btst    #OBJ_BEHAVIOR_BIT_KEEP_OFFSCREEN,OBJ_BEHAVIOR_OFFSET(a1)
                 bne.w   update_objects_motion_compare_a1_mem_with_hex40
-                btst    #6,OBJ_BEHAVIOR_OFFSET(a1)
+                btst    #OBJ_BEHAVIOR_BIT_SUB_CLEANUP,OBJ_BEHAVIOR_OFFSET(a1)
                 bne.s   update_objects_motion_push_a1
                 bsr.w   despawn_obj_and_linked_obj
                 bra.w   movement_finish_script
@@ -76,7 +76,7 @@ update_objects_motion_negate_d0_3:      ; CODE XREF: update_objects_motion+228  
                 cmpi.w  #OBJ_DRAG_X,d0 ; '('
                 bcs.s   update_objects_motion_clear_hex18_a1_mem_2
                 move.b  OBJ_SPEED_X_OFFSET(a1),d0
-                addq.b  #1,d0
+                addq.b  #NEGATIVE_SPEED_BYTE_ADJUST,d0
                 ext.w   d0
                 add.w   d0,OBJ_X_OFFSET(a1)
                 btst    #OBJ_BEHAVIOR_BIT_NO_DRAG,OBJ_BEHAVIOR_OFFSET(a1)
@@ -115,7 +115,7 @@ update_objects_motion_negate_d0_4:      ; CODE XREF: update_objects_motion+292  
                 cmpi.w  #OBJ_DRAG_Y,d0 ; '<'
                 bcs.s   update_objects_motion_clear_hex1a_a1_mem_2
                 move.b  OBJ_SPEED_Y_OFFSET(a1),d0
-                addq.b  #1,d0
+                addq.b  #NEGATIVE_SPEED_BYTE_ADJUST,d0
                 ext.w   d0
                 add.w   d0,OBJ_Y_OFFSET(a1)
                 btst    #OBJ_BEHAVIOR_BIT_NO_DRAG,OBJ_BEHAVIOR_OFFSET(a1)
@@ -131,9 +131,9 @@ update_objects_motion_clear_hex1a_a1_mem_2:  ; CODE XREF: update_objects_motion+
 update_objects_motion_load_hexa_a1_mem_into_a2:  ; CODE XREF: update_objects_motion+66   j
                                         ; update_objects_motion+1B8   j ...
                 movea.l OBJ_MOVE_PTR_OFFSET(a1),a2
-                cmpa.l  #0,a2
+                cmpa.l  #NULL_PTR,a2
                 beq.w   movement_finish_script
-                btst    #1,OBJ_FLAGS_OFFSET(a1)
+                btst    #OBJ_FLAG_BIT_SKIP_MOVE_SCRIPT,OBJ_FLAGS_OFFSET(a1)
                 bne.w   movement_finish_script
                 cmpi.b  #OBJ_ID_JIM,(a1)
                 bne.s   update_objects_motion_load_a2_mem_into_d3      ; zadampil
@@ -174,7 +174,7 @@ update_objects_motion_test_hex36_a1_mem:  ; CODE XREF: update_objects_motion+322
                                         ; update_objects_motion+354   j
                 tst.b   OBJ_MOVE_DELAY_OFFSET(a1)
                 beq.s   update_objects_motion_loop_clear_d3
-                subq.b  #1,OBJ_MOVE_DELAY_OFFSET(a1)
+                subq.b  #SCRIPT_DELAY_TICK,OBJ_MOVE_DELAY_OFFSET(a1)
                 bra.s   movement_finish_script
 ; ---------------------------------------------------------------------------
 update_objects_motion_loop_clear_d3:    ; CODE XREF: update_objects_motion+35E   j

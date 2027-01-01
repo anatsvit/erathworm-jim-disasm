@@ -5,7 +5,7 @@ flush_sprite_table:                             ; CODE XREF: game_main+176   p
                 lea     (sprite_table_buf).l,a0
                 move.w  (sprite_table_last_index).l,d4
                 beq.s   locret_24845A
-                cmpi.b  #$80,d4
+                cmpi.b  #SAT_INDEX_LIMIT,d4
                 bcc.s   locret_24845C
 flush_sprite_table_loop_write_a1_mem:   ; CODE XREF: flush_sprite_table+26   j
                 move.l  (a0)+,(a1)

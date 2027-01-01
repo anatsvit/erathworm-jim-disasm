@@ -7,7 +7,7 @@ jim_object_collision:                             ; CODE XREF: game_main+1F8   p
                 clr.b   (jim_walk_left_override).l
                 tst.b   (invincibility_timer).l
                 beq.s   jim_object_collision_write_jim_ride_obj_id_prev
-                subq.b  #1,(invincibility_timer).l
+                subq.b  #TIMER_COUNTDOWN_STEP,(invincibility_timer).l
 jim_object_collision_write_jim_ride_obj_id_prev:  ; CODE XREF: jim_object_collision+28   j
                 move.b  (jim_ride_obj_id).l,(jim_ride_obj_id_prev).l
                 clr.b   (jim_ride_obj_id).l
@@ -38,11 +38,11 @@ jim_object_collision_add_2_a2_mem_d0:   ; CODE XREF: jim_object_collision+80   j
                 add.w   OBJ_X_OFFSET(a2),d2
                 move.w  d2,(jim_hitbox_right).l
                 lea     (obj_01).l,a1
-                move.w  #$19,d4
+                move.w  #OBJ_DISPATCH_DBF,d4
 jim_object_collision_test_a1_mem:       ; CODE XREF: jim_object_collision+218   j
                 tst.b   (a1)
                 beq.w   jim_object_collision_add_hex56_a1
-                clr.b   $54(a1)
+                clr.b   OBJ_JIM_CONTACT_OFFSET(a1)
                 cmpi.b  #OBJ_COLLISION_ID_SPLIT,(a1) ; 'z'
                 bcc.w   jim_object_collision_add_hex56_a1
                 tst.l   OBJ_FRAME_PTR_OFFSET(a1)
@@ -110,18 +110,18 @@ jim_object_collision_compare_d0_with_d2_2:  ; CODE XREF: jim_object_collision+12
                 move.b  OBJ_FLAGS_OFFSET(a1),d0
                 btst    #OBJ_FLAG_BIT_INTERACTION,d0
                 bne.w   jim_object_collision_test_skip_platform_landing
-                st      $54(a1)
+                st      OBJ_JIM_CONTACT_OFFSET(a1)
                 bra.w   jim_object_collision_add_hex56_a1
 ; ---------------------------------------------------------------------------
 jim_object_collision_test_skip_platform_landing:  ; CODE XREF: jim_object_collision+178   j
                 tst.b   (skip_platform_landing).l
                 bne.w   jim_object_collision_add_hex56_a1
-                st      $54(a1)
-                cmpi.b  #$57,(a1) ; 'W'
+                st      OBJ_JIM_CONTACT_OFFSET(a1)
+                cmpi.b  #OBJ_ID_PETE_SPRING,(a1) ; 'W'
                 beq.s   select_jim_object_landing
-                cmpi.b  #$58,(a1) ; 'X'
+                cmpi.b  #OBJ_ID_PETE_SPRING_ALT,(a1) ; 'X'
                 beq.s   select_jim_object_landing
-                cmpi.b  #$59,(a1) ; 'Y'
+                cmpi.b  #OBJ_ID_PETE_BALANCE,(a1) ; 'Y'
                 beq.s   select_jim_object_landing
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.w   jim_object_collision_add_hex56_a1

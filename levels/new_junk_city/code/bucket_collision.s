@@ -16,7 +16,7 @@ collision_with_bucket_boss:                             ; DATA XREF: ROM:0000363
                 pea     (GEMS_ID_RUMBLE_2).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 collision_with_bucket_boss_pop_sound_fx_enable:  ; CODE XREF: collision_with_bucket_boss+22   j
                 move.w  (sp)+,(sound_fx_enable).l

@@ -17,7 +17,7 @@ locret_24AB38:                          ; CODE XREF: despawn_obj_and_linked_obj+
 
 restore_obj_spawner_a1_if_flagged:                             ; CODE XREF: update_objects_motion+EE   p
                                         ; despawn_obj_and_linked_obj+6   p ...
-                btst    #5,OBJ_FLAGS_OFFSET(a1)
+                btst    #OBJ_FLAG_BIT_RESTORE_SPAWNER,OBJ_FLAGS_OFFSET(a1)
                 beq.s   locret_24AB5A
                 move.b  OBJ_SPAWNER_ID_OFFSET(a1),d1
                 beq.s   locret_24AB5A

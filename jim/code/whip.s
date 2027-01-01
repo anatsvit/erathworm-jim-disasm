@@ -9,27 +9,27 @@ handle_jim_whip_attack:                           ; CODE XREF: game_main+270   p
                 beq.w   locret_246616
                 tst.l   (jim_current_sprite_offset).l
                 beq.w   locret_246616
-                cmpi.b  #$3C,(jim_state).l ; '<'
+                cmpi.b  #JIM_WEAPON_STATE_LIMIT,(jim_state).l ; '<'
                 bcc.w   locret_246616
                 cmpi.b  #RIDE_ID_SUBMARINE,(jim_ride_obj_id).l ; '@'
                 beq.w   locret_246616
                 move.b  (jim_ride_obj_id).l,d0
-                cmpi.b  #$5F,d0 ; '_'
+                cmpi.b  #RIDE_ID_ZIPLINE_STRAIGHT,d0 ; '_'
                 beq.w   locret_246616
-                cmpi.b  #$5E,d0 ; '^'
+                cmpi.b  #RIDE_ID_ZIPLINE,d0 ; '^'
                 beq.w   locret_246616
                 bsr.w   is_whip_pressed
                 beq.w   handle_jim_whip_attack_test_timer_whip_blocking
                 tst.b   (timer_whip_blocking).l
                 beq.s   handle_jim_whip_attack_compare_timer_whip_blocking_with_2
-                subq.b  #1,(timer_whip_blocking).l
+                subq.b  #TIMER_COUNTDOWN_STEP,(timer_whip_blocking).l
                 rts
 ; ---------------------------------------------------------------------------
 handle_jim_whip_attack_compare_timer_whip_blocking_with_2:  ; CODE XREF: handle_jim_whip_attack+6E   j
                                         ; handle_jim_whip_attack+90   j
                 cmpi.b  #WHIP_BLOCK_THRESHOLD,(timer_whip_blocking).l
                 bcs.s   locret_246550
-                subq.b  #1,(timer_whip_blocking).l
+                subq.b  #TIMER_COUNTDOWN_STEP,(timer_whip_blocking).l
 locret_246550:                          ; CODE XREF: handle_jim_whip_attack+80   j
                 rts
 ; ---------------------------------------------------------------------------

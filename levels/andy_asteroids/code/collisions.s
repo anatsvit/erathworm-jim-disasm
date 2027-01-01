@@ -1,7 +1,7 @@
 andy_check_tunnel_collisions:                             ; CODE XREF: jim_object_collision+6   j
                 tst.b   (invincibility_timer).l
                 beq.s   andy_check_tunnel_collisions_load_jim_tunnel_angle_into_d0
-                subq.b  #1,(invincibility_timer).l
+                subq.b  #TIMER_COUNTDOWN_STEP,(invincibility_timer).l
 andy_check_tunnel_collisions_load_jim_tunnel_angle_into_d0:  ; CODE XREF: andy_check_tunnel_collisions+6   j
                 move.w  (jim_tunnel_angle).l,d0
                 subi.w  #ANDY_HITBOX_ANGLE_RADIUS,d0
@@ -50,7 +50,7 @@ andy_check_tunnel_collisions_test_a1_mem:  ; CODE XREF: andy_check_tunnel_collis
                 bcs.s   andy_check_tunnel_collisions_set_d5_to_hex280
                 clr.w   d0
                 move.b  (a1),d0
-                lsl.w   #2,d0
+                lsl.w   #ANDY_COLLISION_PTR_SHIFT,d0
                 lea     (jim_collision_table).w,a2
                 movea.l (a2,d0.w),a0
                 jsr     (a0)
@@ -99,7 +99,7 @@ andy_check_tunnel_collisions_add_hex56_a1:  ; CODE XREF: andy_check_tunnel_colli
                 pea     (GEMS_ID_CROW).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 andy_check_tunnel_collisions_test_super_bubble_timer:  ; CODE XREF: andy_check_tunnel_collisions+178   j
                 tst.w   (super_bubble_timer).l

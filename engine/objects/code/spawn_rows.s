@@ -21,11 +21,11 @@ spawn_row_bottom_set_spawn_offset_x_to_fff0:  ; CODE XREF: spawn_row_top+8   j
                 move.w  #MAP_ROW_DBF,d4
 spawn_row_bottom_load_a0_mem_into_d2:   ; CODE XREF: spawn_row_bottom+6A   j
                 move.w  (a0)+,d2
-                lsr.w   #1,d2
+                lsr.w   #SPAWN_BLOCK_INDEX_SHIFT,d2
                 move.b  (a2,d2.w),d1
                 beq.s   spawn_row_bottom_add_hex10_d6
                 move.b  d1,d3
-                andi.w  #$FF,d1
+                andi.w  #SPAWN_ID_BYTE_MASK,d1
                 add.w   d1,d1
                 add.w   d1,d1
                 movea.l (a1,d1.w),a4    ; Zadampil

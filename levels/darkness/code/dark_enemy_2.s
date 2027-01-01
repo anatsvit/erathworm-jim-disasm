@@ -1,7 +1,7 @@
 update_dark_enemy_2_facing:                             ; DATA XREF: ROM:object_dark_enemy_2   o
-                cmpi.b  #$83,OBJ_ACTIVITY_OFFSET(a1)
+                cmpi.b  #DARK_ACTIVITY_UNFLIP,OBJ_ACTIVITY_OFFSET(a1)
                 beq.s   update_dark_enemy_2_facing_set_9_a1_mem_to_0
-                cmpi.b  #$84,OBJ_ACTIVITY_OFFSET(a1)
+                cmpi.b  #DARK_ACTIVITY_FLIP,OBJ_ACTIVITY_OFFSET(a1)
                 beq.s   update_dark_enemy_2_facing_set_9_a1_mem_to_hexff
                 rts
 ; ---------------------------------------------------------------------------

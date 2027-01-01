@@ -24,7 +24,7 @@ jim_fire_clear_is_new_shot_started:     ; CODE XREF: jim_fire+A   j
                 beq.w   locret_24608E
                 cmpi.b  #JIM_STATE_JUMP,(jim_state).l ; Если в прыжке
                 beq.w   locret_24608E
-                cmpi.b  #$3C,(jim_state).l ; '<'
+                cmpi.b  #JIM_WEAPON_STATE_LIMIT,(jim_state).l ; '<'
                 bcc.w   jim_fire_clear_is_jim_fire
                 cmpi.b  #RIDE_ID_SUBMARINE,(jim_ride_obj_id).l ; '@'
                 beq.w   jim_fire_clear_is_jim_fire
@@ -102,12 +102,12 @@ load_jim_shot_hitbox:                             ; CODE XREF: jim_fire+162   j
 jim_fire_test_plasma_count_ammo:        ; CODE XREF: jim_fire+122   j
                 tst.b   (plasma_count_ammo).l
                 beq.s   jim_fire_clear_is_current_gun_plasma
-                subq.b  #1,(plasma_count_ammo).l
+                subq.b  #PLASMA_SHOT_COST,(plasma_count_ammo).l
                 bra.s   jim_fire_test_is_jim_on_chain
 ; ---------------------------------------------------------------------------
 jim_fire_clear_is_current_gun_plasma:   ; CODE XREF: jim_fire+192   j
                 clr.b   (is_current_gun_plasma).l
-                subq.w  #1,(ammo_adding_buffer).l
+                subq.w  #BULLET_SHOT_COST,(ammo_adding_buffer).l
 jim_fire_test_is_jim_on_chain:          ; CODE XREF: jim_fire+19A   j
                 tst.b   (is_jim_on_chain).l
                 bne.w   jim_hang_fire
@@ -149,7 +149,7 @@ jim_fire_set_shot_angle_target_to_hex10_2:  ; CODE XREF: jim_fire+1D0   j
                 move.w  #SHOT_ANGLE_HORIZONTAL,(shot_angle_target).l
                 move.b  (frame_counter).l,d7
                 andi.b  #FRAME_MOD_4_MASK,d7
-                cmpi.b  #2,d7
+                cmpi.b  #GUNFIRE_SPAWN_PHASE,d7
                 bne.s   jim_fire_call_update_shot_positions
                 bsr.w   find_free_obj_slot_ad36      ; При отключении не рисует огонь, и нет звука стрельбы
                 bne.s   jim_fire_call_update_shot_positions
@@ -160,7 +160,7 @@ jim_fire_set_shot_angle_target_to_hex10_2:  ; CODE XREF: jim_fire+1D0   j
                 move.b  #OBJ_FLIP_ON,OBJ_FLIP_X_OFFSET(a5)
 position_jim_gunfire:                             ; CODE XREF: jim_fire+270   j
                 move.w  d0,OBJ_X_OFFSET(a5)
-                move.b  #5,$46(a5)
+                move.b  #GUNFIRE_ATTACH_FLAGS,OBJ_ATTACH_FLAGS_OFFSET(a5)
                 bra.s   jim_fire_call_update_shot_positions
 ; ---------------------------------------------------------------------------
 jim_fire_test_is_jim_left_direction:    ; CODE XREF: jim_fire+1DA   j
@@ -394,7 +394,7 @@ update_shot_positions_test_is_jim_left_direction:  ; CODE XREF: update_shot_posi
 update_shot_positions_add_d0_d3:        ; CODE XREF: update_shot_positions+76   j
                 add.w   d0,d3
                 move.w  d3,OBJ_X_OFFSET(a5)
-                subq.b  #8,d2
+                subq.b  #SHOT_Y_DISTANCE_SUB,d2
                 move.l  (a1,d5.w),d3
                 bpl.s   update_shot_positions_mulu_d2_d3_2
                 neg.l   d3

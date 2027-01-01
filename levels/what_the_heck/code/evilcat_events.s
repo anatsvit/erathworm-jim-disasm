@@ -3,7 +3,7 @@ wth_evl_level_events:                             ; DATA XREF: ROM:0025BCB0   o
                 bne.w   wth_evl_level_events_test_evil_cat_map_update_pending
                 tst.b   (evil_cat_invul_timer).l
                 beq.s   wth_evl_level_events_test_evil_cat_hit_pending
-                subq.b  #1,(evil_cat_invul_timer).l
+                subq.b  #TIMER_COUNTDOWN_STEP,(evil_cat_invul_timer).l
                 clr.b   (evil_cat_hit_pending).l
 wth_evl_level_events_test_evil_cat_hit_pending:  ; CODE XREF: wth_evl_level_events+10   j
                 tst.b   (evil_cat_hit_pending).l
@@ -56,7 +56,7 @@ wth_evl_level_events_test_evil_cat_phase2_state:  ; CODE XREF: wth_evl_level_eve
 wth_evl_level_events_test_evil_cat_soul_spawn_timer:  ; CODE XREF: wth_evl_level_events+B6   j
                 tst.w   (evil_cat_soul_spawn_timer).l
                 beq.s   wth_evl_level_events_compare_evil_cat_phase2_state_with_1
-                subq.w  #1,(evil_cat_soul_spawn_timer).l
+                subq.w  #TIMER_COUNTDOWN_STEP,(evil_cat_soul_spawn_timer).l
                 bra.w   locret_24F49E
 ; ---------------------------------------------------------------------------
 wth_evl_level_events_compare_evil_cat_phase2_state_with_1:  ; CODE XREF: wth_evl_level_events+E0   j
@@ -83,10 +83,10 @@ wth_evl_level_events_call_random_function:  ; CODE XREF: wth_evl_level_events+F4
                 add.w   (a4,d3.w),d0
                 move.w  d0,OBJ_X_OFFSET(a5)
                 move.w  (jim_y).l,d0
-                add.w   2(a4,d3.w),d0
+                add.w   EVIL_CAT_SOUL_Y_OFFSET(a4,d3.w),d0
                 subi.w  #EVIL_CAT_SOUL_OFFSET_Y,d0
                 move.w  d0,OBJ_Y_OFFSET(a5)
-                move.l  4(a4,d3.w),OBJ_ANIM_PTR_OFFSET(a5)
+                move.l  EVIL_CAT_SOUL_ANIM_OFFSET(a4,d3.w),OBJ_ANIM_PTR_OFFSET(a5)
 locret_24F49E:                          ; CODE XREF: wth_evl_level_events+98   j
                                         ; wth_evl_level_events+BE   j ...
                 rts

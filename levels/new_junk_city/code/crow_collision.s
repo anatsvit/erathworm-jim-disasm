@@ -11,7 +11,7 @@ collision_with_crow:                             ; DATA XREF: ROM:000036DC   o
                 bne.w   locret_252DE2
                 tst.b   (is_jim_hanging).l
                 bne.w   locret_252DE2
-                cmpi.b  #$32,(jim_state).l ; '2'
+                cmpi.b  #CROW_JIM_STATE_LIMIT,(jim_state).l ; '2'
                 bcc.w   locret_252DE2
                 move.w  #CROW_CONTACT_DAMAGE,d0
                 jsr     damage_from_enemy(pc) ; Повреждения от врагов (но не все)
@@ -38,7 +38,7 @@ collision_with_dragging_crow:                             ; DATA XREF: ROM:00003
                 bne.w   collision_with_dragging_crow_call_do_damage_from_enemy
                 tst.b   (is_jim_hanging).l
                 bne.w   collision_with_dragging_crow_call_do_damage_from_enemy
-                cmpi.b  #$32,(jim_state).l ; '2'
+                cmpi.b  #CROW_JIM_STATE_LIMIT,(jim_state).l ; '2'
                 bcc.w   collision_with_dragging_crow_call_do_damage_from_enemy
                 move.w  (jim_y).l,d7
                 subq.w  #CROW_GRAB_Y_OFFSET,d7

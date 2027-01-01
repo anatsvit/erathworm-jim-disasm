@@ -7,18 +7,18 @@ update_jim_eyes_position:               ; CODE XREF: darkness_level_init+36   p
                 move.l  a3,-(sp)
                 movea.l (jim_current_sprite_offset).l,a3
                 clr.w   d0
-                move.b  8(a3),d0
+                move.b  FRAME_EYES_X_OFFSET(a3),d0
                 tst.b   (is_jim_left_direction).l
                 beq.s   update_jim_eyes_position_add_jim_x_d0
                 neg.b   d0
 update_jim_eyes_position_add_jim_x_d0:  ; CODE XREF: update_jim_eyes_position+20   j
                 add.w   (jim_x).l,d0
-                subi.w  #$80,d0
+                subi.w  #FRAME_EYES_COORD_BIAS,d0
                 move.w  d0,OBJ_X_OFFSET(a1)
                 clr.w   d0
-                move.b  9(a3),d0
+                move.b  FRAME_EYES_Y_OFFSET(a3),d0
                 add.w   (jim_y).l,d0
-                subi.w  #$80,d0
+                subi.w  #FRAME_EYES_COORD_BIAS,d0
                 move.w  d0,OBJ_Y_OFFSET(a1)
                 move.b  (is_jim_left_direction).l,OBJ_FLIP_X_OFFSET(a1)
                 movea.l (sp)+,a3

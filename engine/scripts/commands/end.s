@@ -1,5 +1,5 @@
 scmd_02_end:                             ; DATA XREF: ROM:00005980   o
-                addq.l  #1,a2
+                addq.l  #SCRIPT_OPCODE_BYTES,a2
                 move.b  (a2)+,d0
                 beq.s   scmd_02_end_clear_hexa_a1_mem
                 clr.l   OBJ_ANIM_PTR_OFFSET(a1)

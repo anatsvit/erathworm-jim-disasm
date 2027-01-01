@@ -28,12 +28,12 @@ txtcode_03_repeat_h:                             ; DATA XREF: ROM:000059D8   o
                 move.w  d3,-(sp)
                 clr.w   d3
                 move.b  (a0)+,d3
-                subq.b  #1,d3
+                subq.b  #TEXT_COUNT_TO_DBF_SUB,d3
                 move.b  (a0)+,d2
                 subi.b  #FONT_FIRST_CHAR,d2 ; ' '
 txtcode_03_repeat_h_loop_call_write_char:  ; CODE XREF: txtcode_03_repeat_h+14   j
                 bsr.w   write_char
-                addq.b  #1,d0
+                addq.b  #TEXT_COLUMN_STEP,d0
                 dbf     d3,txtcode_03_repeat_h_loop_call_write_char
                 move.w  (sp)+,d3
                 rts
@@ -45,12 +45,12 @@ txtcode_04_repeat_v:                             ; DATA XREF: ROM:000059DC   o
                 move.w  d3,-(sp)
                 clr.w   d3
                 move.b  (a0)+,d3
-                subq.b  #1,d3
+                subq.b  #TEXT_COUNT_TO_DBF_SUB,d3
                 move.b  (a0)+,d2
                 subi.b  #FONT_FIRST_CHAR,d2 ; ' '
 txtcode_04_repeat_v_loop_call_write_char:  ; CODE XREF: txtcode_04_repeat_v+14   j
                 bsr.w   write_char
-                addq.b  #1,d1
+                addq.b  #TEXT_ROW_STEP,d1
                 dbf     d3,txtcode_04_repeat_v_loop_call_write_char
                 move.w  (sp)+,d3
                 rts
@@ -62,10 +62,10 @@ txtcode_05_fill_rect:                             ; DATA XREF: ROM:000059E0   o
                 movem.w d3-d4,-(sp)
                 clr.w   d3
                 move.b  (a0)+,d3
-                subq.b  #1,d3
+                subq.b  #TEXT_COUNT_TO_DBF_SUB,d3
                 clr.w   d4
                 move.b  (a0)+,d4
-                subq.b  #1,d4
+                subq.b  #TEXT_COUNT_TO_DBF_SUB,d4
                 move.b  (a0)+,d2
                 subi.b  #FONT_FIRST_CHAR,d2 ; ' '
 txtcode_05_fill_rect_push_d3:           ; CODE XREF: txtcode_05_fill_rect+2A   j
@@ -73,9 +73,9 @@ txtcode_05_fill_rect_push_d3:           ; CODE XREF: txtcode_05_fill_rect+2A   j
                 move.b  d0,-(sp)
 txtcode_05_fill_rect_loop_call_write_char:  ; CODE XREF: txtcode_05_fill_rect+20   j
                 bsr.w   write_char
-                addq.b  #1,d0
+                addq.b  #TEXT_COLUMN_STEP,d0
                 dbf     d3,txtcode_05_fill_rect_loop_call_write_char
-                addq.b  #1,d1
+                addq.b  #TEXT_ROW_STEP,d1
                 move.b  (sp)+,d0
                 move.w  (sp)+,d3
                 dbf     d4,txtcode_05_fill_rect_push_d3
@@ -89,7 +89,7 @@ txtcode_06_wait_frames:                             ; DATA XREF: ROM:000059E4   
                 move.w  d3,-(sp)
                 clr.w   d3
                 move.b  (a0)+,d3
-                subq.b  #1,d3
+                subq.b  #TEXT_COUNT_TO_DBF_SUB,d3
 txtcode_06_wait_frames_loop_call_wait_for_vblank:  ; CODE XREF: txtcode_06_wait_frames+20   j
                 bsr.w   wait_for_vblank
                 movem.l d0-d7/a0-a6,-(sp)
@@ -106,7 +106,7 @@ txtcode_06_wait_frames_pop_d3:          ; CODE XREF: txtcode_06_wait_frames+1E  
 
 ; Управляющий код $07: y++, x = 0
 txtcode_07_newline:                             ; DATA XREF: ROM:000059E8   o
-                addq.b  #1,d1
+                addq.b  #TEXT_ROW_STEP,d1
                 clr.b   d0
                 rts
 ; End of function txtcode_07_newline
@@ -144,9 +144,9 @@ txtcode_0B_palette3:                             ; DATA XREF: ROM:000059F8   o
 txtcode_0C_set_motion:                     ; DATA XREF: ROM:000059FC   o
                 clr.b   d2
                 move.b  (a0)+,d2        ; Zadampil
-                lsl.l   #8,d2
+                lsl.l   #TEXT_PARAM_BYTE_SHIFT,d2
                 move.b  (a0)+,d2
-                lsl.l   #8,d2
+                lsl.l   #TEXT_PARAM_BYTE_SHIFT,d2
                 move.b  (a0)+,d2
                 movea.l d2,a4
                 rts
@@ -176,19 +176,19 @@ txtcode_0E_clear_screen:                             ; DATA XREF: ROM:00005A04  
 txtcode_0F_spawn_object:                             ; DATA XREF: ROM:00005A08   o
                 movem.l d0-d7/a1-a6,-(sp)
                 move.b  (a0)+,d2
-                lsl.l   #8,d2
+                lsl.l   #TEXT_PARAM_BYTE_SHIFT,d2
                 move.b  (a0)+,d2
-                lsl.l   #8,d2
+                lsl.l   #TEXT_PARAM_BYTE_SHIFT,d2
                 move.b  (a0)+,d2
-                lsl.l   #8,d2
+                lsl.l   #TEXT_PARAM_BYTE_SHIFT,d2
                 move.b  (a0)+,d2
                 clr.b   d3
                 move.b  (a0)+,d3
-                lsl.l   #8,d3
+                lsl.l   #TEXT_PARAM_BYTE_SHIFT,d3
                 move.b  (a0)+,d3
                 clr.b   d1
                 move.b  (a0)+,d1
-                lsl.l   #8,d1
+                lsl.l   #TEXT_PARAM_BYTE_SHIFT,d1
                 move.b  (a0)+,d1
                 bsr.w   find_free_obj_slot_ad06
                 bne.s   txtcode_0f_spawn_object_restore_registers

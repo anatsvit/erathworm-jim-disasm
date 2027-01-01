@@ -1,9 +1,9 @@
 pre_unpack_rnc:                         ; CODE XREF: load_level:load_level_call_pre_unpack_rnc   p
                                         ; restore_respawn_point+C8   p ...
                 move.l  a1,d0
-                rol.l   #2,d0
-                lsr.w   #2,d0
-                ori.w   #$4000,d0
+                rol.l   #VDP_ADDR_HIGH_BITS,d0
+                lsr.w   #VDP_ADDR_HIGH_BITS,d0
+                ori.w   #VDP_VRAM_WRITE_WORD,d0
                 swap    d0
                 move.l  d0,(VDP_CTRL).l
                 lea     (M68K_RAM).l,a1

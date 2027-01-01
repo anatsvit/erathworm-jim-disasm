@@ -10,7 +10,7 @@ pickup_health_molecule_full:                             ; DATA XREF: ROM:000037
                 pea     (SFX_PICKUP_MOLECULE).w              ; Wee doolgie(Live up) sound
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 pickup_health_molecule_full_add_hex64_health_buffer:  ; CODE XREF: pickup_health_molecule_full+1E   j
                 addi.w  #HP_MOLECULE_BASE,(health_buffer).l ; 'd'

@@ -4,7 +4,7 @@ activity_start_chicken_boss:                             ; DATA XREF: ROM:000057
                 movem.l d0-d1/a0-a1/a6,-(sp)
                 pea     (GEMS_ID_DOWN_TUBES).w
                 jsr     (gems_stop_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
                 tst.b   (sound_fx_enable).l
                 beq.s   activity_start_chicken_boss_set_camera_target_x_to_f90
@@ -12,7 +12,7 @@ activity_start_chicken_boss:                             ; DATA XREF: ROM:000057
                 pea     (GEMS_ID_END_1).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 activity_start_chicken_boss_set_camera_target_x_to_f90:  ; CODE XREF: activity_start_chicken_boss+24   j
                 move.w  #CAM_TARGET_X_CHICKEN,(camera_target_x).l
@@ -34,7 +34,7 @@ activity_start_chicken_boss_set_camera_target_x_to_f90:  ; CODE XREF: activity_s
                 lea     (chicken_boss_pose_01).l,a0
                 clr.w   d4
                 move.b  (a0)+,d4
-                subq.b  #1,d4
+                subq.b  #BOSS_PART_COUNT_SUB,d4
                 lea     (obj_01).l,a1
                 move.b  #CHICKEN_ANIM_START,(chicken_boss_anim_id).l
                 jsr     find_free_obj_slot_ad4e(pc)
@@ -48,7 +48,7 @@ activity_start_chicken_boss_set_camera_target_x_to_f90:  ; CODE XREF: activity_s
                 lea     (chicken_boss_part_anims).l,a1
                 clr.w   d4
                 move.b  (a0)+,d4
-                subq.b  #1,d4
+                subq.b  #BOSS_PART_COUNT_SUB,d4
                 lea     (obj_01).l,a5
 activity_start_chicken_boss_test_a5_mem:  ; CODE XREF: activity_start_chicken_boss+15E   j
                 tst.b   (a5)

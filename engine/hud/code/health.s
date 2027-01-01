@@ -37,10 +37,10 @@ build_sprite_table_add_neg_hex196e_d3:  ; CODE XREF: build_sprite_table+39E   j
                 addi.w  #HUD_HP_ICON_BASE,d3
                 move.w  d3,(a1)+
                 move.w  #HUD_HP_ICON_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 andi.w  #SAT_CLEAR_SIZE_MASK,d1
                 ori.w   #SAT_SIZE_T1X1,d1
-                addq.w  #1,a2
+                addq.w  #HUD_DIGIT_STRIDE_BYTES,a2
                 clr.w   d3
                 move.b  (a2)+,d3
                 subi.b  #ASCII_DIGIT_0,d3 ; '0'
@@ -55,7 +55,7 @@ build_sprite_table_set_a1_mem_to_hex9d:  ; CODE XREF: build_sprite_table+3D0   j
                 move.w  d3,(a1)+
                 move.w  d4,(a1)+
                 addq.w  #HUD_DIGIT_STEP_X,d4
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 st      d2
 build_sprite_table_clear_d3_5:          ; CODE XREF: build_sprite_table+3D4   j
                 clr.w   d3
@@ -72,7 +72,7 @@ build_sprite_table_set_a1_mem_to_hex9d_2:  ; CODE XREF: build_sprite_table+3F4  
                 move.w  d3,(a1)+
                 move.w  d4,(a1)+
                 addq.w  #HUD_DIGIT_STEP_X,d4
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 st      d2
 build_sprite_table_clear_d3_6:          ; CODE XREF: build_sprite_table+3F8   j
                 clr.w   d3
@@ -83,10 +83,10 @@ build_sprite_table_clear_d3_6:          ; CODE XREF: build_sprite_table+3F8   j
                 addi.w  #HUD_DIGIT_BASE,d3
                 move.w  d3,(a1)+
                 move.w  d4,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 addq.w  #HUD_DIGIT_STEP_X,d4
                 move.w  #HUD_HP_DIGITS_Y,(a1)+
                 move.w  d1,(a1)+
                 move.w  #HUD_HP_PERCENT_ATTR,(a1)+
                 move.w  d4,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1

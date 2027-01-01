@@ -15,7 +15,7 @@ collision_with_water_monster:                             ; DATA XREF: ROM:00003
                 pea     (GEMS_ID_JIM_AAAH).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 collision_with_water_monster_set_is_jim_blocked_by_enemy:  ; CODE XREF: collision_with_water_monster+38   j
                 st      (is_jim_blocked_by_enemy).l
@@ -23,7 +23,7 @@ collision_with_water_monster_set_is_jim_blocked_by_enemy:  ; CODE XREF: collisio
                 clr.b   (jim_idle_anim_delay).l
                 clr.l   (jim_move_script_ptr).l
                 clr.b   (jim_obj_script_delay).l
-                move.b  #$40,(jim_obj_flags).l ; '@'
+                move.b  #OBJ_GRAVITY_MASK,(jim_obj_flags).l ; '@'
                 move.l  #HP_ZERO_ASCII,(jim_health).l
                 move.w  #WATER_MONSTER_JIM_SPEED_Y,(jim_y_speed).l
                 move.w  #WATER_MONSTER_JIM_SPEED_X,(jim_delta_x_speed).l
@@ -33,10 +33,10 @@ collision_with_water_monster_set_is_jim_blocked_by_enemy:  ; CODE XREF: collisio
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 move.w  OBJ_X_OFFSET(a1),OBJ_X_OFFSET(a5)
                 move.w  OBJ_Y_OFFSET(a1),d7
-                subi.w  #$20,d7 ; ' '
+                subi.w  #WATER_MONSTER_LEGS_UP,d7 ; ' '
                 move.w  d7,OBJ_Y_OFFSET(a5)
-                move.w  #$F400,OBJ_SPEED_Y_OFFSET(a5)
-                move.w  #$600,OBJ_SPEED_X_OFFSET(a5)
+                move.w  #WATER_MONSTER_LEGS_SPEED_Y,OBJ_SPEED_Y_OFFSET(a5)
+                move.w  #WATER_MONSTER_LEGS_SPEED_X,OBJ_SPEED_X_OFFSET(a5)
 collision_with_water_monster_write_camera_target_x:  ; CODE XREF: collision_with_water_monster+9E   j
                 move.w  (camera_x).l,(camera_target_x).l
                 move.w  (camera_y).l,(camera_target_y).l

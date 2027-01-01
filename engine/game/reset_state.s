@@ -10,10 +10,10 @@ reset_game_state:                       ; CODE XREF: game_main:game_main_call_re
                 move.b  #ANDY_RESULT_WIN,(andy_asteroids_race_result).l
                 move.b  #CONTINUES_PRACTICE,(continues_count).l
                 move.b  (difficulty_level).l,d0
-                cmpi.b  #0,d0
+                cmpi.b  #DIFF_PRACTICE,d0
                 beq.s   locret_2476AA
                 move.b  #CONTINUES_NORMAL,(continues_count).l
-                cmpi.b  #1,d0
+                cmpi.b  #DIFF_NORMAL,d0
                 beq.s   locret_2476AA
                 clr.b   (continues_count).l
 locret_2476AA:                          ; CODE XREF: reset_game_state+42   j

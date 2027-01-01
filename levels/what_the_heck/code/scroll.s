@@ -3,7 +3,7 @@ wth_level_scroll:                             ; DATA XREF: ROM:0025BC38   o
                 move.w  #VDP_AUTOINC_32,(VDP_CTRL).l
                 move.l  #VDP_HSCROLL_B,(VDP_CTRL).l
                 move.w  (camera_x).l,d0
-                lsr.w   #4,d0
+                lsr.w   #WTH_FAR_SCROLL_SHIFT,d0
                 neg.w   d0
                 andi.w  #SCROLL_WRAP_MASK,d0
                 move.w  d0,(VDP_DATA).l
@@ -29,34 +29,34 @@ wth_level_scroll:                             ; DATA XREF: ROM:0025BC38   o
                 move.w  d0,(VDP_DATA).l
                 move.w  d0,(VDP_DATA).l
                 move.w  (wth_bg_drift_x).l,d2
-                addq.w  #1,d2
+                addq.w  #WTH_BG_DRIFT_STEP,d2
                 move.w  d2,(wth_bg_drift_x).l
                 move.w  (camera_x).l,d0
                 add.w   d2,d0
-                lsr.w   #2,d0
+                lsr.w   #WTH_SCROLL_QUARTER_SHIFT,d0
                 neg.w   d0
                 andi.w  #SCROLL_WRAP_MASK,d0
                 move.w  d0,(VDP_DATA).l
                 move.w  (camera_x).l,d0
                 add.w   d2,d0
                 move.w  d0,d7
-                lsr.w   #1,d0
+                lsr.w   #WTH_SCROLL_HALF_SHIFT,d0
                 add.w   d7,d0
-                lsr.w   #2,d0
+                lsr.w   #WTH_SCROLL_QUARTER_SHIFT,d0
                 neg.w   d0
                 andi.w  #SCROLL_WRAP_MASK,d0
                 move.w  d0,(VDP_DATA).l
                 move.w  (camera_x).l,d0
                 add.w   d2,d0
-                lsr.w   #1,d0
+                lsr.w   #WTH_SCROLL_HALF_SHIFT,d0
                 neg.w   d0
                 andi.w  #SCROLL_WRAP_MASK,d0
                 move.w  d0,(VDP_DATA).l
                 move.w  (camera_x).l,d0
                 add.w   d2,d0
-                lsr.w   #1,d0
+                lsr.w   #WTH_SCROLL_HALF_SHIFT,d0
                 move.w  d0,d7
-                lsr.w   #1,d7
+                lsr.w   #WTH_SCROLL_HALF_SHIFT,d7
                 add.w   d7,d0
                 neg.w   d0
                 andi.w  #SCROLL_WRAP_MASK,d0
@@ -69,14 +69,14 @@ wth_level_scroll:                             ; DATA XREF: ROM:0025BC38   o
                 move.w  (camera_x).l,d0
                 add.w   d2,d0
                 move.w  d0,d7
-                lsr.w   #1,d7
+                lsr.w   #WTH_SCROLL_HALF_SHIFT,d7
                 add.w   d7,d0
                 neg.w   d0
                 andi.w  #SCROLL_WRAP_MASK,d0
                 move.w  d0,(VDP_DATA).l
                 move.l  #VDP_HSCROLL_A,(VDP_CTRL).l
                 move.w  (camera_x).l,d0
-                addi.w  #$10,d0
+                addi.w  #LEVEL_SCROLL_X_BIAS,d0
                 neg.w   d0
                 andi.w  #SCROLL_WRAP_MASK,d0
                 move.w  d0,(VDP_DATA).l

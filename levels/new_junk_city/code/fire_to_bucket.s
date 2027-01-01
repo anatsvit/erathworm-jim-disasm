@@ -22,7 +22,7 @@ fire_to_bucket_boss_test_is_whip_attack:  ; CODE XREF: fire_to_bucket_boss+12C  
                 pea     (GEMS_ID_LEVER).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 locret_255224:                          ; CODE XREF: fire_to_bucket_boss+36   j
                                         ; fire_to_bucket_boss+42   j ...
@@ -38,7 +38,7 @@ fire_to_bucket_boss_set_is_bucket_boss_destroyed:  ; CODE XREF: fire_to_bucket_b
                 pea     (GEMS_ID_RUMBLE).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 locret_255256:                          ; CODE XREF: fire_to_bucket_boss+80   j
                 rts
@@ -61,7 +61,7 @@ fire_to_bucket_boss_load_frame_counter_into_d7:  ; CODE XREF: fire_to_bucket_bos
                 pea     (GEMS_ID_RICOCHET).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 fire_to_bucket_boss_jump_spawn_whip_air_fx_at_a1:  ; CODE XREF: fire_to_bucket_boss+CA   j
                 bra.w   spawn_whip_air_fx_at_a1
@@ -77,7 +77,7 @@ fire_to_bucket_boss_push_d0:            ; CODE XREF: fire_to_bucket_boss+136   j
                 move.l  d0,-(sp)
                 clr.w   d0
                 move.b  (difficulty_level).l,d0
-                subq.w  #3,d0
+                subq.w  #BUCKET_DAMAGE_BASE,d0
                 clr.w   d7
                 move.b  OBJ_HEALTH_OFFSET(a2),d7
                 add.w   d0,d7
@@ -112,7 +112,7 @@ fire_to_bucket_boss_set_hexa_a2_mem_to_bucket_boss_drive:  ; CODE XREF: fire_to_
                 pea     (GEMS_ID_RUMBLE).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 locret_25532E:                          ; CODE XREF: fire_to_bucket_boss+158   j
                 rts
@@ -133,7 +133,7 @@ fire_to_bucket_boss_set_hexa_a2_mem_to_bucket_boss_transform:  ; CODE XREF: fire
                 pea     (GEMS_ID_RUMBLE).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 locret_255378:                          ; CODE XREF: fire_to_bucket_boss+1A2   j
                 rts
@@ -154,7 +154,7 @@ fire_to_bucket_boss_set_hexa_a2_mem_to_bucket_boss_guard:  ; CODE XREF: fire_to_
                 pea     (GEMS_ID_RUMBLE).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 locret_2553C0:                          ; CODE XREF: fire_to_bucket_boss+1EA   j
                 rts

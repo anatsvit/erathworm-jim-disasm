@@ -1,5 +1,5 @@
 scmd_07_add_pos:                             ; DATA XREF: ROM:00005994   o
-                addq.l  #1,a2
+                addq.l  #SCRIPT_OPCODE_BYTES,a2
                 move.b  (a2)+,d0
                 bne.s   scmd_07_add_pos_load_a2_mem_into_d0
                 move.w  (a2)+,d0

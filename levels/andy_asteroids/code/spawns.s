@@ -5,7 +5,7 @@ andy_spawn_bubble:                             ; CODE XREF: andy_parse_map_row+2
                 jsr     random_function(pc)
                 move.w  d7,d0
                 move.w  (sp)+,d7
-                andi.w  #1,d0
+                andi.w  #ANDY_BUBBLE_CHANCE_MASK,d0
                 bne.s   locret_24FCCC
 andy_spawn_bubble_call_find_free_obj_slot_ad66:  ; CODE XREF: andy_spawn_bubble+6   j
                 jsr     find_free_obj_slot_ad66(pc)
@@ -49,7 +49,7 @@ andy_spawn_speed_bubble:                             ; CODE XREF: andy_parse_map
                 jsr     random_function(pc)
                 move.w  d7,d0
                 move.w  (sp)+,d7
-                andi.w  #3,d0
+                andi.w  #ANDY_SPEED_BUBBLE_CHANCE_MASK,d0
                 bne.s   locret_24FD26
 andy_spawn_speed_bubble_call_find_free_obj_slot_ad66:  ; CODE XREF: andy_spawn_speed_bubble+6   j
                 jsr     find_free_obj_slot_ad66(pc)

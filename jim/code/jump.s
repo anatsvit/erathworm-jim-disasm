@@ -19,7 +19,7 @@ handle_jim_jump:                             ; CODE XREF: game_main+258   p
                 beq.w   locret_2467EE
                 cmpi.b  #JUMP_HOLD_LIMIT,(jump_hold_timer).l
                 beq.w   locret_2467EE
-                addq.b  #1,(jump_hold_timer).l
+                addq.b  #FRAME_COUNTER_STEP,(jump_hold_timer).l
                 bsr.w   is_jump_pressed
                 bne.w   handle_jim_jump_clear_jump_hold_timer
                 subi.w  #JUMP_HOLD_ACCEL,(jim_y_speed).l ; 'x'
@@ -48,10 +48,10 @@ handle_jim_jump_test_jump_hold_timer:   ; CODE XREF: handle_jim_jump+A2   j
                 clr.l   (jim_move_script_ptr).l
                 clr.b   (is_jim_fire).l
                 clr.b   (is_jump_apex_reached).l
-                move.b  #1,(jump_hold_timer).l
-                cmpi.b  #$6E,(activity_id_under_jim).l ; 'n'
+                move.b  #JUMP_HOLD_START,(jump_hold_timer).l
+                cmpi.b  #ACTIVITY_JUMP_RIGHT,(activity_id_under_jim).l ; 'n'
                 beq.w   handle_jim_jump_set_jim_delta_x_speed_to_hex600
-                cmpi.b  #$6F,(activity_id_under_jim).l ; 'o'
+                cmpi.b  #ACTIVITY_JUMP_LEFT,(activity_id_under_jim).l ; 'o'
                 beq.w   handle_jim_jump_set_jim_delta_x_speed_to_fa00
                 move.w  #JUMP_SPEED_Y,(jim_y_speed).l
                 st      (heli_hover_used).l
@@ -60,7 +60,7 @@ handle_jim_jump_test_is_chain_activity_under_jim:  ; CODE XREF: handle_jim_jump+
                 tst.b   (is_chain_activity_under_jim).l
                 beq.s   select_jim_jump_anim
                 st      (is_jim_jumping).l
-                move.w  #1,(jim_y_speed).l
+                move.w  #CHAIN_DROP_SPEED_Y,(jim_y_speed).l
                 move.b  #JIM_STATE_CHAIN_DROP,(jim_state).l
                 move.l  #anim_jim_chain_drop,d0
                 bra.s   apply_jim_jump_anim
@@ -98,7 +98,7 @@ handle_jim_jump_call_is_jump_pressed_2:  ; CODE XREF: handle_jim_jump+16A   j
                 bne.s   locret_2467EE
                 cmpi.b  #JIM_STATE_SLOPE_CLIMB,(jim_state).l
                 bne.s   locret_2467EE
-                subq.w  #7,(jim_collider_y).l
+                subq.w  #JIM_SLOPE_JUMP_UP,(jim_collider_y).l
                 st      (jump_hold_timer).l
                 rts
 ; ---------------------------------------------------------------------------

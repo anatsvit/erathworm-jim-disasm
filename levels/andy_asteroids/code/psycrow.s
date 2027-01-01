@@ -2,7 +2,7 @@ update_andy_psycrow:                             ; DATA XREF: ROM:object_psycrow
                 movem.l d0-d7/a0-a6,-(sp)
                 tst.w   (psycrow_bubble_hit_timer).l
                 beq.s   update_andy_psycrow_test_psycrow_dodge_timer
-                subq.w  #1,(psycrow_bubble_hit_timer).l
+                subq.w  #TIMER_COUNTDOWN_STEP,(psycrow_bubble_hit_timer).l
                 move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d0
                 clr.w   d2
                 move.b  (andy_flight_speed).l,d2
@@ -28,7 +28,7 @@ update_andy_psycrow_add_d0_hex50_a1_mem:  ; CODE XREF: update_andy_psycrow+3E   
 update_andy_psycrow_test_psycrow_dodge_timer:  ; CODE XREF: update_andy_psycrow+A   j
                 tst.b   (psycrow_dodge_timer).l
                 beq.s   update_andy_psycrow_set_a1_mem_to_hexf
-                subq.b  #1,(psycrow_dodge_timer).l
+                subq.b  #TIMER_COUNTDOWN_STEP,(psycrow_dodge_timer).l
                 clr.w   d7
                 move.b  (psycrow_dodge_timer).l,d7
                 move.w  d7,(psycrow_target_angle_lock_timer).l
@@ -66,7 +66,7 @@ update_andy_psycrow_test_psycrow_target_angle_lock_timer:  ; CODE XREF: update_a
                                         ; update_andy_psycrow+A4   j
                 tst.w   (psycrow_target_angle_lock_timer).l
                 beq.w   update_andy_psycrow_load_hex50_a1_mem_into_d0
-                subq.w  #1,(psycrow_target_angle_lock_timer).l
+                subq.w  #TIMER_COUNTDOWN_STEP,(psycrow_target_angle_lock_timer).l
 update_andy_psycrow_load_hex50_a1_mem_into_d0:  ; CODE XREF: update_andy_psycrow+E2   j
                 move.w  OBJ_TUNNEL_ANGLE_OFFSET(a1),d0
                 sub.w   (psycrow_target_angle).l,d0
@@ -114,7 +114,7 @@ update_andy_psycrow_load_frame_counter_into_d0:  ; CODE XREF: update_andy_psycro
                                         ; update_andy_psycrow+16A   j
                 move.b  (frame_counter).l,d0
                 andi.w  #FRAME_MOD_32_MASK,d0
-                lsl.w   #1,d0
+                lsl.w   #ANDY_PSYCROW_BOB_WORD_SHIFT,d0
                 add.w   d1,d0
                 lea     (word_6A6C).w,a0
                 move.w  (a0,d0.w),d7

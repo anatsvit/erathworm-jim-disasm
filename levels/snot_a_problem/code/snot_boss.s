@@ -1,11 +1,11 @@
 update_snot_boss:                             ; DATA XREF: ROM:object_snot_boss   o
                 tst.w   (snot_bump_cooldown).l
                 beq.w   update_snot_boss_compare_snot_state_with_4
-                subq.w  #1,(snot_bump_cooldown).l
+                subq.w  #TIMER_COUNTDOWN_STEP,(snot_bump_cooldown).l
 update_snot_boss_compare_snot_state_with_4:  ; CODE XREF: update_snot_boss+6   j
                 cmpi.w  #SNOT_STATE_RAGE,(snot_state).l
                 bne.s   update_snot_boss_load_snot_state_request_into_d7
-                subq.w  #1,(snot_rage_timer).l
+                subq.w  #TIMER_COUNTDOWN_STEP,(snot_rage_timer).l
                 bne.w   update_snot_boss_call_snot_on_rope
                 move.w  #SNOT_STATE_RESET,(snot_state).l
 update_snot_boss_load_snot_state_request_into_d7:  ; CODE XREF: update_snot_boss+18   j
@@ -59,6 +59,6 @@ update_snot_boss_clear_a1_mem:          ; CODE XREF: update_snot_boss+C2   j
                 lea     (object_bungee_splash).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 move.b  #LEVEL_END_SNOT_DELAY,(level_end_timer).l ; '<'
-                move.b  #1,(is_snot_defeated).l
+                move.b  #SNOT_DEFEAT_START,(is_snot_defeated).l
                 rts
 ; End of function update_snot_boss

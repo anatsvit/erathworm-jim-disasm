@@ -2,21 +2,21 @@ health_control:                             ; CODE XREF: game_main+288   p
                 tst.w   (health_buffer).l
                 bmi.s   health_control_compare_jim_health_with_hex30303030
                 beq.s   health_control_test_is_jim_ropejumper
-                lea     ($FFFBFF).l,a0
+                lea     (HP_UNITS_ADDR).l,a0
                 cmpi.l  #HP_MAX_ASCII,(jim_health).l
                 beq.s   health_control_clear_health_buffer
-                subq.w  #1,(health_buffer).l
+                subq.w  #HUD_BUFFER_UNIT,(health_buffer).l
 health_control_loop_compare_a0_mem_with_0:  ; CODE XREF: health_control+34   j
-                cmpi.b  #0,(a0)
+                cmpi.b  #HUD_DIGIT_SENTINEL,(a0)
                 beq.s   health_control_test_is_jim_ropejumper
                 cmpi.b  #ASCII_DIGIT_9,(a0) ; '9'
                 bne.s   health_control_add_1_a0_mem
                 move.b  #ASCII_DIGIT_0,(a0) ; '0'
-                subq.w  #1,a0
+                subq.w  #HUD_DIGIT_STRIDE_BYTES,a0
                 bra.s   health_control_loop_compare_a0_mem_with_0
 ; ---------------------------------------------------------------------------
 health_control_add_1_a0_mem:            ; CODE XREF: health_control+2C   j
-                addq.b  #1,(a0)
+                addq.b  #HUD_DIGIT_VALUE_STEP,(a0)
 health_control_test_is_jim_ropejumper:  ; CODE XREF: health_control+8   j
                                         ; health_control+26   j ...
                 tst.b   (is_jim_ropejumper).l
@@ -45,28 +45,28 @@ health_control_set_jim_dead_enable_to_hexa:  ; CODE XREF: health_control+82   j
 health_control_compare_jim_health_with_hex30303030:  ; CODE XREF: health_control+6   j
                 cmpi.l  #HP_ZERO_ASCII,(jim_health).l
                 beq.s   health_control_set_jim_dead_enable_to_hexa
-                addq.w  #1,(health_buffer).l
-                lea     ($FFFBFF).l,a0
-                cmpi.b  #0,(a0)
+                addq.w  #HUD_BUFFER_UNIT,(health_buffer).l
+                lea     (HP_UNITS_ADDR).l,a0
+                cmpi.b  #HUD_DIGIT_SENTINEL,(a0)
                 beq.s   health_control_test_is_jim_ropejumper
                 cmpi.b  #ASCII_DIGIT_0,(a0) ; '0'
                 bne.s   health_control_sub_1_a0_mem
 health_control_loop_sub_1_a0:           ; CODE XREF: health_control+A8   j
-                subq.w  #1,a0
-                cmpi.b  #0,(a0)
+                subq.w  #HUD_DIGIT_STRIDE_BYTES,a0
+                cmpi.b  #HUD_DIGIT_SENTINEL,(a0)
                 beq.s   health_control_test_is_jim_ropejumper
                 cmpi.b  #ASCII_DIGIT_0,(a0) ; '0'
                 beq.s   health_control_loop_sub_1_a0
-                subq.b  #1,(a0)
+                subq.b  #HUD_DIGIT_VALUE_STEP,(a0)
 health_control_loop_add_1_a0:           ; CODE XREF: health_control+B8   j
-                addq.w  #1,a0
-                cmpi.b  #0,(a0)
+                addq.w  #HUD_DIGIT_STRIDE_BYTES,a0
+                cmpi.b  #HUD_DIGIT_SENTINEL,(a0)
                 beq.s   health_control_test_is_jim_ropejumper
                 move.b  #ASCII_DIGIT_9,(a0) ; '9'
                 bra.s   health_control_loop_add_1_a0
 ; ---------------------------------------------------------------------------
 health_control_sub_1_a0_mem:            ; CODE XREF: health_control+9A   j
-                subq.b  #1,(a0)
+                subq.b  #HUD_DIGIT_VALUE_STEP,(a0)
                 rts
 ; End of function health_control
 
@@ -75,12 +75,12 @@ set_100_health:                         ; CODE XREF: game_main+E8   p
                                         ; handle_jim_death_and_respawn+154   p ...
                 move.l  a0,-(sp)
                 lea     (unk_FFFBFB).l,a0
-                move.b  #0,(a0)+
+                move.b  #HUD_DIGIT_SENTINEL,(a0)+
                 move.b  #ASCII_DIGIT_0,(a0)+ ; '0'
                 move.b  #ASCII_DIGIT_1,(a0)+ ; '1'
                 move.b  #ASCII_DIGIT_0,(a0)+ ; '0'
                 move.b  #ASCII_DIGIT_0,(a0)+ ; '0'
-                move.b  #0,(a0)
+                move.b  #HUD_DIGIT_SENTINEL,(a0)
                 movea.l (sp)+,a0
                 rts
 ; End of function set_100_health
@@ -122,7 +122,7 @@ locret_24B422:                          ; CODE XREF: damage_jim+6   j
 
 
 add_one_to_health_buffer:
-                addq.w  #1,(health_buffer).l
+                addq.w  #HP_BUFFER_ADD_UNIT,(health_buffer).l
                 rts
 ; End of function add_one_to_health_buffer
 

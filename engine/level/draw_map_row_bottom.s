@@ -15,7 +15,7 @@ draw_map_row_bottom_compare_d0_with_hexf1:  ; CODE XREF: draw_map_row_bottom+E  
                 subi.w  #MAP_BLOCK_PIXELS,(view_map_y).l
 draw_map_row_bottom_load_view_map_y_into_d1:  ; CODE XREF: draw_map_row_bottom+20   j
                 move.w  (view_map_y).l,d1
-                lsr.w   #3,d1
+                lsr.w   #MAP_TILE_ROW_SHIFT,d1
                 addi.w  #MAP_BOTTOM_TILE_OFFSET,d1
                 andi.w  #MAP_TILE_Y_MASK,d1
                 add.w   d1,d1
@@ -23,17 +23,17 @@ draw_map_row_bottom_load_view_map_y_into_d1:  ; CODE XREF: draw_map_row_bottom+2
                 lea     (map_row_vram_cmd).l,a3
                 adda.w  d1,a3
                 move.w  (view_map_x).l,d1
-                lsr.w   #2,d1
+                lsr.w   #MAP_TILE_BYTE_SHIFT,d1
                 andi.w  #MAP_TILE_X_BYTE_MASK,d1 ; '~'
                 move.w  d1,d5
                 lea     (level_map_pointers).l,a0
                 move.w  (view_map_y).l,d6
                 addi.w  #MAP_BOTTOM_PIXEL_OFFSET,d6
                 andi.w  #MAP_BLOCK_ALIGN_MASK,d6
-                lsr.w   #2,d6
+                lsr.w   #MAP_ROW_PTR_SHIFT,d6
                 movea.l (a0,d6.w),a0
                 move.w  (view_map_x).l,d0
-                lsr.w   #4,d0
+                lsr.w   #MAP_BLOCK_PIXEL_SHIFT,d0
                 adda.w  d0,a0
                 adda.w  d0,a0
                 move.l  a0,(scroll_edge_map_ptr).l
@@ -49,28 +49,28 @@ draw_map_row_bottom_load_a0_mem_into_d4:  ; CODE XREF: draw_map_row_bottom+FE   
                 swap    d2
                 move.l  d2,(VDP_CTRL).l
                 move.w  (a2,d4.w),(a1)
-                addq.w  #2,d1
+                addq.w  #MAP_TILE_ENTRY_BYTES,d1
                 andi.w  #MAP_TILE_X_BYTE_MASK,d1 ; '~'
                 move.l  d6,d2
                 or.w    d1,d2
                 swap    d2
                 move.l  d2,(VDP_CTRL).l
                 move.w  BLOCK_TILE_TOP_RIGHT(a2,d4.w),(a1)
-                addq.w  #2,d1
+                addq.w  #MAP_TILE_ENTRY_BYTES,d1
                 andi.w  #MAP_TILE_X_BYTE_MASK,d1 ; '~'
                 move.l  d7,d2
                 or.w    d5,d2
                 swap    d2
                 move.l  d2,(VDP_CTRL).l
                 move.w  BLOCK_TILE_BOTTOM_LEFT(a2,d4.w),(a1)
-                addq.w  #2,d5
+                addq.w  #MAP_TILE_ENTRY_BYTES,d5
                 andi.w  #MAP_TILE_X_BYTE_MASK,d5 ; '~'
                 move.l  d7,d2
                 or.w    d5,d2
                 swap    d2
                 move.l  d2,(VDP_CTRL).l
                 move.w  BLOCK_TILE_BOTTOM_RIGHT(a2,d4.w),(a1)
-                addq.w  #2,d5
+                addq.w  #MAP_TILE_ENTRY_BYTES,d5
                 andi.w  #MAP_TILE_X_BYTE_MASK,d5 ; '~'
                 dbf     d3,draw_map_row_bottom_load_a0_mem_into_d4
                 bsr.w   spawn_row_bottom

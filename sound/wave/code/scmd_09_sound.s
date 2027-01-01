@@ -1,10 +1,10 @@
 scmd_09_sound:                             ; DATA XREF: ROM:0000599C   o
-                addq.l  #1,a2
+                addq.l  #SCRIPT_OPCODE_BYTES,a2
                 clr.l   d0
                 move.b  (a2)+,d0
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_2493D4
-                bclr    #7,d0
+                bclr    #SCRIPT_SOUND_STOP_BIT,d0
                 bne.s   scmd_09_sound_save_registers
                 movem.l d1/a0-a1/a6,-(sp)
                 move.l  d0,-(sp)

@@ -55,9 +55,9 @@ chain_main_clear_is_jim_left_direction:  ; CODE XREF: chain_main+98   j
                 bcs.w   chain_main_call_align_jim_y_to_chain
 chain_main_load_chain_climb_anim_offset_into_d0:  ; CODE XREF: chain_main+F2   j
                 move.w  (chain_climb_anim_offset).l,d0
-                addq.w  #6,d0
+                addq.w  #CHAIN_CLIMB_ENTRY_BYTES,d0
                 move.w  d0,(chain_climb_anim_offset).l
-                cmpi.w  #$90,d0
+                cmpi.w  #CHAIN_CLIMB_TABLE_BYTES,d0
                 bcs.s   chain_main_call_chain_move_right
                 clr.w   (chain_climb_anim_offset).l
 chain_main_call_chain_move_right:       ; CODE XREF: chain_main+112   j
@@ -72,9 +72,9 @@ chain_main_set_is_jim_left_direction:   ; CODE XREF: chain_main+8E   j
                 bcs.s   chain_main_call_align_jim_y_to_chain
 chain_main_load_chain_climb_anim_offset_into_d0_2:  ; CODE XREF: chain_main+12E   j
                 move.w  (chain_climb_anim_offset).l,d0
-                addq.w  #6,d0
+                addq.w  #CHAIN_CLIMB_ENTRY_BYTES,d0
                 move.w  d0,(chain_climb_anim_offset).l
-                cmpi.w  #$90,d0
+                cmpi.w  #CHAIN_CLIMB_TABLE_BYTES,d0
                 bcs.s   chain_main_call_chain_move_left
                 clr.w   (chain_climb_anim_offset).l
 chain_main_call_chain_move_left:        ; CODE XREF: chain_main+14C   j
@@ -103,7 +103,7 @@ chain_move_left:                        ; CODE XREF: chain_main:chain_main_call_
                 clr.b   (jim_idle_anim_delay).l
                 cmpi.w  #JIM_MOVE_LEFT_LIMIT_X,(jim_collider_x).l
                 bcs.w   locret_246AB0
-                move.w  4(a0,d0.w),d7
+                move.w  CHAIN_CLIMB_DX_OFFSET(a0,d0.w),d7
                 sub.w   d7,(jim_collider_x).l
 locret_246AB0:                          ; CODE XREF: chain_move_left+6   j
                                         ; chain_move_left+2A   j
@@ -122,7 +122,7 @@ chain_move_right:                       ; CODE XREF: chain_main+26   p
                 clr.b   (jim_idle_anim_delay).l
                 cmpi.w  #JIM_MOVE_RIGHT_LIMIT_X,(jim_collider_x).l
                 bcc.w   locret_246AEA
-                move.w  4(a0,d0.w),d7
+                move.w  CHAIN_CLIMB_DX_OFFSET(a0,d0.w),d7
                 add.w   d7,(jim_collider_x).l
 locret_246AEA:                          ; CODE XREF: chain_move_right+6   j
                                         ; chain_move_right+2A   j
@@ -134,7 +134,7 @@ align_jim_y_to_chain:                           ; CODE XREF: chain_main+54   p
                                         ; chain_main:chain_main_call_align_jim_y_to_chain   p
                 move.w  (jim_y).l,d0
                 andi.w  #MAP_BLOCK_ALIGN_MASK,d0
-                ori.b   #4,d0
+                ori.b   #CHAIN_ALIGN_Y_OFFSET,d0
                 sub.w   (camera_y).l,d0
                 move.w  d0,(jim_collider_y).l
                 rts

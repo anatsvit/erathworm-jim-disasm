@@ -38,7 +38,7 @@ whip_to_daemon:                             ; CODE XREF: fire_to_daemon+2E   j
                 pea     (GEMS_ID_DEMON_2).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 locret_2540CA:                          ; CODE XREF: fire_to_daemon+5A   j
                 rts

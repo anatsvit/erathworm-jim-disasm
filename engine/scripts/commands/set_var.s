@@ -1,5 +1,5 @@
 scmd_03_set_var:                             ; DATA XREF: ROM:00005984   o
-                addq.l  #1,a2
+                addq.l  #SCRIPT_OPCODE_BYTES,a2
                 move.b  (a2)+,d0
                 move.w  (a2)+,d3
                 bclr    #SCRIPT_BIT_SET_OBJECT,d0

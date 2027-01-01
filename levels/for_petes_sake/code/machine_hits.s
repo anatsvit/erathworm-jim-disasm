@@ -21,7 +21,7 @@ fire_to_machine_load_frame_counter_into_d7:  ; CODE XREF: fire_to_machine+C   j
                 pea     (GEMS_ID_TICK).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 fire_to_machine_test_1_a2_mem:          ; CODE XREF: fire_to_machine+32   j
                 tst.b   OBJ_HEALTH_OFFSET(a2)

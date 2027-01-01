@@ -3,7 +3,7 @@ wth_snw_level_events:                             ; DATA XREF: ROM:0025BC70   o
                 beq.w   snowman_check_teleport_to_wth
                 jsr     find_free_obj_slot_ad4e(pc)
                 bne.w   snowman_check_teleport_to_wth
-                subq.w  #1,(snowman_death_timer).l
+                subq.w  #TIMER_COUNTDOWN_STEP,(snowman_death_timer).l
                 bne.s   wth_snw_level_events_load_snowman_death_timer_into_d7
                 lea     (object_moving_emerald).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
@@ -50,7 +50,7 @@ wth_snw_level_events_call_load_sprite_struct:  ; CODE XREF: wth_snw_level_events
                 pea     (GEMS_ID_SNOT_2).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 snowman_check_teleport_to_wth:                             ; CODE XREF: wth_snw_level_events+6   j
                                         ; wth_snw_level_events+E   j ...

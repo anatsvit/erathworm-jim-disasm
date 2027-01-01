@@ -10,14 +10,14 @@
                 move.w  d1,(a1)+
                 move.w  #HUD_ANDY_JIM_ATTR,(a1)+
                 move.w  #HUD_ANDY_JIM_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 move.w  (andy_psycrow_progress_y).l,d3
                 addi.w  #HUD_ANDY_PROGRESS_Y,d3
                 move.w  d3,(a1)+
                 move.w  d1,(a1)+
                 move.w  #HUD_ANDY_PSYCROW_ATTR,(a1)+
                 move.w  #HUD_ANDY_PSYCROW_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 andi.w  #SAT_CLEAR_SIZE_MASK,d1
                 ori.w   #SAT_SIZE_T1X4,d1
                 move.w  #HUD_ANDY_BAR_START_Y,d3
@@ -25,31 +25,31 @@
                 move.w  d1,(a1)+
                 move.w  #HUD_ANDY_BAR_ATTR,(a1)+
                 move.w  #HUD_ANDY_BAR_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 addi.w  #HUD_ANDY_BAR_STEP_Y,d3 ; ' '
                 move.w  d3,(a1)+
                 move.w  d1,(a1)+
                 move.w  #HUD_ANDY_BAR_ATTR,(a1)+
                 move.w  #HUD_ANDY_BAR_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 addi.w  #HUD_ANDY_BAR_STEP_Y,d3 ; ' '
                 move.w  d3,(a1)+
                 move.w  d1,(a1)+
                 move.w  #HUD_ANDY_BAR_ATTR,(a1)+
                 move.w  #HUD_ANDY_BAR_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 addi.w  #HUD_ANDY_BAR_STEP_Y,d3 ; ' '
                 move.w  d3,(a1)+
                 move.w  d1,(a1)+
                 move.w  #HUD_ANDY_BAR_ATTR,(a1)+
                 move.w  #HUD_ANDY_BAR_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 addi.w  #HUD_ANDY_BAR_STEP_Y,d3 ; ' '
                 move.w  d3,(a1)+
                 move.w  d1,(a1)+
                 move.w  #HUD_ANDY_BAR_ATTR,(a1)+
                 move.w  #HUD_ANDY_BAR_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 andi.w  #SAT_CLEAR_SIZE_MASK,d1
                 ori.w   #SAT_SIZE_T2X2,d1
                 clr.w   d3
@@ -59,14 +59,14 @@
                 move.w  d1,(a1)+
                 move.w  #HUD_ANDY_SUPER_ATTR,(a1)+
                 move.w  #HUD_ANDY_SUPER_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 andi.w  #SAT_CLEAR_SIZE_MASK,d1
                 ori.w   #SAT_SIZE_T1X1,d1
                 move.w  #HUD_ANDY_DIGITS_Y,(a1)+
                 move.w  d1,(a1)+
                 move.w  #HUD_MULT_ATTR,(a1)+
                 move.w  #HUD_ANDY_SUPER_MULT_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 andi.w  #SAT_CLEAR_SIZE_MASK,d1
                 ori.w   #SAT_SIZE_T1X1,d1
                 move.w  #HUD_ANDY_DIGITS_Y,(a1)+
@@ -74,7 +74,7 @@
                 addi.w  #HUD_DIGIT_BASE,d3
                 move.w  d3,(a1)+
                 move.w  #HUD_ANDY_SUPER_DIGIT_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
 build_sprite_table_clear_d3:            ; CODE XREF: build_sprite_table+E4   j
                 clr.l   d3
                 move.b  (bubble_count).l,d3
@@ -88,14 +88,14 @@ build_sprite_table_clear_d3:            ; CODE XREF: build_sprite_table+E4   j
                 move.w  d1,(a1)+
                 move.w  #HUD_ANDY_BUBBLE_ATTR,(a1)+
                 move.w  #HUD_ANDY_BUBBLE_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 andi.w  #SAT_CLEAR_SIZE_MASK,d1
                 ori.w   #SAT_SIZE_T1X1,d1
                 move.w  #HUD_ANDY_DIGITS_Y,(a1)+
                 move.w  d1,(a1)+
                 move.w  #HUD_MULT_ATTR,(a1)+
                 move.w  #HUD_ANDY_BUBBLE_MULT_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 andi.w  #SAT_CLEAR_SIZE_MASK,d1
                 ori.w   #SAT_SIZE_T1X1,d1
                 cmpi.b  #HUD_ANDY_TENS_THRESHOLD,d3 ; '('
@@ -104,13 +104,13 @@ build_sprite_table_clear_d3:            ; CODE XREF: build_sprite_table+E4   j
                 move.w  d1,(a1)+
                 move.w  (a2),(a1)+
                 move.w  #HUD_ANDY_TENS_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
 build_sprite_table_add_2_a2:            ; CODE XREF: build_sprite_table+176   j
-                addq.l  #2,a2
+                addq.l  #ANDY_HUD_DIGIT_WORD_BYTES,a2
                 move.w  #HUD_ANDY_DIGITS_Y,(a1)+
                 move.w  d1,(a1)+
                 move.w  (a2),(a1)+
                 move.w  #HUD_ANDY_UNITS_X,(a1)+
-                addq.b  #1,d1
+                addq.b  #SAT_LINK_STEP,d1
                 bra.w   build_sprite_table_address_of_jim_obj_id
 ; ---------------------------------------------------------------------------

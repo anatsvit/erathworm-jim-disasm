@@ -29,7 +29,7 @@ fire_to_snowman_boss_load_frame_counter_into_d7:  ; CODE XREF: fire_to_snowman_b
                 pea     (GEMS_ID_QUEEN_1).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 fire_to_snowman_boss_call_find_free_obj_slot_ad06:  ; CODE XREF: fire_to_snowman_boss+48   j
                 jsr     (find_free_obj_slot_ad06).l
@@ -122,7 +122,7 @@ collision_with_snowman_burp:                             ; DATA XREF: ROM:000036
                 pea     (GEMS_ID_MONKEY).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 locret_254CB0:                          ; CODE XREF: collision_with_snowman_burp+C   j
                 rts

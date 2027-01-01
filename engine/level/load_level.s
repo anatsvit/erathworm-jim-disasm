@@ -25,24 +25,24 @@ load_level:                             ; CODE XREF: game_main:game_main_call_lo
                 move.w  LEVEL_CFG_JIM_X(a6),(jim_collider_x).l
                 move.w  #CAMERA_DEFAULT_ANCHOR_X,(camera_anchor_x).l
                 move.b  LEVEL_CFG_PSYCROW_SPEED(a6),d0
-                andi.w  #$FF,d0
+                andi.w  #PSYCROW_SPEED_BYTE_MASK,d0
                 move.w  d0,d1
-                addq.w  #3,d1
-                lsr.w   #2,d1
+                addq.w  #PSYCROW_SPEED_ROUND_BIAS,d1
+                lsr.w   #PSYCROW_SPEED_SPLIT_SHIFT,d1
                 move.w  d1,(psycrow_base_speeds).l
                 move.w  d1,(psycrow_base_speed_1).l
                 move.w  d1,(psycrow_base_speed_2).l
                 move.w  d1,(psycrow_cruise_speed).l
-                lsl.w   #2,d1
+                lsl.w   #PSYCROW_SPEED_SPLIT_SHIFT,d1
                 sub.w   d0,d1
                 beq.s   load_level_write_camera_y
-                subq.w  #1,(psycrow_base_speeds).l
-                subq.w  #1,d1
+                subq.w  #PSYCROW_SPEED_CORRECTION,(psycrow_base_speeds).l
+                subq.w  #PSYCROW_SPEED_CORRECTION,d1
                 beq.s   load_level_write_camera_y
-                subq.w  #1,(psycrow_base_speed_1).l
-                subq.w  #1,d1
+                subq.w  #PSYCROW_SPEED_CORRECTION,(psycrow_base_speed_1).l
+                subq.w  #PSYCROW_SPEED_CORRECTION,d1
                 beq.s   load_level_write_camera_y
-                subq.w  #1,(psycrow_base_speed_2).l
+                subq.w  #PSYCROW_SPEED_CORRECTION,(psycrow_base_speed_2).l
 load_level_write_camera_y:              ; CODE XREF: load_level+8A   j
                                         ; load_level+94   j ...
                 move.w  LEVEL_CFG_CAMERA_Y(a6),(camera_y).l
@@ -54,11 +54,11 @@ load_level_write_camera_y:              ; CODE XREF: load_level+8A   j
                 lea     (objects_map_memory).l,a1
                 jsr     (unpack_rnc_v2).l
 load_level_address_of_0_mem:            ; CODE XREF: load_level+CA   j
-                lea     (0).w,a1
+                lea     (VRAM_PATTERN_START).w,a1
                 move.l  a1,d1
-                rol.l   #2,d1
-                lsr.w   #2,d1
-                ori.w   #$4000,d1       ; VRAM_OR_VSRAM_WRITE_MODE
+                rol.l   #VDP_ADDR_HIGH_BITS,d1
+                lsr.w   #VDP_ADDR_HIGH_BITS,d1
+                ori.w   #VDP_VRAM_WRITE_WORD,d1       ; VRAM_OR_VSRAM_WRITE_MODE
                                         ; DO_OPERATION_WITHOUT_DMA
                 swap    d1
                 move.l  d1,(VDP_CTRL).l
@@ -114,13 +114,13 @@ load_level_write_bg_anim_data_ptr:      ; CODE XREF: load_level+12C   j
                 move.b  LEVEL_CFG_LEFT_MASK(a6),(left_edge_mask_enabled).l
                 move.w  LEVEL_CFG_WIDTH(a6),d0
                 move.w  d0,(map_width).l
-                lsl.w   #1,d0
+                lsl.w   #MAP_BLOCK_WORD_SHIFT,d0
                 move.w  d0,(map_width_x2).l
-                lsl.w   #3,d0
+                lsl.w   #MAP_ROW_BYTES_TO_PIXELS_SHIFT,d0
                 move.w  d0,(map_width_x16).l
                 move.w  LEVEL_CFG_HEIGHT(a6),d0
                 move.w  d0,(map_height).l
-                lsl.w   #4,d0
+                lsl.w   #MAP_BLOCK_PIXEL_SHIFT,d0
                 move.w  d0,(map_height_x16).l
                 move.w  (map_width_x2).l,d0
                 mulu.w  (map_height).l,d0

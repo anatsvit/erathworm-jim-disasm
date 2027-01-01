@@ -33,7 +33,7 @@ whip_to_butt_sub_boss:                             ; DATA XREF: ROM:00003998   o
                 pea     (GEMS_ID_DEMON).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 whip_to_butt_sub_boss_call_find_free_obj_slot_ad06:  ; CODE XREF: whip_to_butt_sub_boss+20   j
                 jsr     (find_free_obj_slot_ad06).l

@@ -10,7 +10,7 @@ snot_collided_with_walls:                             ; CODE XREF: update_snot_b
                 pea     (GEMS_ID_CHUCK_3).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 snot_collided_with_walls_call_spawn_snot_parts_left:  ; CODE XREF: snot_collided_with_walls+1C   j
                 jsr     spawn_snot_parts_left(pc)
@@ -25,7 +25,7 @@ snot_collided_with_left_wall:                             ; CODE XREF: snot_coll
                 pea     (GEMS_ID_CHUCK_3).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 snot_collided_with_walls_set_2_a1_mem_to_hexb7:  ; CODE XREF: snot_collided_with_walls+4E   j
                 move.w  #BUNGEE_LEFT_WALL_X,OBJ_X_OFFSET(a1)
@@ -47,7 +47,7 @@ handle_snot_wall_hit:                             ; CODE XREF: snot_collided_wit
                 movem.l d0-d1/a0-a1/a6,-(sp)
                 pea     (GEMS_ID_CHUCK_3).w
                 jsr     (gems_stop_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 snot_collided_with_walls_test_sound_fx_enable:  ; CODE XREF: snot_collided_with_walls+AE   j
                 tst.b   (sound_fx_enable).l
@@ -56,10 +56,10 @@ snot_collided_with_walls_test_sound_fx_enable:  ; CODE XREF: snot_collided_with_
                 pea     (GEMS_ID_SCREAM_3).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 snot_collided_with_walls_set_is_snot_defeated_to_1:  ; CODE XREF: snot_collided_with_walls+CA   j
-                move.b  #1,(is_snot_defeated).l
+                move.b  #SNOT_DEFEAT_START,(is_snot_defeated).l
 locret_257CF4:                          ; CODE XREF: snot_collided_with_walls+44   j
                                         ; snot_collided_with_walls+80   j ...
                 rts

@@ -2,7 +2,7 @@ add_live:                             ; CODE XREF: cheat_code:cheat_code_call_ad
                                         ; pickup_live+C   p
                 move.w  d0,-(sp)
                 move.b  (jim_lives_count).l,d0
-                addq.b  #1,d0
+                addq.b  #EXTRA_LIFE_COUNT,d0
                 cmpi.b  #LIVES_LIMIT_EXCLUSIVE_ASCII,d0 ; ':'
                 bcs.s   add_live_write_jim_lives_count
                 move.b  #LIVES_MAX_ASCII,d0 ; '9'
@@ -14,7 +14,7 @@ add_live_write_jim_lives_count:         ; CODE XREF: add_live+E   j
                 pea     (GEMS_ID_LIVEUP).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 add_live_pop_d0:                        ; CODE XREF: add_live+20   j
                 move.w  (sp)+,d0

@@ -4,7 +4,7 @@ game_init:                              ; CODE XREF: game_main+A   p
                 pea     (ENVELOPE_TBL_Z80).l
                 pea     (PATCH_TBL_Z80).l
                 jsr     (gems_init).l
-                adda.l  #$10,sp
+                adda.l  #GEMS_INIT_ARGS_BYTES,sp
                 movem.l d0-d1/a0-a1/a6,-(sp)
                 jsr     (gems_stop_all).l
                 movem.l (sp)+,d0-d1/a0-a1/a6
@@ -25,8 +25,8 @@ game_init:                              ; CODE XREF: game_main+A   p
                 move.l  #default_joy_cfg,(cur_joy_cfg_ptr).l
                 lea     (default_joy_cfg).w,a0
                 jsr     (joypad_reconfig).l ; Вызывается в options (связана с joypad настройкой)
-                move.b  #1,(sound_fx_enable).l
-                move.b  #1,(music_enable).l
+                move.b  #AUDIO_OPTION_ENABLED,(sound_fx_enable).l
+                move.b  #AUDIO_OPTION_ENABLED,(music_enable).l
                 move.b  #DIFF_NORMAL,(difficulty_level).l
                 jsr     (init_vram_block_addr_table).l
                 move.l  #SETTINGS_SIGNATURE,(settings_init_signature).l

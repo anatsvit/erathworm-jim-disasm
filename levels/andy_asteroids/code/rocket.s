@@ -6,7 +6,7 @@ andy_control_rocket:                             ; CODE XREF: andy_control_rocke
                 beq.s   andy_control_rocket_test_andy_asteroid_hit_active
                 tst.b   (andy_flight_speed).l
                 beq.s   andy_control_rocket_jump_to_jim_object
-                subq.b  #1,(andy_flight_speed).l
+                subq.b  #ANDY_FINISH_SPEED_DEC,(andy_flight_speed).l
 andy_control_rocket_jump_to_jim_object:  ; CODE XREF: andy_control_rocket+18   j
                 bra.w   andy_control_rocket_address_of_jim_obj_id
 ; ---------------------------------------------------------------------------
@@ -22,12 +22,12 @@ andy_control_rocket_test_super_bubble_timer:  ; CODE XREF: andy_control_rocket+2
                 bne.w   andy_control_rocket_test_super_bubble_timer_2
                 tst.b   (super_bubble_count).l
                 beq.s   andy_control_rocket_test_super_bubble_timer_2
-                subq.b  #1,(super_bubble_count).l
+                subq.b  #ANDY_BUBBLE_USE_COUNT,(super_bubble_count).l
                 bsr.w   find_free_obj_slot_ad06
                 bne.s   andy_control_rocket_test_super_bubble_timer_2
                 lea     (object_protective_sphere).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.b  #3,$46(a5)
+                move.b  #ATTACH_JIM_XY_FLAGS,OBJ_ATTACH_FLAGS_OFFSET(a5)
                 move.w  #ANDY_BUBBLE_DURATION,(super_bubble_timer).l
                 bra.w   andy_control_rocket_load_frame_counter_into_d0
 ; ---------------------------------------------------------------------------
@@ -35,27 +35,27 @@ andy_control_rocket_test_super_bubble_timer_2:  ; CODE XREF: andy_control_rocket
                                         ; andy_control_rocket+3A   j ...
                 tst.w   (super_bubble_timer).l
                 beq.s   andy_control_rocket_load_frame_counter_into_d0
-                subq.w  #1,(super_bubble_timer).l
+                subq.w  #TIMER_COUNTDOWN_STEP,(super_bubble_timer).l
 andy_control_rocket_load_frame_counter_into_d0:  ; CODE XREF: andy_control_rocket+6A   j
                                         ; andy_control_rocket+74   j
                 move.b  (frame_counter).l,d0
                 andi.b  #FRAME_MOD_8_MASK,d0
                 bne.s   andy_control_rocket_test_is_jim_move_right
                 clr.b   (andy_boost_active).l
-                move.b  #4,d0
+                move.b  #ANDY_ROCKET_SPEED_NORMAL,d0
                 bsr.w   is_fire_pressed
                 bne.w   andy_control_rocket_compare_d0_with_andy_flight_speed
                 st      (andy_boost_active).l
-                move.b  #$10,d0
+                move.b  #ANDY_ROCKET_SPEED_BOOST,d0
 andy_control_rocket_compare_d0_with_andy_flight_speed:  ; CODE XREF: andy_control_rocket+96   j
                 cmp.b   (andy_flight_speed).l,d0
                 beq.s   andy_control_rocket_test_is_jim_move_right
                 bcs.s   andy_control_rocket_sub_1_andy_flight_speed
-                addq.b  #1,(andy_flight_speed).l
+                addq.b  #ANDY_FLIGHT_SPEED_STEP,(andy_flight_speed).l
                 bra.s   andy_control_rocket_test_is_jim_move_right
 ; ---------------------------------------------------------------------------
 andy_control_rocket_sub_1_andy_flight_speed:  ; CODE XREF: andy_control_rocket+AC   j
-                subq.b  #1,(andy_flight_speed).l
+                subq.b  #ANDY_FLIGHT_SPEED_STEP,(andy_flight_speed).l
 andy_control_rocket_test_is_jim_move_right:  ; CODE XREF: andy_control_rocket+86   j
                                         ; andy_control_rocket+AA   j ...
                 tst.b   (is_jim_move_right).l

@@ -19,7 +19,7 @@ kill_crow_and_scatter_feathers:                             ; CODE XREF: fire_to
                 pea     (GEMS_ID_CROW).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 kill_crow_and_scatter_feathers_call_crow_plumage_create:  ; CODE XREF: kill_crow_and_scatter_feathers+26   j
                 jsr     (crow_plumage_create).l

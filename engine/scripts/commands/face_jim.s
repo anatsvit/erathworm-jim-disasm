@@ -1,5 +1,5 @@
 scmd_0D_face_jim:                             ; DATA XREF: ROM:000059AC   o
-                addq.l  #2,a2
+                addq.l  #SCRIPT_COMMAND_WORD_BYTES,a2
                 clr.b   OBJ_FLIP_X_OFFSET(a1)
                 move.w  (jim_x).l,d0
                 cmp.w   OBJ_X_OFFSET(a1),d0

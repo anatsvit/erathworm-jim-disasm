@@ -42,7 +42,7 @@ collision_with_diamond_2:                             ; DATA XREF: ROM:00003750 
                 bcc.w   collision_with_diamond_set_skip_platform_landing
                 move.w  d6,(jim_collider_y).l
                 clr.w   d7
-                move.b  $47(a1),d7
+                move.b  GEM_CARRY_X_OFFSET(a1),d7
                 tst.b   OBJ_FLIP_X_OFFSET(a1)
                 beq.s   collision_with_diamond_add_d7_jim_collider_x_2
                 neg.w   d7

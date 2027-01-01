@@ -1,11 +1,11 @@
 save_respawn_point:                             ; CODE XREF: game_main+138   p
                                         ; handle_map_view_mode+28   p ...
                 move.w  (camera_x).l,d0
-                andi.w  #$F,d0
+                andi.w  #MAP_BLOCK_LOCAL_MASK,d0
                 add.w   (jim_collider_x).l,d0
                 move.w  d0,(respawn_jim_x).l
                 move.w  (camera_y).l,d0
-                andi.w  #$F,d0
+                andi.w  #MAP_BLOCK_LOCAL_MASK,d0
                 add.w   (jim_collider_y).l,d0
                 move.w  d0,(respawn_jim_y).l
                 move.w  (camera_x).l,d0

@@ -30,7 +30,7 @@ wth_evl_level_init:                             ; DATA XREF: ROM:0025BCAC   o
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 move.w  #EVIL_CAT_SUIT_START_X,OBJ_X_OFFSET(a5)
                 move.w  #EVIL_CAT_SUIT_START_Y,OBJ_Y_OFFSET(a5)
-                move.b  #1,(evil_cat_phase1_active).l
+                move.b  #EVIL_CAT_PHASE_ONE_ON,(evil_cat_phase1_active).l
                 bra.s   wth_evl_level_init_set_naked_worm_enable
 ; ---------------------------------------------------------------------------
 wth_evl_level_init_set_camera_target_x_to_hex1a0:  ; CODE XREF: wth_evl_level_init+6   j

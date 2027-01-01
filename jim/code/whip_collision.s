@@ -15,9 +15,9 @@ jim_whip_collision:                             ; CODE XREF: game_main+278   p
                 neg.b   d0
 jim_whip_collision_add_2_a1_mem_d0:     ; CODE XREF: jim_whip_collision+32   j
                 add.w   OBJ_X_OFFSET(a1),d0
-                subq.w  #8,d0
+                subq.w  #WHIP_HITBOX_RADIUS,d0
                 move.w  d0,d5
-                addi.w  #$10,d5
+                addi.w  #WHIP_HITBOX_SIZE,d5
                 clr.w   d1
                 move.b  FRAME_WHIP_Y_OFFSET(a3),d1
                 tst.b   OBJ_FLIP_Y_OFFSET(a1)
@@ -25,15 +25,15 @@ jim_whip_collision_add_2_a1_mem_d0:     ; CODE XREF: jim_whip_collision+32   j
                 neg.b   d1
 jim_whip_collision_add_4_a1_mem_d1:     ; CODE XREF: jim_whip_collision+4C   j
                 add.w   OBJ_Y_OFFSET(a1),d1
-                subq.w  #8,d1
+                subq.w  #WHIP_HITBOX_RADIUS,d1
                 move.w  d1,d6
-                addi.w  #$10,d6
+                addi.w  #WHIP_HITBOX_SIZE,d6
                 lea     (obj_01).l,a2
-                move.w  #$19,d4
+                move.w  #OBJ_DISPATCH_DBF,d4
 jim_whip_collision_test_a2_mem:         ; CODE XREF: jim_whip_collision+130   j
                 tst.b   (a2)
                 beq.w   jim_whip_collision_add_hex56_a2
-                cmpi.b  #$4F,(a2) ; 'O'
+                cmpi.b  #WHIP_TARGET_ID_LIMIT,(a2) ; 'O'
                 bcc.w   jim_whip_collision_add_hex56_a2
                 tst.l   OBJ_FRAME_PTR_OFFSET(a2)
                 beq.w   jim_whip_collision_add_hex56_a2

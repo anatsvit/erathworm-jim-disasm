@@ -45,7 +45,7 @@ andy_tunnel_pal_fade_step_add_hex200_a1_mem:  ; CODE XREF: andy_tunnel_pal_fade_
                 addi.w  #CRAM_BLUE_STEP,(a1)
 andy_tunnel_pal_fade_step_add_2_a1:     ; CODE XREF: andy_tunnel_pal_fade_step+50   j
                                         ; andy_tunnel_pal_fade_step+58   j
-                addq.w  #2,a1
+                addq.w  #PALETTE_COLOR_BYTES,a1
                 dbf     d0,andy_tunnel_pal_fade_step_load_a0_mem_into_d2
                 rts
 ; End of function andy_tunnel_pal_fade_step

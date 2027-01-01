@@ -1,43 +1,43 @@
 write_10x_value:
-                move.l  #1000000000,d4
+                move.l  #DECIMAL_BILLIONS,d4
                 bsr.w   write_number_value
 write_9x_value:
-                move.l  #100000000,d4
+                move.l  #DECIMAL_HUNDRED_MILLIONS,d4
                 bsr.w   write_number_value
 write_8x_value:
-                move.l  #10000000,d4
+                move.l  #DECIMAL_TEN_MILLIONS,d4
                 bsr.w   write_number_value
 write_7x_value:
-                move.l  #1000000,d4
+                move.l  #DECIMAL_MILLIONS,d4
                 bsr.w   write_number_value
 write_6x_value:
-                move.l  #100000,d4
+                move.l  #DECIMAL_HUNDRED_THOUSANDS,d4
                 bsr.w   write_number_value
 write_5x_value:
-                move.l  #10000,d4
+                move.l  #DECIMAL_TEN_THOUSANDS,d4
                 bsr.w   write_number_value
 write_4x_value:
-                move.l  #1000,d4
+                move.l  #DECIMAL_THOUSANDS,d4
                 bsr.w   write_number_value
 write_3x_value:
-                moveq   #100,d4
+                moveq   #DECIMAL_HUNDREDS,d4
                 bsr.w   write_number_value
 write_2x_value:
-                moveq   #10,d4
+                moveq   #DECIMAL_TENS,d4
                 bsr.w   write_number_value
 write_1x_value:                
-                moveq   #1,d4
+                moveq   #DECIMAL_ONES,d4
 write_number_value:
-                move.w  #$10,d2
+                move.w  #HUD_DIGIT_ZERO_CODE,d2
 write_number_value_loop_compare_d3_with_d4:
                 cmp.l   d4,d3
                 bcs.s   write_number_value_call_write_char
-                addq.b  #1,d2
+                addq.b  #HUD_DIGIT_GLYPH_STEP,d2
                 sub.l   d4,d3
                 bra.s   write_number_value_loop_compare_d3_with_d4
 ; ---------------------------------------------------------------------------
 write_number_value_call_write_char:     ; CODE XREF: write_number_value+6   j
                 bsr.w   write_char
-                addq.b  #1,d0
+                addq.b  #TEXT_COLUMN_STEP,d0
                 rts
 ; End of function write_number_value

@@ -4,7 +4,7 @@ update_snot_bungee_health:                             ; DATA XREF: ROM:object_s
                 move.b  OBJ_HEALTH_OFFSET(a2),d7
                 cmp.b   (snot_bungee_health_shown).l,d7
                 beq.w   snot_bungee_health_restore_a2
-                andi.w  #$F,d7
+                andi.w  #SNOT_HEALTH_INDEX_MASK,d7
                 move.b  d7,(snot_bungee_health_shown).l
                 add.w   d7,d7
                 add.w   d7,d7

@@ -13,7 +13,7 @@ pause_handler:                           ; CODE XREF: game_main:game_main_call_p
                 st      (start_btn_latch).l
                 move.l  #VDP_CRAM_READ_0,(VDP_CTRL).l ; ' '
                 lea     (cram_work_buf).l,a1
-                move.w  #$3F,d0 ; '?'
+                move.w  #CRAM_ALL_DBF,d0 ; '?'
 pause_handler_loop_write_a1_mem:        ; CODE XREF: pause_handler+4A   j
                 move.w  (VDP_DATA).l,(a1)+
                 dbf     d0,pause_handler_loop_write_a1_mem

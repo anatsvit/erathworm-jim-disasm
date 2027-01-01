@@ -11,7 +11,7 @@ play_level_music:                             ; CODE XREF: game_main+156   p
                 beq.s   locret_24AC96
                 move.l  d0,-(sp)
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
 locret_24AC96:                          ; CODE XREF: play_level_music+20   j
                 rts
 ; End of function play_level_music

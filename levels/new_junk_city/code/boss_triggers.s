@@ -16,7 +16,7 @@ activity_start_chuck_boss:                             ; DATA XREF: ROM:00005758
                 tst.b   (chuck_boss_started).l
                 bne.w   locret_24DD16
                 move.w  (camera_x).l,(camera_target_x).l
-                st      (camera_disable_value+1).l
+                st      (camera_disable_value+CAMERA_DISABLE_BYTE_OFFSET).l
                 st      (chuck_boss_started).l
                 jsr     find_free_obj_slot_ad66(pc)
                 bne.s   locret_24DD16

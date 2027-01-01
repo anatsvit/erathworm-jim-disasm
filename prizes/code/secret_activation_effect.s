@@ -6,7 +6,7 @@ play_secret_activation_effect:          ; CODE XREF: activity_enable_secret_life
                 pea     (GEMS_ID_BONUS).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 activity_enable_secret_continue_call_find_free_obj_slot_ad06:  ; CODE XREF: activity_enable_secret_continue+14   j
                 jsr     find_free_obj_slot_ad06(pc)

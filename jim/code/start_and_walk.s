@@ -79,12 +79,12 @@ jim_walk:
                 beq.s   jim_walk_use_anim_jim_run
                 move.l  #anim_naked_worm_walk,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
-                move.w  #1,(jim_walking_speed).l ; Скорость ходьбы голого червяка = 1
+                move.w  #NAKED_WORM_WALK_SPEED,(jim_walking_speed).l ; Скорость ходьбы голого червяка = 1
                 rts
 ; ---------------------------------------------------------------------------
 jim_walk_use_anim_jim_run:
                 move.l  #anim_jim_run,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
-                move.w  #3,(jim_walking_speed).l ; Скорость ходьбы Джима в костюме = 3 
+                move.w  #JIM_RUN_STEP_X,(jim_walking_speed).l ; Скорость ходьбы Джима в костюме = 3 
                 rts
 ; End of function jim_walk

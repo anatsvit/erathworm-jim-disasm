@@ -15,7 +15,7 @@ fridge_fall:                             ; DATA XREF: ROM:object_fridge   o
                 pea     (GEMS_ID_COW).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 fridge_release_camera:                             ; CODE XREF: fridge_fall+3A   j
                 clr.b   (camera_disable_value).l
@@ -38,7 +38,7 @@ fridge_check_bounce_height:                             ; CODE XREF: fridge_fall
                 pea     (GEMS_ID_REFREGER).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 fridge_bounce:                             ; CODE XREF: fridge_fall+8C   j
                 move.w  #COW_FRIDGE_SPEED_X,OBJ_SPEED_X_OFFSET(a1)
@@ -65,7 +65,7 @@ cow_launch:                             ; DATA XREF: ROM:object_cow   o
                 pea     (GEMS_ID_COW).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 locret_258502:                          ; CODE XREF: cow_launch+8   j
                                         ; cow_launch+34   j

@@ -11,9 +11,9 @@ build_row_addr_table_set_d0_to_hex1f:   ; CODE XREF: build_row_addr_table+1C   j
                 move.w  #VDP_ROW_TABLE_DBF,d0
 build_row_addr_table_loop_push_d2:      ; CODE XREF: build_row_addr_table+3A   j
                 move.l  d2,-(sp)
-                rol.l   #2,d2
-                lsr.w   #2,d2
-                ori.w   #$4000,d2
+                rol.l   #VDP_ADDR_HIGH_BITS,d2
+                lsr.w   #VDP_ADDR_HIGH_BITS,d2
+                ori.w   #VDP_VRAM_WRITE_WORD,d2
                 move.l  d2,(a0)+
                 move.l  d2,(a1)+
                 move.l  (sp)+,d2

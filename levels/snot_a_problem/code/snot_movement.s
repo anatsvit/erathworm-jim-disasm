@@ -27,9 +27,9 @@ snot_on_rope_load_frame_counter_into_d7:  ; CODE XREF: snot_on_rope+44   j
                 move.b  (frame_counter).l,d7
                 andi.b  #FRAME_MOD_32_MASK,d7
                 bne.s   snot_on_rope_call_snot_step_to_target_x
-                move.w  #$D2,d7
+                move.w  #SNOT_TARGET_X_RANGE,d7
                 jsr     (random_in_range).l
-                addi.w  #$F2,d7
+                addi.w  #SNOT_TARGET_X_BASE,d7
                 move.w  d7,(snot_target_x).l
 snot_on_rope_call_snot_step_to_target_x:  ; CODE XREF: snot_on_rope+68   j
                 jsr     (snot_step_to_target_x).l
@@ -125,8 +125,8 @@ snot_spring_to_target_y:                             ; CODE XREF: snot_on_rope+5
 snot_spring_to_target_y_add_1_d7:       ; CODE XREF: snot_spring_to_target_y+E   j
                 addq.w  #1,d7
 snot_spring_to_target_y_shift_left_4_d7:  ; CODE XREF: snot_spring_to_target_y+C   j
-                lsl.w   #4,d7
-                lsl.w   #4,d7
+                lsl.w   #SNOT_SPRING_SHIFT_STEP,d7
+                lsl.w   #SNOT_SPRING_SHIFT_STEP,d7
                 move.w  d7,d1
                 neg.w   d7
                 move.w  d7,d2

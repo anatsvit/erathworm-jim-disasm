@@ -2,7 +2,7 @@ load_darkness_section:                             ; CODE XREF: darkness_next_se
                 jsr     fill_palettes_black(pc)
                 move.w  #VDP_SCROLL_FULL,(VDP_CTRL).l
                 lea     (obj_02).l,a1
-                move.w  #$23,d4 ; '#'
+                move.w  #DARK_SECTION_DESTROY_DBF,d4 ; '#'
                 jsr     destroy_objects_except_jim_test_a1_mem(pc)
                 clr.w   (scroll_debt_x).l
                 clr.w   (scroll_debt_y).l
@@ -36,13 +36,13 @@ load_darkness_section_write_bg_anim_data_ptr:  ; CODE XREF: load_darkness_sectio
                 move.b  LEVEL_CFG_LEFT_MASK(a6),(left_edge_mask_enabled).l
                 move.w  LEVEL_CFG_WIDTH(a6),d0
                 move.w  d0,(map_width).l
-                lsl.w   #1,d0
+                lsl.w   #MAP_BLOCK_WORD_SHIFT,d0
                 move.w  d0,(map_width_x2).l
-                lsl.w   #3,d0
+                lsl.w   #MAP_ROW_BYTES_TO_PIXELS_SHIFT,d0
                 move.w  d0,(map_width_x16).l
                 move.w  LEVEL_CFG_HEIGHT(a6),d0
                 move.w  d0,(map_height).l
-                lsl.w   #4,d0
+                lsl.w   #MAP_BLOCK_PIXEL_SHIFT,d0
                 move.w  d0,(map_height_x16).l
                 move.w  (map_width_x2).l,d0
                 mulu.w  (map_height).l,d0

@@ -6,9 +6,9 @@ advance_submarine_damage_anim:                             ; CODE XREF: collisio
                 bne.s   locret_25839C
                 tst.b   d6
                 beq.s   locret_25839C
-                addq.b  #1,$50(a1)
+                addq.b  #SUB_DAMAGE_STAGE_STEP,SUB_DAMAGE_STAGE_OFFSET(a1)
                 clr.w   d6
-                move.b  $50(a1),d6
+                move.b  SUB_DAMAGE_STAGE_OFFSET(a1),d6
                 add.w   d6,d6
                 add.w   d6,d6
                 move.l  a0,-(sp)
@@ -21,7 +21,7 @@ advance_submarine_damage_anim:                             ; CODE XREF: collisio
                 pea     (GEMS_ID_JIM_GROUND).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
-                addq.l  #4,sp
+                addq.l  #GEMS_SONG_ARG_BYTES,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 submarine_damage_jump_to_restore_a0:    ; CODE XREF: advance_submarine_damage_anim+38   j
                 bra.s   advance_submarine_damage_anim_pop_a0

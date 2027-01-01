@@ -16,7 +16,7 @@ activity_toggle_collision_layer:                             ; DATA XREF: ROM:00
                 tst.b   (collision_layer_toggle_latch).l
                 bne.s   locret_24E61A
                 st      (collision_layer_toggle_latch).l
-                eori.w  #1,(collision_layer).l
+                eori.w  #COLLISION_LAYER_TOGGLE_MASK,(collision_layer).l
 locret_24E61A:                          ; CODE XREF: activity_toggle_collision_layer+6   j
                                         ; activity_toggle_collision_layer+10   j
                 rts

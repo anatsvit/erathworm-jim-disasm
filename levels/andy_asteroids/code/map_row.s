@@ -3,8 +3,8 @@ andy_parse_map_row:                             ; CODE XREF: andy_level_update+1
 andy_parse_map_row_load_d7_into_d0:     ; CODE XREF: andy_parse_map_row+60   j
                 move.w  d7,d0
                 addq.w  #ANDY_MAP_COLUMN_BIAS,d0
-                lsl.w   #5,d0
-                lsl.w   #5,d0
+                lsl.w   #ANDY_MAP_ANGLE_SHIFT_STEP,d0
+                lsl.w   #ANDY_MAP_ANGLE_SHIFT_STEP,d0
                 move.w  d0,d1
                 clr.w   d0
                 move.b  (a1,d7.w),d0
@@ -41,7 +41,7 @@ andy_parse_map_row_nop:                 ; CODE XREF: andy_parse_map_row+4E   j
                 nop
 andy_parse_map_row_add_1_d7:            ; CODE XREF: andy_parse_map_row+1E   j
                                         ; andy_parse_map_row+2C   j ...
-                addq.w  #1,d7
+                addq.w  #ANDY_MAP_COLUMN_STEP,d7
                 cmpi.w  #ANDY_MAP_COLUMNS,d7
                 bne.s   andy_parse_map_row_load_d7_into_d0
                 rts
@@ -51,8 +51,8 @@ andy_parse_map_row_add_1_d7:            ; CODE XREF: andy_parse_map_row+1E   j
 andy_set_psycrow_path:                             ; CODE XREF: andy_parse_map_row+34   p
                 move.w  d7,d0
                 addq.w  #ANDY_MAP_COLUMN_BIAS,d0
-                lsl.w   #5,d0
-                lsl.w   #5,d0
+                lsl.w   #ANDY_MAP_ANGLE_SHIFT_STEP,d0
+                lsl.w   #ANDY_MAP_ANGLE_SHIFT_STEP,d0
                 move.w  d0,(psycrow_path_angle).l
                 rts
 ; End of function andy_set_psycrow_path

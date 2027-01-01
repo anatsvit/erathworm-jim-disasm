@@ -25,7 +25,7 @@ show_groovy_screen_save_registers:      ; CODE XREF: show_groovy_screen+6   j
                 bsr.w   clear_sprite_table
                 bsr.w   clear_plane_b
                 lea     (splash_options_tiles_rnc).l,a0
-                lea     (0).w,a1
+                lea     (VRAM_PATTERN_START).w,a1
                 bsr.w   pre_unpack_rnc
                 lea     (groovy_map_rnc).l,a0
                 lea     (VRAM_PLANE_A_BASE).l,a1
@@ -33,12 +33,12 @@ show_groovy_screen_save_registers:      ; CODE XREF: show_groovy_screen+6   j
                 lea     (obj_01).l,a5
                 lea     (object_groovy).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$E7,OBJ_X_OFFSET(a5)
-                move.w  #$13B,OBJ_Y_OFFSET(a5)
+                move.w  #GROOVY_SPRITE_X,OBJ_X_OFFSET(a5)
+                move.w  #GROOVY_SPRITE_Y,OBJ_Y_OFFSET(a5)
                 bsr.w   run_first_frame
                 lea     (groovy_palette).l,a0
                 bsr.w   load_palette
-                move.w  #$12B,d4
+                move.w  #GROOVY_WAIT_DBF,d4
 show_groovy_screen_loop_push_d4:        ; CODE XREF: show_groovy_screen+D6   j
                 move.w  d4,-(sp)
                 bsr.w   run_one_frame

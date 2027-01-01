@@ -8,7 +8,7 @@ darkness_next_section:                             ; CODE XREF: darkness_level_u
                 clr.b   (jim_walking_direction).l
                 st      (level_transition_active).l
                 move.b  (selectedLevelOption).l,d7
-                addq.b  #1,d7
+                addq.b  #DARK_SECTION_STEP,d7
                 move.b  d7,(selectedLevelOption).l
                 jsr     load_darkness_section(pc)
                 clr.b   (level_transition_active).l

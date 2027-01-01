@@ -19,7 +19,7 @@ andy_control_rocket_test_is_jim_ropejumper:  ; CODE XREF: andy_control_rocket+20
                 bne.w   locret_24752E
                 tst.b   (level_end_timer).l
                 bne.w   locret_24752E
-                cmpi.b  #$32,(jim_state).l ; '2'
+                cmpi.b  #JIM_MOVEMENT_STATE_LIMIT,(jim_state).l ; '2'
                 bcc.w   locret_24752E
                 cmpi.b  #JIM_STATE_RUN,(jim_state).l
                 bne.s   andy_control_rocket_test_is_jim_move_right_2
@@ -36,7 +36,7 @@ andy_control_rocket_test_is_jim_move_right_2:  ; CODE XREF: andy_control_rocket+
                 tst.b   (is_jim_move_right).l
                 beq.w   andy_control_rocket_test_is_jim_move_left_2
                 clr.b   (is_jim_left_direction).l
-                cmpi.b  #$19,(jim_state).l
+                cmpi.b  #JIM_INPUT_RANGE_FIRST,(jim_state).l
                 bcc.w   andy_control_rocket_compare_jim_state_with_hex22
                 cmpi.b  #RIDE_ID_CAGE,(jim_ride_obj_id).l ; '`'
                 beq.w   locret_24752E
@@ -66,10 +66,10 @@ andy_control_rocket_test_is_jim_sliding:  ; CODE XREF: andy_control_rocket+2E0  
                 tst.b   (is_jim_sliding).l
                 bne.s   andy_control_rocket_set_d0_to_2
                 move.w  (jim_walking_speed).l,d0
-                cmpi.w  #3,d0
+                cmpi.w  #JIM_RUN_STEP_X,d0
                 beq.s   andy_control_rocket_add_d0_jim_collider_x
 andy_control_rocket_set_d0_to_2:        ; CODE XREF: andy_control_rocket+316   j
-                move.w  #2,d0
+                move.w  #JIM_WALK_STEP_X,d0
 andy_control_rocket_add_d0_jim_collider_x:  ; CODE XREF: andy_control_rocket+322   j
                 add.w   d0,(jim_collider_x).l
                 rts
@@ -78,7 +78,7 @@ andy_control_rocket_test_is_jim_move_left_2:  ; CODE XREF: andy_control_rocket+2
                 tst.b   (is_jim_move_left).l
                 beq.w   andy_control_rocket_compare_jim_state_with_hex22
                 st      (is_jim_left_direction).l
-                cmpi.b  #$19,(jim_state).l
+                cmpi.b  #JIM_INPUT_RANGE_FIRST,(jim_state).l
                 bcc.w   andy_control_rocket_compare_jim_state_with_hex22
                 cmpi.b  #RIDE_ID_CAGE,(jim_ride_obj_id).l ; '`'
                 beq.w   locret_24752E
@@ -108,19 +108,19 @@ andy_control_rocket_test_is_jim_sliding_2:  ; CODE XREF: andy_control_rocket+38A
                 tst.b   (is_jim_sliding).l
                 bne.s   andy_control_rocket_set_d0_to_2_2
                 move.w  (jim_walking_speed).l,d0
-                cmpi.w  #3,d0
+                cmpi.w  #JIM_RUN_STEP_X,d0
                 beq.s   andy_control_rocket_sub_d0_jim_collider_x
 andy_control_rocket_set_d0_to_2_2:      ; CODE XREF: andy_control_rocket+3C2   j
-                move.w  #2,d0
+                move.w  #JIM_WALK_STEP_X,d0
 andy_control_rocket_sub_d0_jim_collider_x:  ; CODE XREF: andy_control_rocket+3CE   j
                 sub.w   d0,(jim_collider_x).l
                 rts
 ; ---------------------------------------------------------------------------
 andy_control_rocket_compare_jim_state_with_hex22:  ; CODE XREF: andy_control_rocket+29E   j
                                         ; andy_control_rocket+336   j ...
-                cmpi.b  #$22,(jim_state).l ; '"'
+                cmpi.b  #JIM_INPUT_RANGE_END_EXCL,(jim_state).l ; '"'
                 bcc.s   handle_jim_crouch_input
-                cmpi.b  #$19,(jim_state).l
+                cmpi.b  #JIM_INPUT_RANGE_FIRST,(jim_state).l
                 bcc.w   locret_24752E
 handle_jim_crouch_input:                             ; CODE XREF: andy_control_rocket+3E4   j
                 tst.b   (is_jim_sliding).l

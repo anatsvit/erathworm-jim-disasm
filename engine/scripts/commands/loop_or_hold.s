@@ -1,5 +1,5 @@
 scmd_04_loop_or_hold:                             ; DATA XREF: ROM:00005988   o
-                addq.l  #1,a2
+                addq.l  #SCRIPT_OPCODE_BYTES,a2
                 move.b  (a2)+,d3
                 bclr    #SCRIPT_BIT_HOLD,d3
                 beq.s   scmd_04_loop_or_hold_test_is_move_script

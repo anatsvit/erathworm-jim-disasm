@@ -6,7 +6,7 @@ spawn_bee:                             ; DATA XREF: ROM:001A3F0C   o
 spawn_bee_compare_a5_mem_with_hex18:    ; CODE XREF: spawn_bee+18   j
                 cmpi.b  #OBJ_ID_BEE,(a5)
                 bne.s   spawn_bee_add_hex56_a5
-                addq.b  #1,d7
+                addq.b  #OBJ_MATCH_COUNT_STEP,d7
 spawn_bee_add_hex56_a5:                 ; CODE XREF: spawn_bee+10   j
                 adda.w  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d6,spawn_bee_compare_a5_mem_with_hex18

@@ -3,7 +3,7 @@ free_obj_vram_a1:                             ; CODE XREF: handle_jim_death_and_
                 move.l  a6,-(sp)
                 move.w  d0,-(sp)
                 movea.l OBJ_VRAM_ALLOC_PTR_OFFSET(a1),a6
-                cmpa.l  #0,a6
+                cmpa.l  #NULL_PTR,a6
                 beq.s   free_obj_vram_a1_pop_d0
                 clr.l   OBJ_VRAM_ALLOC_PTR_OFFSET(a1)
                 clr.l   OBJ_VRAM_ADDR_OFFSET(a1)
@@ -24,7 +24,7 @@ free_obj_vram_a0:
                 move.l  a6,-(sp)
                 move.w  d0,-(sp)
                 movea.l OBJ_VRAM_ALLOC_PTR_OFFSET(a0),a6
-                cmpa.l  #0,a6
+                cmpa.l  #NULL_PTR,a6
                 beq.s   free_obj_vram_a0_pop_d0
                 clr.l   OBJ_VRAM_ALLOC_PTR_OFFSET(a0)
                 clr.l   OBJ_VRAM_ADDR_OFFSET(a0)
@@ -46,7 +46,7 @@ free_obj_vram_a2:                             ; CODE XREF: fire_to_frog_plasma_o
                 move.l  a6,-(sp)
                 move.w  d0,-(sp)
                 movea.l OBJ_VRAM_ALLOC_PTR_OFFSET(a2),a6
-                cmpa.l  #0,a6
+                cmpa.l  #NULL_PTR,a6
                 beq.s   free_obj_vram_a2_pop_d0
                 clr.l   OBJ_VRAM_ALLOC_PTR_OFFSET(a2)
                 clr.l   OBJ_VRAM_ADDR_OFFSET(a2)

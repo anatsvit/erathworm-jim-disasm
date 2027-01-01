@@ -20,7 +20,7 @@ water_monster_chase_jim_x_load_2_a1_mem_into_d7:  ; CODE XREF: water_monster_cha
                 move.w  OBJ_X_OFFSET(a1),d7
                 sub.w   (water_monster_speed_x).l,d7
                 move.w  d7,OBJ_X_OFFSET(a1)
-                move.b  #$FF,OBJ_FLIP_X_OFFSET(a1)
+                move.b  #OBJ_FLIP_ON,OBJ_FLIP_X_OFFSET(a1)
 locret_2582FE:                          ; CODE XREF: water_monster_chase_jim_x+6   j
                                         ; water_monster_chase_jim_x+E   j ...
                 rts

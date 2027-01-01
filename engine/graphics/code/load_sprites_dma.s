@@ -30,7 +30,7 @@ write_to_vdp_ctrl:                      ; CODE XREF: load_sprites_dma+3A   j
                 move.w  d0,-(sp)
 load_sprites_dma_loop_load_vdp_ctrl_into_d0:  ; CODE XREF: load_sprites_dma+52   j
                 move.w  (VDP_CTRL).l,d0
-                btst    #1,d0
+                btst    #DMA_IN_PROGRESS,d0
                 bne.s   load_sprites_dma_loop_load_vdp_ctrl_into_d0
                 move.w  (sp)+,d0
                 jsr     (gems_dma_end).l

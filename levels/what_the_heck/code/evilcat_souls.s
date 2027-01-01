@@ -23,8 +23,8 @@ update_evil_cat_health:                             ; DATA XREF: ROM:obj_evilcat
 update_evil_cat_health_clear_d0:        ; CODE XREF: update_evil_cat_health+18   j
                 clr.w   d0
                 move.b  (evil_cat_hp_shown).l,d0
-                lsr.w   #2,d0
-                lsl.w   #2,d0
+                lsr.w   #EVIL_CAT_HP_STAGE_SHIFT,d0
+                lsl.w   #EVIL_CAT_ANIM_PTR_SHIFT,d0
                 move.l  a6,-(sp)
                 lea     (evilcat_pillar_damage_anims).l,a6
                 move.l  (a6,d0.w),OBJ_ANIM_PTR_OFFSET(a1)
@@ -71,7 +71,7 @@ fire_to_evil_cat_soul_boss:                             ; DATA XREF: ROM:000038E
 whip_to_evil_cat_soul:                             ; DATA XREF: ROM:00003A24   o
                 tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.w   locret_259298
-                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
+                subq.b  #OBJ_HIT_DAMAGE_UNIT,OBJ_HEALTH_OFFSET(a2)
                 bne.w   locret_259298
                 addq.b  #1,(evil_cat_souls_killed).l
                 clr.b   (a2)
@@ -79,7 +79,7 @@ whip_to_evil_cat_soul:                             ; DATA XREF: ROM:00003A24   o
                 tst.b   (sound_fx_enable).l
                 beq.s   fire_to_evil_cat_soul_boss_call_find_free_obj_slot_ad06
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($21).w
+                pea     (GEMS_ID_CAT_MEOW).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -104,10 +104,10 @@ fire_to_evil_cat_soul_boss_call_find_free_obj_slot_ad06:  ; CODE XREF: fire_to_e
                 clr.w   d0
                 move.b  (evil_cat_souls_killed).l,d0
                 subq.w  #1,d0
-                lsl.w   #2,d0
+                lsl.w   #EVIL_CAT_ANIM_PTR_SHIFT,d0
                 lea     (evilcat_soul_digit_anims).l,a6
                 move.l  (a6,d0.w),OBJ_ANIM_PTR_OFFSET(a5)
-                cmpi.b  #9,(evil_cat_souls_killed).l
+                cmpi.b  #EVIL_CAT_SOUL_GOAL,(evil_cat_souls_killed).l
                 bne.s   fire_to_evil_cat_soul_boss_call_find_free_obj_slot_ad06_2
                 rts
 ; ---------------------------------------------------------------------------
@@ -116,15 +116,15 @@ fire_to_evil_cat_soul_boss_call_find_free_obj_slot_ad06_2:  ; CODE XREF: fire_to
                 bne.s   locret_259298
                 lea     (object_evilcat_delayed_flame).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$180,OBJ_X_OFFSET(a5)
-                move.w  #$1A0,OBJ_Y_OFFSET(a5)
+                move.w  #EVIL_CAT_FLAME_LEFT_X,OBJ_X_OFFSET(a5)
+                move.w  #EVIL_CAT_FLAME_Y,OBJ_Y_OFFSET(a5)
                 jsr     (find_free_obj_slot_ad06).l
                 bne.s   locret_259298
                 lea     (object_evilcat_delayed_flame).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$300,OBJ_X_OFFSET(a5)
-                move.b  #$FF,OBJ_FLIP_X_OFFSET(a5)
-                move.w  #$1A0,OBJ_Y_OFFSET(a5)
+                move.w  #EVIL_CAT_FLAME_RIGHT_X,OBJ_X_OFFSET(a5)
+                move.b  #OBJ_FLIP_ON,OBJ_FLIP_X_OFFSET(a5)
+                move.w  #EVIL_CAT_FLAME_Y,OBJ_Y_OFFSET(a5)
 locret_259298:                          ; CODE XREF: fire_to_evil_cat_soul_boss+8   j
                                         ; fire_to_evil_cat_soul_boss+10   j ...
                 rts
@@ -134,7 +134,7 @@ locret_259298:                          ; CODE XREF: fire_to_evil_cat_soul_boss+
 blink_evil_cat_soul:                             ; DATA XREF: ROM:object_evilcat_soul   o
                 bclr    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a1)
                 move.b  (frame_counter).l,d7
-                andi.w  #2,d7
+                andi.w  #EVIL_CAT_BLINK_MASK,d7
                 bne.w   locret_2592B4
                 bset    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a1)
 locret_2592B4:                          ; CODE XREF: blink_evil_cat_soul+10   j

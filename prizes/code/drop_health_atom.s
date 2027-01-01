@@ -11,12 +11,12 @@ drop_health_atom_from_a2:                             ; CODE XREF: fire_to_dog+3
                 move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
                 move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
                 jsr     random_function(pc)
-                andi.w  #$3FF,d7
-                subi.w  #$100,d7
+                andi.w  #RANDOM_10BIT_MASK,d7
+                subi.w  #HEALTH_ATOM_BIAS_X,d7
                 move.w  d7,OBJ_SPEED_X_OFFSET(a5)
                 jsr     random_function(pc)
-                andi.w  #$3FF,d7
-                addi.w  #$100,d7
+                andi.w  #RANDOM_10BIT_MASK,d7
+                addi.w  #HEALTH_ATOM_BASE_Y,d7
                 neg.w   d7
                 move.w  d7,OBJ_SPEED_Y_OFFSET(a5)
 drop_health_atom_from_a2_pop_d0:        ; CODE XREF: drop_health_atom_from_a2+14   j

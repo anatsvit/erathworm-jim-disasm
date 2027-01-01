@@ -12,7 +12,7 @@ enemy_read_map_test_a0_mem:             ; CODE XREF: enemy_read_map+26C   j
                 tst.l   OBJ_FRAME_PTR_OFFSET(a0)
                 beq.w   enemy_read_map_add_hex56_a0
                 clr.b   OBJ_ACTIVITY_OFFSET(a0)
-                bclr    #4,OBJ_DRAW_FLAGS_OFFSET(a0)
+                bclr    #OBJ_DRAW_BIT_GROUND_CONTACT,OBJ_DRAW_FLAGS_OFFSET(a0)
                 btst    #OBJ_BEHAVIOR_BIT_CHECK_MAP,OBJ_BEHAVIOR_OFFSET(a0)
                 beq.w   enemy_read_map_test_bit_0_in_6_a0_mem
                 move.w  (map_height_x16).l,d0
@@ -25,13 +25,13 @@ enemy_read_map_test_a0_mem:             ; CODE XREF: enemy_read_map+26C   j
                 move.w  d6,d7
                 subi.w  #$10,d7
                 subi.w  #$F0,d6
-                andi.w  #$FFF0,d6
+                andi.w  #MAP_BLOCK_ALIGN_MASK,d6
                 lsr.w   #2,d6
                 movea.l (a3,d6.w),a4
                 move.w  OBJ_X_OFFSET(a0),d0
                 move.w  d0,d2
                 addi.w  #$10,d0
-                andi.w  #$F,d2
+                andi.w  #SLOPE_LOCAL_X_MASK,d2
                 lsr.w   #4,d0
                 adda.w  d0,a4
                 adda.w  d0,a4
@@ -43,21 +43,21 @@ enemy_read_map_test_a0_mem:             ; CODE XREF: enemy_read_map+26C   j
                 adda.w  d3,a1
                 clr.w   d5
                 move.b  (a1)+,d5
-                lsl.w   #4,d5
+                lsl.w   #SLOPE_INDEX_SHIFT,d5
                 add.w   d2,d5
                 move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
+                andi.b  #SLOPE_HEIGHT_MASK,d0 ; '?'
                 bne.w   enemy_read_map_load_a0_into_a1
                 clr.w   d5
                 move.b  (a1)+,d5
-                lsl.w   #4,d5
+                lsl.w   #SLOPE_INDEX_SHIFT,d5
                 add.w   d2,d5
                 move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
+                andi.b  #SLOPE_HEIGHT_MASK,d0 ; '?'
                 bne.w   enemy_read_map_load_a0_into_a1
                 move.b  (a1)+,d0
                 move.b  d0,OBJ_ACTIVITY_OFFSET(a0)
-                cmpi.b  #$F0,d0
+                cmpi.b  #MAP_SOLID_FIRST,d0
                 bcc.w   enemy_read_map_load_a0_into_a1
                 bra.w   enemy_read_map_add_hex56_a0
 ; ---------------------------------------------------------------------------
@@ -84,13 +84,13 @@ enemy_read_map_test_bit_0_in_6_a0_mem:  ; CODE XREF: enemy_read_map+32   j
                 move.w  d6,d7
                 subi.w  #$10,d7
                 subi.w  #$F0,d6
-                andi.w  #$FFF0,d6
+                andi.w  #MAP_BLOCK_ALIGN_MASK,d6
                 lsr.w   #2,d6
                 movea.l (a3,d6.w),a4
                 move.w  OBJ_X_OFFSET(a0),d0
                 move.w  d0,d2
                 addi.w  #$10,d0
-                andi.w  #$F,d2
+                andi.w  #SLOPE_LOCAL_X_MASK,d2
                 lsr.w   #4,d0
                 adda.w  d0,a4
                 adda.w  d0,a4
@@ -103,18 +103,18 @@ enemy_read_map_test_bit_0_in_6_a0_mem:  ; CODE XREF: enemy_read_map+32   j
                 clr.w   d5
                 move.b  (a1,d3.w),d5
                 move.b  d5,8(a0)
-                lsl.w   #4,d5
+                lsl.w   #SLOPE_INDEX_SHIFT,d5
                 add.w   d2,d5
                 move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
+                andi.b  #SLOPE_HEIGHT_MASK,d0 ; '?'
                 bne.w   enemy_read_map_write_hex3d_a0_mem
                 clr.w   d5
                 move.b  1(a1,d3.w),d5
                 move.b  d5,8(a0)
-                lsl.w   #4,d5
+                lsl.w   #SLOPE_INDEX_SHIFT,d5
                 add.w   d2,d5
                 move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
+                andi.b  #SLOPE_HEIGHT_MASK,d0 ; '?'
                 bne.w   enemy_read_map_write_hex3d_a0_mem
                 adda.w  (map_width_x2).l,a4
                 addi.w  #$10,d7
@@ -126,18 +126,18 @@ enemy_read_map_test_bit_0_in_6_a0_mem:  ; CODE XREF: enemy_read_map+32   j
                 clr.w   d5
                 move.b  (a1,d3.w),d5
                 move.b  d5,8(a0)
-                lsl.w   #4,d5
+                lsl.w   #SLOPE_INDEX_SHIFT,d5
                 add.w   d2,d5
                 move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
+                andi.b  #SLOPE_HEIGHT_MASK,d0 ; '?'
                 bne.s   enemy_read_map_write_hex3d_a0_mem
                 clr.w   d5
                 move.b  1(a1,d3.w),d5
                 move.b  d5,8(a0)
-                lsl.w   #4,d5
+                lsl.w   #SLOPE_INDEX_SHIFT,d5
                 add.w   d2,d5
                 move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
+                andi.b  #SLOPE_HEIGHT_MASK,d0 ; '?'
                 bne.s   enemy_read_map_write_hex3d_a0_mem
                 adda.w  (map_width_x2).l,a4
                 addi.w  #$10,d7
@@ -149,18 +149,18 @@ enemy_read_map_test_bit_0_in_6_a0_mem:  ; CODE XREF: enemy_read_map+32   j
                 clr.w   d5
                 move.b  (a1,d3.w),d5
                 move.b  d5,8(a0)
-                lsl.w   #4,d5
+                lsl.w   #SLOPE_INDEX_SHIFT,d5
                 add.w   d2,d5
                 move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
+                andi.b  #SLOPE_HEIGHT_MASK,d0 ; '?'
                 bne.s   enemy_read_map_write_hex3d_a0_mem
                 clr.w   d5
                 move.b  1(a1,d3.w),d5
                 move.b  d5,8(a0)
-                lsl.w   #4,d5
+                lsl.w   #SLOPE_INDEX_SHIFT,d5
                 add.w   d2,d5
                 move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
+                andi.b  #SLOPE_HEIGHT_MASK,d0 ; '?'
                 beq.s   enemy_read_map_test_bit_7_in_6_a0_mem
 enemy_read_map_write_hex3d_a0_mem:      ; CODE XREF: enemy_read_map+164   j
                                         ; enemy_read_map+17E   j ...
@@ -170,10 +170,10 @@ enemy_read_map_write_hex3d_a0_mem:      ; CODE XREF: enemy_read_map+164   j
                 clr.w   OBJ_SPEED_Y_OFFSET(a0)
                 andi.w  #$FF,d0
                 subq.b  #1,d0
-                andi.w  #$FFF0,d7
+                andi.w  #MAP_BLOCK_ALIGN_MASK,d7
                 add.w   d0,d7
                 move.w  d7,OBJ_Y_OFFSET(a0)
-                bset    #4,OBJ_DRAW_FLAGS_OFFSET(a0)
+                bset    #OBJ_DRAW_BIT_GROUND_CONTACT,OBJ_DRAW_FLAGS_OFFSET(a0)
                 bra.s   enemy_read_map_add_hex56_a0
 ; ---------------------------------------------------------------------------
 enemy_read_map_test_bit_1_in_hex3c_a0_mem:  ; CODE XREF: enemy_read_map+86   j
@@ -189,7 +189,7 @@ enemy_read_map_test_bit_7_in_6_a0_mem:  ; CODE XREF: enemy_read_map+10C   j
                 btst    #7,OBJ_FLAGS_OFFSET(a0)
                 bne.s   enemy_read_map_add_hex56_a0
                 addq.w  #1,OBJ_Y_OFFSET(a0)
-                addi.w  #$78,OBJ_SPEED_Y_OFFSET(a0) ; 'x'
+                addi.w  #OBJ_GRAVITY_ACCEL,OBJ_SPEED_Y_OFFSET(a0) ; 'x'
 enemy_read_map_add_hex56_a0:            ; CODE XREF: enemy_read_map+16   j
                                         ; enemy_read_map+1E   j ...
                 adda.w  #OBJ_SLOT_SIZE,a0 ; 'V'

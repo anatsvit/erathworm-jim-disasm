@@ -25,24 +25,24 @@ update_objects_motion_compare_a1_mem_with_hex85:  ; CODE XREF: update_objects_mo
                 cmpi.b  #OBJ_ID_JIM,(a1)
                 beq.w   update_objects_motion_load_hexa_a1_mem_into_a2
                 move.b  OBJ_FLAGS_OFFSET(a1),d0
-                btst    #3,d0
+                btst    #OBJ_FLAG_BIT_SCREEN_SPACE,d0
                 bne.w   update_objects_motion_compare_a1_mem_with_hex40
                 move.w  OBJ_Y_OFFSET(a1),d0
-                addi.w  #-$88,d0
+                addi.w  #OBJ_CULL_TOP_ADJUST,d0
                 cmp.w   (camera_y).l,d0
                 bcs.s   update_objects_motion_test_bit_1_in_hex3c_a1_mem
                 move.w  (camera_y).l,d0
-                addi.w  #$158,d0
+                addi.w  #OBJ_CULL_BOTTOM_MARGIN,d0
                 move.w  OBJ_Y_OFFSET(a1),d1
-                subi.w  #$100,d1
+                subi.w  #OBJ_CULL_Y_SUB,d1
                 cmp.w   d1,d0
                 bcs.s   update_objects_motion_test_bit_1_in_hex3c_a1_mem
                 move.w  OBJ_X_OFFSET(a1),d0
-                addi.w  #$78,d0 ; 'x'
+                addi.w  #OBJ_CULL_LEFT_MARGIN,d0 ; 'x'
                 cmp.w   (camera_x).l,d0
                 bcs.s   update_objects_motion_test_bit_1_in_hex3c_a1_mem
                 move.w  (camera_x).l,d0
-                addi.w  #$1B8,d0
+                addi.w  #OBJ_CULL_RIGHT_MARGIN,d0
                 cmp.w   OBJ_X_OFFSET(a1),d0
                 bcc.w   update_objects_motion_compare_a1_mem_with_hex40
 update_objects_motion_test_bit_1_in_hex3c_a1_mem:  ; CODE XREF: update_objects_motion+84   j
@@ -165,7 +165,7 @@ update_objects_motion_test_d3:          ; CODE XREF: update_objects_motion+33C  
                 bmi.w   update_objects_motion_add_d3_4_a1_mem
                 btst    #OBJ_FLAG_BIT_GROUND_STOP,OBJ_FLAGS_OFFSET(a1)
                 beq.s   update_objects_motion_add_d3_4_a1_mem
-                btst    #4,OBJ_DRAW_FLAGS_OFFSET(a1)
+                btst    #OBJ_DRAW_BIT_GROUND_CONTACT,OBJ_DRAW_FLAGS_OFFSET(a1)
                 bne.s   update_objects_motion_test_hex36_a1_mem
 update_objects_motion_add_d3_4_a1_mem:  ; CODE XREF: update_objects_motion+342   j
                                         ; update_objects_motion+34C   j
@@ -181,11 +181,11 @@ update_objects_motion_loop_clear_d3:    ; CODE XREF: update_objects_motion+35E  
                                         ; update_objects_motion+384   j
                 clr.w   d3
                 move.b  (a2),d3         ; zadampil
-                cmpi.b  #$80,d3
+                cmpi.b  #MOVE_OP_FIRST,d3
                 bcs.s   movement_save_script
-                cmpi.b  #$95,d3
+                cmpi.b  #MOVE_OP_END_EXCL,d3
                 bcc.s   movement_save_script
-                subi.b  #$80,d3
+                subi.b  #MOVE_OP_FIRST,d3
                 add.w   d3,d3
                 add.w   d3,d3
                 movea.l (a4,d3.w),a6    ; Zadampil

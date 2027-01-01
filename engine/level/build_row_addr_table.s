@@ -3,12 +3,12 @@ build_row_addr_table:                             ; CODE XREF: set_planes_32x64+
                 movem.l d0-d2/a0-a1,-(sp)
                 lea     (map_row_vram_cmd).l,a0
                 lea     (map_row_vram_cmd_copy).l,a1
-                move.l  #$C000,d2
+                move.l  #VRAM_PLANE_A_BASE,d2
                 tst.b   (level_map_on_plane_b).l
                 beq.s   build_row_addr_table_set_d0_to_hex1f
-                move.l  #$E000,d2
+                move.l  #VRAM_PLANE_B_BASE,d2
 build_row_addr_table_set_d0_to_hex1f:   ; CODE XREF: build_row_addr_table+1C   j
-                move.w  #$1F,d0
+                move.w  #VDP_ROW_TABLE_DBF,d0
 build_row_addr_table_loop_push_d2:      ; CODE XREF: build_row_addr_table+3A   j
                 move.l  d2,-(sp)
                 rol.l   #2,d2

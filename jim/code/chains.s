@@ -19,7 +19,7 @@ chain_main:                             ; CODE XREF: game_main+25C   p
                 rts
 ; ---------------------------------------------------------------------------
 chain_main_test_bit_0_in_frame_counter:  ; CODE XREF: chain_main+1A   j
-                btst    #0,(frame_counter).l
+                btst    #FRAME_PARITY_BIT,(frame_counter).l
                 beq.w   locret_246A76
                 clr.w   (jim_y_speed).l
                 tst.b   (is_jim_blocked_by_enemy).l
@@ -101,7 +101,7 @@ chain_move_left:                        ; CODE XREF: chain_main:chain_main_call_
                 lea     (jim_chain_climb_table).l,a0
                 move.l  (a0,d0.w),(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
-                cmpi.w  #$14,(jim_collider_x).l
+                cmpi.w  #JIM_MOVE_LEFT_LIMIT_X,(jim_collider_x).l
                 bcs.w   locret_246AB0
                 move.w  4(a0,d0.w),d7
                 sub.w   d7,(jim_collider_x).l
@@ -120,7 +120,7 @@ chain_move_right:                       ; CODE XREF: chain_main+26   p
                 lea     (jim_chain_climb_table).l,a0
                 move.l  (a0,d0.w),(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
-                cmpi.w  #$130,(jim_collider_x).l
+                cmpi.w  #JIM_MOVE_RIGHT_LIMIT_X,(jim_collider_x).l
                 bcc.w   locret_246AEA
                 move.w  4(a0,d0.w),d7
                 add.w   d7,(jim_collider_x).l
@@ -133,7 +133,7 @@ locret_246AEA:                          ; CODE XREF: chain_move_right+6   j
 align_jim_y_to_chain:                           ; CODE XREF: chain_main+54   p
                                         ; chain_main:chain_main_call_align_jim_y_to_chain   p
                 move.w  (jim_y).l,d0
-                andi.w  #$FFF0,d0
+                andi.w  #MAP_BLOCK_ALIGN_MASK,d0
                 ori.b   #4,d0
                 sub.w   (camera_y).l,d0
                 move.w  d0,(jim_collider_y).l

@@ -3,7 +3,7 @@ start_evil_cat_fall_on_defeat:                             ; DATA XREF: ROM:obje
                 beq.s   locret_25908E
                 move.l  #anim_evilcat_defeat_fall,OBJ_ANIM_PTR_OFFSET(a1)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
-                move.w  #$FC00,(jim_y_speed).l
+                move.w  #EVIL_CAT_DEFEAT_JIM_SPEED_Y,(jim_y_speed).l
                 clr.l   OBJ_UPDATE_PROC_OFFSET(a1)
                 clr.b   OBJ_FLIP_X_OFFSET(a1)
                 move.l  #evil_cat_fall,OBJ_MOVE_PTR_OFFSET(a1)

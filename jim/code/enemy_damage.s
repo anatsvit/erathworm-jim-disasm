@@ -1,7 +1,7 @@
 do_damage_from_enemy:                             ; CODE XREF: chicken_boss_control_jim+46   p
                                         ; chicken_boss_control_jim+A6   p ...
                 move.l  d0,-(sp)
-                move.w  #$A,d0
+                move.w  #JIM_HIT_DAMAGE,d0
                 bsr.w   damage_from_enemy ; Повреждения от врагов (но не все)
                 move.l  (sp)+,d0
                 rts

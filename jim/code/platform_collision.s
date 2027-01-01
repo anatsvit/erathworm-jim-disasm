@@ -30,7 +30,7 @@ jim_platform_collision:                             ; CODE XREF: game_main+1E4  
                 subi.w  #$20,d0 ; ' '
                 cmp.w   d0,d6
                 bcc.w   jim_platform_collision_clear_jim_slope_under
-                andi.w  #$FFF0,d6
+                andi.w  #MAP_BLOCK_ALIGN_MASK,d6
                 lsr.w   #2,d6
                 lea     (unk_FFB54C).l,a3
                 movea.l (a3,d6.w),a0
@@ -38,7 +38,7 @@ jim_platform_collision:                             ; CODE XREF: game_main+1E4  
                 add.w   (jim_collider_x).l,d0
                 move.w  d0,d2
                 addi.w  #$10,d0
-                andi.w  #$F,d2
+                andi.w  #SLOPE_LOCAL_X_MASK,d2
                 lsr.w   #4,d0
                 adda.w  d0,a0
                 adda.w  d0,a0
@@ -55,10 +55,10 @@ jim_platform_collision:                             ; CODE XREF: game_main+1E4  
                 clr.w   d5
                 move.b  (a1,d3.w),d5
                 move.b  d5,(jim_slope_under).l
-                lsl.w   #4,d5
+                lsl.w   #SLOPE_INDEX_SHIFT,d5
                 add.w   d2,d5
                 move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
+                andi.b  #SLOPE_HEIGHT_MASK,d0 ; '?'
                 bne.w   jim_platform_collision_clear_d6
                 adda.w  (map_width_x2).l,a0
                 addi.w  #$10,d7
@@ -72,10 +72,10 @@ jim_platform_collision:                             ; CODE XREF: game_main+1E4  
                 clr.w   d5
                 move.b  (a1,d3.w),d5
                 move.b  d5,(jim_slope_under).l
-                lsl.w   #4,d5
+                lsl.w   #SLOPE_INDEX_SHIFT,d5
                 add.w   d2,d5
                 move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
+                andi.b  #SLOPE_HEIGHT_MASK,d0 ; '?'
                 bne.s   jim_platform_collision_clear_d6
                 adda.w  (map_width_x2).l,a0
                 addi.w  #$10,d7
@@ -89,10 +89,10 @@ jim_platform_collision:                             ; CODE XREF: game_main+1E4  
                 clr.w   d5
                 move.b  (a1,d3.w),d5
                 move.b  d5,(jim_slope_under).l
-                lsl.w   #4,d5
+                lsl.w   #SLOPE_INDEX_SHIFT,d5
                 add.w   d2,d5
                 move.b  (a2,d5.w),d0
-                andi.b  #$3F,d0 ; '?'
+                andi.b  #SLOPE_HEIGHT_MASK,d0 ; '?'
                 bne.s   jim_platform_collision_clear_d6
 jim_platform_collision_clear_platform_type_under_jim:  ; CODE XREF: jim_platform_collision+1DC   j
                                         ; jim_platform_collision+202   j
@@ -227,8 +227,8 @@ jim_platform_collision_test_is_jim_on_chain:  ; CODE XREF: jim_platform_collisio
                 tst.b   (is_jim_on_chain).l
                 bne.w   locret_24A46C
                 move.w  (jim_y_speed).l,d0
-                addi.w  #$78,d0 ; 'x'
-                cmpi.w  #$800,d0
+                addi.w  #JIM_FALL_ACCEL,d0 ; 'x'
+                cmpi.w  #JIM_FALL_SPEED_LIMIT_EXCL,d0
                 bcc.s   jim_platform_collision_test_is_jim_sliding_2
                 move.w  d0,(jim_y_speed).l
                 addq.w  #1,(jim_collider_y).l
@@ -260,8 +260,8 @@ locret_24A46C:                          ; CODE XREF: jim_platform_collision+5E  
 ; ---------------------------------------------------------------------------
 jim_platform_collision_load_jim_y_speed_into_d0:  ; CODE XREF: jim_platform_collision+54   j
                 move.w  (jim_y_speed).l,d0
-                addi.w  #$78,d0 ; 'x'
-                cmpi.w  #$800,d0
+                addi.w  #JIM_FALL_ACCEL,d0 ; 'x'
+                cmpi.w  #JIM_FALL_SPEED_LIMIT_EXCL,d0
                 bcc.s   jim_platform_collision_clear_platform_type_under_jim_2
                 move.w  d0,(jim_y_speed).l
 jim_platform_collision_clear_platform_type_under_jim_2:  ; CODE XREF: jim_platform_collision+6   j

@@ -5,11 +5,11 @@ bucket_spawn_saxophone:                           ; DATA XREF: ROM:001A2A08   o
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 move.w  (jim_x).l,OBJ_X_OFFSET(a5)
                 jsr     (random_function).l
-                andi.w  #$1F,d7
-                subi.w  #$10,d7
+                andi.w  #SAXOPHONE_X_MASK,d7
+                subi.w  #SAXOPHONE_X_BIAS,d7
                 add.w   d7,OBJ_X_OFFSET(a5)
                 move.w  (camera_y).l,d7
-                addi.w  #$100,d7
+                addi.w  #SAXOPHONE_SPAWN_Y,d7
                 move.w  d7,OBJ_Y_OFFSET(a5)
 locret_256598:                          ; CODE XREF: bucket_spawn_saxophone+6   j
                 rts

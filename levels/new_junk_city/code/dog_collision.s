@@ -11,7 +11,7 @@ collision_with_dog:                             ; DATA XREF: ROM:000035EC   o
                 clr.l   OBJ_MOVE_PTR_OFFSET(a1)
                 move.w  (jim_x).l,OBJ_X_OFFSET(a1)
                 move.w  (jim_y).l,d7
-                addi.w  #$3E,d7 ; '>'
+                addi.w  #DOG_CHAIN_BITE_Y,d7 ; '>'
                 move.w  d7,OBJ_Y_OFFSET(a1)
                 jsr     damage_jim_10(pc)
                 jsr     damage_jim_10(pc)

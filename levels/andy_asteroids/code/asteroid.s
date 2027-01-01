@@ -7,7 +7,7 @@ update_andy_asteroid:                             ; DATA XREF: ROM:object_andy_a
                 lea     (andy_asteroid_scale_anims).w,a0
                 jsr     set_scale_anim_by_dist(pc)
                 move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d0
-                cmpi.w  #$6A0,d0
+                cmpi.w  #TUNNEL_HIDE_DIST,d0
                 bcs.s   update_andy_asteroid_restore_registers
                 clr.b   (a1)
                 jsr     (free_obj_vram_a1).l
@@ -31,21 +31,21 @@ collision_with_asteroid:                             ; DATA XREF: ROM:000035E8  
                 move.w  (sp)+,OBJ_TUNNEL_ANGLE_OFFSET(a5)
                 move.w  (sp)+,OBJ_TUNNEL_DIST_OFFSET(a5)
                 movea.l a5,a4
-                move.w  #2,d2
+                move.w  #ASTEROID_SHARDS_DBF,d2
 collision_with_asteroid_call_find_free_obj_slot_ad66:  ; CODE XREF: collision_with_asteroid+82   j
                 jsr     (find_free_obj_slot_ad66).l
                 bne.s   collision_with_asteroid_test_super_bubble_timer
                 lea     (object_asteroid_shard).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 jsr     (random_function).l
-                andi.w  #$1FF,d7
-                addi.w  #$101,d7
+                andi.w  #ASTEROID_SHARD_SPEED_MASK,d7
+                addi.w  #ASTEROID_SHARD_SPEED_BASE,d7
                 move.w  d7,d0
                 move.w  OBJ_TUNNEL_ANGLE_OFFSET(a4),OBJ_TUNNEL_ANGLE_OFFSET(a5)
                 move.w  OBJ_TUNNEL_DIST_OFFSET(a4),OBJ_TUNNEL_DIST_OFFSET(a5)
                 jsr     (random_function).l
-                andi.w  #$7FF,d7
-                subi.w  #$400,d7
+                andi.w  #RANDOM_11BIT_MASK,d7
+                subi.w  #ASTEROID_ANGLE_BIAS,d7
                 add.w   d7,OBJ_TUNNEL_ANGLE_OFFSET(a5)
                 tst.w   d7
                 bpl.s   collision_with_asteroid_write_hex18_a5_mem
@@ -59,7 +59,7 @@ collision_with_asteroid_test_super_bubble_timer:  ; CODE XREF: collision_with_as
                 tst.b   (sound_fx_enable).l
                 beq.s   collision_with_asteroid_call_damage_jim_10_invul
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($2A).w
+                pea     (GEMS_ID_RUMBLE_2).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -84,7 +84,7 @@ collision_with_asteroid_test_sound_fx_enable:  ; CODE XREF: collision_with_aster
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_258A00
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($4A).w
+                pea     (GEMS_ID_DESTROY).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

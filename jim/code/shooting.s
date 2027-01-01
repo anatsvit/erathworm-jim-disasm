@@ -1,11 +1,11 @@
 ; Стрельба из автомата
 jim_fire:                               ; CODE XREF: game_main+26C   p
                 move.b  (frame_counter).l,d7
-                andi.b  #7,d7
+                andi.b  #PLASMA_ICON_FRAME_MASK,d7
                 bne.s   jim_fire_clear_is_new_shot_started
                 move.b  (plasma_icon_anim_offset).l,d7
-                addq.b  #6,d7
-                cmpi.b  #$2A,d7 ; '*'
+                addq.b  #PLASMA_ICON_TILE_STEP,d7
+                cmpi.b  #PLASMA_ICON_TILE_LIMIT,d7 ; '*'
                 bcs.s   jim_fire_write_plasma_icon_anim_offset
                 clr.b   d7
 jim_fire_write_plasma_icon_anim_offset:  ; CODE XREF: jim_fire+18   j
@@ -28,11 +28,11 @@ jim_fire_clear_is_new_shot_started:     ; CODE XREF: jim_fire+A   j
                 bcc.w   jim_fire_clear_is_jim_fire
                 cmpi.b  #RIDE_ID_SUBMARINE,(jim_ride_obj_id).l ; '@'
                 beq.w   jim_fire_clear_is_jim_fire
-                cmpi.b  #$72,(jim_ride_obj_id).l ; 'r'
+                cmpi.b  #RIDE_ID_HAMSTER,(jim_ride_obj_id).l ; 'r'
                 beq.w   jim_fire_clear_is_jim_fire
                 tst.b   (is_jim_on_chain).l
                 bne.w   jim_fire_compare_bullets_count_with_0000
-                cmpi.b  #$5F,(jim_ride_obj_id).l ; '_'
+                cmpi.b  #RIDE_ID_ZIPLINE_STRAIGHT,(jim_ride_obj_id).l ; '_'
                 beq.w   jim_fire_compare_bullets_count_with_0000
                 cmpi.b  #RIDE_ID_ZIPLINE,(jim_ride_obj_id).l ; '^'
                 beq.w   jim_fire_compare_bullets_count_with_0000
@@ -63,7 +63,7 @@ fire_start:                             ; CODE XREF: jim_fire+F0   j
                 beq.s   jim_fire_test_is_jim_fire
                 tst.b   (is_jim_fire).l
                 bne.w   locret_24608E
-                move.w  #$95,d0
+                move.w  #SHOT_PLASMA_ID,d0
                 bsr.w   find_obj_slot_by_id_ad96
                 beq.w   locret_24608E
                 bra.s   jim_fire_set_is_new_shot_started
@@ -74,12 +74,12 @@ jim_fire_test_is_jim_fire:              ; CODE XREF: jim_fire+102   j
 jim_fire_set_is_new_shot_started:       ; CODE XREF: jim_fire+11A   j
                 st      (is_new_shot_started).l
                 lea     (obj_pool_ad96).l,a5
-                move.w  #6,d4
+                move.w  #SHOT_HITBOX_DBF,d4
                 move.w  (jim_x).l,d0
-                subq.w  #3,d0
+                subq.w  #SHOT_ORIGIN_X_SUB,d0
                 move.w  (jim_y).l,d1
-                subi.w  #$10,d1
-                move.b  #$20,d2 ; ' '
+                subi.w  #SHOT_ORIGIN_Y_SUB,d1
+                move.b  #SHOT_FIRST_DIST,d2 ; ' '
 jim_fire_test_a5_mem:                   ; CODE XREF: jim_fire+182   j
                 tst.b   (a5)
                 beq.s   select_jim_shot_hitbox
@@ -94,9 +94,9 @@ load_jim_shot_hitbox:                             ; CODE XREF: jim_fire+162   j
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
                 move.w  d0,OBJ_X_OFFSET(a5)
                 move.w  d1,OBJ_Y_OFFSET(a5)
-                move.b  d2,$47(a5)
+                move.b  d2,SHOT_DIST_OFFSET(a5)
                 adda.w  #OBJ_SLOT_SIZE,a5 ; 'V'
-                addi.b  #$18,d2
+                addi.b  #SHOT_DIST_STEP,d2
                 dbf     d4,jim_fire_test_a5_mem
                 st      (is_jim_fire).l
 jim_fire_test_plasma_count_ammo:        ; CODE XREF: jim_fire+122   j
@@ -111,7 +111,7 @@ jim_fire_clear_is_current_gun_plasma:   ; CODE XREF: jim_fire+192   j
 jim_fire_test_is_jim_on_chain:          ; CODE XREF: jim_fire+19A   j
                 tst.b   (is_jim_on_chain).l
                 bne.w   jim_hang_fire
-                cmpi.b  #$5F,(jim_ride_obj_id).l ; '_'
+                cmpi.b  #RIDE_ID_ZIPLINE_STRAIGHT,(jim_ride_obj_id).l ; '_'
                 beq.w   jim_hang_fire
                 cmpi.b  #RIDE_ID_ZIPLINE,(jim_ride_obj_id).l ; '^'
                 beq.w   jim_hang_fire
@@ -148,7 +148,7 @@ locret_24608E:                          ; CODE XREF: jim_fire+2E   j
 jim_fire_set_shot_angle_target_to_hex10_2:  ; CODE XREF: jim_fire+1D0   j
                 move.w  #SHOT_ANGLE_HORIZONTAL,(shot_angle_target).l
                 move.b  (frame_counter).l,d7
-                andi.b  #3,d7
+                andi.b  #FRAME_MOD_4_MASK,d7
                 cmpi.b  #2,d7
                 bne.s   jim_fire_call_update_shot_positions
                 bsr.w   find_free_obj_slot_ad36      ; При отключении не рисует огонь, и нет звука стрельбы
@@ -157,7 +157,7 @@ jim_fire_set_shot_angle_target_to_hex10_2:  ; CODE XREF: jim_fire+1D0   j
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
                 tst.b   (is_jim_left_direction).l
                 beq.s   position_jim_gunfire
-                move.b  #$FF,OBJ_FLIP_X_OFFSET(a5)
+                move.b  #OBJ_FLIP_ON,OBJ_FLIP_X_OFFSET(a5)
 position_jim_gunfire:                             ; CODE XREF: jim_fire+270   j
                 move.w  d0,OBJ_X_OFFSET(a5)
                 move.b  #5,$46(a5)
@@ -346,24 +346,24 @@ jim_hang_set_diagonal_up_angle:                             ; CODE XREF: jim_fir
 ; Вызывается при стрельбе, отвечает за попадание пуль во что либо
 update_shot_positions:                  ; CODE XREF: jim_fire:jim_fire_call_update_shot_positions   p
                 move.w  (jim_x).l,d0
-                subq.w  #3,d0
+                subq.w  #SHOT_ORIGIN_X_SUB,d0
                 move.w  (jim_y).l,d1
                 tst.b   (is_chicken_boss_fight).l
                 beq.s   update_shot_positions_sub_hex10_d1
-                addi.w  #$20,d1 ; ' '
+                addi.w  #SHOT_CHICKEN_Y,d1 ; ' '
 update_shot_positions_sub_hex10_d1:     ; CODE XREF: update_shot_positions+14   j
-                subi.w  #$10,d1
+                subi.w  #SHOT_ORIGIN_Y_SUB,d1
                 lea     (obj_pool_ad96).l,a5
-                move.w  #6,d4
+                move.w  #SHOT_HITBOX_DBF,d4
                 move.w  (shot_angle_current).l,d5
                 cmp.w   (shot_angle_target).l,d5
                 beq.s   update_shot_positions_add_d5_d5
                 bcs.s   update_shot_positions_add_1_d5
-                subq.b  #1,d5
+                subq.b  #SHOT_ANGLE_STEP,d5
                 bra.s   update_shot_positions_write_shot_angle_current
 ; ---------------------------------------------------------------------------
 update_shot_positions_add_1_d5:         ; CODE XREF: update_shot_positions+36   j
-                addq.b  #1,d5
+                addq.b  #SHOT_ANGLE_STEP,d5
 update_shot_positions_write_shot_angle_current:  ; CODE XREF: update_shot_positions+3A   j
                 move.w  d5,(shot_angle_current).l
 update_shot_positions_add_d5_d5:        ; CODE XREF: update_shot_positions+34   j
@@ -373,9 +373,9 @@ update_shot_positions_add_d5_d5:        ; CODE XREF: update_shot_positions+34   
                 lea     (shot_angle_neg_cos_table).w,a1
                 clr.w   d2
 update_shot_positions_compare_a5_mem_with_hex7b:  ; CODE XREF: update_shot_positions+A0   j
-                cmpi.b  #$7B,(a5) ; '{'
+                cmpi.b  #OBJ_ID_SHOT_HITBOX,(a5) ; '{'
                 bne.s   update_shot_positions_add_hex56_a5
-                move.b  $47(a5),d2
+                move.b  SHOT_DIST_OFFSET(a5),d2
                 move.l  (a0,d5.w),d3
                 bpl.s   update_shot_positions_mulu_d2_d3
                 neg.l   d3

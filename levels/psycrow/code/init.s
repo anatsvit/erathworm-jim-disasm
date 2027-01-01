@@ -12,6 +12,6 @@ psy_level_init:                             ; DATA XREF: ROM:0025C2EC   o
                 move.w  #5,d7
                 jsr     random_in_range(pc)
                 move.b  d7,(psycrow_target_slot).l
-                move.b  #0,(psycrow_state).l
+                move.b  #PSYCROW_STATE_AIM_FIRST,(psycrow_state).l
                 rts
 ; End of function psy_level_init

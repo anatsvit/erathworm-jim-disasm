@@ -13,7 +13,7 @@ collision_with_crow:                             ; DATA XREF: ROM:000036DC   o
                 bne.w   locret_252DE2
                 cmpi.b  #$32,(jim_state).l ; '2'
                 bcc.w   locret_252DE2
-                move.w  #4,d0
+                move.w  #CROW_CONTACT_DAMAGE,d0
                 jsr     damage_from_enemy(pc) ; Повреждения от врагов (но не все)
 locret_252DE2:                          ; CODE XREF: collision_with_crow+8   j
                                         ; collision_with_crow+12   j ...
@@ -41,18 +41,18 @@ collision_with_dragging_crow:                             ; DATA XREF: ROM:00003
                 cmpi.b  #$32,(jim_state).l ; '2'
                 bcc.w   collision_with_dragging_crow_call_do_damage_from_enemy
                 move.w  (jim_y).l,d7
-                subq.w  #8,d7
+                subq.w  #CROW_GRAB_Y_OFFSET,d7
                 cmpi.b  #JIM_STATE_CROUCH,(jim_state).l ; '#'
                 bne.w   collision_with_dragging_crow_compare_d7_with_4_a1_mem
-                addi.w  #$20,d7 ; ' '
+                addi.w  #CROW_GRAB_CROUCH_Y,d7 ; ' '
 collision_with_dragging_crow_compare_d7_with_4_a1_mem:  ; CODE XREF: collision_with_dragging_crow+6E   j
                 cmp.w   OBJ_Y_OFFSET(a1),d7
                 bcs.w   collision_with_dragging_crow_call_do_damage_from_enemy
                 move.w  (jim_x).l,d7
-                subq.w  #8,d7
+                subq.w  #CROW_GRAB_RADIUS_X,d7
                 cmp.w   OBJ_X_OFFSET(a1),d7
                 bcc.s   collision_with_dragging_crow_call_do_damage_from_enemy
-                addi.w  #$10,d7
+                addi.w  #CROW_GRAB_WIDTH,d7
                 cmp.w   OBJ_X_OFFSET(a1),d7
                 bcs.s   collision_with_dragging_crow_call_do_damage_from_enemy
                 move.l  #anim_jim_grabbed,(jim_anim_offset).l

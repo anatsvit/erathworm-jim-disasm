@@ -3,7 +3,7 @@ load_sprites:                           ; CODE XREF: update_objects_anim+7C   p
                 movea.l #0,a5
                 move.l  OBJ_VRAM_ADDR_OFFSET(a1),d5
                 move.w  (a0),d2
-                adda.l  #$A,a0
+                adda.l  #FRAME_HEADER_BYTES,a0
 load_sprites_add_1_fffbe3:              ; CODE XREF: load_sprites+50   j
                 addq.b  #1,($FFFBE3).l
                 movea.w (a0),a5
@@ -22,7 +22,7 @@ load_sprites_add_1_fffbe3:              ; CODE XREF: load_sprites+50   j
                 addi.b  #-$80,d7
                 move.w  d7,(a3)+
                 add.w   4(a5),d5
-                adda.l  #$C,a0
+                adda.l  #FRAME_PART_BYTES,a0
                 dbf     d2,load_sprites_add_1_fffbe3
                 rts
 ; End of function load_sprites

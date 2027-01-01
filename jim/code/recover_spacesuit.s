@@ -11,7 +11,7 @@ collision_with_space_suit:                             ; DATA XREF: ROM:00003788
                 tst.b   (sound_fx_enable).l
                 beq.s   collision_with_space_suit_clear_naked_worm_enable
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($54).w
+                pea     (GEMS_ID_WTR_PLOP).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -31,7 +31,7 @@ collision_with_space_suit_clear_naked_worm_enable:  ; CODE XREF: collision_with_
                 move.w  OBJ_Y_OFFSET(a1),d7
                 sub.w   (camera_y).l,d7
                 move.w  d7,(jim_collider_y).l
-                move.w  #$190,(camera_anchor_y).l
+                move.w  #CAMERA_DEFAULT_ANCHOR_Y,(camera_anchor_y).l
 locret_25275A:                          ; CODE XREF: collision_with_space_suit+8   j
                                         ; collision_with_space_suit+12   j ...
                 rts

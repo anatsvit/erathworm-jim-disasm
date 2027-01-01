@@ -5,44 +5,44 @@ andy_tunnel_pal_fade_step:                             ; CODE XREF: andy_level_u
 andy_tunnel_pal_fade_step_load_a0_mem_into_d2:  ; CODE XREF: andy_tunnel_pal_fade_step+60   j
                 move.w  (a0),d2
                 move.w  (a1),d3
-                andi.w  #$E,d2
-                andi.w  #$E,d3
+                andi.w  #CRAM_RED_MASK,d2
+                andi.w  #CRAM_RED_MASK,d3
                 cmp.w   d2,d3
                 beq.s   andy_tunnel_pal_fade_step_load_a0_mem_into_d2_2
                 bcs.s   andy_tunnel_pal_fade_step_add_2_a1_mem
-                subi.w  #2,(a1)
+                subi.w  #CRAM_RED_STEP,(a1)
                 bra.s   andy_tunnel_pal_fade_step_load_a0_mem_into_d2_2
 ; ---------------------------------------------------------------------------
 andy_tunnel_pal_fade_step_add_2_a1_mem:  ; CODE XREF: andy_tunnel_pal_fade_step+1A   j
-                addi.w  #2,(a1)
+                addi.w  #CRAM_RED_STEP,(a1)
 andy_tunnel_pal_fade_step_load_a0_mem_into_d2_2:  ; CODE XREF: andy_tunnel_pal_fade_step+18   j
                                         ; andy_tunnel_pal_fade_step+20   j
                 move.w  (a0),d2
                 move.w  (a1),d3
-                andi.w  #$E0,d2
-                andi.w  #$E0,d3
+                andi.w  #CRAM_GREEN_MASK,d2
+                andi.w  #CRAM_GREEN_MASK,d3
                 cmp.w   d2,d3
                 beq.s   andy_tunnel_pal_fade_step_load_a0_mem_into_d2_3
                 bcs.s   andy_tunnel_pal_fade_step_add_hex20_a1_mem
-                subi.w  #$20,(a1) ; ' '
+                subi.w  #CRAM_GREEN_STEP,(a1) ; ' '
                 bra.s   andy_tunnel_pal_fade_step_load_a0_mem_into_d2_3
 ; ---------------------------------------------------------------------------
 andy_tunnel_pal_fade_step_add_hex20_a1_mem:  ; CODE XREF: andy_tunnel_pal_fade_step+36   j
-                addi.w  #$20,(a1) ; ' '
+                addi.w  #CRAM_GREEN_STEP,(a1) ; ' '
 andy_tunnel_pal_fade_step_load_a0_mem_into_d2_3:  ; CODE XREF: andy_tunnel_pal_fade_step+34   j
                                         ; andy_tunnel_pal_fade_step+3C   j
                 move.w  (a0)+,d2
                 move.w  (a1),d3
-                andi.w  #$E00,d2
-                andi.w  #$E00,d3
+                andi.w  #CRAM_BLUE_MASK,d2
+                andi.w  #CRAM_BLUE_MASK,d3
                 cmp.w   d2,d3
                 beq.s   andy_tunnel_pal_fade_step_add_2_a1
                 bcs.s   andy_tunnel_pal_fade_step_add_hex200_a1_mem
-                subi.w  #$200,(a1)
+                subi.w  #CRAM_BLUE_STEP,(a1)
                 bra.s   andy_tunnel_pal_fade_step_add_2_a1
 ; ---------------------------------------------------------------------------
 andy_tunnel_pal_fade_step_add_hex200_a1_mem:  ; CODE XREF: andy_tunnel_pal_fade_step+52   j
-                addi.w  #$200,(a1)
+                addi.w  #CRAM_BLUE_STEP,(a1)
 andy_tunnel_pal_fade_step_add_2_a1:     ; CODE XREF: andy_tunnel_pal_fade_step+50   j
                                         ; andy_tunnel_pal_fade_step+58   j
                 addq.w  #2,a1

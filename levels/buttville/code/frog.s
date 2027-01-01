@@ -52,10 +52,10 @@ collision_with_frog:                             ; DATA XREF: ROM:000036E8   o
                 move.w  (jim_x).l,d7
                 cmp.w   OBJ_X_OFFSET(a1),d7
                 bcs.s   collision_with_frog_set_jim_delta_x_speed_to_fc00
-                move.w  #$400,(jim_delta_x_speed).l
+                move.w  #KNOCKBACK_RIGHT,(jim_delta_x_speed).l
                 rts
 ; ---------------------------------------------------------------------------
 collision_with_frog_set_jim_delta_x_speed_to_fc00:  ; CODE XREF: collision_with_frog+E   j
-                move.w  #$FC00,(jim_delta_x_speed).l
+                move.w  #KNOCKBACK_LEFT,(jim_delta_x_speed).l
                 rts
 ; End of function collision_with_frog

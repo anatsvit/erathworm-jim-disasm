@@ -26,7 +26,7 @@ ropejump_adjust_vertical_position:                             ; CODE XREF: rope
                 tst.b   (is_jim_upping).l
                 beq.w   ropejump_adjust_vertical_position_test_is_jim_downing
                 cmpi.w  #$140,(camera_anchor_y).l
-                cmpi.w  #$160,(camera_anchor_y).l
+                cmpi.w  #ROPEJUMP_ANCHOR_MIN_Y,(camera_anchor_y).l
                 beq.w   ropejump_adjust_vertical_position_test_is_jim_downing
                 subq.w  #1,(camera_anchor_y).l
                 subq.w  #1,(jim_collider_y).l
@@ -36,7 +36,7 @@ ropejump_adjust_vertical_position_test_is_jim_downing:  ; CODE XREF: ropejump_ad
                                         ; ropejump_adjust_vertical_position+24   j
                 tst.b   (is_jim_downing).l
                 beq.w   locret_25731E
-                cmpi.w  #$19C,(camera_anchor_y).l
+                cmpi.w  #ROPEJUMP_ANCHOR_MAX_Y,(camera_anchor_y).l
                 beq.w   locret_25731E
                 addq.w  #1,(camera_anchor_y).l
                 addq.w  #1,(jim_collider_y).l
@@ -50,7 +50,7 @@ ropejump_check_fall_death:                             ; CODE XREF: ropejump_con
                                         ; check_fall_death_if_ropejumping+8   p
                                         ; DATA XREF: ...
                 move.w  OBJ_Y_OFFSET(a1),d7
-                cmpi.w  #$C80,d7
+                cmpi.w  #BUNGEE_FALL_LIMIT_Y,d7
                 bcs.w   locret_25734C
                 clr.b   (a1)
                 jsr     (free_obj_vram_a1).l

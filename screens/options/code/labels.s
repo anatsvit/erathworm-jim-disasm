@@ -12,15 +12,15 @@ draw_difficulty_label:                             ; CODE XREF: run_title_and_op
 
 draw_joypad_button_labels:                             ; CODE XREF: run_title_and_options_menu+3D0   p
                                         ; run_title_and_options_menu+538   p
-                move.w  #$4000,(font_params).l
+                move.w  #FONT_ATTR_PAL2,(font_params).l
                 move.w  #$1C,d0
                 move.w  #2,d1
                 jsr     (write_text).l
-                move.w  #$4000,(font_params).l
+                move.w  #FONT_ATTR_PAL2,(font_params).l
                 move.w  #$1D,d0
                 move.w  #4,d1
                 jsr     (write_text).l
-                move.w  #$4000,(font_params).l
+                move.w  #FONT_ATTR_PAL2,(font_params).l
                 move.w  #$1D,d0
                 move.w  #6,d1
                 jsr     (write_text).l

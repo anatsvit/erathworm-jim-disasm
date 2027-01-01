@@ -23,7 +23,7 @@ spawn_plant_dead:                             ; DATA XREF: ROM:00005484   o
                 lea     (object_pete_plant).l,a6
                 jsr     spawn_object(pc)
                 bne.s   spawn_plant_dead_return
-                move.b  #$99,(a5)
+                move.b  #OBJ_ID_PETE_DEAD_PLANT,(a5)
                 move.l  #anim_pete_plant_stump,OBJ_ANIM_PTR_OFFSET(a5)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a5)
 spawn_plant_dead_return:                          ; CODE XREF: spawn_plant_dead+A   j

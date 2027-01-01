@@ -1,5 +1,5 @@
 activity_escalator_up_right:                             ; DATA XREF: ROM:0000572C   o
-                btst    #0,(frame_counter).l
+                btst    #FRAME_PARITY_BIT,(frame_counter).l
                 beq.s   locret_24E5D0
                 addq.w  #1,(jim_collider_x).l
                 subq.w  #1,(jim_collider_y).l
@@ -9,7 +9,7 @@ locret_24E5D0:                          ; CODE XREF: activity_escalator_up_right
 
 
 activity_escalator_up_left:                             ; DATA XREF: ROM:00005728   o
-                btst    #0,(frame_counter).l
+                btst    #FRAME_PARITY_BIT,(frame_counter).l
                 beq.s   locret_24E5E8
                 subq.w  #1,(jim_collider_x).l
                 subq.w  #1,(jim_collider_y).l

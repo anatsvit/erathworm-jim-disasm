@@ -3,19 +3,19 @@ fade_palettes_to:                             ; CODE XREF: cheat_menu+106   p
                 move.l  a0,(fade_target_palette_ptr).l
                 move.l  a0,d0
                 move.l  d0,(palette_line0_src).l
-                addi.w  #$20,d0 ; ' '
+                addi.w  #CRAM_LINE_BYTES,d0 ; ' '
                 move.l  d0,(palette_line1_src).l
-                addi.w  #$20,d0 ; ' '
+                addi.w  #CRAM_LINE_BYTES,d0 ; ' '
                 move.l  d0,(palette_line2_src).l
-                addi.w  #$20,d0 ; ' '
+                addi.w  #CRAM_LINE_BYTES,d0 ; ' '
                 move.l  d0,(palette_line3_src).l
                 move.l  #VDP_CRAM_READ_0,(VDP_CTRL).l ; ' '
                 lea     (cram_work_buf).l,a1
-                move.w  #$3F,d0 ; '?'
+                move.w  #CRAM_ALL_DBF,d0 ; '?'
 fade_palettes_to_loop_write_a1_mem:     ; CODE XREF: fade_palettes_to+46   j
                 move.w  (VDP_DATA).l,(a1)+
                 dbf     d0,fade_palettes_to_loop_write_a1_mem
-                move.w  #$F,d0
+                move.w  #FADE_PASSES_DBF,d0
 fade_palettes_to_push_d0:               ; CODE XREF: fade_palettes_to+72   j
                 move.w  d0,-(sp)
                 tst.b   (run_frame_during_fade).l

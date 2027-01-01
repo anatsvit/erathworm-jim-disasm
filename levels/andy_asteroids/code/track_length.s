@@ -5,15 +5,15 @@ andy_count_track_segs_loop_load_a0_mem_into_d0:  ; CODE XREF: andy_count_track_s
                                         ; andy_count_track_segs+30   j ...
                 move.w  (a0),d0
                 beq.s   andy_count_track_segs_add_2_a0
-                cmpi.w  #$10,d0
+                cmpi.w  #ANDY_CMD_LIMIT,d0
                 bcc.s   andy_count_track_segs_add_2_a0
-                cmpi.w  #6,d0
+                cmpi.w  #ANDY_CMD_PALETTE,d0
                 bne.s   andy_count_track_segs_compare_d0_with_2
-                addq.w  #4,a0
+                addq.w  #ANDY_TRACK_PAIR_BYTES,a0
                 bra.s   andy_count_track_segs_loop_load_a0_mem_into_d0
 ; ---------------------------------------------------------------------------
 andy_count_track_segs_compare_d0_with_2:  ; CODE XREF: andy_count_track_segs+1A   j
-                cmpi.w  #2,d0
+                cmpi.w  #ANDY_CMD_CALL,d0
                 bne.s   andy_count_track_segs_compare_d0_with_3
                 move.l  a0,-(sp)
                 move.l  a0,d0
@@ -22,30 +22,30 @@ andy_count_track_segs_compare_d0_with_2:  ; CODE XREF: andy_count_track_segs+1A 
                 bra.s   andy_count_track_segs_loop_load_a0_mem_into_d0
 ; ---------------------------------------------------------------------------
 andy_count_track_segs_compare_d0_with_3:  ; CODE XREF: andy_count_track_segs+24   j
-                cmpi.w  #3,d0
+                cmpi.w  #ANDY_CMD_RETURN,d0
                 bne.s   andy_count_track_segs_compare_d0_with_hexa
                 movea.l (sp)+,a0
-                addq.w  #4,a0
+                addq.w  #ANDY_TRACK_PAIR_BYTES,a0
                 bra.s   andy_count_track_segs_loop_load_a0_mem_into_d0
 ; ---------------------------------------------------------------------------
 andy_count_track_segs_compare_d0_with_hexa:  ; CODE XREF: andy_count_track_segs+36   j
-                cmpi.w  #$A,d0
+                cmpi.w  #ANDY_CMD_PLANET,d0
                 bne.s   andy_count_track_segs_compare_d0_with_9
-                addq.w  #2,a0
+                addq.w  #ANDY_TRACK_WORD_BYTES,a0
                 bra.s   andy_count_track_segs_loop_load_a0_mem_into_d0
 ; ---------------------------------------------------------------------------
 andy_count_track_segs_compare_d0_with_9:  ; CODE XREF: andy_count_track_segs+42   j
-                cmpi.w  #9,d0
+                cmpi.w  #ANDY_CMD_RIVAL_EXIT,d0
                 bne.s   andy_count_track_segs_compare_d0_with_8
-                addq.w  #2,a0
+                addq.w  #ANDY_TRACK_WORD_BYTES,a0
                 bra.s   andy_count_track_segs_loop_load_a0_mem_into_d0
 ; ---------------------------------------------------------------------------
 andy_count_track_segs_compare_d0_with_8:  ; CODE XREF: andy_count_track_segs+4C   j
-                cmpi.w  #8,d0
+                cmpi.w  #ANDY_CMD_FINISH,d0
                 beq.s   locret_250498
 andy_count_track_segs_add_2_a0:         ; CODE XREF: andy_count_track_segs+E   j
                                         ; andy_count_track_segs+14   j
-                addq.w  #2,a0
+                addq.w  #ANDY_TRACK_WORD_BYTES,a0
                 addq.w  #1,(andy_track_seg_total).l
                 bra.s   andy_count_track_segs_loop_load_a0_mem_into_d0
 ; ---------------------------------------------------------------------------

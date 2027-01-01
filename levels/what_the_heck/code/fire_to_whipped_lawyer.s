@@ -7,7 +7,7 @@ fire_to_whipped_lawyer:                             ; DATA XREF: ROM:0000388C   
                 tst.b   (sound_fx_enable).l
                 beq.s   fire_to_whipped_lawyer_set_d0_to_hex9b
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($3D).w
+                pea     (GEMS_ID_SCREAM).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

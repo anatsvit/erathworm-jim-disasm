@@ -1,7 +1,7 @@
 unpack_rnc_v2:                             ; CODE XREF: load_level+D2   p
                                         ; load_level+138   p ...
                 movem.l d0-d7/a0-a5,-(sp)
-                lea     -$180(sp),sp
+                lea     -RNC_WORK_BYTES(sp),sp
                 movea.l sp,a2
                 addq.w  #4,a0
                 bsr.w   rnc_read_be32
@@ -18,24 +18,24 @@ unpack_rnc_v2:                             ; CODE XREF: load_level+D2   p
 unpack_rnc_v2_load_a2_into_a0:          ; CODE XREF: unpack_rnc_v2+94   j
                 movea.l a2,a0
                 bsr.w   rnc_build_huffman_table
-                lea     $80(a2),a0
+                lea     RNC_DIST_TABLE(a2),a0
                 bsr.w   rnc_build_huffman_table
-                lea     $100(a2),a0
+                lea     RNC_LENGTH_TABLE(a2),a0
                 bsr.w   rnc_build_huffman_table
                 moveq   #$FFFFFFFF,d0
-                moveq   #$10,d1
+                moveq   #RNC_COUNT_BITS,d1
                 bsr.w   rnc_read_bits
                 move.w  d0,d4
                 subq.w  #1,d4
                 bra.s   unpack_rnc_v2_load_a2_into_a0_2
 ; ---------------------------------------------------------------------------
 unpack_rnc_v2_address_of_hex80_a2_mem:  ; CODE XREF: unpack_rnc_v2:unpack_rnc_v2_loop_d4   j
-                lea     $80(a2),a0
+                lea     RNC_DIST_TABLE(a2),a0
                 moveq   #0,d0
                 bsr.s   rnc_decode_huffman_value
                 neg.l   d0
                 lea     -1(a4,d0.l),a1
-                lea     $100(a2),a0
+                lea     RNC_LENGTH_TABLE(a2),a0
                 bsr.s   rnc_decode_huffman_value
                 move.b  (a1)+,(a4)+
 unpack_rnc_v2_loop_write_a4_mem:        ; CODE XREF: unpack_rnc_v2+68   j
@@ -62,7 +62,7 @@ unpack_rnc_v2_loop_d4:                  ; CODE XREF: unpack_rnc_v2+72   j
                 dbf     d4,unpack_rnc_v2_address_of_hex80_a2_mem
                 cmpa.l  a5,a4
                 bcs.s   unpack_rnc_v2_load_a2_into_a0
-                lea     $180(sp),sp
+                lea     RNC_WORK_BYTES(sp),sp
                 movem.l (sp)+,d0-d7/a0-a5
                 rts
 ; End of function unpack_rnc_v2

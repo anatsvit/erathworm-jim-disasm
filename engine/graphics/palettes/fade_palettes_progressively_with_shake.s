@@ -2,15 +2,15 @@ fade_palettes_progressively_with_shake:
                 move.l  a0,(fade_target_palette_ptr).l
                 move.l  a0,d0
                 move.l  d0,(palette_line0_src).l
-                addi.w  #$20,d0 ; ' '
+                addi.w  #CRAM_LINE_BYTES,d0 ; ' '
                 move.l  d0,(palette_line1_src).l
-                addi.w  #$20,d0 ; ' '
+                addi.w  #CRAM_LINE_BYTES,d0 ; ' '
                 move.l  d0,(palette_line2_src).l
-                addi.w  #$20,d0 ; ' '
+                addi.w  #CRAM_LINE_BYTES,d0 ; ' '
                 move.l  d0,(palette_line3_src).l
                 move.l  #VDP_CRAM_READ_0,(VDP_CTRL).l ; ' '
                 lea     (cram_work_buf).l,a1
-                move.w  #$3F,d0 ; '?'
+                move.w  #CRAM_ALL_DBF,d0 ; '?'
 fade_palettes_progressively_with_shake_loop_write_a1_mem:  ; CODE XREF: fade_palettes_progressively_with_shake+46   j
                 move.w  (VDP_DATA).l,(a1)+
                 dbf     d0,fade_palettes_progressively_with_shake_loop_write_a1_mem

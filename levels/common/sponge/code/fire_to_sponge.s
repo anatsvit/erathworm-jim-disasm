@@ -17,7 +17,7 @@ whip_to_sponge:                             ; CODE XREF: fire_to_sponge+C   j
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_253FC0
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($38).w
+                pea     (GEMS_ID_SNOT_2).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

@@ -2,7 +2,7 @@ advance_submarine_damage_anim:                             ; CODE XREF: collisio
                                         ; collision_with_submarine+224   p ...
                 tst.b   (cheat_mode).l
                 bne.s   locret_25839C
-                btst    #5,(jim_obj_draw_flags).l
+                btst    #OBJ_DRAW_BIT_HIDDEN,(jim_obj_draw_flags).l
                 bne.s   locret_25839C
                 tst.b   d6
                 beq.s   locret_25839C
@@ -18,7 +18,7 @@ advance_submarine_damage_anim:                             ; CODE XREF: collisio
                 tst.b   (sound_fx_enable).l
                 beq.s   submarine_damage_jump_to_restore_a0
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($3B).w
+                pea     (GEMS_ID_JIM_GROUND).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

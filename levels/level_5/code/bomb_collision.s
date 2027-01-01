@@ -10,7 +10,7 @@ collision_with_flying_bomb:                             ; DATA XREF: ROM:0000368
                 tst.b   (sound_fx_enable).l
                 beq.s   offset_flying_bomb_explosion
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($48).w
+                pea     (GEMS_ID_PLASMA_FIRE).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -25,7 +25,7 @@ flying_bomb_spiral_explosion:                             ; CODE XREF: collision
                 tst.b   (sound_fx_enable).l
                 beq.s   flying_bomb_start_jim_spin
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($48).w
+                pea     (GEMS_ID_PLASMA_FIRE).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

@@ -6,13 +6,13 @@ update_dark_enemy_2_facing:                             ; DATA XREF: ROM:object_
                 rts
 ; ---------------------------------------------------------------------------
 update_dark_enemy_2_facing_set_9_a1_mem_to_hexff:  ; CODE XREF: update_dark_enemy_2_facing+E   j
-                move.b  #$FF,OBJ_FLIP_X_OFFSET(a1)
+                move.b  #OBJ_FLIP_ON,OBJ_FLIP_X_OFFSET(a1)
                 move.l  #anim_dark_enemy_2_loop,OBJ_ANIM_PTR_OFFSET(a1)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
                 rts
 ; ---------------------------------------------------------------------------
 update_dark_enemy_2_facing_set_9_a1_mem_to_0:  ; CODE XREF: update_dark_enemy_2_facing+6   j
-                move.b  #0,OBJ_FLIP_X_OFFSET(a1)
+                move.b  #OBJ_FLIP_OFF,OBJ_FLIP_X_OFFSET(a1)
                 move.l  #anim_dark_enemy_2_loop,OBJ_ANIM_PTR_OFFSET(a1)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
                 rts

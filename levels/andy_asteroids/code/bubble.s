@@ -7,7 +7,7 @@ update_andy_bubble:                             ; DATA XREF: ROM:object_andy_bub
                 lea     (andy_bubble_scale_anims).w,a0
                 jsr     set_scale_anim_by_dist(pc)
                 move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d0
-                cmpi.w  #$6A0,d0
+                cmpi.w  #TUNNEL_HIDE_DIST,d0
                 bcs.s   update_andy_bubble_restore_registers
                 clr.b   (a1)
                 jsr     (free_obj_vram_a1).l

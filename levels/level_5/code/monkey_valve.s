@@ -2,7 +2,7 @@ spawn_monkey_head_rotating_valve:                             ; DATA XREF: ROM:0
                 lea     (object_monkey_head_rotating_valve).l,a6
                 jsr     spawn_object(pc)
                 bne.s   locret_251008
-                move.b  #$10,(palette2_index).l
+                move.b  #PAL2_MONKEY,(palette2_index).l
                 move.b  #1,$47(a5)
                 addi.w  #$C,OBJ_X_OFFSET(a5)
                 move.l  a1,-(sp)

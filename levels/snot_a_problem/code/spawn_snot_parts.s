@@ -12,7 +12,7 @@ spawn_snot_parts_left_call_spawn_snot_part_left:  ; CODE XREF: spawn_snot_parts_
                 jsr     (spawn_snot_part_left).l
                 move.l  #anim_snot_part_small,OBJ_ANIM_PTR_OFFSET(a5)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a5)
-                addq.w  #6,OBJ_Y_OFFSET(a5)
+                addq.w  #SNOT_SMALL_PART_OFFSET_Y,OBJ_Y_OFFSET(a5)
 locret_257A04:                          ; CODE XREF: spawn_snot_parts_left+14   j
                 rts
 ; End of function spawn_snot_parts_left
@@ -32,7 +32,7 @@ spawn_snot_parts_right_call_spawn_snot_part_right:  ; CODE XREF: spawn_snot_part
                 jsr     (spawn_snot_part_right).l
                 move.l  #anim_snot_part_small,OBJ_ANIM_PTR_OFFSET(a5)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a5)
-                addq.w  #6,OBJ_Y_OFFSET(a5)
+                addq.w  #SNOT_SMALL_PART_OFFSET_Y,OBJ_Y_OFFSET(a5)
 locret_257A38:                          ; CODE XREF: spawn_snot_parts_right+14   j
                 rts
 ; End of function spawn_snot_parts_right
@@ -45,7 +45,7 @@ spawn_snot_part_left:                             ; CODE XREF: spawn_snot_parts_
                 lea     (object_snot_part).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 move.w  OBJ_X_OFFSET(a1),d7
-                subq.w  #8,d7
+                subq.w  #SNOT_PART_OFFSET_LEFT,d7
                 move.w  d7,OBJ_X_OFFSET(a5)
                 move.w  OBJ_Y_OFFSET(a1),OBJ_Y_OFFSET(a5)
                 move.b  (jim_ropejumper_obj_delta_y).l,d7
@@ -53,14 +53,14 @@ spawn_snot_part_left:                             ; CODE XREF: spawn_snot_parts_
                 jsr     (shift_d7_word_left_8).l
                 move.w  d7,d0
                 jsr     (random_function).l
-                andi.w  #$3FF,d7
+                andi.w  #RANDOM_10BIT_MASK,d7
                 neg.w   d7
                 add.w   d0,d7
-                subi.w  #$200,d7
+                subi.w  #SNOT_PART_BIAS_Y,d7
                 move.w  d7,OBJ_SPEED_Y_OFFSET(a5)
                 jsr     (random_function).l
-                andi.w  #$3FF,d7
-                addi.w  #$400,d7
+                andi.w  #RANDOM_10BIT_MASK,d7
+                addi.w  #SNOT_PART_BASE_X,d7
                 neg.w   d7
                 move.w  d7,OBJ_SPEED_X_OFFSET(a5)
 locret_257A9A:                          ; CODE XREF: spawn_snot_part_left+6   j
@@ -75,7 +75,7 @@ spawn_snot_part_right:                             ; CODE XREF: spawn_snot_parts
                 lea     (object_snot_part).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 move.w  OBJ_X_OFFSET(a1),d7
-                addi.w  #$10,d7
+                addi.w  #SNOT_PART_OFFSET_RIGHT,d7
                 move.w  d7,OBJ_X_OFFSET(a5)
                 move.w  OBJ_Y_OFFSET(a1),OBJ_Y_OFFSET(a5)
                 move.b  (jim_ropejumper_obj_delta_y).l,d7
@@ -83,14 +83,14 @@ spawn_snot_part_right:                             ; CODE XREF: spawn_snot_parts
                 jsr     (shift_d7_word_left_8).l
                 move.w  d7,d0
                 jsr     (random_function).l
-                andi.w  #$3FF,d7
+                andi.w  #RANDOM_10BIT_MASK,d7
                 neg.w   d7
                 add.w   d0,d7
-                subi.w  #$200,d7
+                subi.w  #SNOT_PART_BIAS_Y,d7
                 move.w  d7,OBJ_SPEED_Y_OFFSET(a5)
                 jsr     (random_function).l
-                andi.w  #$3FF,d7
-                addi.w  #$400,d7
+                andi.w  #RANDOM_10BIT_MASK,d7
+                addi.w  #SNOT_PART_BASE_X,d7
                 neg.w   d7
                 move.w  d7,OBJ_SPEED_X_OFFSET(a5)
 locret_257AFE:                          ; CODE XREF: spawn_snot_part_right+6   j

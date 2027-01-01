@@ -4,19 +4,19 @@ rnc_decode_huffman_value:                             ; CODE XREF: unpack_rnc_v2
                 and.w   d6,d0
                 sub.w   (a0)+,d0
                 bne.s   rnc_decode_huffman_value
-                move.b  $3C(a0),d1
+                move.b  RNC_HUFF_BITLEN_REL(a0),d1
                 sub.b   d1,d7
                 bge.s   rnc_decode_huffman_value_shift_right_d1_d6
                 bsr.s   rnc_refill_bit_buffer
 rnc_decode_huffman_value_shift_right_d1_d6:  ; CODE XREF: rnc_decode_huffman_value+E   j
                 lsr.l   d1,d6
-                move.b  $3D(a0),d0
+                move.b  RNC_HUFF_SYMBOL_REL(a0),d0
                 cmpi.b  #2,d0
                 blt.s   locret_259CFA
                 subq.b  #1,d0
                 move.b  d0,d1
                 move.b  d0,d2
-                move.w  $3E(a0),d0
+                move.w  RNC_HUFF_EXTRA_MASK_REL(a0),d0
                 and.w   d6,d0
                 sub.b   d1,d7
                 bge.s   rnc_decode_huffman_value_shift_right_d1_d6_2
@@ -70,18 +70,18 @@ rnc_read_be32_loop_shift_left_8_d0:     ; CODE XREF: rnc_read_be32+6   j
 
 rnc_build_huffman_table:                             ; CODE XREF: unpack_rnc_v2+2E   p
                                         ; unpack_rnc_v2+36   p ...
-                moveq   #$1F,d0
-                moveq   #5,d1
+                moveq   #RNC_HUFF_COUNT_MASK,d0
+                moveq   #RNC_HUFF_COUNT_BITS,d1
                 bsr.s   rnc_read_bits
                 subq.w  #1,d0
                 bmi.s   locret_259DB2
                 move.w  d0,d2
                 move.w  d0,d3
-                lea     -$10(sp),sp
+                lea     -RNC_HUFF_LENGTH_BUF_BYTES(sp),sp
                 movea.l sp,a1
 rnc_build_huffman_table_loop_set_d0_to_hexf:  ; CODE XREF: rnc_build_huffman_table+1C   j
-                moveq   #$F,d0
-                moveq   #4,d1
+                moveq   #RNC_HUFF_LENGTH_MASK,d0
+                moveq   #RNC_HUFF_LENGTH_BITS,d1
                 bsr.s   rnc_read_bits
                 move.b  d0,(a1)+
                 dbf     d2,rnc_build_huffman_table_loop_set_d0_to_hexf
@@ -112,24 +112,24 @@ rnc_build_huffman_table_loop_roxl_1_d5:  ; CODE XREF: rnc_build_huffman_table+4A
                 sub.b   d1,d5
                 lsr.w   d5,d6
                 move.w  d6,(a0)+
-                move.b  d1,$3C(a0)
+                move.b  d1,RNC_HUFF_BITLEN_REL(a0)
                 move.b  d3,d5
                 sub.b   d4,d5
-                move.b  d5,$3D(a0)
+                move.b  d5,RNC_HUFF_SYMBOL_REL(a0)
                 moveq   #1,d6
                 subq.b  #1,d5
                 lsl.w   d5,d6
                 subq.w  #1,d6
-                move.w  d6,$3E(a0)
+                move.w  d6,RNC_HUFF_EXTRA_MASK_REL(a0)
                 add.l   d0,d2
 rnc_build_huffman_table_loop_d4:        ; CODE XREF: rnc_build_huffman_table+34   j
                 dbf     d4,rnc_build_huffman_table_compare_d1_with_a1_mem
                 lsr.l   #1,d0
                 addq.b  #1,d1
-                cmpi.b  #$11,d1
+                cmpi.b  #RNC_HUFF_LENGTH_END_EXCL,d1
                 bne.s   rnc_build_huffman_table_load_d3_into_d4
                 movem.l (sp)+,d5-d7
-                lea     $10(sp),sp
+                lea     RNC_HUFF_LENGTH_BUF_BYTES(sp),sp
 locret_259DB2:                          ; CODE XREF: rnc_build_huffman_table+8   j
                 rts
 ; End of function rnc_build_huffman_table

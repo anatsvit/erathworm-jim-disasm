@@ -5,7 +5,7 @@ hit_obj_a2_with_whip_fx:
                 jsr     replace_obj_with_whip_fx_a1(pc)
                 tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   hit_obj_a2_with_whip_fx_clear_a2_mem
-                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
+                subq.b  #OBJ_HIT_DAMAGE_UNIT,OBJ_HEALTH_OFFSET(a2)
                 rts
 ; ---------------------------------------------------------------------------
 hit_obj_a2_with_whip_fx_clear_a2_mem:   ; CODE XREF: hit_obj_a2_with_whip_fx+10   j

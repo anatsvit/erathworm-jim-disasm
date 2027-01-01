@@ -23,7 +23,7 @@ load_level:                             ; CODE XREF: game_main:game_main_call_lo
                 nop
                 move.w  LEVEL_CFG_CAMERA_X(a6),(view_map_x).l
                 move.w  LEVEL_CFG_JIM_X(a6),(jim_collider_x).l
-                move.w  #$B0,(camera_anchor_x).l
+                move.w  #CAMERA_DEFAULT_ANCHOR_X,(camera_anchor_x).l
                 move.b  LEVEL_CFG_PSYCROW_SPEED(a6),d0
                 andi.w  #$FF,d0
                 move.w  d0,d1
@@ -48,7 +48,7 @@ load_level_write_camera_y:              ; CODE XREF: load_level+8A   j
                 move.w  LEVEL_CFG_CAMERA_Y(a6),(camera_y).l
                 move.w  LEVEL_CFG_CAMERA_Y(a6),(view_map_y).l
                 move.w  LEVEL_CFG_JIM_Y(a6),(jim_collider_y).l
-                move.w  #$190,(camera_anchor_y).l
+                move.w  #CAMERA_DEFAULT_ANCHOR_Y,(camera_anchor_y).l
                 movea.l LEVEL_CFG_OBJECTS_RNC(a6),a0        ; Zadampil
                 beq.s   load_level_address_of_0_mem
                 lea     (objects_map_memory).l,a1
@@ -89,27 +89,27 @@ load_level_write_bg_anim_data_ptr:      ; CODE XREF: load_level+12C   j
                 move.l  LEVEL_CFG_SCROLL_PROC(a6),(level_scroll_proc).l
                 move.b  LEVEL_CFG_FLAGS(a6),d0
                 move.b  d0,d1
-                andi.b  #1,d1
-                eori.b  #1,d1
+                andi.b  #LVL_NO_ATTACK,d1
+                eori.b  #LVL_NO_ATTACK,d1
                 move.b  d1,(level_attack_enabled).l
                 move.b  d0,d1
-                andi.b  #2,d1
-                eori.b  #2,d1
+                andi.b  #LVL_FLAG_B1,d1
+                eori.b  #LVL_FLAG_B1,d1
                 move.b  d1,(level_flag_bit1_off).l
                 move.b  d0,d1
-                andi.b  #4,d1
-                eori.b  #4,d1
+                andi.b  #LVL_FLAG_B2,d1
+                eori.b  #LVL_FLAG_B2,d1
                 move.b  d1,(level_flag_bit2_off).l
                 move.b  d0,d1
-                andi.b  #8,d1
-                eori.b  #8,d1
+                andi.b  #LVL_FLAG_B3,d1
+                eori.b  #LVL_FLAG_B3,d1
                 move.b  d1,(level_flag_bit3_off).l
                 move.b  d0,d1
-                andi.b  #$20,d1 ; ' '
-                eori.b  #$20,d1 ; ' '
+                andi.b  #LVL_NO_JUMP,d1 ; ' '
+                eori.b  #LVL_NO_JUMP,d1 ; ' '
                 move.b  d1,(level_jump_enabled).l
                 move.b  d0,d1
-                andi.b  #$10,d1
+                andi.b  #LVL_TUNNEL,d1
                 move.b  d1,(is_tunnel_level).l
                 move.b  LEVEL_CFG_LEFT_MASK(a6),(left_edge_mask_enabled).l
                 move.w  LEVEL_CFG_WIDTH(a6),d0

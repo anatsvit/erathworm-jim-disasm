@@ -11,7 +11,7 @@ bob_cat_block_shot:                             ; CODE XREF: fire_to_bob_cat+6  
                 tst.b   (sound_fx_enable).l
                 beq.s   bob_cat_start_shot_block
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($3F).w
+                pea     (GEMS_ID_RICOCHET).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -33,7 +33,7 @@ whip_to_bobcat:                             ; DATA XREF: ROM:000039B4   o
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_2551B0
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($34).w
+                pea     (GEMS_ID_MONSTER).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

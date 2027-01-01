@@ -8,16 +8,16 @@ activity_start_bucket_boss:                             ; DATA XREF: ROM:0000575
                 st      (bucket_boss_started).l
                 jsr     save_respawn_point(pc)
                 lea     (obj_01).l,a1
-                move.w  #$19,d4
+                move.w  #OBJ_DISPATCH_DBF,d4
                 jsr     destroy_objects_except_jim_test_a1_mem(pc)
-                move.b  #0,(bucket_boss_phase).l
-                move.b  #1,(palette2_index).l
+                move.b  #BUCKET_PHASE_INACTIVE,(bucket_boss_phase).l
+                move.b  #PAL2_BUCKET,(palette2_index).l
                 jsr     find_free_obj_slot_ad4e(pc)
                 bne.w   start_bucket_boss_return
                 lea     (object_bucket_boss).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$12B0,OBJ_X_OFFSET(a5)
-                move.w  #$100,OBJ_Y_OFFSET(a5)
+                move.w  #BUCKET_START_X,OBJ_X_OFFSET(a5)
+                move.w  #BUCKET_START_Y,OBJ_Y_OFFSET(a5)
                 movea.w a5,a2
                 lea     (bucket_boss_pose_01).l,a0
                 lea     (bucket_boss_part_anims).l,a1
@@ -38,12 +38,12 @@ bucket_boss_load_part:                             ; CODE XREF: activity_start_b
                 clr.w   d7
                 move.b  (a0)+,d7
                 add.w   OBJ_X_OFFSET(a2),d7
-                subi.w  #$80,d7
+                subi.w  #BUCKET_PART_INIT_BIAS,d7
                 move.w  d7,OBJ_X_OFFSET(a5)
                 clr.w   d7
                 move.b  (a0)+,d7
                 add.w   OBJ_Y_OFFSET(a2),d7
-                subi.w  #$80,d7
+                subi.w  #BUCKET_PART_INIT_BIAS,d7
                 move.w  d7,OBJ_Y_OFFSET(a5)
                 clr.w   d7
                 move.b  (a0)+,d7
@@ -54,12 +54,12 @@ bucket_boss_load_part:                             ; CODE XREF: activity_start_b
 bucket_boss_init_part_flip_x:                             ; CODE XREF: activity_start_bucket_boss+C0   j
                 move.b  (a0)+,d7
                 clr.b   OBJ_FLIP_X_OFFSET(a5)
-                btst    #0,d7
+                btst    #BUCKET_PART_BIT_FLIP_X,d7
                 beq.s   bucket_boss_init_part_flip_y
                 st      OBJ_FLIP_X_OFFSET(a5)
 bucket_boss_init_part_flip_y:                             ; CODE XREF: activity_start_bucket_boss+D6   j
                 clr.b   OBJ_FLIP_Y_OFFSET(a5)
-                btst    #1,d7
+                btst    #BUCKET_PART_BIT_FLIP_Y,d7
                 beq.s   bucket_boss_init_next_part
                 st      OBJ_FLIP_Y_OFFSET(a5)
 bucket_boss_init_next_part:                             ; CODE XREF: activity_start_bucket_boss+E4   j
@@ -81,8 +81,8 @@ activity_tire_2:                             ; DATA XREF: ROM:00005638   o
                 beq.s   activity_spawn_flying_car_tire
                 tst.w   (jim_y_speed).l
                 bmi.s   locret_24E016
-                move.w  #$FC00,(jim_delta_x_speed).l
-                move.w  #$FF00,(jim_y_speed).l
+                move.w  #KNOCKBACK_LEFT,(jim_delta_x_speed).l
+                move.w  #TIRE_SOFT_BOUNCE_Y,(jim_y_speed).l
                 bra.w   activity_spawn_flying_car_tire_set_is_jim_jumping
 ; ---------------------------------------------------------------------------
 locret_24E016:                          ; CODE XREF: activity_spawn_flying_car_tire+18   j
@@ -93,8 +93,8 @@ activity_tire:                             ; DATA XREF: ROM:0000563C   o
                 beq.s   activity_spawn_flying_car_tire
                 tst.w   (jim_y_speed).l
                 bmi.s   locret_24E03E
-                move.w  #$FB00,(jim_y_speed).l
-                move.w  #$FC00,(jim_delta_x_speed).l
+                move.w  #TIRE_BOUNCE_Y,(jim_y_speed).l
+                move.w  #KNOCKBACK_LEFT,(jim_delta_x_speed).l
                 bra.w   activity_spawn_flying_car_tire_set_is_jim_jumping
 ; ---------------------------------------------------------------------------
 locret_24E03E:                          ; CODE XREF: activity_spawn_flying_car_tire+40   j
@@ -105,14 +105,14 @@ activity_tire_3:                             ; DATA XREF: ROM:00005640   o
                 beq.s   activity_spawn_flying_car_tire
                 tst.w   (jim_y_speed).l
                 bmi.s   locret_24E0BE
-                move.w  #$FB00,(jim_y_speed).l
+                move.w  #TIRE_BOUNCE_Y,(jim_y_speed).l
 activity_spawn_flying_car_tire_set_is_jim_jumping:  ; CODE XREF: activity_spawn_flying_car_tire+2A   j
                                         ; activity_spawn_flying_car_tire+52   j ...
                 st      (is_jim_jumping).l
                 tst.b   (sound_fx_enable).l
                 beq.s   start_jim_tire_bounce
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($31).w
+                pea     (GEMS_ID_TIRE_JUMP).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -123,7 +123,7 @@ start_jim_tire_bounce:                             ; CODE XREF: activity_spawn_f
                 clr.b   (is_jim_crouching).l
                 st      (is_jim_jumping).l ; Прыжок от шин
                 clr.b   (is_jump_apex_reached).l
-                move.b  #4,(jump_hold_timer).l
+                move.b  #TIRE_JUMP_HOLD,(jump_hold_timer).l
                 jsr     (spawn_flying_car_tire).l
                 jsr     (spawn_flying_car_tire).l
                 jsr     (spawn_flying_car_tire).l
@@ -136,7 +136,7 @@ locret_24E0BE:                          ; CODE XREF: activity_spawn_flying_car_t
 spawn_flying_car_tire:                             ; CODE XREF: activity_spawn_flying_car_tire   p
                                         ; activity_spawn_flying_car_tire+C4   p ...
                 jsr     random_function(pc)
-                btst    #0,d7
+                btst    #TIRE_SPAWN_RANDOM_BIT,d7
                 beq.s   locret_24E11A
                 jsr     find_free_obj_slot_ad06(pc)
                 bne.s   locret_24E11A
@@ -144,21 +144,21 @@ spawn_flying_car_tire:                             ; CODE XREF: activity_spawn_f
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 move.w  (jim_x).l,OBJ_X_OFFSET(a5)
                 move.w  (jim_y).l,OBJ_Y_OFFSET(a5)
-                btst    #1,d7
+                btst    #TIRE_DIRECTION_RANDOM_BIT,d7
                 beq.s   spawn_flying_car_tire_mask_hex3ff_d7
-                andi.w  #$3FF,d7
-                addi.w  #$400,d7
+                andi.w  #RANDOM_10BIT_MASK,d7
+                addi.w  #TIRE_LAUNCH_BASE_X,d7
                 bra.s   spawn_flying_car_tire_write_hex18_a5_mem
 ; ---------------------------------------------------------------------------
 spawn_flying_car_tire_mask_hex3ff_d7:   ; CODE XREF: spawn_flying_car_tire+2E   j
-                andi.w  #$3FF,d7
-                addi.w  #$400,d7
+                andi.w  #RANDOM_10BIT_MASK,d7
+                addi.w  #TIRE_LAUNCH_BASE_X,d7
                 neg.w   d7
 spawn_flying_car_tire_write_hex18_a5_mem:  ; CODE XREF: spawn_flying_car_tire+38   j
                 move.w  d7,OBJ_SPEED_X_OFFSET(a5)
                 jsr     random_function(pc)
-                andi.w  #$7FF,d7
-                addi.w  #$200,d7
+                andi.w  #RANDOM_11BIT_MASK,d7
+                addi.w  #TIRE_LAUNCH_BASE_Y,d7
                 neg.w   d7
                 move.w  d7,OBJ_SPEED_Y_OFFSET(a5)
 locret_24E11A:                          ; CODE XREF: spawn_flying_car_tire+8   j
@@ -172,8 +172,8 @@ activity_tire_4:                             ; DATA XREF: ROM:00005644   o
                 beq.w   activity_spawn_flying_car_tire
                 tst.w   (jim_y_speed).l
                 bmi.s   locret_24E144
-                move.w  #$FB00,(jim_y_speed).l
-                move.w  #$400,(jim_delta_x_speed).l
+                move.w  #TIRE_BOUNCE_Y,(jim_y_speed).l
+                move.w  #KNOCKBACK_RIGHT,(jim_delta_x_speed).l
                 bra.w   activity_spawn_flying_car_tire_set_is_jim_jumping
 ; ---------------------------------------------------------------------------
 locret_24E144:                          ; CODE XREF: activity_tire_4+12   j
@@ -184,8 +184,8 @@ activity_tire_5:                             ; DATA XREF: ROM:00005648   o
                 beq.w   activity_spawn_flying_car_tire
                 tst.w   (jim_y_speed).l
                 bmi.s   locret_24E16E
-                move.w  #$400,(jim_delta_x_speed).l
-                move.w  #$FF00,(jim_y_speed).l
+                move.w  #KNOCKBACK_RIGHT,(jim_delta_x_speed).l
+                move.w  #TIRE_SOFT_BOUNCE_Y,(jim_y_speed).l
                 bra.w   activity_spawn_flying_car_tire_set_is_jim_jumping
 ; ---------------------------------------------------------------------------
 locret_24E16E:                          ; CODE XREF: activity_tire_4+3C   j
@@ -196,7 +196,7 @@ activity_tire_6:                             ; DATA XREF: ROM:0000564C   o
                 beq.w   activity_spawn_flying_car_tire
                 tst.w   (jim_y_speed).l
                 bpl.s   locret_24E190
-                move.w  #$500,(jim_y_speed).l
+                move.w  #TIRE_DOWN_PUSH_Y,(jim_y_speed).l
                 bra.w   activity_spawn_flying_car_tire_set_is_jim_jumping
 ; ---------------------------------------------------------------------------
 locret_24E190:                          ; CODE XREF: activity_tire_4+66   j

@@ -12,7 +12,7 @@ locret_2543AE:                          ; CODE XREF: fire_to_butt_sub_boss+30   
 ; ---------------------------------------------------------------------------
 fire_to_butt_sub_boss_load_frame_counter_into_d7:  ; CODE XREF: fire_to_butt_sub_boss+6   j
                 move.b  (frame_counter).l,d7
-                andi.b  #7,d7
+                andi.b  #FRAME_MOD_8_MASK,d7
                 bne.s   locret_2543AE
                 jsr     (spawn_hit_effect).l
                 cmpi.w  #SHOT_ANGLE_UP,(shot_angle_current).l
@@ -23,14 +23,14 @@ fire_to_butt_sub_boss_load_frame_counter_into_d7:  ; CODE XREF: fire_to_butt_sub
 whip_to_butt_sub_boss:                             ; DATA XREF: ROM:00003998   o
                 tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   whip_to_butt_sub_boss_set_is_queen_butt_defeated
-                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
+                subq.b  #OBJ_HIT_DAMAGE_UNIT,OBJ_HEALTH_OFFSET(a2)
                 tst.b   (screen_shake_phase).l
                 bne.s   locret_25442E
-                move.b  #$20,(screen_shake_phase).l ; ' '
+                move.b  #BUTT_SUB_BOSS_SHAKE_START,(screen_shake_phase).l ; ' '
                 tst.b   (sound_fx_enable).l
                 beq.s   whip_to_butt_sub_boss_call_find_free_obj_slot_ad06
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($74).w
+                pea     (GEMS_ID_DEMON).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -42,7 +42,7 @@ whip_to_butt_sub_boss_call_find_free_obj_slot_ad06:  ; CODE XREF: whip_to_butt_s
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
                 move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a5)
-                addi.w  #$10,OBJ_Y_OFFSET(a5)
+                addi.w  #BUTT_SUB_BOSS_BLAST_Y,OBJ_Y_OFFSET(a5)
 locret_25442E:                          ; CODE XREF: whip_to_butt_sub_boss+10   j
                                         ; whip_to_butt_sub_boss+42   j
                 rts
@@ -63,11 +63,11 @@ whip_to_butt_sub_boss_set_is_queen_butt_defeated:  ; CODE XREF: fire_to_butt_sub
                 clr.b   (camera_disable_value).l
                 move.l  a1,-(sp)
                 lea     (obj_01).l,a1
-                move.w  #$19,d0
+                move.w  #OBJ_DISPATCH_DBF,d0
 whip_to_butt_sub_boss_compare_a1_mem_with_hex75:  ; CODE XREF: whip_to_butt_sub_boss+BE   j
-                cmpi.b  #$75,(a1) ; 'u'
+                cmpi.b  #OBJ_ID_QUEEN_HAZARD,(a1) ; 'u'
                 beq.s   whip_to_butt_sub_boss_set_6_a1_mem_to_hex40
-                cmpi.b  #$61,(a1) ; 'a'
+                cmpi.b  #RIDE_ID_PLATFORM,(a1) ; 'a'
                 bne.s   whip_to_butt_sub_boss_add_hex56_a1
 whip_to_butt_sub_boss_set_6_a1_mem_to_hex40:  ; CODE XREF: whip_to_butt_sub_boss+A4   j
                 move.b  #OBJ_GRAVITY_MASK,OBJ_FLAGS_OFFSET(a1) ; '@'

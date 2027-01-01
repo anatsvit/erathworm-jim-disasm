@@ -3,7 +3,7 @@ collision_with_machine:                             ; DATA XREF: ROM:000036C4   
                 beq.w   locret_2525DC
                 tst.b   (invincibility_timer).l
                 bne.w   locret_2525DC
-                move.w  #$FE00,(jim_delta_x_speed).l
+                move.w  #PETE_MACHINE_PUSH_X,(jim_delta_x_speed).l
                 move.w  (jim_x).l,d0
                 cmp.w   OBJ_X_OFFSET(a1),d0
                 bcs.s   collision_with_machine_clear_jim_walking_speed

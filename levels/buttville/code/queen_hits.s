@@ -13,7 +13,7 @@ fire_to_queen_boss_return:                          ; CODE XREF: fire_to_queen_b
 ; ---------------------------------------------------------------------------
 queen_boss_regular_shot:                             ; CODE XREF: fire_to_queen_boss+6   j
                 move.b  (frame_counter).l,d7
-                andi.b  #7,d7
+                andi.b  #FRAME_MOD_8_MASK,d7
                 bne.s   fire_to_queen_boss_return
                 jsr     (spawn_hit_effect).l
                 move.b  #OBJ_ID_GENERIC,(a2)
@@ -39,14 +39,14 @@ whip_to_queen_boss:                             ; DATA XREF: whip_to_table+8C   
 ; ---------------------------------------------------------------------------
 start_queen_defeat:                             ; CODE XREF: fire_to_queen_boss+16   j
                                         ; fire_to_queen_boss+5A   j ...
-                move.b  #$9C,(a2)
+                move.b  #OBJ_ID_QUEEN_DYING,(a2)
                 move.l  #anim_queen_death,OBJ_ANIM_PTR_OFFSET(a2)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 move.b  #LEVEL_END_QUEEN_DELAY,(level_end_timer).l
                 st      (is_jim_blocked_by_enemy).l
                 st      (camera_disable_value).l
-                move.w  #$10BA,(camera_target_x).l
-                move.w  #$153,(camera_target_y).l
+                move.w  #CAM_TARGET_X_QUEEN_END,(camera_target_x).l
+                move.w  #CAM_TARGET_Y_QUEEN_END,(camera_target_y).l
                 clr.b   (is_jim_fire).l
                 move.l  a1,-(sp)
                 lea     (jim_obj_id).l,a1
@@ -54,9 +54,9 @@ start_queen_defeat:                             ; CODE XREF: fire_to_queen_boss+
                 bset    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a1)
                 move.b  #JIM_STATE_END_RUN,(jim_state).l ; '='
                 lea     (obj_01).l,a1
-                move.w  #$24,d1 ; '$'
+                move.w  #OBJ_OTHERS_DBF,d1 ; '$'
 queen_defeat_clear_objects_loop:                             ; CODE XREF: start_queen_defeat+74   j
-                cmpi.b  #$9C,(a1)
+                cmpi.b  #OBJ_ID_QUEEN_DYING,(a1)
                 beq.s   queen_defeat_next_object
                 tst.b   (a1)
                 beq.s   queen_defeat_next_object

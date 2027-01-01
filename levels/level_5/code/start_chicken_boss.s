@@ -2,47 +2,47 @@ activity_start_chicken_boss:                             ; DATA XREF: ROM:000057
                 tst.b   (chicken_boss_started).l
                 bne.w   locret_24DE7A
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     (3).w
+                pea     (GEMS_ID_DOWN_TUBES).w
                 jsr     (gems_stop_song).l
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
                 tst.b   (sound_fx_enable).l
                 beq.s   activity_start_chicken_boss_set_camera_target_x_to_f90
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($F).w
+                pea     (GEMS_ID_END_1).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 activity_start_chicken_boss_set_camera_target_x_to_f90:  ; CODE XREF: activity_start_chicken_boss+24   j
-                move.w  #$F90,(camera_target_x).l
-                move.w  #$2A8,(camera_target_y).l
+                move.w  #CAM_TARGET_X_CHICKEN,(camera_target_x).l
+                move.w  #CAM_TARGET_Y_CHICKEN,(camera_target_y).l
                 st      (camera_disable_value).l
                 st      (chicken_boss_started).l
                 bsr.w   destroy_objects_except_jim
                 lea     (obj_pool_ad4e).l,a5
                 lea     (object_lever_chicken_boss).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$1052,OBJ_X_OFFSET(a5)
-                move.w  #$3F0,OBJ_Y_OFFSET(a5)
+                move.w  #CHICKEN_LEVER_X,OBJ_X_OFFSET(a5)
+                move.w  #CHICKEN_LEVER_Y,OBJ_Y_OFFSET(a5)
                 lea     (unk_FFAF38).l,a5
                 lea     (object_small_explode).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$1052,OBJ_X_OFFSET(a5)
-                move.w  #$3F0,OBJ_Y_OFFSET(a5)
-                move.b  #5,(palette2_index).l
+                move.w  #CHICKEN_LEVER_X,OBJ_X_OFFSET(a5)
+                move.w  #CHICKEN_LEVER_Y,OBJ_Y_OFFSET(a5)
+                move.b  #PAL2_CHICKEN,(palette2_index).l
                 lea     (chicken_boss_pose_01).l,a0
                 clr.w   d4
                 move.b  (a0)+,d4
                 subq.b  #1,d4
                 lea     (obj_01).l,a1
-                move.b  #0,(chicken_boss_anim_id).l
+                move.b  #CHICKEN_ANIM_START,(chicken_boss_anim_id).l
                 jsr     find_free_obj_slot_ad4e(pc)
                 bne.w   locret_24DE7A
                 lea     (object_chicken_boss).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$10B9,OBJ_X_OFFSET(a5)
-                move.w  #$46F,OBJ_Y_OFFSET(a5)
+                move.w  #CHICKEN_BOSS_START_X,OBJ_X_OFFSET(a5)
+                move.w  #CHICKEN_BOSS_START_Y,OBJ_Y_OFFSET(a5)
                 movea.l a5,a2
                 lea     (chicken_boss_pose_01).l,a0
                 lea     (chicken_boss_part_anims).l,a1
@@ -63,12 +63,12 @@ activity_start_chicken_boss_address_of_object_chicken_boss_part:  ; CODE XREF: a
                 clr.w   d7
                 move.b  (a0)+,d7
                 add.w   OBJ_X_OFFSET(a2),d7
-                subi.w  #$80,d7
+                subi.w  #CHICKEN_PART_INIT_BIAS,d7
                 move.w  d7,OBJ_X_OFFSET(a5)
                 clr.w   d7
                 move.b  (a0)+,d7
                 add.w   OBJ_Y_OFFSET(a2),d7
-                subi.w  #$80,d7
+                subi.w  #CHICKEN_PART_INIT_BIAS,d7
                 move.w  d7,OBJ_Y_OFFSET(a5)
                 clr.w   d7
                 move.b  (a0)+,d7
@@ -79,12 +79,12 @@ activity_start_chicken_boss_address_of_object_chicken_boss_part:  ; CODE XREF: a
 activity_start_chicken_boss_load_a0_mem_into_d7:  ; CODE XREF: activity_start_chicken_boss+12E   j
                 move.b  (a0)+,d7
                 clr.b   OBJ_FLIP_X_OFFSET(a5)
-                btst    #0,d7
+                btst    #CHICKEN_PART_BIT_FLIP_X,d7
                 beq.s   activity_start_chicken_boss_clear_hex35_a5_mem
                 st      OBJ_FLIP_X_OFFSET(a5)
 activity_start_chicken_boss_clear_hex35_a5_mem:  ; CODE XREF: activity_start_chicken_boss+144   j
                 clr.b   OBJ_FLIP_Y_OFFSET(a5)
-                btst    #1,d7
+                btst    #CHICKEN_PART_BIT_FLIP_Y,d7
                 beq.s   activity_start_chicken_boss_add_hex56_a5
                 st      OBJ_FLIP_Y_OFFSET(a5)
 activity_start_chicken_boss_add_hex56_a5:  ; CODE XREF: activity_start_chicken_boss+152   j

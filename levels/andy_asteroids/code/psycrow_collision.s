@@ -1,7 +1,7 @@
 psycrow_hit_object:                             ; CODE XREF: andy_check_tunnel_collisions+11C   p
-                cmpi.b  #1,(a1)
+                cmpi.b  #OBJ_ID_ANDY_ASTEROID,(a1)
                 beq.s   psycrow_hit_object_test_hex52_a1_mem
-                cmpi.b  #$12,(a1)
+                cmpi.b  #OBJ_ID_ANDY_SPEED_BUBBLE,(a1)
                 beq.s   psycrow_hit_object_set_psycrow_speed_to_hex2c
                 clr.b   (a1)
                 jsr     (free_obj_vram_a1).l
@@ -10,7 +10,7 @@ psycrow_hit_object:                             ; CODE XREF: andy_check_tunnel_c
 psycrow_hit_object_test_hex52_a1_mem:   ; CODE XREF: psycrow_hit_object+4   j
                 tst.w   OBJ_TUNNEL_DIST_OFFSET(a1)
                 bmi.s   locret_258AC2
-                cmpi.w  #$100,OBJ_TUNNEL_DIST_OFFSET(a1)
+                cmpi.w  #ANDY_ASTEROID_HIT_MIN_DIST,OBJ_TUNNEL_DIST_OFFSET(a1)
                 bcs.s   locret_258AC2
                 move.w  (psycrow_cruise_speed).l,d7
                 cmp.w   (psycrow_speed).l,d7
@@ -28,7 +28,7 @@ locret_258AC2:                          ; CODE XREF: psycrow_hit_object+1A   j
                 rts
 ; ---------------------------------------------------------------------------
 psycrow_hit_object_set_psycrow_speed_to_hex2c:  ; CODE XREF: psycrow_hit_object+A   j
-                move.w  #$2C,(psycrow_speed).l ; ','
+                move.w  #ANDY_PSYCROW_HIT_SPEED,(psycrow_speed).l ; ','
                 clr.b   (a1)
                 jsr     (free_obj_vram_a1).l
                 rts

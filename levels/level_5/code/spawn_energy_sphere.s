@@ -5,8 +5,8 @@ spawn_energy_sphere_and_parts:                           ; DATA XREF: anim_spher
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 move.w  OBJ_X_OFFSET(a1),OBJ_X_OFFSET(a5)
                 move.w  OBJ_Y_OFFSET(a1),OBJ_Y_OFFSET(a5)
-                move.b  #$FF,OBJ_FLIP_X_OFFSET(a5)
-                move.b  #$FF,OBJ_FLIP_Y_OFFSET(a5)
+                move.b  #OBJ_FLIP_ON,OBJ_FLIP_X_OFFSET(a5)
+                move.b  #OBJ_FLIP_ON,OBJ_FLIP_Y_OFFSET(a5)
                 jsr     (find_free_obj_slot_ad36).l  ; При отключении не рисует огонь, и нет звука стрельбы
                 bne.s   locret_258E12
                 lea     (object_sphere_parts).l,a6

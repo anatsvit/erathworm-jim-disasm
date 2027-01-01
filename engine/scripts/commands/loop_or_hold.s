@@ -1,7 +1,7 @@
 scmd_04_loop_or_hold:                             ; DATA XREF: ROM:00005988   o
                 addq.l  #1,a2
                 move.b  (a2)+,d3
-                bclr    #7,d3
+                bclr    #SCRIPT_BIT_HOLD,d3
                 beq.s   scmd_04_loop_or_hold_test_is_move_script
                 tst.b   (is_move_script).l
                 bne.s   scmd_04_loop_or_hold_write_hex36_a1_mem

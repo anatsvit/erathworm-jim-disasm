@@ -15,7 +15,7 @@ fire_to_intestinal_boss_test_sound_fx_enable:  ; CODE XREF: fire_to_intestinal_b
                 tst.b   (sound_fx_enable).l
                 beq.s   fire_to_intestinal_boss_call_spawn_hit_effect
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($37).w
+                pea     (GEMS_ID_CHUCK_2).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -24,7 +24,7 @@ fire_to_intestinal_boss_call_spawn_hit_effect:  ; CODE XREF: fire_to_intestinal_
                 jsr     spawn_hit_effect(pc)
                 tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.w   whip_to_intestinal_boss_set_a2_mem_to_hex86
-                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
+                subq.b  #OBJ_HIT_DAMAGE_UNIT,OBJ_HEALTH_OFFSET(a2)
                 move.b  #OBJ_ID_GENERIC,(a2)
                 move.l  #anim_intestinal_boss_hit,OBJ_ANIM_PTR_OFFSET(a2)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a2)

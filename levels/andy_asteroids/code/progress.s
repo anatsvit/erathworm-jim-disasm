@@ -1,13 +1,13 @@
 andy_update_psycrow_progress:                             ; CODE XREF: andy_control_rocket+6   p
                 move.w  (obj_01_tunnel_dist).l,d0
-                subi.w  #$400,d0
+                subi.w  #ANDY_PROGRESS_DIST_BIAS,d0
                 bpl.s   andy_update_psycrow_progress_shift_right_7_d0
-                lsr.w   #7,d0
-                ori.w   #$FE00,d0
+                lsr.w   #ANDY_PROGRESS_SEG_SHIFT,d0
+                ori.w   #ANDY_PROGRESS_SIGN_MASK,d0
                 bra.s   andy_update_psycrow_progress_load_d0_into_d1
 ; ---------------------------------------------------------------------------
 andy_update_psycrow_progress_shift_right_7_d0:  ; CODE XREF: andy_update_psycrow_progress+A   j
-                lsr.w   #7,d0
+                lsr.w   #ANDY_PROGRESS_SEG_SHIFT,d0
 andy_update_psycrow_progress_load_d0_into_d1:  ; CODE XREF: andy_update_psycrow_progress+12   j
                 move.w  d0,d1
                 move.w  (andy_track_seg_passed).l,d0
@@ -21,7 +21,7 @@ andy_update_psycrow_progress_load_d0_into_d1_2:  ; CODE XREF: andy_update_psycro
                 bpl.w   andy_update_psycrow_progress_mulu_hexa0_d0
                 clr.w   d0
 andy_update_psycrow_progress_mulu_hexa0_d0:  ; CODE XREF: andy_update_psycrow_progress+2E   j
-                mulu.w  #$A0,d0
+                mulu.w  #ANDY_PROGRESS_HEIGHT,d0
                 move.w  (andy_track_seg_total).l,d1
                 divu.w  d1,d0
                 move.w  d0,(andy_psycrow_progress_y).l
@@ -35,7 +35,7 @@ andy_update_jim_progress:                             ; CODE XREF: andy_control_
                 bpl.w   andy_update_jim_progress_mulu_hexa0_d0
                 clr.w   d0
 andy_update_jim_progress_mulu_hexa0_d0:  ; CODE XREF: andy_update_jim_progress+C   j
-                mulu.w  #$A0,d0
+                mulu.w  #ANDY_PROGRESS_HEIGHT,d0
                 move.w  (andy_track_seg_total).l,d1
                 divu.w  d1,d0
                 move.w  d0,(andy_jim_progress_y).l

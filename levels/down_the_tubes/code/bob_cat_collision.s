@@ -18,8 +18,8 @@ collision_with_bobcat:                             ; DATA XREF: ROM:00003690   o
                 clr.w   (jim_walking_speed).l
                 clr.b   (jim_walking_direction).l
                 clr.b   (is_jim_jumping).l
-                move.b  #$FF,OBJ_FLIP_X_OFFSET(a1)
-                move.b  #$FF,(is_jim_left_direction).l
+                move.b  #OBJ_FLIP_ON,OBJ_FLIP_X_OFFSET(a1)
+                move.b  #JIM_FACING_LEFT,(is_jim_left_direction).l
                 st      (is_jim_blocked_by_enemy).l ; Bob Cat держит за шею (Down the tubes)
                 rts
 ; ---------------------------------------------------------------------------

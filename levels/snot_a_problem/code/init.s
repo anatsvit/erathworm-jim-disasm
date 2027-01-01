@@ -1,7 +1,7 @@
 snt1_level_init:                             ; DATA XREF: ROM:0025BCEC   o
                 jsr     (snot_init_bungee_round).l
-                move.w  #1,(water_monster_speed_x).l
-                move.w  #$700,(snot_knockback_speed_x).l
+                move.w  #WATER_MONSTER_NORMAL_SPEED_X,(water_monster_speed_x).l
+                move.w  #SNOT_ROUND1_KNOCKBACK_X,(snot_knockback_speed_x).l
                 jsr     (snot_init_palette_cycle).l
                 rts
 ; End of function snt1_level_init
@@ -9,8 +9,8 @@ snt1_level_init:                             ; DATA XREF: ROM:0025BCEC   o
 
 snt2_level_init:                             ; DATA XREF: ROM:0025BD2C   o
                 jsr     (snot_init_bungee_round).l
-                move.w  #1,(water_monster_speed_x).l
-                move.w  #$600,(snot_knockback_speed_x).l
+                move.w  #WATER_MONSTER_NORMAL_SPEED_X,(water_monster_speed_x).l
+                move.w  #SNOT_ROUND2_KNOCKBACK_X,(snot_knockback_speed_x).l
                 jsr     (snot_init_palette_cycle).l
                 rts
 ; End of function snt2_level_init
@@ -18,8 +18,8 @@ snt2_level_init:                             ; DATA XREF: ROM:0025BD2C   o
 
 snt3_level_init:                             ; DATA XREF: ROM:0025BD6C   o
                 jsr     (snot_init_bungee_round).l
-                move.w  #2,(water_monster_speed_x).l
-                move.w  #$580,(snot_knockback_speed_x).l
+                move.w  #WATER_MONSTER_FAST_SPEED_X,(water_monster_speed_x).l
+                move.w  #SNOT_ROUND3_KNOCKBACK_X,(snot_knockback_speed_x).l
                 jsr     (snot_init_palette_cycle).l
                 rts
 ; End of function snt3_level_init
@@ -41,8 +41,8 @@ snot_init_bungee_round:                             ; CODE XREF: snt1_level_init
                                         ; snt2_level_init   p ...
                 clr.b   (camera_disable_value).l
                 move.b  #1,(snot_level_intro_delay).l
-                move.w  #$170,(camera_anchor_y).l
-                move.w  #$FFFF,(ropejump_swing_pos).l
+                move.w  #SNOT_INITIAL_ANCHOR_Y,(camera_anchor_y).l
+                move.w  #ROPE_SWING_RESET,(ropejump_swing_pos).l
                 st      (is_jim_ropejumper).l
                 clr.l   (dword_FFFCDA).l
                 lea     (jim_obj_id).l,a1
@@ -58,9 +58,9 @@ snot_init_bungee_round:                             ; CODE XREF: snt1_level_init
                 bne.w   snot_init_bungee_round_allocate_vram
                 lea     (object_jim_bungee_health_bar).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$98,OBJ_X_OFFSET(a5)
-                move.w  #$148,OBJ_Y_OFFSET(a5)
-                move.b  #$A,(jim_bungee_health_shown).l
+                move.w  #BUNGEE_JIM_BAR_X,OBJ_X_OFFSET(a5)
+                move.w  #BUNGEE_BAR_Y,OBJ_Y_OFFSET(a5)
+                move.b  #BUNGEE_BAR_INITIAL,(jim_bungee_health_shown).l
                 jsr     find_free_obj_slot_ad66(pc)
                 bne.w   snot_init_bungee_round_allocate_vram
                 lea     (object_snot_rope).l,a6
@@ -69,10 +69,10 @@ snot_init_bungee_round:                             ; CODE XREF: snt1_level_init
                 bne.w   snot_init_bungee_round_allocate_vram
                 lea     (object_snot_rope).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.b  #$FF,OBJ_FLIP_Y_OFFSET(a5)
+                move.b  #OBJ_FLIP_ON,OBJ_FLIP_Y_OFFSET(a5)
                 st      (byte_FFFD6B).l
                 move.b  #2,(snot_intro_bungee_phase).l
-                move.w  #$FF,(snot_state).l
+                move.w  #SNOT_STATE_RESET,(snot_state).l
                 move.b  #0,(snot_state_request).l
                 clr.w   (snot_bump_cooldown).l
                 clr.b   (snot_hits_count).l
@@ -82,19 +82,19 @@ snot_init_bungee_round:                             ; CODE XREF: snt1_level_init
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
                 move.l  a5,(snot_obj_ptr).l
                 clr.b   (is_snot_defeated).l
-                move.w  #$178,OBJ_X_OFFSET(a5)
-                move.w  #$179,OBJ_Y_OFFSET(a5)
+                move.w  #SNOT_SPAWN_X,OBJ_X_OFFSET(a5)
+                move.w  #SNOT_SPAWN_Y,OBJ_Y_OFFSET(a5)
                 move.w  #$80,(word_FFFCE8).l
-                move.w  #$180,(snot_spring_base_y).l
+                move.w  #SNOT_SPRING_INITIAL_Y,(snot_spring_base_y).l
                 clr.w   (word_FFFCEC).l
                 clr.w   (word_FFFCEE).l
-                move.b  #$A,(snot_bungee_health_shown).l
+                move.b  #BUNGEE_BAR_INITIAL,(snot_bungee_health_shown).l
                 jsr     find_free_obj_slot_ad66(pc)
                 bne.w   snot_init_bungee_round_allocate_vram
                 lea     (object_snot_bungee_health_bar).l,a6
                 jsr     load_sprite_struct(pc) ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$1A8,OBJ_X_OFFSET(a5)
-                move.w  #$148,OBJ_Y_OFFSET(a5)
+                move.w  #BUNGEE_SNOT_BAR_X,OBJ_X_OFFSET(a5)
+                move.w  #BUNGEE_BAR_Y,OBJ_Y_OFFSET(a5)
 snot_init_bungee_round_allocate_vram:   ; CODE XREF: snot_init_bungee_round+60   j
                                         ; snot_init_bungee_round+86   j ...
                 jsr     (alloc_missing_obj_vram).l

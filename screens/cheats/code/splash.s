@@ -33,13 +33,13 @@ show_cheat_menu_splash:                             ; CODE XREF: cheat_code:chea
                 tst.b   (sound_fx_enable).l
                 beq.s   show_cheat_menu_splash_set_d0_to_hexb4
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($25).w
+                pea     (GEMS_ID_CHEATER).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 show_cheat_menu_splash_set_d0_to_hexb4:  ; CODE XREF: show_cheat_menu_splash+98   j
-                move.w  #$B4,d0
+                move.w  #CHEAT_SPLASH_WAIT_FRAMES,d0
                 bsr.w   wait_frames_skippable
                 bsr.w   fade_palettes_to_black
                 rts

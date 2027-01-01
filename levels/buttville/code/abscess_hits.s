@@ -14,7 +14,7 @@ fire_to_queen_abscess_set_a2_mem_to_hex86:  ; CODE XREF: fire_to_queen_abscess+A
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_2557EA
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($38).w
+                pea     (GEMS_ID_SNOT_2).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

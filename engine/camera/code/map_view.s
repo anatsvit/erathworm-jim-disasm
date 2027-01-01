@@ -32,30 +32,30 @@ locret_246D8E:                          ; CODE XREF: handle_map_view_mode+34   j
 handle_map_view_mode_test_is_jim_move_right:  ; CODE XREF: handle_map_view_mode+10   j
                 tst.b   (is_jim_move_right).l
                 beq.w   handle_map_view_mode_test_is_jim_move_left
-                cmpi.w  #$130,(jim_collider_x).l
+                cmpi.w  #MAP_VIEW_RIGHT_X,(jim_collider_x).l
                 bcc.w   handle_map_view_mode_test_is_jim_move_left
-                addi.w  #$10,(jim_collider_x).l
+                addi.w  #MAP_VIEW_STEP,(jim_collider_x).l
 handle_map_view_mode_test_is_jim_move_left:  ; CODE XREF: handle_map_view_mode+84   j
                                         ; handle_map_view_mode+90   j
                 tst.b   (is_jim_move_left).l
                 beq.w   handle_map_view_mode_test_is_jim_upping
-                cmpi.w  #$10,(jim_collider_x).l
+                cmpi.w  #MAP_VIEW_LEFT_X,(jim_collider_x).l
                 bcs.w   handle_map_view_mode_test_is_jim_upping
-                subi.w  #$10,(jim_collider_x).l
+                subi.w  #MAP_VIEW_STEP,(jim_collider_x).l
 handle_map_view_mode_test_is_jim_upping:  ; CODE XREF: handle_map_view_mode+A2   j
                                         ; handle_map_view_mode+AE   j
                 tst.b   (is_jim_upping).l
                 beq.w   handle_map_view_mode_test_is_jim_downing
-                cmpi.w  #$10,(jim_collider_y).l
+                cmpi.w  #MAP_VIEW_TOP_Y,(jim_collider_y).l
                 bcs.w   handle_map_view_mode_test_is_jim_downing
-                subi.w  #$10,(jim_collider_y).l
+                subi.w  #MAP_VIEW_STEP,(jim_collider_y).l
 handle_map_view_mode_test_is_jim_downing:  ; CODE XREF: handle_map_view_mode+C0   j
                                         ; handle_map_view_mode+CC   j
                 tst.b   (is_jim_downing).l
                 beq.w   locret_246E08
-                cmpi.w  #$1E0,(jim_collider_y).l
+                cmpi.w  #MAP_VIEW_BOTTOM_Y,(jim_collider_y).l
                 bcc.w   locret_246E08
-                addi.w  #$10,(jim_collider_y).l
+                addi.w  #MAP_VIEW_STEP,(jim_collider_y).l
 locret_246E08:                          ; CODE XREF: handle_map_view_mode+DE   j
                                         ; handle_map_view_mode+EA   j
                 rts

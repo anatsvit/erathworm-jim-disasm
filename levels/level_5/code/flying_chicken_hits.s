@@ -10,7 +10,7 @@ fire_to_chicken_fly_boss_compare_ammo_adding_buffer_with_hexa:  ; CODE XREF: fir
                 bcc.s   chicken_fly_boss_choose_egg_or_bomb
                 cmpi.l  #AMMO_DROP_THRESHOLD_ASCII,(bullets_count).l
                 bcc.s   chicken_fly_boss_choose_egg_or_bomb
-                move.b  #$53,d0 ; 'S'
+                move.b  #OBJ_ID_GUN,d0 ; 'S'
                 jsr     (find_obj_slot_by_id).l
                 beq.s   chicken_fly_boss_choose_egg_or_bomb
                 jsr     (find_free_obj_slot_ad66).l
@@ -47,10 +47,10 @@ fire_to_chicken_fly_boss_set_chicken_fly_boss_invul_timer_to_hex3c:  ; CODE XREF
                 move.b  #CHICKEN_FLY_INVUL,(chicken_fly_boss_invul_timer).l ; '<'
                 tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   fire_to_chicken_fly_boss_set_chicken_fly_boss_death_timer_to_hex25
-                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
+                subq.b  #OBJ_HIT_DAMAGE_UNIT,OBJ_HEALTH_OFFSET(a2)
                 move.l  #byte_1A4CC0,OBJ_MOVE_PTR_OFFSET(a2)
                 clr.b   OBJ_MOVE_DELAY_OFFSET(a2)
-                move.b  #$12,(chicken_boss_anim_id).l
+                move.b  #CHICKEN_ANIM_FLY_HIT,(chicken_boss_anim_id).l
                 rts
 ; ---------------------------------------------------------------------------
 fire_to_chicken_fly_boss_set_chicken_fly_boss_death_timer_to_hex25:  ; CODE XREF: fire_to_chicken_fly_boss+AA   j
@@ -60,7 +60,7 @@ fire_to_chicken_fly_boss_set_chicken_fly_boss_death_timer_to_hex25:  ; CODE XREF
                 tst.b   (sound_fx_enable).l
                 beq.s   fire_to_chicken_fly_boss_address_of_chicken_boss_pose_01
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($23).w
+                pea     (GEMS_ID_RUMBLE).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

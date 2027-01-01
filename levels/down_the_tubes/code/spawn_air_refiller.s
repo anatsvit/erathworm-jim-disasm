@@ -1,17 +1,17 @@
 spawn_air_refiller_99_sec:                             ; DATA XREF: ROM:0000553C   o
-                move.b  #99,(air_refiller_seconds).l ; 'c'
+                move.b  #AIR_REFILL_MAX,(air_refiller_seconds).l ; 'c'
                 bra.s   spawn_air_refiller_main
 ; ---------------------------------------------------------------------------
 spawn_air_refiller_60_sec:                             ; DATA XREF: ROM:00005538   o
-                move.b  #60,(air_refiller_seconds).l ; '<'
+                move.b  #AIR_REFILL_LONG,(air_refiller_seconds).l ; '<'
                 bra.s   spawn_air_refiller_main
 ; ---------------------------------------------------------------------------
 spawn_air_refiller_40_sec:                             ; DATA XREF: ROM:00005534   o
-                move.b  #40,(air_refiller_seconds).l ; '('
+                move.b  #AIR_REFILL_MEDIUM,(air_refiller_seconds).l ; '('
                 bra.s   spawn_air_refiller_main
 ; ---------------------------------------------------------------------------
 spawn_air_refiller_30_sec:                             ; DATA XREF: ROM:00005530   o
-                move.b  #30,(air_refiller_seconds).l
+                move.b  #AIR_REFILL_SHORT,(air_refiller_seconds).l
 spawn_air_refiller_main:                             ; CODE XREF: spawn_air_refiller_99_sec+8   j
                                         ; spawn_air_refiller_99_sec+12   j ...
                 bsr.w   find_free_obj_slot_ad1e

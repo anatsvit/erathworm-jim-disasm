@@ -6,7 +6,7 @@ run_title_and_options_menu_call_fill_palettes_black:  ; CODE XREF: run_title_and
                 tst.b   (music_enable).l
                 beq.s   run_title_and_options_menu_set_vdp_ctrl_to_hex8b00
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     (5).w
+                pea     (GEMS_ID_NJ_CITY).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -37,7 +37,7 @@ run_title_and_options_menu_clear_menu_selected_item:  ; CODE XREF: run_title_and
                 tst.b   (sound_fx_enable).l
                 beq.s   run_title_and_options_menu_set_options_page_to_0
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($28).w
+                pea     (GEMS_ID_EJIM_TITLE).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

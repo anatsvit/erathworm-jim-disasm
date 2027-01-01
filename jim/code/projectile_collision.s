@@ -7,7 +7,7 @@ jim_projectile_collision_test_a1_mem:   ; CODE XREF: jim_projectile_collision+12
                 beq.w   jim_projectile_collision_add_hex56_a1
                 cmpi.b  #OBJ_ID_JIM,(a1)
                 bcc.w   jim_projectile_collision_add_hex56_a1
-                cmpi.b  #$7A,(a1) ; 'z'
+                cmpi.b  #OBJ_COLLISION_ID_SPLIT,(a1) ; 'z'
                 bcs.w   jim_projectile_collision_add_hex56_a1
                 tst.l   OBJ_FRAME_PTR_OFFSET(a1)
                 beq.w   jim_projectile_collision_add_hex56_a1
@@ -85,7 +85,7 @@ jim_projectile_collision_add_4_a2_mem_d3_2:  ; CODE XREF: jim_projectile_collisi
                 move.l  a0,d4
                 cmpi.b  #OBJ_ID_JIM,(a1)
                 bcc.w   jim_projectile_collision_add_hex56_a1
-                cmpi.b  #$7A,(a1) ; 'z'
+                cmpi.b  #OBJ_COLLISION_ID_SPLIT,(a1) ; 'z'
                 bcs.w   jim_projectile_collision_add_hex56_a1
 jim_projectile_collision_add_hex56_a2:  ; CODE XREF: jim_projectile_collision+3E   j
                                         ; jim_projectile_collision+46   j ...

@@ -14,15 +14,15 @@ prefill_level_view:                             ; CODE XREF: game_main+13C   p
                 clr.b   (sound_fx_enable).l
                 st      (is_map_prescrolling).l
                 clr.b   (camera_freeze_timer).l
-                move.w  #$16,d4
+                move.w  #MAP_PREFILL_DBF,d4
 prefill_level_view_push_d4:             ; CODE XREF: prefill_level_view+A0   j
                 move.w  d4,-(sp)
-                move.w  #$10,d1
+                move.w  #MAP_BLOCK_PIXELS,d1
                 move.w  (view_map_x).l,d0
                 add.w   (scroll_debt_x).l,d0
                 add.w   d1,d0
                 move.w  (map_width_x16).l,d7
-                subi.w  #$161,d7
+                subi.w  #CAMERA_RIGHT_SUB,d7
                 cmp.w   d7,d0
                 bcc.w   prefill_level_view_pop_d4
                 sub.w   d1,(jim_collider_x).l
@@ -38,14 +38,14 @@ prefill_level_view_push_d4:             ; CODE XREF: prefill_level_view+A0   j
 prefill_level_view_pop_d4:              ; CODE XREF: prefill_level_view+6A   j
                 move.w  (sp)+,d4
                 dbf     d4,prefill_level_view_push_d4
-                move.w  #$16,d4
+                move.w  #MAP_PREFILL_DBF,d4
 prefill_level_view_push_d4_2:           ; CODE XREF: prefill_level_view+100   j
                 move.w  d4,-(sp)
                 bsr.w   update_jim_world_pos
                 addq.b  #1,(frame_counter).l
-                move.w  #$10,d1
+                move.w  #MAP_BLOCK_PIXELS,d1
                 move.w  (view_map_x).l,d0
-                cmpi.w  #$11,d0
+                cmpi.w  #CAMERA_MIN_VIEW,d0
                 bcs.w   prefill_level_view_pop_d4_2
                 add.w   (scroll_debt_x).l,d0
                 add.w   d1,d0
@@ -70,14 +70,14 @@ draw_view_map_direct:                             ; CODE XREF: prefill_level_vie
                                         ; prefill_level_view+10   j ...
                 move.w  (view_map_y).l,d1
                 lsr.w   #3,d1
-                andi.w  #$1F,d1
+                andi.w  #MAP_TILE_Y_MASK,d1
                 add.w   d1,d1
                 add.w   d1,d1
                 lea     (map_row_vram_cmd).l,a3
                 adda.w  d1,a3
                 move.w  (view_map_x).l,d1
                 lsr.w   #2,d1
-                andi.w  #$7E,d1 ; '~'
+                andi.w  #MAP_TILE_X_BYTE_MASK,d1 ; '~'
                 move.w  d1,d5
                 lea     (level_map_pointers).l,a0
                 move.w  (view_map_y).l,d6
@@ -90,13 +90,13 @@ draw_view_map_direct:                             ; CODE XREF: prefill_level_vie
                 adda.w  d0,a0
                 lea     (VDP_DATA).l,a1
                 movea.l (level_pointer).l,a2
-                move.w  #$F,d2
+                move.w  #MAP_COLUMN_DBF,d2
 prefill_level_view_push_a0:             ; CODE XREF: prefill_level_view+1E6   j
                 move.l  a0,-(sp)
                 movem.w d1-d2/d5,-(sp)
                 move.l  (a3)+,d6
                 move.l  (a3)+,d7
-                move.w  #$16,d3
+                move.w  #MAP_ROW_DBF,d3
 prefill_level_view_load_a0_mem_into_d4:  ; CODE XREF: prefill_level_view+1D6   j
                 move.w  (a0)+,d4
                 move.l  d6,d2
@@ -105,28 +105,28 @@ prefill_level_view_load_a0_mem_into_d4:  ; CODE XREF: prefill_level_view+1D6   j
                 move.l  d2,(VDP_CTRL).l
                 move.w  (a2,d4.w),(a1)
                 addq.w  #2,d1
-                andi.w  #$7E,d1 ; '~'
+                andi.w  #MAP_TILE_X_BYTE_MASK,d1 ; '~'
                 move.l  d6,d2
                 or.w    d1,d2
                 swap    d2
                 move.l  d2,(VDP_CTRL).l
-                move.w  2(a2,d4.w),(a1)
+                move.w  BLOCK_TILE_TOP_RIGHT(a2,d4.w),(a1)
                 addq.w  #2,d1
-                andi.w  #$7E,d1 ; '~'
+                andi.w  #MAP_TILE_X_BYTE_MASK,d1 ; '~'
                 move.l  d7,d2
                 or.w    d5,d2
                 swap    d2
                 move.l  d2,(VDP_CTRL).l
-                move.w  4(a2,d4.w),(a1)
+                move.w  BLOCK_TILE_BOTTOM_LEFT(a2,d4.w),(a1)
                 addq.w  #2,d5
-                andi.w  #$7E,d5 ; '~'
+                andi.w  #MAP_TILE_X_BYTE_MASK,d5 ; '~'
                 move.l  d7,d2
                 or.w    d5,d2
                 swap    d2
                 move.l  d2,(VDP_CTRL).l
-                move.w  6(a2,d4.w),(a1)
+                move.w  BLOCK_TILE_BOTTOM_RIGHT(a2,d4.w),(a1)
                 addq.w  #2,d5
-                andi.w  #$7E,d5 ; '~'
+                andi.w  #MAP_TILE_X_BYTE_MASK,d5 ; '~'
                 dbf     d3,prefill_level_view_load_a0_mem_into_d4
                 movem.w (sp)+,d1-d2/d5
                 movea.l (sp)+,a0

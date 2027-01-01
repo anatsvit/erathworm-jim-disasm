@@ -4,7 +4,7 @@ bounce_intestinal_ball_on_slope:
                 move.b  8(a1),d7
                 move.b  (a5,d7.w),d6
                 bmi.s   bounce_intestinal_ball_on_slope_set_9_a1_mem_to_hexff
-                move.b  #0,OBJ_FLIP_X_OFFSET(a1)
+                move.b  #OBJ_FLIP_OFF,OBJ_FLIP_X_OFFSET(a1)
                 move.b  #$A,d7
                 sub.b   d6,d7
                 neg.b   d7
@@ -16,7 +16,7 @@ bounce_intestinal_ball_on_slope:
                 rts
 ; ---------------------------------------------------------------------------
 bounce_intestinal_ball_on_slope_set_9_a1_mem_to_hexff:  ; CODE XREF: bounce_intestinal_ball_on_slope+E   j
-                move.b  #$FF,OBJ_FLIP_X_OFFSET(a1)
+                move.b  #OBJ_FLIP_ON,OBJ_FLIP_X_OFFSET(a1)
                 neg.b   d6
                 move.b  #$A,d7
                 sub.b   d6,d7

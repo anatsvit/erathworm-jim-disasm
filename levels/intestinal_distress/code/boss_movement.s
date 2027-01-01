@@ -22,8 +22,8 @@ locret_1A4700:                          ; CODE XREF: intestinal_boss_force_left_
 
 intestinal_boss_randomize_x_speed:                           ; DATA XREF: ROM:001A46A2   o
                 jsr     (random_function).l
-                andi.w  #$3FF,d7
-                addi.w  #$180,d7
+                andi.w  #RANDOM_10BIT_MASK,d7
+                addi.w  #INTESTINAL_BOSS_SPEED_BASE,d7
                 tst.b   OBJ_FLIP_X_OFFSET(a1)
                 beq.s   intestinal_boss_randomize_x_speed_write_hex18_a1_mem
                 neg.w   d7

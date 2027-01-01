@@ -1,9 +1,9 @@
 collision_with_spring_platform:                             ; DATA XREF: ROM:00003740   o
                                         ; ROM:00003744   o
-                cmpi.b  #$E,(pete_state).l
+                cmpi.b  #PETE_STATE_CARRY_JIM,(pete_state).l
                 beq.w   collision_with_diamond_set_skip_platform_landing
                 move.b  OBJ_FLAGS_OFFSET(a1),d0
-                btst    #4,d0
+                btst    #OBJ_FLAG_BIT_INTERACTION,d0
                 beq.w   collision_with_diamond_set_skip_platform_landing
                 move.w  (jim_collider_y).l,d7
                 move.w  OBJ_Y_OFFSET(a1),d5
@@ -15,8 +15,8 @@ collision_with_spring_platform:                             ; DATA XREF: ROM:000
                 sub.w   d7,d5
                 tst.w   (jim_y_speed).l
                 bmi.w   collision_with_diamond_test_d5
-                addi.w  #$A,d5
-                cmpi.w  #$32,d5 ; '2'
+                addi.w  #SPRING_JIM_Y_BIAS,d5
+                cmpi.w  #SPRING_JIM_Y_RANGE,d5 ; '2'
                 bcc.w   collision_with_diamond_set_skip_platform_landing
                 move.w  d6,(jim_collider_y).l
                 tst.w   (jim_y_speed).l

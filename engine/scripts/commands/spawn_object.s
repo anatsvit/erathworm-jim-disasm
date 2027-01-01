@@ -2,13 +2,13 @@ scmd_0B_spawn_obj:                             ; DATA XREF: ROM:000059A4   o
                 addq.l  #1,a2
                 move.b  (a2)+,d0
                 beq.w   scmd_0b_spawn_obj_call_find_free_obj_slot_ad06
-                cmpi.b  #1,d0
+                cmpi.b  #SCRIPT_SPAWN_POOL_AD36,d0
                 beq.w   scmd_0b_spawn_obj_call_find_free_obj_slot_ad36
-                cmpi.b  #2,d0
+                cmpi.b  #SCRIPT_SPAWN_POOL_AD66,d0
                 beq.w   scmd_0b_spawn_obj_call_find_free_obj_slot_ad66
-                cmpi.b  #3,d0
+                cmpi.b  #SCRIPT_SPAWN_POOL_AD96,d0
                 beq.w   scmd_0b_spawn_obj_call_find_free_obj_slot_ad96
-                cmpi.b  #4,d0
+                cmpi.b  #SCRIPT_SPAWN_JIM_SLOT,d0
                 beq.s   scmd_0b_spawn_obj_test_jim_obj_id
                 bra.w   scmd_0b_spawn_obj_add_hexe_a2
 ; ---------------------------------------------------------------------------
@@ -70,6 +70,6 @@ locret_249740:                          ; CODE XREF: scmd_0B_spawn_obj+A6   j
 ; ---------------------------------------------------------------------------
 scmd_0b_spawn_obj_add_hexe_a2:          ; CODE XREF: scmd_0B_spawn_obj+26   j
                                         ; scmd_0B_spawn_obj+30   j ...
-                adda.l  #$E,a2
+                adda.l  #SCRIPT_SPAWN_SKIP_BYTES,a2
                 rts
 ; End of function scmd_0B_spawn_obj

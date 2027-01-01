@@ -18,13 +18,13 @@ collision_with_diamond_test_jim_y_speed:  ; CODE XREF: collision_with_diamond+31
 ; ---------------------------------------------------------------------------
 collision_with_diamond_set_is_wall_up:  ; CODE XREF: collision_with_diamond+324   j
                 st      (is_wall_up).l
-                cmpi.b  #1,(cow_scene_state).l
+                cmpi.b  #COW_SCENE_CAMERA_LOCK,(cow_scene_state).l
                 bne.s   locret_253A84
                 tst.b   OBJ_HEALTH_OFFSET(a1)
                 bne.s   collision_with_diamond_sub_1_1_a1_mem
-                move.w  #$FD00,OBJ_SPEED_Y_OFFSET(a1)
+                move.w  #FRIDGE_HIT_SPEED_Y,OBJ_SPEED_Y_OFFSET(a1)
                 bset    #OBJ_FLAG_BIT_GRAVITY,OBJ_FLAGS_OFFSET(a1)
-                move.b  #2,(cow_scene_state).l
+                move.b  #COW_SCENE_FRIDGE_RELEASE,(cow_scene_state).l
                 bra.s   locret_253A84
 ; ---------------------------------------------------------------------------
 collision_with_diamond_sub_1_1_a1_mem:  ; CODE XREF: collision_with_diamond+362   j

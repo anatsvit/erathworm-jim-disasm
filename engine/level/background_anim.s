@@ -7,7 +7,7 @@ background_anim:                        ; CODE XREF: game_main+17E   p
                 bne.w   locret_24AC2A
                 cmpi.b  #DEMO_RECORD,(demo_mode).l
                 beq.w   locret_24AC2A
-                btst    #0,(frame_counter).l
+                btst    #FRAME_PARITY_BIT,(frame_counter).l
                 bne.w   locret_24AC2A
 background_anim_load_bg_anim_data_ptr_into_a0:  ; CODE XREF: lvl5_lab_level_init   p
                                         ; lvl5_lab_level_init+4   p ...
@@ -33,7 +33,7 @@ background_anim_write_bg_anim_offset:   ; CODE XREF: background_anim+44   j
                 ori     #$700,sr
                 move.w  #Z80_BUS_CMD_REQUEST,(IO_Z80BUS).l
 background_anim_loop_test_bit_0_in_io_z80bus:  ; CODE XREF: background_anim+6E   j
-                btst    #0,(IO_Z80BUS).l
+                btst    #Z80_BUS_STATUS_BIT,(IO_Z80BUS).l
                 bne.s   background_anim_loop_test_bit_0_in_io_z80bus
                 jsr     (z80_bus_grab).l ; Захватить шины z80
                 move    (sp)+,sr

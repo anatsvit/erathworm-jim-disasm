@@ -6,7 +6,7 @@ whip_to_escalator_lever:                             ; DATA XREF: ROM:00003920  
                 tst.b   (sound_fx_enable).l
                 beq.s   fire_to_lever_use_anim_lever_toggle
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($32).w
+                pea     (GEMS_ID_LEVER).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -27,7 +27,7 @@ whip_to_escalator_activated_lever:                             ; DATA XREF: ROM:
                 tst.b   (sound_fx_enable).l
                 beq.s   fire_to_activated_lever_use_anim_lever_toggle
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($32).w
+                pea     (GEMS_ID_LEVER).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

@@ -11,7 +11,7 @@ pete_level_scroll_write_pete_bg_hscroll_fast:  ; CODE XREF: pete_level_scroll+12
                 move.w  (pete_bg_hscroll_medium).l,d1
                 addq.w  #1,d1
                 move.b  (frame_counter).l,d7
-                andi.b  #3,d7
+                andi.b  #FRAME_MOD_4_MASK,d7
                 bne.s   pete_level_scroll_write_pete_bg_hscroll_medium
                 addq.w  #1,d1
 pete_level_scroll_write_pete_bg_hscroll_medium:  ; CODE XREF: pete_level_scroll+32   j
@@ -20,7 +20,7 @@ pete_level_scroll_write_pete_bg_hscroll_medium:  ; CODE XREF: pete_level_scroll+
                 move.w  (pete_bg_hscroll_slow).l,d2
                 addq.w  #1,d2
                 move.b  (frame_counter).l,d7
-                andi.b  #7,d7
+                andi.b  #FRAME_MOD_8_MASK,d7
                 bne.s   pete_level_scroll_write_pete_bg_hscroll_slow
                 addq.w  #1,d2
 pete_level_scroll_write_pete_bg_hscroll_slow:  ; CODE XREF: pete_level_scroll+52   j
@@ -29,7 +29,7 @@ pete_level_scroll_write_pete_bg_hscroll_slow:  ; CODE XREF: pete_level_scroll+52
                 move.w  (pete_bg_hscroll_slowest).l,d3
                 addq.w  #1,d3
                 move.b  (frame_counter).l,d7
-                andi.b  #$F,d7
+                andi.b  #FRAME_MOD_16_MASK,d7
                 bne.s   pete_level_scroll_write_pete_bg_hscroll_slowest
                 addq.w  #1,d3
 pete_level_scroll_write_pete_bg_hscroll_slowest:  ; CODE XREF: pete_level_scroll+72   j

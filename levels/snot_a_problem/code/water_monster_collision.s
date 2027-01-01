@@ -12,7 +12,7 @@ collision_with_water_monster:                             ; DATA XREF: ROM:00003
                 tst.b   (sound_fx_enable).l
                 beq.s   collision_with_water_monster_set_is_jim_blocked_by_enemy
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($6F).w
+                pea     (GEMS_ID_JIM_AAAH).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -25,8 +25,8 @@ collision_with_water_monster_set_is_jim_blocked_by_enemy:  ; CODE XREF: collisio
                 clr.b   (jim_obj_script_delay).l
                 move.b  #$40,(jim_obj_flags).l ; '@'
                 move.l  #HP_ZERO_ASCII,(jim_health).l
-                move.w  #$F500,(jim_y_speed).l
-                move.w  #$FA00,(jim_delta_x_speed).l
+                move.w  #WATER_MONSTER_JIM_SPEED_Y,(jim_y_speed).l
+                move.w  #WATER_MONSTER_JIM_SPEED_X,(jim_delta_x_speed).l
                 jsr     (find_free_obj_slot_ad66).l
                 bne.s   collision_with_water_monster_write_camera_target_x
                 lea     (object_jim_legs).l,a6

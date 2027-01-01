@@ -16,11 +16,11 @@ load_darkness_section:                             ; CODE XREF: darkness_next_se
                 nop
                 move.w  LEVEL_CFG_CAMERA_X(a6),(view_map_x).l
                 move.w  LEVEL_CFG_JIM_X(a6),(jim_collider_x).l
-                move.w  #$B0,(camera_anchor_x).l
+                move.w  #CAMERA_DEFAULT_ANCHOR_X,(camera_anchor_x).l
                 move.w  LEVEL_CFG_CAMERA_Y(a6),(camera_y).l
                 move.w  LEVEL_CFG_CAMERA_Y(a6),(view_map_y).l
                 move.w  LEVEL_CFG_JIM_Y(a6),(jim_collider_y).l
-                move.w  #$190,(camera_anchor_y).l
+                move.w  #CAMERA_DEFAULT_ANCHOR_Y,(camera_anchor_y).l
                 jsr     (update_jim_world_pos).l
                 move.b  LEVEL_CFG_PLANE_B(a6),(level_map_on_plane_b).l
                 tst.l   LEVEL_CFG_MAP_RNC(a6)

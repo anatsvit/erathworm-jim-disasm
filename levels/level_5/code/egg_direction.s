@@ -6,22 +6,22 @@ set_egg_anim_by_direction:                             ; DATA XREF: ROM:object_c
                 beq.s   egg_rocket_check_vertical_motion
                 tst.b   OBJ_DELTA_X_OFFSET(a1)
                 bmi.s   egg_rocket_set_left_bit
-                bset    #0,d7
+                bset    #EGG_DIR_BIT_RIGHT,d7
                 bra.s   egg_rocket_check_vertical_motion
 ; ---------------------------------------------------------------------------
 egg_rocket_set_left_bit:                             ; CODE XREF: set_egg_anim_by_direction+16   j
-                bset    #1,d7
+                bset    #EGG_DIR_BIT_LEFT,d7
 egg_rocket_check_vertical_motion:                             ; CODE XREF: set_egg_anim_by_direction+10   j
                                         ; set_egg_anim_by_direction+1C   j
                 tst.b   OBJ_DELTA_Y_OFFSET(a1)
                 beq.s   egg_rocket_select_anim
                 tst.b   OBJ_DELTA_Y_OFFSET(a1)
                 bmi.s   egg_rocket_set_up_bit
-                bset    #3,d7
+                bset    #EGG_DIR_BIT_DOWN,d7
                 bra.s   egg_rocket_select_anim
 ; ---------------------------------------------------------------------------
 egg_rocket_set_up_bit:                             ; CODE XREF: set_egg_anim_by_direction+2C   j
-                bset    #2,d7
+                bset    #EGG_DIR_BIT_UP,d7
 egg_rocket_select_anim:                             ; CODE XREF: set_egg_anim_by_direction+26   j
                                         ; set_egg_anim_by_direction+32   j
                 lea     (egg_rocket_direction_anims).l,a5

@@ -23,7 +23,7 @@ whip_to_prize_faucet:                             ; DATA XREF: ROM:00003934   o
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_2555BA
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($64).w
+                pea     (GEMS_ID_JIM_AMMO).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -45,11 +45,11 @@ prize_faucet_create_daemon:                             ; CODE XREF: whip_to_pri
                 move.w  OBJ_Y_OFFSET(a2),d7
                 addi.w  #$30,d7 ; '0'
                 move.w  d7,OBJ_Y_OFFSET(a5)
-                move.b  #$A,(palette2_index).l
+                move.b  #PAL2_DAEMON_FAUCET,(palette2_index).l
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_25561E
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($5A).w
+                pea     (GEMS_ID_JIM_HEY).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

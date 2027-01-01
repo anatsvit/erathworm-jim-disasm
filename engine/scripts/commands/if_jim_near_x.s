@@ -2,9 +2,9 @@ scmd_13_if_jim_near_x:                             ; DATA XREF: ROM:000059C4   o
                 addq.l  #1,a2
                 clr.w   d0
                 move.b  (a2)+,d0
-                cmpi.b  #$FF,d0
+                cmpi.b  #SCRIPT_NEAR_FULL_WIDTH_CODE,d0
                 bne.s   scmd_13_if_jim_near_x_load_jim_x_into_d3
-                move.w  #$140,d0
+                move.w  #SCRIPT_NEAR_FULL_WIDTH_X,d0
 scmd_13_if_jim_near_x_load_jim_x_into_d3:  ; CODE XREF: scmd_13_if_jim_near_x+A   j
                 move.w  (jim_x).l,d3
                 sub.w   OBJ_X_OFFSET(a1),d3

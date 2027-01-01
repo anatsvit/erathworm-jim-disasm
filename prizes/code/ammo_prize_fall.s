@@ -15,7 +15,7 @@ ammo_prize_fall:                             ; CODE XREF: update_bucket_boss   p
                 move.b  #1,OBJ_FLAGS_OFFSET(a5)
                 move.w  OBJ_X_OFFSET(a1),d7
                 addi.w  #$28,d7 ; '('
-                cmpi.b  #0,OBJ_FLIP_X_OFFSET(a1)
+                cmpi.b  #OBJ_FLIP_OFF,OBJ_FLIP_X_OFFSET(a1)
                 beq.s   ammo_prize_fall_write_2_a5_mem
                 subi.w  #$50,d7 ; 'P'
 ammo_prize_fall_write_2_a5_mem:         ; CODE XREF: ammo_prize_fall+56   j

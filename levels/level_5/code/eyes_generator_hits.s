@@ -1,12 +1,12 @@
 fire_to_automatic_eyes_generator:                             ; DATA XREF: ROM:000038EC   o
                 move.b  (frame_counter).l,d7
-                andi.b  #7,d7
+                andi.b  #FRAME_MOD_8_MASK,d7
                 bne.s   locret_253FF8
                 jsr     (spawn_hit_effect).l
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_253FF8
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($3F).w
+                pea     (GEMS_ID_RICOCHET).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

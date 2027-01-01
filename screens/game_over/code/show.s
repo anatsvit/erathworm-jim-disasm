@@ -22,7 +22,7 @@ game_over_screen:                             ; CODE XREF: handle_jim_death_and_
                 tst.b   (music_enable).l
                 beq.s   restore_respawn_point_address_of_game_over_palette
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($11).w                     ; Game over music (on Game over screen)
+                pea     (GEMS_ID_GAME_OVER).w                     ; Game over music (on Game over screen)
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -35,7 +35,7 @@ restore_respawn_point_address_of_game_over_palette:  ; CODE XREF: restore_respaw
                 tst.b   (sound_fx_enable).l
                 beq.s   restore_respawn_point_set_d4_to_hexef
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($5D).w
+                pea     (GEMS_ID_JIM_SWEARS).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

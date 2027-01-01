@@ -2,9 +2,9 @@ fill_palettes_white:                    ; CODE XREF: script_fill_palettes_white 
                                         ; record_demo_input_frame+10E   p ...
                 move.w  d0,-(sp)
                 move.l  #VDP_CRAM_WRITE_0,(VDP_CTRL).l
-                move.w  #$3F,d0 ; '?'
+                move.w  #CRAM_ALL_DBF,d0 ; '?'
 fill_palettes_white_loop_set_vdp_data_to_eee:  ; CODE XREF: fill_palettes_white+18   j
-                move.w  #$EEE,(VDP_DATA).l
+                move.w  #CRAM_WHITE,(VDP_DATA).l
                 dbf     d0,fill_palettes_white_loop_set_vdp_data_to_eee
                 move.w  (sp)+,d0
                 rts

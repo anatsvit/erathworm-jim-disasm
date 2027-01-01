@@ -8,7 +8,7 @@ update_asteroid_shard:                             ; DATA XREF: ROM:object_aster
                 add.w   d0,OBJ_TUNNEL_ANGLE_OFFSET(a1)
                 jsr     project_tunnel_obj(pc)
                 move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d0
-                cmpi.w  #$6A0,d0
+                cmpi.w  #TUNNEL_HIDE_DIST,d0
                 bcs.s   update_asteroid_shard_restore_registers
                 clr.b   (a1)
                 jsr     (free_obj_vram_a1).l

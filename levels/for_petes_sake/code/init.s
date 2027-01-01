@@ -1,11 +1,11 @@
 pete_level_init:                             ; DATA XREF: ROM:0025BDAC   o
-                move.w  #$6A,(camera_anchor_x).l ; 'j'
+                move.w  #PETE_CAMERA_START_X,(camera_anchor_x).l ; 'j'
                 move.w  #VDP_SCROLL_ROWS_COLUMNS,(VDP_CTRL).l
                 move.l  #word_252142,(pete_screen_shake_ptr).l
                 move.l  #VDP_VSCROLL_A,(VDP_CTRL).l
-                move.w  #$13,d4
-                move.w  #$14,d0
-                move.w  #$1A,d1
+                move.w  #PETE_VSCROLL_DBF,d4
+                move.w  #PETE_VSCROLL_A_START,d0
+                move.w  #PETE_VSCROLL_B_START,d1
                 lea     (word_25012E).l,a1
 pete_level_init_loop_write_vdp_data:    ; CODE XREF: pete_level_init+4A   j
                 move.w  d0,(VDP_DATA).l
@@ -20,9 +20,9 @@ pete_level_init_loop_write_vdp_data:    ; CODE XREF: pete_level_init+4A   j
                 move.l  #0,OBJ_ANIM_PTR_OFFSET(a5)
                 tst.w   (pete_return_x).l
                 bne.s   pete_level_init_write_2_a5_mem
-                move.w  #$A0,(pete_return_x).l
+                move.w  #PETE_DEFAULT_RETURN_X,(pete_return_x).l
 pete_level_init_write_2_a5_mem:         ; CODE XREF: pete_level_init+6C   j
                 move.w  (pete_return_x).l,OBJ_X_OFFSET(a5)
-                move.w  #$1B0,OBJ_Y_OFFSET(a5)
+                move.w  #PETE_SPAWN_Y,OBJ_Y_OFFSET(a5)
                 rts
 ; End of function pete_level_init

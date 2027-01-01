@@ -3,7 +3,7 @@ fire_to_lawyer:                             ; DATA XREF: ROM:00003888   o
                 tst.b   (sound_fx_enable).l
                 beq.s   fire_to_lawyer_set_a2_mem_to_hex86
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($3F).w
+                pea     (GEMS_ID_RICOCHET).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -34,13 +34,13 @@ fire_to_lawyer_with_kill:                             ; DATA XREF: ROM:00003890 
 ; ---------------------------------------------------------------------------
 fire_to_lawyer_with_kill_load_frame_counter_into_d7:  ; CODE XREF: fire_to_lawyer_with_kill+6   j
                 move.b  (frame_counter).l,d7
-                andi.b  #7,d7
+                andi.b  #FRAME_MOD_8_MASK,d7
                 bne.s   locret_254B2A
                 jsr     spawn_air_fx_at_a1(pc)
                 tst.b   (sound_fx_enable).l
                 beq.s   fire_to_lawyer_with_kill_use_anim_lawyer_shot_recovery
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($3F).w
+                pea     (GEMS_ID_RICOCHET).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

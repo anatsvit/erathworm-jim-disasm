@@ -34,7 +34,7 @@ handle_jim_death_and_respawn_clear_jim_dead_enable:  ; CODE XREF: handle_jim_dea
                 move.l  #anim_jim_death,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 clr.l   (jim_move_script_ptr).l
-                move.w  #$6000,(jim_obj_sprite_attr).l
+                move.w  #SAT_PALETTE_3,(jim_obj_sprite_attr).l
                 jsr     (run_jim_death_anim).l
                 bra.w   handle_jim_death_and_respawn_load_jim_lives_count_into_d0
 ; ---------------------------------------------------------------------------
@@ -49,7 +49,7 @@ handle_jim_death_and_respawn_save_registers:  ; CODE XREF: handle_jim_death_and_
                 bsr.w   free_obj_vram_a1
                 bsr.w   destroy_objects_except_jim
                 jsr     (clear_sprite_table).l
-                move.w  #$23,d0 ; '#'
+                move.w  #JIM_DEATH_WAIT_FRAMES,d0 ; '#'
                 jsr     (wait_frames_skippable).l
 handle_jim_death_and_respawn_load_jim_lives_count_into_d0:  ; CODE XREF: handle_jim_death_and_respawn+6A   j
                                         ; handle_jim_death_and_respawn+BA   j
@@ -122,28 +122,28 @@ locret_245CE4:                          ; CODE XREF: handle_jim_death_and_respaw
 position_jim_for_death_anim:                           ; CODE XREF: handle_jim_death_and_respawn+6E   p
                 cmpi.b  #LEVEL_ID_INTESTINAL,(selectedLevelOption).l
                 beq.s   position_jim_for_death_anim_set_jim_collider_x_to_hexb0
-                cmpi.w  #$30,(jim_collider_x).l ; '0'
+                cmpi.w  #JIM_DEATH_MIN_X,(jim_collider_x).l ; '0'
                 bcc.s   position_jim_for_death_anim_compare_jim_collider_x_with_hex110
-                move.w  #$30,(jim_collider_x).l ; '0'
+                move.w  #JIM_DEATH_MIN_X,(jim_collider_x).l ; '0'
 position_jim_for_death_anim_compare_jim_collider_x_with_hex110:  ; CODE XREF: position_jim_for_death_anim+12   j
-                cmpi.w  #$110,(jim_collider_x).l
+                cmpi.w  #JIM_DEATH_MAX_X,(jim_collider_x).l
                 bcs.s   position_jim_for_death_anim_compare_jim_collider_y_with_hex140
-                move.w  #$110,(jim_collider_x).l
+                move.w  #JIM_DEATH_MAX_X,(jim_collider_x).l
 position_jim_for_death_anim_compare_jim_collider_y_with_hex140:  ; CODE XREF: position_jim_for_death_anim+24   j
-                cmpi.w  #$140,(jim_collider_y).l
+                cmpi.w  #JIM_DEATH_MIN_Y,(jim_collider_y).l
                 bcc.s   position_jim_for_death_anim_compare_jim_collider_y_with_hex1c0
-                move.w  #$140,(jim_collider_y).l
+                move.w  #JIM_DEATH_MIN_Y,(jim_collider_y).l
 position_jim_for_death_anim_compare_jim_collider_y_with_hex1c0:  ; CODE XREF: position_jim_for_death_anim+36   j
-                cmpi.w  #$1C0,(jim_collider_y).l
+                cmpi.w  #JIM_DEATH_MAX_Y,(jim_collider_y).l
                 bcs.s   position_jim_for_death_anim_call_update_jim_world_pos
-                move.w  #$1C0,(jim_collider_y).l
+                move.w  #JIM_DEATH_MAX_Y,(jim_collider_y).l
 position_jim_for_death_anim_call_update_jim_world_pos:  ; CODE XREF: position_jim_for_death_anim+48   j
                 bsr.w   update_jim_world_pos
                 rts
 ; ---------------------------------------------------------------------------
 position_jim_for_death_anim_set_jim_collider_x_to_hexb0:  ; CODE XREF: position_jim_for_death_anim+8   j
-                move.w  #$B0,(jim_collider_x).l
-                move.w  #$190,(jim_collider_y).l
+                move.w  #JIM_DEATH_CENTER_X,(jim_collider_x).l
+                move.w  #JIM_DEATH_CENTER_Y,(jim_collider_y).l
                 bsr.w   update_jim_world_pos
                 rts
 ; End of function position_jim_for_death_anim

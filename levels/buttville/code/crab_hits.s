@@ -10,12 +10,12 @@ locret_2541B8:                          ; CODE XREF: fire_to_butt_crab+22   j
 ; ---------------------------------------------------------------------------
 fire_to_butt_crab_load_frame_counter_into_d7:  ; CODE XREF: fire_to_butt_crab+6   j
                 move.b  (frame_counter).l,d7
-                andi.b  #7,d7
+                andi.b  #FRAME_MOD_8_MASK,d7
                 bne.s   locret_2541B8
                 jsr     (spawn_hit_effect).l
                 tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   whip_to_butt_crab
-                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
+                subq.b  #OBJ_HIT_DAMAGE_UNIT,OBJ_HEALTH_OFFSET(a2)
                 bsr.w   spawn_butt_crab_debris
                 move.l  #anim_butt_monster_retract,OBJ_ANIM_PTR_OFFSET(a2)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
@@ -53,13 +53,13 @@ spawn_butt_crab_debris:                             ; CODE XREF: fire_to_butt_cr
                 beq.s   set_butt_crab_debris_velocity
                 st      OBJ_FLIP_X_OFFSET(a5)
 set_butt_crab_debris_velocity:                             ; CODE XREF: spawn_butt_crab_debris+32   j
-                andi.w  #$7FF,d7
-                addi.w  #$400,d7
-                subi.w  #$600,d7
+                andi.w  #RANDOM_11BIT_MASK,d7
+                addi.w  #BUTT_DEBRIS_X_ADD,d7
+                subi.w  #BUTT_DEBRIS_X_SUB,d7
                 move.w  d7,OBJ_SPEED_X_OFFSET(a5)
                 jsr     random_function(pc)
-                andi.w  #$7FF,d7
-                addi.w  #$600,d7
+                andi.w  #RANDOM_11BIT_MASK,d7
+                addi.w  #BUTT_DEBRIS_Y_BASE,d7
                 neg.w   d7
                 move.w  d7,OBJ_SPEED_Y_OFFSET(a5)
 spawn_butt_crab_debris_return:                          ; CODE XREF: spawn_butt_crab_debris+6   j

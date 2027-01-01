@@ -13,7 +13,7 @@ apply_jim_velocity_and_drag:                             ; CODE XREF: andy_contr
                 bne.s   apply_jim_velocity_and_drag_clear_jim_delta_x_speed
                 tst.w   (camera_disable_value).l
                 beq.s   apply_jim_velocity_and_drag_load_jim_delta_x_speed_into_d0
-                cmpi.w  #$130,(jim_collider_x).l
+                cmpi.w  #JIM_MOVE_RIGHT_LIMIT_X,(jim_collider_x).l
                 bcc.s   apply_jim_velocity_and_drag_sub_hex28_jim_delta_x_speed
 apply_jim_velocity_and_drag_load_jim_delta_x_speed_into_d0:  ; CODE XREF: apply_jim_velocity_and_drag+36   j
                 move.b  (jim_delta_x_speed).l,d0
@@ -31,7 +31,7 @@ apply_jim_velocity_and_drag_clear_jim_delta_x_speed:  ; CODE XREF: apply_jim_vel
 apply_jim_velocity_and_drag_test_camera_disable_value:  ; CODE XREF: apply_jim_velocity_and_drag+20   j
                 tst.w   (camera_disable_value).l
                 beq.s   apply_jim_velocity_and_drag_negate_d0
-                cmpi.w  #$14,(jim_collider_x).l
+                cmpi.w  #JIM_MOVE_LEFT_LIMIT_X,(jim_collider_x).l
                 bcs.s   apply_jim_velocity_and_drag_add_hex28_jim_delta_x_speed
 apply_jim_velocity_and_drag_negate_d0:  ; CODE XREF: apply_jim_velocity_and_drag+68   j
                 neg.w   d0
@@ -75,7 +75,7 @@ apply_jim_velocity_and_drag_test_sound_fx_enable:  ; CODE XREF: apply_jim_veloci
                 tst.b   (sound_fx_enable).l
                 beq.s   apply_jim_velocity_and_drag_clear_is_jim_jumping
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($1C).w                 ; Удар головой об потолок
+                pea     (GEMS_ID_JIM_HIT).w                 ; Удар головой об потолок
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

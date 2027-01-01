@@ -36,28 +36,28 @@ update_objects_motion_pop_a1:           ; CODE XREF: update_objects_motion+134  
 ; ---------------------------------------------------------------------------
 update_objects_motion_compare_a1_mem_with_hex40:  ; CODE XREF: update_objects_motion+72   j
                                         ; update_objects_motion+BA   j ...
-                cmpi.b  #$40,(a1) ; '@'
+                cmpi.b  #RIDE_ID_SUBMARINE,(a1) ; '@'
                 bne.w   update_objects_motion_load_hex18_a1_mem_into_d0
                 move.w  OBJ_SPEED_X_OFFSET(a1),d0
                 beq.w   update_objects_motion_load_hex1a_a1_mem_into_d0
                 bmi.s   update_objects_motion_negate_d0
-                cmpi.w  #8,d0
+                cmpi.w  #SUB_DRAG,d0
                 bcs.s   update_objects_motion_clear_hex18_a1_mem
                 move.b  OBJ_SPEED_X_OFFSET(a1),d0
                 ext.w   d0
                 add.w   d0,OBJ_X_OFFSET(a1)
                 move.w  OBJ_SPEED_X_OFFSET(a1),d0
-                lsl.w   #8,d0
+                lsl.w   #SUB_MOTION_FRACTION_BITS,d0
                 add.w   d0,(submarine_x_frac).l
                 bcc.s   update_objects_motion_sub_8_hex18_a1_mem
                 addq.w  #1,OBJ_X_OFFSET(a1)
 update_objects_motion_sub_8_hex18_a1_mem:  ; CODE XREF: update_objects_motion+176   j
-                subq.w  #8,OBJ_SPEED_X_OFFSET(a1)
+                subq.w  #SUB_DRAG,OBJ_SPEED_X_OFFSET(a1)
                 bra.s   update_objects_motion_load_hex1a_a1_mem_into_d0
 ; ---------------------------------------------------------------------------
 update_objects_motion_negate_d0:        ; CODE XREF: update_objects_motion+158   j
                 neg.w   d0
-                cmpi.w  #8,d0
+                cmpi.w  #SUB_DRAG,d0
                 bcs.s   update_objects_motion_clear_hex18_a1_mem
                 move.b  OBJ_SPEED_X_OFFSET(a1),d0
                 addq.b  #1,d0
@@ -65,12 +65,12 @@ update_objects_motion_negate_d0:        ; CODE XREF: update_objects_motion+158  
                 add.w   d0,OBJ_X_OFFSET(a1)
                 move.w  OBJ_SPEED_X_OFFSET(a1),d0
                 neg.w   d0
-                lsl.w   #8,d0
+                lsl.w   #SUB_MOTION_FRACTION_BITS,d0
                 add.w   d0,(submarine_x_frac).l
                 bcc.s   update_objects_motion_add_8_hex18_a1_mem
                 subq.w  #1,OBJ_X_OFFSET(a1)
 update_objects_motion_add_8_hex18_a1_mem:  ; CODE XREF: update_objects_motion+1A4   j
-                addq.w  #8,OBJ_SPEED_X_OFFSET(a1)
+                addq.w  #SUB_DRAG,OBJ_SPEED_X_OFFSET(a1)
                 bra.s   update_objects_motion_load_hex1a_a1_mem_into_d0
 ; ---------------------------------------------------------------------------
 update_objects_motion_clear_hex18_a1_mem:  ; CODE XREF: update_objects_motion+15E   j
@@ -81,23 +81,23 @@ update_objects_motion_load_hex1a_a1_mem_into_d0:  ; CODE XREF: update_objects_mo
                 move.w  OBJ_SPEED_Y_OFFSET(a1),d0
                 beq.w   update_objects_motion_load_hexa_a1_mem_into_a2
                 bmi.s   update_objects_motion_negate_d0_2
-                cmpi.w  #8,d0
+                cmpi.w  #SUB_DRAG,d0
                 bcs.s   update_objects_motion_clear_hex1a_a1_mem
                 move.b  OBJ_SPEED_Y_OFFSET(a1),d0
                 ext.w   d0
                 add.w   d0,OBJ_Y_OFFSET(a1)
                 move.w  OBJ_SPEED_Y_OFFSET(a1),d0
-                lsl.w   #8,d0
+                lsl.w   #SUB_MOTION_FRACTION_BITS,d0
                 add.w   d0,(submarine_y_frac).l
                 bcc.s   update_objects_motion_sub_8_hex1a_a1_mem
                 addq.w  #1,OBJ_Y_OFFSET(a1)
 update_objects_motion_sub_8_hex1a_a1_mem:  ; CODE XREF: update_objects_motion+1DA   j
-                subq.w  #8,OBJ_SPEED_Y_OFFSET(a1)
+                subq.w  #SUB_DRAG,OBJ_SPEED_Y_OFFSET(a1)
                 bra.w   update_objects_motion_load_hexa_a1_mem_into_a2
 ; ---------------------------------------------------------------------------
 update_objects_motion_negate_d0_2:      ; CODE XREF: update_objects_motion+1BC   j
                 neg.w   d0
-                cmpi.w  #8,d0
+                cmpi.w  #SUB_DRAG,d0
                 bcs.s   update_objects_motion_clear_hex1a_a1_mem
                 move.b  OBJ_SPEED_Y_OFFSET(a1),d0
                 addq.b  #1,d0
@@ -105,12 +105,12 @@ update_objects_motion_negate_d0_2:      ; CODE XREF: update_objects_motion+1BC  
                 add.w   d0,OBJ_Y_OFFSET(a1)
                 move.w  OBJ_SPEED_Y_OFFSET(a1),d0
                 neg.w   d0
-                lsl.w   #8,d0
+                lsl.w   #SUB_MOTION_FRACTION_BITS,d0
                 add.w   d0,(submarine_y_frac).l
                 bcc.s   update_objects_motion_add_8_hex1a_a1_mem
                 subq.w  #1,OBJ_Y_OFFSET(a1)
 update_objects_motion_add_8_hex1a_a1_mem:  ; CODE XREF: update_objects_motion+20A   j
-                addq.w  #8,OBJ_SPEED_Y_OFFSET(a1)
+                addq.w  #SUB_DRAG,OBJ_SPEED_Y_OFFSET(a1)
                 bra.w   update_objects_motion_load_hexa_a1_mem_into_a2
 ; ---------------------------------------------------------------------------
 update_objects_motion_clear_hex1a_a1_mem:  ; CODE XREF: update_objects_motion+1C2   j

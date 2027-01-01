@@ -22,7 +22,7 @@ locret_2497C2:                          ; CODE XREF: scmd_0E_jim_default_anim+40
                 rts
 ; ---------------------------------------------------------------------------
 scmd_0e_jim_default_anim_compare_jim_ride_obj_id_with_hex5f:  ; CODE XREF: scmd_0E_jim_default_anim+2A   j
-                cmpi.b  #$5F,(jim_ride_obj_id).l ; '_'
+                cmpi.b  #RIDE_ID_ZIPLINE_STRAIGHT,(jim_ride_obj_id).l ; '_'
                 beq.s   scmd_0e_jim_default_anim_address_of_anim_jim_zipline_tandem_pulley_hang
                 cmpi.b  #RIDE_ID_ZIPLINE,(jim_ride_obj_id).l ; '^'
                 bne.s   scmd_0e_jim_default_anim_test_is_jim_on_chain

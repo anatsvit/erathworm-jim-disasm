@@ -15,7 +15,7 @@ collision_with_sea_gate_set_is_wall_right:  ; CODE XREF: collision_with_sea_gate
 fire_to_hamster_gate:                             ; DATA XREF: ROM:000038B4   o
                                         ; ROM:000038B8   o
                 move.b  (frame_counter).l,d7
-                andi.b  #7,d7
+                andi.b  #FRAME_MOD_8_MASK,d7
                 bne.s   locret_254F6C
                 jsr     spawn_air_fx_at_a1(pc)
 locret_254F6C:                          ; CODE XREF: fire_to_hamster_gate+A   j

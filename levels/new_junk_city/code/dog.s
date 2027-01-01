@@ -1,9 +1,9 @@
 dog_try_stop_run:                             ; DATA XREF: ROM:object_dog   o
                 tst.l   OBJ_MOVE_PTR_OFFSET(a1)
                 beq.s   locret_25221E
-                cmpi.b  #$80,OBJ_ACTIVITY_OFFSET(a1)
+                cmpi.b  #DOG_STOP_WHEN_FLIPPED,OBJ_ACTIVITY_OFFSET(a1)
                 beq.s   dog_try_stop_run_test_9_a1_mem
-                cmpi.b  #$81,OBJ_ACTIVITY_OFFSET(a1)
+                cmpi.b  #DOG_STOP_WHEN_UNFLIPPED,OBJ_ACTIVITY_OFFSET(a1)
                 bne.s   locret_25221E
                 tst.b   OBJ_FLIP_X_OFFSET(a1)
                 bne.s   locret_25221E
@@ -26,9 +26,9 @@ dog_try_start_run:                           ; DATA XREF: ROM:001B3632   o
                                         ; ROM:001B3660   o ...
                 tst.l   OBJ_MOVE_PTR_OFFSET(a1)
                 bne.s   locret_25225C
-                cmpi.b  #$80,OBJ_ACTIVITY_OFFSET(a1)
+                cmpi.b  #DOG_STOP_WHEN_FLIPPED,OBJ_ACTIVITY_OFFSET(a1)
                 beq.s   dog_try_start_run_test_9_a1_mem_2
-                cmpi.b  #$81,OBJ_ACTIVITY_OFFSET(a1)
+                cmpi.b  #DOG_STOP_WHEN_UNFLIPPED,OBJ_ACTIVITY_OFFSET(a1)
                 beq.s   dog_try_start_run_test_9_a1_mem
 dog_try_start_run_address_of_anim_dog_run:  ; CODE XREF: dog_try_start_run+32   j
                                         ; dog_try_start_run+3A   j

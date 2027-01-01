@@ -1,6 +1,6 @@
 collision_with_submarine:                             ; DATA XREF: ROM:000036E4   o
                 move.b  OBJ_FLAGS_OFFSET(a1),d0
-                btst    #4,d0
+                btst    #OBJ_FLAG_BIT_INTERACTION,d0
                 beq.w   collision_with_diamond_set_skip_platform_landing
                 move.b  OBJ_DELTA_Y_OFFSET(a1),d7
                 ext.w   d7
@@ -14,7 +14,7 @@ collision_with_submarine:                             ; DATA XREF: ROM:000036E4 
                 move.w  (jim_collider_y).l,d7
                 move.w  OBJ_Y_OFFSET(a1),d5
                 sub.w   (camera_y).l,d5
-                addq.w  #8,d5
+                addq.w  #SUB_JIM_COLLIDER_Y,d5
                 move.w  d5,d6
                 cmp.w   d7,d5
                 beq.s   collision_with_submarine_compare_jim_state_with_4
@@ -35,15 +35,15 @@ collision_with_submarine_test_submarine_hud_spawned:  ; CODE XREF: collision_wit
                 lea     (obj_submarine_air_digit).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 move.l  #update_submarine_air_tens,OBJ_UPDATE_PROC_OFFSET(a5)
-                move.w  #$1D7,OBJ_X_OFFSET(a5)
-                move.w  #$D3,OBJ_Y_OFFSET(a5)
+                move.w  #SUB_AIR_TENS_X,OBJ_X_OFFSET(a5)
+                move.w  #SUB_AIR_DIGITS_Y,OBJ_Y_OFFSET(a5)
                 jsr     (find_free_obj_slot_ad06).l
                 bne.s   collision_with_submarine_test_submarine_air_seconds_left
                 lea     (obj_submarine_air_digit).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 move.l  #update_submarine_air_units,OBJ_UPDATE_PROC_OFFSET(a5)
-                move.w  #$1FA,OBJ_X_OFFSET(a5)
-                move.w  #$D3,OBJ_Y_OFFSET(a5)
+                move.w  #SUB_AIR_UNITS_X,OBJ_X_OFFSET(a5)
+                move.w  #SUB_AIR_DIGITS_Y,OBJ_Y_OFFSET(a5)
                 st      (submarine_hud_spawned).l
 collision_with_submarine_test_submarine_air_seconds_left:  ; CODE XREF: collision_with_submarine+80   j
                                         ; collision_with_submarine+88   j ...
@@ -66,7 +66,7 @@ collision_with_submarine_load_frame_counter_into_d7:  ; CODE XREF: collision_wit
                 tst.b   (sound_fx_enable).l
                 beq.s   collision_with_submarine_test_is_jim_move_left
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($20).w
+                pea     (GEMS_ID_UFO).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -75,15 +75,15 @@ collision_with_submarine_test_is_jim_move_left:  ; CODE XREF: collision_with_sub
                                         ; collision_with_submarine+11E   j
                 tst.b   (is_jim_move_left).l
                 beq.s   collision_with_submarine_test_is_jim_move_right
-                addq.b  #1,(submarine_turbines_angle).l
-                andi.b  #$3F,(submarine_turbines_angle).l ; '?'
+                addq.b  #SUB_TURBINE_ANGLE_STEP,(submarine_turbines_angle).l
+                andi.b  #SUB_TURBINE_MASK,(submarine_turbines_angle).l ; '?'
                 bra.s   collision_with_submarine_call_submarine_hide_air
 ; ---------------------------------------------------------------------------
 collision_with_submarine_test_is_jim_move_right:  ; CODE XREF: collision_with_submarine+140   j
                 tst.b   (is_jim_move_right).l
                 beq.s   collision_with_submarine_call_submarine_hide_air
-                subq.b  #1,(submarine_turbines_angle).l
-                andi.b  #$3F,(submarine_turbines_angle).l ; '?'
+                subq.b  #SUB_TURBINE_ANGLE_STEP,(submarine_turbines_angle).l
+                andi.b  #SUB_TURBINE_MASK,(submarine_turbines_angle).l ; '?'
 collision_with_submarine_call_submarine_hide_air:  ; CODE XREF: collision_with_submarine+150   j
                                         ; collision_with_submarine+158   j
                 jsr     (submarine_hide_air).l
@@ -107,14 +107,14 @@ collision_with_submarine_call_submarine_show_air:  ; CODE XREF: collision_with_s
                 add.w   OBJ_SPEED_X_OFFSET(a1),d6
                 bpl.s   collision_with_submarine_compare_d6_with_hex300
                 neg.w   d6
-                cmpi.w  #$300,d6
+                cmpi.w  #SUB_SPEED_LIMIT_EXCL,d6
                 bcc.s   collision_with_submarine_load_2_a0_d7_mem_into_d6
                 neg.w   d6
                 move.w  d6,OBJ_SPEED_X_OFFSET(a1)
                 bra.s   collision_with_submarine_load_2_a0_d7_mem_into_d6
 ; ---------------------------------------------------------------------------
 collision_with_submarine_compare_d6_with_hex300:  ; CODE XREF: collision_with_submarine+1A8   j
-                cmpi.w  #$300,d6
+                cmpi.w  #SUB_SPEED_LIMIT_EXCL,d6
                 bcc.s   collision_with_submarine_load_2_a0_d7_mem_into_d6
                 move.w  d6,OBJ_SPEED_X_OFFSET(a1)
 collision_with_submarine_load_2_a0_d7_mem_into_d6:  ; CODE XREF: collision_with_submarine+1B0   j
@@ -123,14 +123,14 @@ collision_with_submarine_load_2_a0_d7_mem_into_d6:  ; CODE XREF: collision_with_
                 add.w   OBJ_SPEED_Y_OFFSET(a1),d6
                 bpl.s   collision_with_submarine_compare_d6_with_hex300_2
                 neg.w   d6
-                cmpi.w  #$300,d6
+                cmpi.w  #SUB_SPEED_LIMIT_EXCL,d6
                 bcc.s   collision_with_submarine_restore_registers
                 neg.w   d6
                 move.w  d6,OBJ_SPEED_Y_OFFSET(a1)
                 bra.s   collision_with_submarine_restore_registers
 ; ---------------------------------------------------------------------------
 collision_with_submarine_compare_d6_with_hex300_2:  ; CODE XREF: collision_with_submarine+1CC   j
-                cmpi.w  #$300,d6
+                cmpi.w  #SUB_SPEED_LIMIT_EXCL,d6
                 bcc.s   collision_with_submarine_restore_registers
                 move.w  d6,OBJ_SPEED_Y_OFFSET(a1)
 collision_with_submarine_restore_registers:  ; CODE XREF: collision_with_submarine+1D4   j
@@ -194,18 +194,18 @@ submarine_update_turbines:                             ; CODE XREF: spawn_submar
                 movea.l (submarine_turbine_left_ptr).l,a3
                 move.l  d6,OBJ_ANIM_PTR_OFFSET(a3)
                 move.w  OBJ_X_OFFSET(a1),d7
-                addi.w  #-$2A,d7
+                addi.w  #SUB_LEFT_X,d7
                 move.w  d7,OBJ_X_OFFSET(a3)
                 move.w  OBJ_Y_OFFSET(a1),d7
-                addi.w  #$1B,d7
+                addi.w  #SUB_PART_Y,d7
                 move.w  d7,OBJ_Y_OFFSET(a3)
                 movea.l (submarine_turbine_right_ptr).l,a3
                 move.l  d6,OBJ_ANIM_PTR_OFFSET(a3)
                 move.w  OBJ_X_OFFSET(a1),d7
-                addi.w  #$2A,d7 ; '*'
+                addi.w  #SUB_RIGHT_X,d7 ; '*'
                 move.w  d7,OBJ_X_OFFSET(a3)
                 move.w  OBJ_Y_OFFSET(a1),d7
-                addi.w  #$1B,d7
+                addi.w  #SUB_PART_Y,d7
                 move.w  d7,OBJ_Y_OFFSET(a3)
                 movem.l (sp)+,d6/a2-a3
                 rts
@@ -249,18 +249,18 @@ submarine_hide_air:                             ; CODE XREF: collision_with_subm
                 movea.l (submarine_air_left_ptr).l,a3
                 bset    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a3)
                 move.w  OBJ_X_OFFSET(a1),d7
-                addi.w  #-$2A,d7
+                addi.w  #SUB_LEFT_X,d7
                 move.w  d7,OBJ_X_OFFSET(a3)
                 move.w  OBJ_Y_OFFSET(a1),d7
-                addi.w  #$1B,d7
+                addi.w  #SUB_PART_Y,d7
                 move.w  d7,OBJ_Y_OFFSET(a3)
                 movea.l (submarine_air_right_ptr).l,a3
                 bset    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a3)
                 move.w  OBJ_X_OFFSET(a1),d7
-                addi.w  #$2A,d7 ; '*'
+                addi.w  #SUB_RIGHT_X,d7 ; '*'
                 move.w  d7,OBJ_X_OFFSET(a3)
                 move.w  OBJ_Y_OFFSET(a1),d7
-                addi.w  #$1B,d7
+                addi.w  #SUB_PART_Y,d7
                 move.w  d7,OBJ_Y_OFFSET(a3)
                 movea.l (sp)+,a3
                 rts

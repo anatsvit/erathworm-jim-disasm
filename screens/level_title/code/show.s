@@ -39,7 +39,7 @@ show_level_title_screen:                             ; CODE XREF: game_main+10E 
                 tst.b   (music_enable).l
                 beq.s   show_level_title_screen_set_d4_to_hex12b
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     (5).w
+                pea     (GEMS_ID_NJ_CITY).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

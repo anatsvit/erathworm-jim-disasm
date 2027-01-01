@@ -30,7 +30,7 @@ txtcode_03_repeat_h:                             ; DATA XREF: ROM:000059D8   o
                 move.b  (a0)+,d3
                 subq.b  #1,d3
                 move.b  (a0)+,d2
-                subi.b  #$20,d2 ; ' '
+                subi.b  #FONT_FIRST_CHAR,d2 ; ' '
 txtcode_03_repeat_h_loop_call_write_char:  ; CODE XREF: txtcode_03_repeat_h+14   j
                 bsr.w   write_char
                 addq.b  #1,d0
@@ -47,7 +47,7 @@ txtcode_04_repeat_v:                             ; DATA XREF: ROM:000059DC   o
                 move.b  (a0)+,d3
                 subq.b  #1,d3
                 move.b  (a0)+,d2
-                subi.b  #$20,d2 ; ' '
+                subi.b  #FONT_FIRST_CHAR,d2 ; ' '
 txtcode_04_repeat_v_loop_call_write_char:  ; CODE XREF: txtcode_04_repeat_v+14   j
                 bsr.w   write_char
                 addq.b  #1,d1
@@ -67,7 +67,7 @@ txtcode_05_fill_rect:                             ; DATA XREF: ROM:000059E0   o
                 move.b  (a0)+,d4
                 subq.b  #1,d4
                 move.b  (a0)+,d2
-                subi.b  #$20,d2 ; ' '
+                subi.b  #FONT_FIRST_CHAR,d2 ; ' '
 txtcode_05_fill_rect_push_d3:           ; CODE XREF: txtcode_05_fill_rect+2A   j
                 move.w  d3,-(sp)
                 move.b  d0,-(sp)
@@ -114,28 +114,28 @@ txtcode_07_newline:                             ; DATA XREF: ROM:000059E8   o
 
 ; Управляющий код $08: font_params = $0000
 txtcode_08_palette0:                             ; DATA XREF: ROM:000059EC   o
-                move.w  #0,(font_params).l
+                move.w  #FONT_ATTR_PAL0,(font_params).l
                 rts
 ; End of function txtcode_08_palette0
 
 
 ; Управляющий код $09: font_params = $2000
 txtcode_09_palette1:                             ; DATA XREF: ROM:000059F0   o
-                move.w  #$2000,(font_params).l
+                move.w  #FONT_ATTR_PAL1,(font_params).l
                 rts
 ; End of function txtcode_09_palette1
 
 
 ; Управляющий код $0A: font_params = $4000
 txtcode_0A_palette2:                             ; DATA XREF: ROM:000059F4   o
-                move.w  #$4000,(font_params).l
+                move.w  #FONT_ATTR_PAL2,(font_params).l
                 rts
 ; End of function txtcode_0A_palette2
 
 
 ; Управляющий код $0B: font_params = $6000
 txtcode_0B_palette3:                             ; DATA XREF: ROM:000059F8   o
-                move.w  #$6000,(font_params).l
+                move.w  #FONT_ATTR_PAL3,(font_params).l
                 rts
 ; End of function txtcode_0B_palette3
 

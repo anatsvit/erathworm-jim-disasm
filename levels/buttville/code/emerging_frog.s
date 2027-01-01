@@ -1,8 +1,8 @@
 try_spawn_emerging_frog:                             ; DATA XREF: ROM:001B1A62   o
-                move.b  #$41,d0 ; 'A'
+                move.b  #OBJ_ID_FROG_ACTIVE,d0 ; 'A'
                 jsr     (find_obj_slot_by_id).l
                 beq.w   locret_258D9C
-                move.b  #$98,d0
+                move.b  #OBJ_ID_FROG_EMERGING,d0
                 jsr     (find_obj_slot_by_id).l
                 beq.w   locret_258D9C
                 jsr     (find_free_obj_slot_ad06).l

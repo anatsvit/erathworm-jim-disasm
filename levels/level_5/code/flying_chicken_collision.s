@@ -17,7 +17,7 @@ collision_with_chicken_boss_flying:                             ; DATA XREF: ROM
                 sub.w   d6,d7
                 beq.s   collision_with_chicken_boss_flying_clear_d7
                 bmi.s   collision_with_chicken_boss_flying_negate_d7
-                mulu.w  #$28,d7 ; '('
+                mulu.w  #CHICKEN_BUMP_SCALE_X,d7 ; '('
                 move.w  d7,OBJ_SPEED_X_OFFSET(a1)
                 neg.w   d7
                 move.w  d7,(jim_delta_x_speed).l
@@ -25,7 +25,7 @@ collision_with_chicken_boss_flying:                             ; DATA XREF: ROM
 ; ---------------------------------------------------------------------------
 collision_with_chicken_boss_flying_negate_d7:  ; CODE XREF: collision_with_chicken_boss_flying+32   j
                 neg.w   d7
-                mulu.w  #$28,d7 ; '('
+                mulu.w  #CHICKEN_BUMP_SCALE_X,d7 ; '('
                 move.w  d7,(jim_delta_x_speed).l
                 neg.w   d7
                 move.w  d7,OBJ_SPEED_X_OFFSET(a1)
@@ -48,7 +48,7 @@ collision_with_chicken_boss_flying_clear_d7:  ; CODE XREF: collision_with_chicke
                 sub.w   d6,d7
                 beq.s   collision_with_chicken_boss_flying_set_d0_to_5
                 bmi.s   collision_with_chicken_boss_flying_negate_d7_2
-                mulu.w  #$1E,d7
+                mulu.w  #CHICKEN_BUMP_SCALE_Y,d7
                 move.w  d7,OBJ_SPEED_Y_OFFSET(a1)
                 neg.w   d7
                 move.w  d7,(jim_y_speed).l
@@ -56,13 +56,13 @@ collision_with_chicken_boss_flying_clear_d7:  ; CODE XREF: collision_with_chicke
 ; ---------------------------------------------------------------------------
 collision_with_chicken_boss_flying_negate_d7_2:  ; CODE XREF: collision_with_chicken_boss_flying+86   j
                 neg.w   d7
-                mulu.w  #$1E,d7
+                mulu.w  #CHICKEN_BUMP_SCALE_Y,d7
                 move.w  d7,(jim_y_speed).l
                 neg.w   d7
                 move.w  d7,OBJ_SPEED_Y_OFFSET(a1)
 collision_with_chicken_boss_flying_set_d0_to_5:  ; CODE XREF: collision_with_chicken_boss_flying+84   j
                                         ; collision_with_chicken_boss_flying+98   j
-                move.w  #5,d0
+                move.w  #CHICKEN_FLY_CONTACT_DAMAGE,d0
                 jsr     damage_from_enemy(pc) ; Повреждения от врагов (но не все)
                 move.l  #anim_jim_chicken_boss_hit_spin,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l

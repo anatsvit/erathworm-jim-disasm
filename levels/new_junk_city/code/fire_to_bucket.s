@@ -1,11 +1,11 @@
 fire_to_bucket_boss:                             ; DATA XREF: ROM:0000381C   o
-                cmpi.b  #1,(bucket_boss_phase).l
+                cmpi.b  #BUCKET_PHASE_WAIT,(bucket_boss_phase).l
                 beq.w   fire_to_bucket_boss_test_1_a2_mem_4
-                cmpi.b  #2,(bucket_boss_phase).l
+                cmpi.b  #BUCKET_PHASE_GUARD,(bucket_boss_phase).l
                 beq.w   fire_to_bucket_boss_test_1_a2_mem_3
-                cmpi.b  #4,(bucket_boss_phase).l
+                cmpi.b  #BUCKET_PHASE_FIRE,(bucket_boss_phase).l
                 beq.w   fire_to_bucket_boss_test_1_a2_mem_2
-                cmpi.b  #3,(bucket_boss_phase).l
+                cmpi.b  #BUCKET_PHASE_DRIVE,(bucket_boss_phase).l
                 beq.s   fire_to_bucket_boss_load_jim_x_into_d7
                 rts
 ; ---------------------------------------------------------------------------
@@ -13,13 +13,13 @@ fire_to_bucket_boss_test_is_whip_attack:  ; CODE XREF: fire_to_bucket_boss+12C  
                 tst.b   (is_whip_attack).l
                 bne.s   locret_255224
                 move.b  (frame_counter).l,d7
-                andi.b  #7,d7
+                andi.b  #FRAME_MOD_8_MASK,d7
                 bne.s   locret_255224
                 jsr     spawn_hit_effect(pc)
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_255224
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($32).w
+                pea     (GEMS_ID_LEVER).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -35,7 +35,7 @@ fire_to_bucket_boss_set_is_bucket_boss_destroyed:  ; CODE XREF: fire_to_bucket_b
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_255256
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($23).w
+                pea     (GEMS_ID_RUMBLE).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -51,14 +51,14 @@ fire_to_bucket_boss_load_jim_x_into_d7:  ; CODE XREF: fire_to_bucket_boss+2C   j
                 bcs.s   fire_to_bucket_boss_test_1_a2_mem
 fire_to_bucket_boss_load_frame_counter_into_d7:  ; CODE XREF: fire_to_bucket_boss+EE   j
                 move.b  (frame_counter).l,d7
-                andi.b  #7,d7
+                andi.b  #FRAME_MOD_8_MASK,d7
                 bne.s   locret_255224
                 tst.b   (is_whip_attack).l
                 bne.s   locret_255224
                 tst.b   (sound_fx_enable).l
                 beq.s   fire_to_bucket_boss_jump_spawn_whip_air_fx_at_a1
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($3F).w
+                pea     (GEMS_ID_RICOCHET).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -103,13 +103,13 @@ fire_to_bucket_boss_test_1_a2_mem_2:    ; CODE XREF: fire_to_bucket_boss+20   j
 ; ---------------------------------------------------------------------------
 fire_to_bucket_boss_set_hexa_a2_mem_to_bucket_boss_drive:  ; CODE XREF: fire_to_bucket_boss+134   j
                 move.l  #bucket_boss_drive,OBJ_MOVE_PTR_OFFSET(a2)
-                move.b  #3,(bucket_boss_phase).l
+                move.b  #BUCKET_PHASE_DRIVE,(bucket_boss_phase).l
                 clr.b   OBJ_MOVE_DELAY_OFFSET(a2)
                 move.b  #BUCKET_PHASE_3_HP,OBJ_HEALTH_OFFSET(a2)
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_25532E
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($23).w
+                pea     (GEMS_ID_RUMBLE).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -124,13 +124,13 @@ fire_to_bucket_boss_test_1_a2_mem_3:    ; CODE XREF: fire_to_bucket_boss+14   j
 ; ---------------------------------------------------------------------------
 fire_to_bucket_boss_set_hexa_a2_mem_to_bucket_boss_transform:  ; CODE XREF: fire_to_bucket_boss+17A   j
                 move.l  #bucket_boss_transform,OBJ_MOVE_PTR_OFFSET(a2)
-                move.b  #5,(bucket_boss_phase).l
+                move.b  #BUCKET_PHASE_TRANSFORM,(bucket_boss_phase).l
                 clr.b   OBJ_MOVE_DELAY_OFFSET(a2)
                 move.b  #BUCKET_PHASE_5_HP,OBJ_HEALTH_OFFSET(a2)
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_255378
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($23).w
+                pea     (GEMS_ID_RUMBLE).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -145,13 +145,13 @@ fire_to_bucket_boss_test_1_a2_mem_4:    ; CODE XREF: fire_to_bucket_boss+8   j
 ; ---------------------------------------------------------------------------
 fire_to_bucket_boss_set_hexa_a2_mem_to_bucket_boss_guard:  ; CODE XREF: fire_to_bucket_boss+1C4   j
                 move.l  #bucket_boss_guard,OBJ_MOVE_PTR_OFFSET(a2)
-                move.b  #2,(bucket_boss_phase).l
+                move.b  #BUCKET_PHASE_GUARD,(bucket_boss_phase).l
                 clr.b   OBJ_MOVE_DELAY_OFFSET(a2)
                 move.b  #BUCKET_PHASE_2_HP,OBJ_HEALTH_OFFSET(a2)
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_2553C0
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($23).w
+                pea     (GEMS_ID_RUMBLE).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

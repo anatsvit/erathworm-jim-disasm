@@ -3,7 +3,7 @@ collision_with_papers:                             ; DATA XREF: ROM:000036B8   o
                 tst.b   (sound_fx_enable).l
                 beq.s   collision_with_diamond_push_a2
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($72).w
+                pea     (GEMS_ID_PRISONER).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

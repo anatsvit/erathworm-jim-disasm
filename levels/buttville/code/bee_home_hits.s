@@ -12,7 +12,7 @@ whip_to_bee_generator:                             ; DATA XREF: ROM:000039D0   o
                 move.b  #OBJ_ID_GENERIC,(a2)
                 tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   start_bee_home_break
-                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
+                subq.b  #OBJ_HIT_DAMAGE_UNIT,OBJ_HEALTH_OFFSET(a2)
                 move.l  #anim_bee_home_hit,OBJ_ANIM_PTR_OFFSET(a2)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 rts

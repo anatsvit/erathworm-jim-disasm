@@ -5,7 +5,7 @@ spawn_queen_boss:                             ; DATA XREF: ROM:000054C8   o
                 tst.b   (music_enable).l
                 beq.s   spawn_queen_boss_object
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($12).w
+                pea     (GEMS_ID_BTVILLEH).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -14,9 +14,9 @@ spawn_queen_boss_object:                             ; CODE XREF: spawn_queen_bo
                 lea     (object_queen_boss).l,a6
                 jsr     spawn_object(pc)
                 bne.s   spawn_queen_boss_return
-                addi.w  #$F,OBJ_X_OFFSET(a5)
-                addi.w  #$1D,OBJ_Y_OFFSET(a5)
-                move.b  #6,(palette2_index).l
+                addi.w  #QUEEN_SPAWN_OFFSET_X,OBJ_X_OFFSET(a5)
+                addi.w  #QUEEN_SPAWN_OFFSET_Y,OBJ_Y_OFFSET(a5)
+                move.b  #PAL2_BUTTVILLE,(palette2_index).l
 spawn_queen_boss_return:                          ; CODE XREF: spawn_queen_boss+3A   j
                 rts
 ; End of function spawn_queen_boss

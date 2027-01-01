@@ -13,7 +13,7 @@ butt_platform_check_landing:                             ; CODE XREF: collision_
                 tst.w   (jim_y_speed).l
                 bmi.w   collision_with_diamond_set_skip_platform_landing
                 move.b  OBJ_FLAGS_OFFSET(a1),d0
-                btst    #4,d0
+                btst    #OBJ_FLAG_BIT_INTERACTION,d0
                 beq.w   collision_with_diamond_set_skip_platform_landing
                 move.b  OBJ_DELTA_Y_OFFSET(a1),d7
                 ext.w   d7
@@ -25,11 +25,11 @@ butt_platform_check_height:                             ; CODE XREF: collision_w
                 move.w  (jim_collider_y).l,d7
                 move.w  OBJ_Y_OFFSET(a1),d5
                 sub.w   (camera_y).l,d5
-                subi.w  #$10,d5
+                subi.w  #BUTT_PLATFORM_SURFACE_Y,d5
                 move.w  d5,d6
                 sub.w   d7,d5
-                addi.w  #$30,d5 ; '0'
-                cmpi.w  #$60,d5 ; '`'
+                addi.w  #BUTT_PLATFORM_LAND_BIAS,d5 ; '0'
+                cmpi.w  #BUTT_PLATFORM_LAND_RANGE,d5 ; '`'
                 bcc.w   collision_with_diamond_set_skip_platform_landing
                 move.w  d6,(jim_collider_y).l
                 move.l  a1,(butt_sub_boss_platform_ptr).l

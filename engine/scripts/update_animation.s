@@ -1,7 +1,7 @@
 update_objects_anim_odd_frame:                             ; CODE XREF: game_main+294   p
                                         ; prefill_level_view+8A   p ...
                 clr.b   (vdp_ctrl_counter+1).l
-                btst    #0,(frame_counter).l
+                btst    #FRAME_PARITY_BIT,(frame_counter).l
                 beq.s   locret_249166
 ; End of function update_objects_anim_odd_frame
 
@@ -50,11 +50,11 @@ update_objects_anim_loop_clear_d3:      ; CODE XREF: update_objects_anim+84   j
                                         ; update_objects_anim+AA   j
                 clr.w   d3
                 move.b  (a2),d3
-                cmpi.b  #$EA,d3
+                cmpi.b  #ANIM_OP_FIRST,d3
                 bcs.s   update_objects_anim_save_script      ; Это место как-то связано со сменой кадров в спрайте
-                cmpi.b  #$FF,d3
+                cmpi.b  #ANIM_OP_END_EXCL,d3
                 bcc.s   update_objects_anim_save_script      ; Это место как-то связано со сменой кадров в спрайте
-                subi.b  #$EA,d3
+                subi.b  #ANIM_OP_FIRST,d3
                 add.w   d3,d3
                 add.w   d3,d3
                 movea.l (a4,d3.w),a6    ; Zadampil

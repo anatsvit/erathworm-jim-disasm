@@ -5,7 +5,7 @@ fire_to_saxophone:                             ; CODE XREF: fire_to_garbage+4   
                 beq.s   fire_to_saxophone_test_sound_fx_enable
                 clr.b   (a2)
                 jsr     (free_obj_vram_a2).l
-                cmpi.b  #2,(magnet_cargo_type).l
+                cmpi.b  #MAGNET_CARGO_SAX,(magnet_cargo_type).l
                 bne.s   locret_255F14
                 clr.b   (magnet_cargo_type).l
 locret_255F14:                          ; CODE XREF: fire_to_saxophone+1C   j
@@ -15,7 +15,7 @@ fire_to_saxophone_test_sound_fx_enable:  ; CODE XREF: fire_to_saxophone+A   j
                 tst.b   (sound_fx_enable).l
                 beq.s   whip_to_garbage
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($3F).w
+                pea     (GEMS_ID_RICOCHET).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -23,20 +23,20 @@ fire_to_saxophone_test_sound_fx_enable:  ; CODE XREF: fire_to_saxophone+A   j
 whip_to_garbage:                             ; CODE XREF: whip_to_garbage_2+4   j
                                         ; fire_to_saxophone+2C   j
                                         ; DATA XREF: ...
-                move.w  #$600,d7
+                move.w  #GARBAGE_WHIP_SPEED_X,d7
                 tst.b   (is_jim_left_direction).l
                 beq.s   fire_to_saxophone_write_hex18_a2_mem
                 neg.w   d7
 fire_to_saxophone_write_hex18_a2_mem:   ; CODE XREF: fire_to_saxophone+52   j
                 move.w  d7,OBJ_SPEED_X_OFFSET(a2)
-                move.w  #$F800,OBJ_SPEED_Y_OFFSET(a2)
+                move.w  #GARBAGE_WHIP_SPEED_Y,OBJ_SPEED_Y_OFFSET(a2)
                 move.b  #OBJ_ID_GENERIC,(a2)
                 move.b  #OBJ_GRAVITY_MASK,OBJ_FLAGS_OFFSET(a2) ; '@'
                 clr.l   OBJ_MOVE_PTR_OFFSET(a2)
                 st      OBJ_FLIP_Y_OFFSET(a2)
                 clr.l   OBJ_UPDATE_PROC_OFFSET(a2)
                 bclr    #OBJ_BEHAVIOR_BIT_KEEP_OFFSCREEN,OBJ_BEHAVIOR_OFFSET(a2)
-                cmpi.b  #2,(magnet_cargo_type).l
+                cmpi.b  #MAGNET_CARGO_SAX,(magnet_cargo_type).l
                 bne.s   locret_255F7C
                 clr.b   (magnet_cargo_type).l
 locret_255F7C:                          ; CODE XREF: fire_to_saxophone+84   j
@@ -57,7 +57,7 @@ crow_handle_non_plasma_shot:                             ; CODE XREF: fire_to_cr
                 jsr     (apply_shot_knockback_to_crow).l
                 tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.w   kill_crow_and_scatter_feathers
-                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
+                subq.b  #OBJ_HIT_DAMAGE_UNIT,OBJ_HEALTH_OFFSET(a2)
                 move.b  #OBJ_ID_GENERIC,(a2)
                 move.l  #anim_crow_shot,OBJ_ANIM_PTR_OFFSET(a2)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a2)

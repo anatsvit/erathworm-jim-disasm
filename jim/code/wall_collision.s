@@ -7,14 +7,14 @@ jim_wall_collision:                             ; CODE XREF: game_main+1EC   p
                 beq.w   locret_249EEC
                 move.w  (jim_collider_y).l,d6
                 add.w   (camera_y).l,d6
-                subi.w  #$110,d6
+                subi.w  #WALL_PROBE_Y_SUB,d6
                 bmi.w   locret_249EEC
                 move.w  (map_height_x16).l,d7
-                subi.w  #$30,d7 ; '0'
+                subi.w  #WALL_BOTTOM_MARGIN,d7 ; '0'
                 cmp.w   d7,d6
                 bcc.w   locret_249EEC
-                addq.w  #6,d6
-                andi.w  #$FFF0,d6
+                addq.w  #WALL_PROBE_Y_ADD,d6
+                andi.w  #MAP_BLOCK_ALIGN_MASK,d6
                 lsr.w   #2,d6
                 lea     (level_map_pointers).l,a3
                 movea.l (a3,d6.w),a0
@@ -26,7 +26,7 @@ jim_wall_collision:                             ; CODE XREF: game_main+1EC   p
                 move.w  (a0),d3
                 lsr.w   #1,d3
                 lea     (tile_activity_table).l,a1
-                move.b  #$EF,d6
+                move.b  #WALL_ACTIVITY_MAX,d6
                 move.w  (map_width_x2).l,d7
                 move.l  a0,-(sp)
                 clr.b   (is_wall_left).l
@@ -37,9 +37,9 @@ jim_wall_collision:                             ; CODE XREF: game_main+1EC   p
                 move.b  (a1,d0.w),d5
                 cmp.b   d5,d6
                 bcs.w   jim_wall_collision_set_is_wall_left
-                cmpi.b  #$75,d5 ; 'u'
+                cmpi.b  #WALL_LEFT_ACTIVITY,d5 ; 'u'
                 beq.w   jim_wall_collision_set_is_wall_left
-                cmpi.b  #$4F,d5 ; 'O'
+                cmpi.b  #WALL_LEFT_ALT,d5 ; 'O'
                 beq.w   jim_wall_collision_set_is_wall_left
                 adda.w  d7,a0
                 move.w  (a0),d0
@@ -47,9 +47,9 @@ jim_wall_collision:                             ; CODE XREF: game_main+1EC   p
                 move.b  (a1,d0.w),d5
                 cmp.b   d5,d6
                 bcs.w   jim_wall_collision_set_is_wall_left
-                cmpi.b  #$75,d5 ; 'u'
+                cmpi.b  #WALL_LEFT_ACTIVITY,d5 ; 'u'
                 beq.w   jim_wall_collision_set_is_wall_left
-                cmpi.b  #$4F,d5 ; 'O'
+                cmpi.b  #WALL_LEFT_ALT,d5 ; 'O'
                 beq.w   jim_wall_collision_set_is_wall_left
                 tst.b   (is_jim_jumping).l
                 bne.s   jim_wall_collision_add_d7_a0
@@ -65,9 +65,9 @@ jim_wall_collision_add_d7_a0:           ; CODE XREF: jim_wall_collision+D6   j
                 move.b  (a1,d0.w),d5
                 cmp.b   d5,d6
                 bcs.w   jim_wall_collision_set_is_wall_left
-                cmpi.b  #$75,d5 ; 'u'
+                cmpi.b  #WALL_LEFT_ACTIVITY,d5 ; 'u'
                 beq.w   jim_wall_collision_set_is_wall_left
-                cmpi.b  #$4F,d5 ; 'O'
+                cmpi.b  #WALL_LEFT_ALT,d5 ; 'O'
                 beq.w   jim_wall_collision_set_is_wall_left
                 bra.w   jim_wall_collision_load_2_a0_mem_into_d0
 ; ---------------------------------------------------------------------------
@@ -79,9 +79,9 @@ jim_wall_collision_load_2_a0_mem_into_d0:  ; CODE XREF: jim_wall_collision+108  
                 move.b  (a1,d0.w),d5
                 cmp.b   d5,d6
                 bcs.w   jim_wall_collision_set_is_wall_left_near
-                cmpi.b  #$75,d5 ; 'u'
+                cmpi.b  #WALL_LEFT_ACTIVITY,d5 ; 'u'
                 beq.w   jim_wall_collision_set_is_wall_left_near
-                cmpi.b  #$4F,d5 ; 'O'
+                cmpi.b  #WALL_LEFT_ALT,d5 ; 'O'
                 beq.w   jim_wall_collision_set_is_wall_left_near
                 bra.s   jim_wall_collision_load_4_a0_mem_into_d0
 ; ---------------------------------------------------------------------------
@@ -94,9 +94,9 @@ jim_wall_collision_load_4_a0_mem_into_d0:  ; CODE XREF: jim_wall_collision+12E  
                 move.b  (a1,d0.w),d5
                 cmp.b   d5,d6
                 bcs.w   jim_wall_collision_set_is_wall_left_far
-                cmpi.b  #$75,d5 ; 'u'
+                cmpi.b  #WALL_LEFT_ACTIVITY,d5 ; 'u'
                 beq.w   jim_wall_collision_set_is_wall_left_far
-                cmpi.b  #$4F,d5 ; 'O'
+                cmpi.b  #WALL_LEFT_ALT,d5 ; 'O'
                 beq.w   jim_wall_collision_set_is_wall_left_far
                 bra.s   jim_wall_collision_jump_to_restore_a0
 ; ---------------------------------------------------------------------------
@@ -121,9 +121,9 @@ jim_wall_collision_pop_a0:              ; CODE XREF: jim_wall_collision:jim_wall
                 move.b  (a1,d0.w),d5
                 cmp.b   d5,d6
                 bcs.w   jim_wall_collision_set_is_wall_right
-                cmpi.b  #$74,d5 ; 't'
+                cmpi.b  #WALL_RIGHT_ACTIVITY,d5 ; 't'
                 beq.w   jim_wall_collision_set_is_wall_right
-                cmpi.b  #$3F,d5 ; '?'
+                cmpi.b  #WALL_RIGHT_ALT,d5 ; '?'
                 beq.w   jim_wall_collision_set_is_wall_right
                 adda.w  d7,a0
                 move.w  (a0),d0
@@ -131,9 +131,9 @@ jim_wall_collision_pop_a0:              ; CODE XREF: jim_wall_collision:jim_wall
                 move.b  (a1,d0.w),d5
                 cmp.b   d5,d6
                 bcs.w   jim_wall_collision_set_is_wall_right
-                cmpi.b  #$74,d5 ; 't'
+                cmpi.b  #WALL_RIGHT_ACTIVITY,d5 ; 't'
                 beq.w   jim_wall_collision_set_is_wall_right
-                cmpi.b  #$3F,d5 ; '?'
+                cmpi.b  #WALL_RIGHT_ALT,d5 ; '?'
                 beq.w   jim_wall_collision_set_is_wall_right
                 tst.b   (is_jim_jumping).l
                 bne.s   jim_wall_collision_add_d7_a0_2
@@ -149,9 +149,9 @@ jim_wall_collision_add_d7_a0_2:         ; CODE XREF: jim_wall_collision+1C2   j
                 move.b  (a1,d0.w),d5
                 cmp.b   d5,d6
                 bcs.w   jim_wall_collision_set_is_wall_right
-                cmpi.b  #$74,d5 ; 't'
+                cmpi.b  #WALL_RIGHT_ACTIVITY,d5 ; 't'
                 beq.w   jim_wall_collision_set_is_wall_right
-                cmpi.b  #$3F,d5 ; '?'
+                cmpi.b  #WALL_RIGHT_ALT,d5 ; '?'
                 beq.w   jim_wall_collision_set_is_wall_right
 jim_wall_collision_load_2_a0_mem_into_d0_2:  ; CODE XREF: jim_wall_collision+1D2   j
                 move.w  2(a0),d0
@@ -159,9 +159,9 @@ jim_wall_collision_load_2_a0_mem_into_d0_2:  ; CODE XREF: jim_wall_collision+1D2
                 move.b  (a1,d0.w),d5
                 cmp.b   d5,d6
                 bcs.w   jim_wall_collision_set_is_wall_right_near
-                cmpi.b  #$74,d5 ; 't'
+                cmpi.b  #WALL_RIGHT_ACTIVITY,d5 ; 't'
                 beq.w   jim_wall_collision_set_is_wall_right_near
-                cmpi.b  #$3F,d5 ; '?'
+                cmpi.b  #WALL_RIGHT_ALT,d5 ; '?'
                 beq.w   jim_wall_collision_set_is_wall_right_near
                 bra.s   jim_wall_collision_load_4_a0_mem_into_d0_2
 ; ---------------------------------------------------------------------------
@@ -174,9 +174,9 @@ jim_wall_collision_load_4_a0_mem_into_d0_2:  ; CODE XREF: jim_wall_collision+214
                 move.b  (a1,d0.w),d5
                 cmp.b   d5,d6
                 bcs.w   jim_wall_collision_set_is_wall_right_far
-                cmpi.b  #$74,d5 ; 't'
+                cmpi.b  #WALL_RIGHT_ACTIVITY,d5 ; 't'
                 beq.w   jim_wall_collision_set_is_wall_right_far
-                cmpi.b  #$3F,d5 ; '?'
+                cmpi.b  #WALL_RIGHT_ALT,d5 ; '?'
                 beq.w   jim_wall_collision_set_is_wall_right_far
                 bra.s   jim_wall_collision_jump_to_second_restore_a0
 ; ---------------------------------------------------------------------------
@@ -228,14 +228,14 @@ jim_wall_collision_clear_is_wall_up:    ; CODE XREF: jim_wall_collision+8   j
                 beq.w   locret_24A03A
                 move.w  (jim_collider_y).l,d6
                 add.w   (camera_y).l,d6
-                subi.w  #$110,d6
+                subi.w  #WALL_PROBE_Y_SUB,d6
                 bmi.w   locret_24A03A
                 move.w  (map_height_x16).l,d7
-                subi.w  #$30,d7 ; '0'
+                subi.w  #WALL_BOTTOM_MARGIN,d7 ; '0'
                 cmp.w   d7,d6
                 bcc.w   locret_24A03A
-                addq.w  #6,d6
-                andi.w  #$FFF0,d6
+                addq.w  #WALL_PROBE_Y_ADD,d6
+                andi.w  #MAP_BLOCK_ALIGN_MASK,d6
                 lsr.w   #2,d6
                 lea     (level_map_pointers).l,a3
                 movea.l (a3,d6.w),a0
@@ -247,9 +247,9 @@ jim_wall_collision_clear_is_wall_up:    ; CODE XREF: jim_wall_collision+8   j
                 move.w  (a0),d3
                 lsr.w   #1,d3
                 lea     (tile_activity_table).l,a1
-                move.b  #$EF,d6
-                move.b  #$74,d4 ; 't'
-                move.b  #$75,d5 ; 'u'
+                move.b  #WALL_ACTIVITY_MAX,d6
+                move.b  #WALL_RIGHT_ACTIVITY,d4 ; 't'
+                move.b  #WALL_LEFT_ACTIVITY,d5 ; 'u'
                 move.w  (map_width_x2).l,d7
                 move.l  a0,-(sp)
                 clr.b   (is_wall_left).l

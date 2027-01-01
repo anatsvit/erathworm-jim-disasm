@@ -1,14 +1,14 @@
 spawn_counterpoise:                             ; DATA XREF: ROM:00005508   o
-                move.w  #48,d4
+                move.w  #PETE_PLATFORM_OFFSET_RIGHT,d4
                 bra.s   spawn_counterpoise_pair
 ; ---------------------------------------------------------------------------
 spawn_counterpoise_left:                             ; DATA XREF: ROM:00005548   o
-                move.w  #-48,d4
+                move.w  #PETE_PLATFORM_OFFSET_LEFT,d4
 spawn_counterpoise_pair:                             ; CODE XREF: spawn_counterpoise+4   j
                 move.w  (spawn_offset_x).l,d1
                 add.w   (spawn_block_x).l,d1
                 add.w   d4,d1
-                move.w  #$80,d5
+                move.w  #OBJ_ID_PETE_BALANCE_MARKER,d5
                 bsr.w   find_platform_by_id_and_x
                 tst.w   d0
                 bne.s   spawn_counterpoise_return

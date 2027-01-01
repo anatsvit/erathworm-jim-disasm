@@ -8,7 +8,7 @@ fire_to_fox:                             ; DATA XREF: ROM:00003898   o
 ; ---------------------------------------------------------------------------
 fire_to_fox_load_frame_counter_into_d7:  ; CODE XREF: fire_to_fox+6   j
                 move.b  (frame_counter).l,d7
-                andi.b  #7,d7
+                andi.b  #FRAME_MOD_8_MASK,d7
                 bne.s   locret_255056
                 jsr     spawn_whip_air_fx_at_a1(pc)
                 move.b  #OBJ_ID_GENERIC,(a2)

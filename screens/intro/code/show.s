@@ -1,7 +1,7 @@
 cycle_sega_logo_palette:                ; CODE XREF: run_title_and_options_menu+DE   p
                                         ; run_title_and_options_menu+F6   p
                                         ; DATA XREF: ...
-                btst    #0,(frame_counter).l
+                btst    #FRAME_PARITY_BIT,(frame_counter).l
                 bne.s   locret_259DFC
                 move.w  (title_palette_cycle_offset).l,d0
                 lea     (sega_logo_palette_cycle).l,a0
@@ -99,7 +99,7 @@ run_title_and_options_menu_loop_push_d4:  ; CODE XREF: run_title_and_options_men
                 tst.b   (music_enable).l
                 beq.s   run_title_and_options_menu_set_skip_title_music_restart
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     (5).w
+                pea     (GEMS_ID_NJ_CITY).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

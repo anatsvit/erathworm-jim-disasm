@@ -43,7 +43,7 @@ jim_object_collision_test_a1_mem:       ; CODE XREF: jim_object_collision+218   
                 tst.b   (a1)
                 beq.w   jim_object_collision_add_hex56_a1
                 clr.b   $54(a1)
-                cmpi.b  #$7A,(a1) ; 'z'
+                cmpi.b  #OBJ_COLLISION_ID_SPLIT,(a1) ; 'z'
                 bcc.w   jim_object_collision_add_hex56_a1
                 tst.l   OBJ_FRAME_PTR_OFFSET(a1)
                 beq.w   jim_object_collision_add_hex56_a1
@@ -108,7 +108,7 @@ jim_object_collision_compare_d0_with_d2_2:  ; CODE XREF: jim_object_collision+12
                 jsr     (a4)
                 move.l  a0,d4
                 move.b  OBJ_FLAGS_OFFSET(a1),d0
-                btst    #4,d0
+                btst    #OBJ_FLAG_BIT_INTERACTION,d0
                 bne.w   jim_object_collision_test_skip_platform_landing
                 st      $54(a1)
                 bra.w   jim_object_collision_add_hex56_a1

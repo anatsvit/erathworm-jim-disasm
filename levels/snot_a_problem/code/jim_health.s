@@ -41,7 +41,7 @@ update_jim_bungee_health:                             ; DATA XREF: ROM:object_ji
                 tst.b   (sound_fx_enable).l
                 beq.s   update_jim_bungee_health_set_is_jim_blocked_by_enemy
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($3D).w
+                pea     (GEMS_ID_SCREAM).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

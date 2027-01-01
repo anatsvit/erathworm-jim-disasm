@@ -3,16 +3,16 @@ update_snot_boss:                             ; DATA XREF: ROM:object_snot_boss 
                 beq.w   update_snot_boss_compare_snot_state_with_4
                 subq.w  #1,(snot_bump_cooldown).l
 update_snot_boss_compare_snot_state_with_4:  ; CODE XREF: update_snot_boss+6   j
-                cmpi.w  #4,(snot_state).l
+                cmpi.w  #SNOT_STATE_RAGE,(snot_state).l
                 bne.s   update_snot_boss_load_snot_state_request_into_d7
                 subq.w  #1,(snot_rage_timer).l
                 bne.w   update_snot_boss_call_snot_on_rope
-                move.w  #$FF,(snot_state).l
+                move.w  #SNOT_STATE_RESET,(snot_state).l
 update_snot_boss_load_snot_state_request_into_d7:  ; CODE XREF: update_snot_boss+18   j
                 move.w  (snot_state_request).l,d7
                 cmp.w   (snot_state).l,d7
                 beq.w   update_snot_boss_call_snot_on_rope
-                cmpi.w  #0,d7
+                cmpi.w  #SNOT_STATE_NORMAL,d7
                 bne.w   update_snot_boss_compare_d7_with_1
                 move.w  d7,(snot_state).l
                 move.l  #anim_snot_boss,OBJ_ANIM_PTR_OFFSET(a1)
@@ -20,7 +20,7 @@ update_snot_boss_load_snot_state_request_into_d7:  ; CODE XREF: update_snot_boss
                 bra.w   update_snot_boss_call_snot_on_rope
 ; ---------------------------------------------------------------------------
 update_snot_boss_compare_d7_with_1:     ; CODE XREF: update_snot_boss+40   j
-                cmpi.w  #1,d7
+                cmpi.w  #SNOT_STATE_TO_HANG,d7
                 bne.w   update_snot_boss_compare_d7_with_2
                 move.w  d7,(snot_state).l
                 move.l  #anim_snot_to_hanging,OBJ_ANIM_PTR_OFFSET(a1)
@@ -28,7 +28,7 @@ update_snot_boss_compare_d7_with_1:     ; CODE XREF: update_snot_boss+40   j
                 bra.w   update_snot_boss_call_snot_on_rope
 ; ---------------------------------------------------------------------------
 update_snot_boss_compare_d7_with_2:     ; CODE XREF: update_snot_boss+5E   j
-                cmpi.w  #2,d7
+                cmpi.w  #SNOT_STATE_LEGS_DOWN,d7
                 bne.w   update_snot_boss_compare_d7_with_3
                 move.w  d7,(snot_state).l
                 move.l  #anim_snot_legs_down,OBJ_ANIM_PTR_OFFSET(a1)
@@ -36,7 +36,7 @@ update_snot_boss_compare_d7_with_2:     ; CODE XREF: update_snot_boss+5E   j
                 bra.w   update_snot_boss_call_snot_on_rope
 ; ---------------------------------------------------------------------------
 update_snot_boss_compare_d7_with_3:     ; CODE XREF: update_snot_boss+7C   j
-                cmpi.w  #3,d7
+                cmpi.w  #SNOT_STATE_TO_LEGS_DOWN,d7
                 bne.w   update_snot_boss_call_snot_on_rope
                 move.w  d7,(snot_state).l
                 move.l  #anim_snot_to_legs_down,OBJ_ANIM_PTR_OFFSET(a1)
@@ -46,7 +46,7 @@ update_snot_boss_compare_d7_with_3:     ; CODE XREF: update_snot_boss+7C   j
 update_snot_boss_call_snot_on_rope:     ; CODE XREF: update_snot_boss+20   j
                                         ; update_snot_boss+38   j ...
                 jsr     (snot_on_rope).l
-                move.w  #$C80,d7
+                move.w  #BUNGEE_FALL_LIMIT_Y,d7
                 cmp.w   OBJ_Y_OFFSET(a1),d7
                 bcs.w   update_snot_boss_clear_a1_mem
                 jsr     (snot_collided_with_walls).l

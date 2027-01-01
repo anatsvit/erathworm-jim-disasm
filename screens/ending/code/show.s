@@ -28,7 +28,7 @@ ure_the_best_screen:                             ; CODE XREF: handle_level_end+A
                 tst.b   (sound_fx_enable).l
                 beq.s   ure_the_best_screen_set_d4_to_hexef
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($26).w
+                pea     (GEMS_ID_LIVEUP).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -106,7 +106,7 @@ ure_the_best_screen_call_fade_palettes_to_black:  ; CODE XREF: ure_the_best_scre
                 tst.b   (music_enable).l
                 beq.s   ure_the_best_screen_clear_screen_shake_phase
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($F).w
+                pea     (GEMS_ID_END_1).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -185,7 +185,7 @@ ending_apply_vscroll_and_shake_write_vdp_data:  ; CODE XREF: ending_apply_vscrol
 cycle_ending_palette:                             ; CODE XREF: ure_the_best_screen+232   p
                                         ; scroll_end_titles+52   p ...
                 move.b  (frame_counter).l,d7
-                andi.b  #3,d7
+                andi.b  #FRAME_MOD_4_MASK,d7
                 bne.s   locret_24C448
                 move.l  #VDP_CRAM_WRITE_BYTE_12,(VDP_CTRL).l
                 lea     (palette_cycle_buf).l,a0

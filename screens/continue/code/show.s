@@ -42,7 +42,7 @@ show_continue_screen:                             ; CODE XREF: handle_jim_death_
                 tst.b   (music_enable).l
                 beq.s   show_continue_screen_pop_a1
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($F).w
+                pea     (GEMS_ID_END_1).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -75,7 +75,7 @@ show_continue_screen_address_of_obj_01:  ; CODE XREF: show_continue_screen+11A  
                 tst.b   (music_enable).l
                 beq.s   show_continue_screen_set_9_a5_mem
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($11).w
+                pea     (GEMS_ID_GAME_OVER).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

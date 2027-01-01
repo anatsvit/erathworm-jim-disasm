@@ -22,7 +22,7 @@ collision_with_fan:                             ; DATA XREF: ROM:00003784   o
                 tst.b   (sound_fx_enable).l
                 beq.s   fan_spawn_jim_spacesuit
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($54).w
+                pea     (GEMS_ID_WTR_PLOP).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

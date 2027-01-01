@@ -18,7 +18,7 @@ activity_dust_2:                             ; DATA XREF: ROM:000055E0   o
 activity_dust_load_frame_counter_into_d0:  ; CODE XREF: activity_dust+10   j
                                         ; activity_dust+1A   j ...
                 move.b  (frame_counter).l,d0
-                andi.b  #7,d0
+                andi.b  #FRAME_MOD_8_MASK,d0
                 bne.s   locret_24EF04
                 jsr     find_free_obj_slot_ad66(pc)
                 bne.s   locret_24EF04

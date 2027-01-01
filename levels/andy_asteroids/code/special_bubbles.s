@@ -7,7 +7,7 @@ update_andy_super_bubble:                             ; DATA XREF: ROM:object_an
                 lea     (andy_super_bubble_scale_anims).w,a0
                 jsr     (set_scale_anim_by_dist).l
                 move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d0
-                cmpi.w  #$6A0,d0
+                cmpi.w  #TUNNEL_HIDE_DIST,d0
                 bcs.s   update_andy_super_bubble_restore_registers
                 clr.b   (a1)
                 jsr     free_obj_vram_a1(pc)
@@ -26,7 +26,7 @@ update_andy_speed_bubble:                             ; DATA XREF: ROM:object_an
                 lea     (andy_speed_bubble_scale_anims).w,a0
                 jsr     (set_scale_anim_by_dist).l
                 move.w  OBJ_TUNNEL_DIST_OFFSET(a1),d0
-                cmpi.w  #$6A0,d0
+                cmpi.w  #TUNNEL_HIDE_DIST,d0
                 bcs.s   update_andy_speed_bubble_restore_registers
                 clr.b   (a1)
                 jsr     free_obj_vram_a1(pc)

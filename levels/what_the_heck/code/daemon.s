@@ -15,12 +15,12 @@ locret_25406A:                          ; CODE XREF: fire_to_daemon+22   j
 ; ---------------------------------------------------------------------------
 fire_to_daemon_load_frame_counter_into_d7:  ; CODE XREF: fire_to_daemon+6   j
                 move.b  (frame_counter).l,d7
-                andi.b  #7,d7
+                andi.b  #FRAME_MOD_8_MASK,d7
                 bne.s   locret_25406A
                 jsr     (spawn_hit_effect).l
                 tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   whip_to_daemon
-                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
+                subq.b  #OBJ_HIT_DAMAGE_UNIT,OBJ_HEALTH_OFFSET(a2)
                 clr.w   OBJ_SPEED_X_OFFSET(a2)
                 clr.w   OBJ_SPEED_Y_OFFSET(a2)
                 rts
@@ -35,7 +35,7 @@ whip_to_daemon:                             ; CODE XREF: fire_to_daemon+2E   j
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_2540CA
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($75).w
+                pea     (GEMS_ID_DEMON_2).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

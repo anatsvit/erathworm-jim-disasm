@@ -18,7 +18,7 @@ fire_to_psycrow_hook_test_sound_fx_enable:  ; CODE XREF: fire_to_psycrow_hook+A 
                 tst.b   (sound_fx_enable).l
                 beq.s   whip_to_psycrow_hook
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($3F).w
+                pea     (GEMS_ID_RICOCHET).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

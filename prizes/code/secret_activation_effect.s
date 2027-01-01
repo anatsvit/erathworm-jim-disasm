@@ -3,7 +3,7 @@ play_secret_activation_effect:          ; CODE XREF: activity_enable_secret_life
                 tst.b   (sound_fx_enable).l
                 beq.s   activity_enable_secret_continue_call_find_free_obj_slot_ad06
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($3C).w
+                pea     (GEMS_ID_BONUS).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

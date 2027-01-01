@@ -12,11 +12,11 @@ collision_with_snot:                             ; DATA XREF: ROM:000037A8   o
                 rts
 ; ---------------------------------------------------------------------------
 collision_with_snot_set_snot_bump_cooldown_to_8:  ; CODE XREF: collision_with_snot+28   j
-                move.w  #8,(snot_bump_cooldown).l
+                move.w  #SNOT_BUMP_COOLDOWN_INIT,(snot_bump_cooldown).l
                 tst.b   (sound_fx_enable).l
                 beq.s   jim_bungee_select_snot_bump_anim
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($38).w
+                pea     (GEMS_ID_SNOT_2).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -34,15 +34,15 @@ jim_bungee_set_snot_bump_rising:                             ; CODE XREF: jim_bu
 collision_with_snot_load_snot_state_into_d7:  ; CODE XREF: jim_bungee_select_snot_bump_anim+6   j
                                         ; jim_bungee_select_snot_bump_anim+1A   j
                 move.w  (snot_state).l,d7
-                cmpi.w  #4,d7
+                cmpi.w  #SNOT_STATE_RAGE,d7
                 beq.s   collision_with_snot_load_2_a1_mem_into_d7
                 addq.b  #1,(snot_hits_count).l
                 move.b  (snot_hits_count).l,d7
-                cmpi.b  #$C,d7
+                cmpi.b  #SNOT_RAGE_HIT_THRESHOLD,d7
                 bne.w   snot_check_jim_bungee_swing
                 clr.b   (snot_hits_count).l
                 move.w  #SNOT_RAGE_DURATION,(snot_rage_timer).l
-                move.w  #4,(snot_state).l
+                move.w  #SNOT_STATE_RAGE,(snot_state).l
                 move.l  #anim_snot_rage,OBJ_ANIM_PTR_OFFSET(a1)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
                 subq.w  #1,d0
@@ -50,7 +50,7 @@ collision_with_snot_load_2_a1_mem_into_d7:  ; CODE XREF: collision_with_snot+8C 
                 move.w  OBJ_X_OFFSET(a1),d7
                 cmp.w   (jim_obj_x).l,d7
                 bcc.s   collision_with_snot_set_jim_delta_x_speed_to_f600
-                move.w  #$A00,(jim_delta_x_speed).l
+                move.w  #SNOT_BUMP_JIM_RIGHT,(jim_delta_x_speed).l
                 move.w  (snot_knockback_speed_x).l,d7
                 lsr.w   #2,d7
                 neg.w   d7
@@ -69,7 +69,7 @@ locret_257850:                          ; CODE XREF: collision_with_snot+6   j
                 rts
 ; ---------------------------------------------------------------------------
 collision_with_snot_set_jim_delta_x_speed_to_f600:  ; CODE XREF: collision_with_snot+D0   j
-                move.w  #$F600,(jim_delta_x_speed).l
+                move.w  #SNOT_BUMP_JIM_LEFT,(jim_delta_x_speed).l
                 move.w  (snot_knockback_speed_x).l,d7
                 lsr.w   #1,d7
                 move.w  d7,OBJ_SPEED_X_OFFSET(a1)
@@ -87,7 +87,7 @@ collision_with_snot_call_ropejump_hit_from_right_anim:  ; CODE XREF: collision_w
 snot_check_jim_bungee_swing:                             ; CODE XREF: collision_with_snot+9E   j
                 tst.w   (ropejump_swing_pos).l
                 bmi.s   collision_with_snot_load_jim_obj_x_into_d7
-                move.w  #$FFFF,(ropejump_swing_pos).l
+                move.w  #ROPE_SWING_RESET,(ropejump_swing_pos).l
                 tst.b   (ropejump_anim_locked).l
                 bne.w   snot_apply_swing_knockback
                 move.l  #anim_jim_bungee_swing_falling_recover,(jim_anim_offset).l
@@ -115,14 +115,14 @@ collision_with_snot_load_jim_obj_x_into_d7:  ; CODE XREF: snot_check_jim_bungee_
                 bcc.s   collision_with_snot_load_snot_knockback_speed_x_into_d7
                 move.w  (snot_knockback_speed_x).l,d7
                 move.w  d7,OBJ_SPEED_X_OFFSET(a1)
-                move.w  #$F800,(jim_delta_x_speed).l
+                move.w  #SNOT_IMPACT_JIM_LEFT,(jim_delta_x_speed).l
                 bra.w   collision_with_snot_load_jim_obj_x_into_d7_2
 ; ---------------------------------------------------------------------------
 collision_with_snot_load_snot_knockback_speed_x_into_d7:  ; CODE XREF: collision_with_snot+1AC   j
                 move.w  (snot_knockback_speed_x).l,d7
                 neg.w   d7
                 move.w  d7,OBJ_SPEED_X_OFFSET(a1)
-                move.w  #$800,(jim_delta_x_speed).l
+                move.w  #SNOT_IMPACT_JIM_RIGHT,(jim_delta_x_speed).l
 collision_with_snot_load_jim_obj_x_into_d7_2:  ; CODE XREF: collision_with_snot+1C0   j
                 move.w  (jim_obj_x).l,d7
                 add.w   OBJ_X_OFFSET(a1),d7
@@ -142,7 +142,7 @@ collision_with_snot_test_sound_fx_enable:  ; CODE XREF: snot_apply_swing_knockba
                 tst.b   (sound_fx_enable).l
                 beq.s   collision_with_snot_load_2_a1_mem_into_d7_2
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($38).w
+                pea     (GEMS_ID_SNOT_2).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

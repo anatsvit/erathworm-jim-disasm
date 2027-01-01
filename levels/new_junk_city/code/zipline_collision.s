@@ -3,29 +3,29 @@ collision_with_zipline_tandem_pulley:                             ; DATA XREF: R
                 tst.w   (jim_y_speed).l
                 bmi.w   collision_with_diamond_set_skip_platform_landing
                 move.b  OBJ_FLAGS_OFFSET(a1),d0
-                btst    #4,d0
+                btst    #OBJ_FLAG_BIT_INTERACTION,d0
                 beq.w   collision_with_diamond_set_skip_platform_landing
                 move.w  (jim_collider_y).l,d7
                 move.w  OBJ_Y_OFFSET(a1),d5
                 sub.w   (camera_y).l,d5
-                addi.w  #$15,d5
+                addi.w  #ZIPLINE_ATTACH_Y,d5
                 move.w  d5,d6
                 cmp.w   d7,d5
                 beq.w   collision_with_zipline_tandem_pulley_compare_a1_mem_with_hex5f
                 bcs.w   collision_with_diamond_set_skip_platform_landing
                 sub.w   d7,d5
-                cmpi.w  #$18,d5
+                cmpi.w  #ZIPLINE_ATTACH_RANGE_Y,d5
                 bcc.w   collision_with_diamond_set_skip_platform_landing
                 move.w  d6,(jim_collider_y).l
 collision_with_zipline_tandem_pulley_compare_a1_mem_with_hex5f:  ; CODE XREF: collision_with_zipline_tandem_pulley+2E   j
-                cmpi.b  #$5F,(a1) ; '_'
+                cmpi.b  #RIDE_ID_ZIPLINE_STRAIGHT,(a1) ; '_'
                 bne.s   collision_with_zipline_tandem_pulley_load_2_a1_mem_into_d7
                 tst.b   (is_jim_fire).l
                 beq.s   collision_with_zipline_tandem_pulley_load_2_a1_mem_into_d7
                 move.w  (shot_angle_target).l,d7
-                addq.w  #2,d7
-                lsr.w   #2,d7
-                andi.w  #$FE,d7
+                addq.w  #ZIPLINE_SHOT_ANGLE_BIAS,d7
+                lsr.w   #ZIPLINE_SHOT_ANGLE_SHIFT,d7
+                andi.w  #ZIPLINE_SPEED_INDEX_MASK,d7
                 move.l  a0,-(sp)
                 lea     (zipline_pulley_speed_by_angle).l,a0
                 move.w  (a0,d7.w),d7
@@ -53,7 +53,7 @@ collision_with_zipline_tandem_pulley_load_2_a1_mem_into_d7:  ; CODE XREF: collis
 collision_with_zipline_tandem_pulley_set_jim_state_to_hex21:  ; CODE XREF: collision_with_zipline_tandem_pulley+B4   j
                 move.b  #JIM_STATE_ZIPLINE,(jim_state).l ; '!'
                 move.l  #anim_jim_zipline_tandem_pulley_grab,(jim_anim_offset).l
-                cmpi.b  #$5F,(a1) ; '_'
+                cmpi.b  #RIDE_ID_ZIPLINE_STRAIGHT,(a1) ; '_'
                 beq.s   locret_2531E8
                 move.l  #anim_jim_zipline_tandem_pulley_grab,(jim_anim_offset).l
                 move.l  #zipline_tandem_pulley_move_script,OBJ_MOVE_PTR_OFFSET(a1)

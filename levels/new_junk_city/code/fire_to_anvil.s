@@ -10,7 +10,7 @@ fire_to_anvil_test_sound_fx_enable:     ; CODE XREF: fire_to_anvil+C   j
                 tst.b   (sound_fx_enable).l
                 beq.s   fire_to_anvil_clear_hexa_a2_mem
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($3F).w
+                pea     (GEMS_ID_RICOCHET).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

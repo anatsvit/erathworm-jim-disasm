@@ -39,7 +39,7 @@ andy_control_rocket_test_super_bubble_timer_2:  ; CODE XREF: andy_control_rocket
 andy_control_rocket_load_frame_counter_into_d0:  ; CODE XREF: andy_control_rocket+6A   j
                                         ; andy_control_rocket+74   j
                 move.b  (frame_counter).l,d0
-                andi.b  #7,d0
+                andi.b  #FRAME_MOD_8_MASK,d0
                 bne.s   andy_control_rocket_test_is_jim_move_right
                 clr.b   (andy_boost_active).l
                 move.b  #4,d0
@@ -128,22 +128,22 @@ andy_control_rocket_address_of_jim_obj_id:  ; CODE XREF: andy_control_rocket:and
                 sub.w   (camera_y).l,d0
                 move.w  d0,(jim_collider_y).l
                 move.b  (frame_counter).l,d0
-                andi.w  #$F,d0
+                andi.w  #FRAME_MOD_16_MASK,d0
                 lea     (jim_rocket_unused_frame_deltas).w,a0
                 move.b  (a0,d0.w),d0
                 move.w  (jim_tunnel_angle).l,d0
-                lsr.w   #8,d0
-                andi.w  #$7C,d0 ; '|'
+                lsr.w   #ANDY_ROCKET_ANGLE_SHIFT,d0
+                andi.w  #ANDY_ROCKET_ANGLE_MASK,d0 ; '|'
                 move.b  (frame_counter).l,d1
-                lsr.b   #2,d1
-                andi.b  #3,d1
+                lsr.b   #ANDY_ROCKET_FRAME_SHIFT,d1
+                andi.b  #ANDY_ROCKET_FRAME_MASK,d1
                 add.b   d1,d0
-                lsl.w   #2,d0
+                lsl.w   #TUNNEL_ANIM_PTR_SHIFT,d0
                 lea     (jim_rocket_angle_anims).w,a0
                 move.l  (a0,d0.w),(jim_anim_offset).l
                 clr.b   (is_jim_left_direction).l
                 move.w  (jim_tunnel_angle).l,d0
-                andi.w  #$4000,d0
+                andi.w  #ANDY_ROCKET_FACING_MASK,d0
                 bne.s   locret_24720E
                 st      (is_jim_left_direction).l
 locret_24720E:                          ; CODE XREF: andy_control_rocket+1E4   j

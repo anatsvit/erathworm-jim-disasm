@@ -33,7 +33,7 @@ ufo_try_grab_jim:                             ; CODE XREF: collision_with_ufo+1C
                 move.w  (jim_x).l,d7
                 move.w  d7,OBJ_X_OFFSET(a1)
                 move.w  (jim_y).l,d7
-                subi.w  #$28,d7 ; '('
+                subi.w  #PETE_UFO_HEIGHT_ABOVE_JIM,d7 ; '('
                 move.w  d7,OBJ_Y_OFFSET(a1)
                 jsr     (find_free_obj_slot_ad06).l
                 bne.s   locret_253CF4
@@ -42,7 +42,7 @@ ufo_try_grab_jim:                             ; CODE XREF: collision_with_ufo+1C
                 move.w  (jim_x).l,d7
                 move.w  d7,OBJ_X_OFFSET(a5)
                 move.w  (jim_y).l,d7
-                subi.w  #$28,d7 ; '('
+                subi.w  #PETE_UFO_HEIGHT_ABOVE_JIM,d7 ; '('
                 move.w  d7,OBJ_Y_OFFSET(a5)
                 move.b  #JIM_STATE_HIT,(jim_state).l ; '>'
                 clr.l   OBJ_MOVE_PTR_OFFSET(a1)

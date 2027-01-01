@@ -17,13 +17,13 @@ teleport:                             ; CODE XREF: activity_teleport_toilet+A   
                 tst.b   (sound_fx_enable).l
                 beq.s   activity_teleport_toilet_set_jim_obj_sprite_attr_to_hex6000
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($52).w
+                pea     (GEMS_ID_TELEPORT).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 activity_teleport_toilet_set_jim_obj_sprite_attr_to_hex6000:  ; CODE XREF: activity_teleport_toilet+160   j
-                move.w  #$6000,(jim_obj_sprite_attr).l
+                move.w  #SAT_PALETTE_3,(jim_obj_sprite_attr).l
                 jsr     destroy_objects_except_jim(pc)
 activity_teleport_toilet_loop_call_update_teleport_frame:  ; CODE XREF: activity_teleport_toilet+194   j
                 jsr     (update_teleport_frame).l
@@ -38,7 +38,7 @@ activity_teleport_toilet_loop_call_update_teleport_frame:  ; CODE XREF: activity
                 tst.b   (sound_fx_enable).l
                 beq.s   activity_teleport_toilet_loop_call_update_teleport_frame_2
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($51).w
+                pea     (GEMS_ID_CH_TELEPRT).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -67,7 +67,7 @@ activity_teleport_toilet_save_registers:  ; CODE XREF: activity_teleport_toilet+
                 tst.b   (sound_fx_enable).l
                 beq.s   activity_teleport_toilet_loop_call_update_teleport_frame_3
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($52).w
+                pea     (GEMS_ID_TELEPORT).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -134,11 +134,11 @@ load_teleport_destination:              ; CODE XREF: activity_teleport_toilet+1A
                 nop
                 move.w  0(a4),(view_map_x).l
                 move.w  4(a4),(jim_collider_x).l
-                move.w  #$B0,(camera_anchor_x).l
+                move.w  #CAMERA_DEFAULT_ANCHOR_X,(camera_anchor_x).l
                 move.w  2(a4),(camera_y).l
                 move.w  2(a4),(view_map_y).l
                 move.w  6(a4),(jim_collider_y).l
-                move.w  #$190,(camera_anchor_y).l
+                move.w  #CAMERA_DEFAULT_ANCHOR_Y,(camera_anchor_y).l
                 move.b  LEVEL_CFG_PLANE_B(a6),(level_map_on_plane_b).l
                 tst.l   LEVEL_CFG_BACKMAP_RNC(a6)
                 beq.s   load_teleport_destination_test_hex10_a6_mem

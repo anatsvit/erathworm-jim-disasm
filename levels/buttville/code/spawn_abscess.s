@@ -4,7 +4,7 @@ spawn_abscess_down:                             ; DATA XREF: ROM:000054C4   o
                 lea     (object_queen_abscess).l,a6
                 jsr     spawn_object(pc)
                 bne.s   spawn_abscess_down_return
-                move.b  #$1F,(a5)
+                move.b  #OBJ_ID_QUEEN_ABSCESS_DOWN,(a5)
                 move.l  #anim_queen_abscess_down_idle,OBJ_ANIM_PTR_OFFSET(a5)
 spawn_abscess_down_return:                          ; CODE XREF: spawn_abscess_down+6   j
                                         ; spawn_abscess_down+12   j

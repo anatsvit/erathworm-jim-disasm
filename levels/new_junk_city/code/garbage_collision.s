@@ -7,11 +7,11 @@ collision_with_garbage:                             ; DATA XREF: ROM:000036E0   
                 move.w  (jim_y).l,d7
                 cmp.w   OBJ_Y_OFFSET(a1),d7
                 bcc.s   collision_with_garbage_set_jim_y_speed_to_hex900
-                move.w  #$FD00,(jim_y_speed).l
+                move.w  #GARBAGE_JIM_PUSH_UP,(jim_y_speed).l
                 rts
 ; ---------------------------------------------------------------------------
 collision_with_garbage_set_jim_y_speed_to_hex900:  ; CODE XREF: collision_with_garbage+22   j
-                move.w  #$900,(jim_y_speed).l
+                move.w  #GARBAGE_JIM_PUSH_DOWN,(jim_y_speed).l
 locret_2530EC:                          ; CODE XREF: collision_with_garbage+C   j
                                         ; collision_with_garbage+16   j
                 rts

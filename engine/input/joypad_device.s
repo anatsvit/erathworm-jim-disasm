@@ -3,7 +3,7 @@ joypad_update_device_id:                             ; CODE XREF: VBLANK+1C   p
                 nop
                 nop
 joypad_update_device_id_loop_test_bit_8_in_io_z80bus:  ; CODE XREF: joypad_update_device_id+14   j
-                btst    #8,(IO_Z80BUS).l
+                btst    #Z80_BUS_STATUS_JOYPAD_BIT,(IO_Z80BUS).l
                 bne.s   joypad_update_device_id_loop_test_bit_8_in_io_z80bus
                 lea     ($A10003).l,a0
                 bsr.w   joypad_read_device_id
@@ -17,7 +17,7 @@ joypad_read_device_id:                             ; CODE XREF: joypad_update_de
                 lea     (joypad_id_probes).l,a1
                 move.b  (a1),2(a0)
                 clr.l   d0
-                moveq   #8,d1
+                moveq   #PAD_ID_FIRST_BIT,d1
 joypad_read_device_id_write_a0_mem:     ; CODE XREF: joypad_read_device_id+20   j
                 move.b  (a1)+,(a0)
                 nop

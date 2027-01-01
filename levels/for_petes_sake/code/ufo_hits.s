@@ -1,5 +1,5 @@
 fire_to_ufo:                             ; DATA XREF: fire_to_table+A8   o
-                cmpi.b  #$7B,(a1) ; '{'
+                cmpi.b  #OBJ_ID_SHOT_HITBOX,(a1) ; '{'
                 bne.s   fire_to_ufo_return
                 tst.b   (is_current_gun_plasma).l
                 beq.s   ufo_regular_shot_hit
@@ -17,6 +17,6 @@ whip_to_ufo:                             ; DATA XREF: whip_to_table+A8   o
                 move.l  #anim_ufo_break,OBJ_ANIM_PTR_OFFSET(a2)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 clr.l   OBJ_MOVE_PTR_OFFSET(a2)
-                move.w  #$FC00,OBJ_SPEED_Y_OFFSET(a2)
+                move.w  #PETE_UFO_HIT_SPEED_Y,OBJ_SPEED_Y_OFFSET(a2)
                 rts
 ; End of function fire_to_ufo

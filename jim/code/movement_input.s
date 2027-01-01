@@ -44,7 +44,7 @@ andy_control_rocket_test_is_jim_move_right_2:  ; CODE XREF: andy_control_rocket+
                 beq.w   locret_24752E
                 tst.b   (is_wall_right).l
                 bne.w   locret_24752E
-                cmpi.w  #$130,(jim_collider_x).l
+                cmpi.w  #JIM_MOVE_RIGHT_LIMIT_X,(jim_collider_x).l
                 bcc.w   locret_24752E
                 tst.b   (jim_walk_right_override).l
                 bne.w   andy_control_rocket_compare_jim_walking_direction_with_3
@@ -86,7 +86,7 @@ andy_control_rocket_test_is_jim_move_left_2:  ; CODE XREF: andy_control_rocket+2
                 beq.w   locret_24752E
                 tst.b   (is_wall_left).l
                 bne.w   locret_24752E
-                cmpi.w  #$14,(jim_collider_x).l
+                cmpi.w  #JIM_MOVE_LEFT_LIMIT_X,(jim_collider_x).l
                 bcs.w   locret_24752E
                 tst.b   (jim_walk_left_override).l
                 bne.w   andy_control_rocket_compare_jim_walking_direction_with_hexfd

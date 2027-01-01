@@ -23,7 +23,7 @@ run_title_and_options_menu_set_menu_selected_item_to_hexff:  ; CODE XREF: run_ti
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 move.w  #$11D,OBJ_X_OFFSET(a5)
                 move.w  #$123,OBJ_Y_OFFSET(a5)
-                move.b  #$22,(funchar_text_id).l ; '"'
+                move.b  #FUNCHAR_TEXT_OPTIONS,(funchar_text_id).l ; '"'
                 jsr     (draw_funchar_text).l
                 jsr     (draw_difficulty_label).l
                 jsr     (run_first_frame).l
@@ -56,7 +56,7 @@ run_title_and_options_menu_add_1_frame_counter_2:  ; CODE XREF: run_title_and_op
                 tst.b   (sound_fx_enable).l
                 beq.s   run_title_and_options_menu_set_d0_to_hex1f
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($2B).w
+                pea     (GEMS_ID_SPRING).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

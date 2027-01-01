@@ -18,12 +18,12 @@ locret_2540F2:                          ; CODE XREF: fire_to_fan_fish+2A   j
 ; ---------------------------------------------------------------------------
 fire_to_fan_fish_load_frame_counter_into_d7:  ; CODE XREF: fire_to_fan_fish+6   j
                 move.b  (frame_counter).l,d7
-                andi.b  #7,d7
+                andi.b  #FRAME_MOD_8_MASK,d7
                 bne.s   locret_2540F2
                 jsr     (spawn_hit_effect).l
                 tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   fire_to_fan_fish_clear_a2_mem
-                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
+                subq.b  #OBJ_HIT_DAMAGE_UNIT,OBJ_HEALTH_OFFSET(a2)
                 rts
 ; End of function fire_to_fan_fish
 

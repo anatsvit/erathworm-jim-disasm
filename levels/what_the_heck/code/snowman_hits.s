@@ -17,16 +17,16 @@ fire_to_snowman_boss:                             ; DATA XREF: ROM:00003880   o
 ; ---------------------------------------------------------------------------
 fire_to_snowman_boss_load_frame_counter_into_d7:  ; CODE XREF: fire_to_snowman_boss+6   j
                 move.b  (frame_counter).l,d7
-                andi.b  #3,d7
+                andi.b  #FRAME_MOD_4_MASK,d7
                 bne.s   locret_254BDE
                 tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   fire_to_snowman_boss_clear_a2_mem
-                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
+                subq.b  #OBJ_HIT_DAMAGE_UNIT,OBJ_HEALTH_OFFSET(a2)
                 move.w  d0,-(sp)
                 tst.b   (sound_fx_enable).l
                 beq.s   fire_to_snowman_boss_call_find_free_obj_slot_ad06
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($42).w
+                pea     (GEMS_ID_QUEEN_1).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -39,12 +39,12 @@ fire_to_snowman_boss_call_find_free_obj_slot_ad06:  ; CODE XREF: fire_to_snowman
                 move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a5)
                 move.w  OBJ_Y_OFFSET(a1),OBJ_Y_OFFSET(a5)
                 jsr     random_function(pc)
-                andi.w  #$F,d7
-                subq.w  #7,d7
+                andi.w  #SNOWMAN_BURP_POS_MASK,d7
+                subq.w  #SNOWMAN_BURP_POS_BIAS,d7
                 add.w   d7,OBJ_X_OFFSET(a5)
                 jsr     random_function(pc)
-                andi.w  #$F,d7
-                subq.w  #7,d7
+                andi.w  #SNOWMAN_BURP_POS_MASK,d7
+                subq.w  #SNOWMAN_BURP_POS_BIAS,d7
                 add.w   d7,OBJ_Y_OFFSET(a5)
                 move.b  (is_jim_left_direction).l,OBJ_FLIP_X_OFFSET(a5)
 fire_to_snowman_boss_pop_d0:            ; CODE XREF: fire_to_snowman_boss+6A   j
@@ -64,7 +64,7 @@ fire_to_snowman_boss_clear_a2_mem:      ; CODE XREF: fire_to_snowman_boss+1E   j
                 movea.l a2,a5
                 lea     (object_snowman_hat).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                move.w  #$F700,OBJ_SPEED_Y_OFFSET(a5)
+                move.w  #SNOWMAN_HAT_SPEED_Y,OBJ_SPEED_Y_OFFSET(a5)
                 rts
 ; End of function fire_to_snowman_boss
 
@@ -82,9 +82,9 @@ whip_to_snowman_boss:                             ; DATA XREF: ROM:000039BC   o
                 move.w  (sp)+,d0
                 lea     (object_snowman_debris).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
-                subi.w  #$80,d0
+                subi.w  #SNOWMAN_WHIP_DEBRIS_BIAS,d0
                 move.w  d0,OBJ_X_OFFSET(a5)
-                subi.w  #$80,d1
+                subi.w  #SNOWMAN_WHIP_DEBRIS_BIAS,d1
                 move.w  d1,OBJ_Y_OFFSET(a5)
                 rts
 ; ---------------------------------------------------------------------------
@@ -119,7 +119,7 @@ collision_with_snowman_burp:                             ; DATA XREF: ROM:000036
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_254CB0
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($24).w
+                pea     (GEMS_ID_MONKEY).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

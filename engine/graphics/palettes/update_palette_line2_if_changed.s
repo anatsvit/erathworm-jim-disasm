@@ -7,7 +7,7 @@ update_palette_line2_if_changed:                           ; CODE XREF: game_mai
                 move.b  d7,(palette2_index_loaded).l
                 clr.l   d0
                 move.b  (palette2_index).l,d0
-                lsl.w   #5,d0
+                lsl.w   #CRAM_LINE_SHIFT,d0
                 lea     (blue_palette).l,a0
                 adda.l  d0,a0
                 move.l  a0,(palette_line2_src).l

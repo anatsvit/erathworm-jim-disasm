@@ -5,7 +5,7 @@ handle_jim_jump:                             ; CODE XREF: game_main+258   p
                 beq.w   locret_2467EE
                 cmpi.b  #RIDE_ID_CAGE,(jim_ride_obj_id).l ; '`'
                 beq.w   locret_2467EE
-                cmpi.b  #$72,(jim_ride_obj_id).l ; 'r'
+                cmpi.b  #RIDE_ID_HAMSTER,(jim_ride_obj_id).l ; 'r'
                 beq.w   locret_2467EE
                 cmpi.b  #RIDE_ID_SUBMARINE,(jim_ride_obj_id).l ; '@'
                 beq.w   locret_2467EE

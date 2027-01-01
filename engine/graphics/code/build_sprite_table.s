@@ -2,7 +2,7 @@ build_sprite_table:                             ; CODE XREF: game_main+16E   p
                                         ; game_main+298   p ...
                 clr.b   (byte_FFFD2E).l
                 lea     (sprite_table_buf).l,a1
-                move.w  #$A01,d1
+                move.w  #SAT_START_HUD,d1
                 move.w  (camera_x).l,d7
                 move.w  (camera_y).l,d6
                 movea.l #0,a3
@@ -27,31 +27,31 @@ build_sprite_table_test_a2_mem:         ; CODE XREF: build_sprite_table+474   j
                                         ; build_sprite_table+47C   j ...
                 tst.b   (a2)
                 beq.w   build_sprite_table_add_hex56_a2
-                move.b  70(a2),d5
-                andi.b  #$F,d5
+                move.b  OBJ_ATTACH_FLAGS_OFFSET(a2),d5
+                andi.b  #OBJ_ATTACH_MASK,d5
                 beq.s   build_sprite_table_test_bit_7_in_hex3c_a2_mem
-                btst    #0,d5
+                btst    #ATTACH_BIT_JIM_X,d5
                 beq.s   build_sprite_table_test_bit_1_in_d5
                 move.w  (jim_obj_x).l,OBJ_X_OFFSET(a2)
 build_sprite_table_test_bit_1_in_d5:    ; CODE XREF: build_sprite_table+4A8   j
-                btst    #1,d5
+                btst    #ATTACH_BIT_JIM_Y,d5
                 beq.s   build_sprite_table_test_bit_2_in_d5
                 move.w  (jim_obj_y).l,OBJ_Y_OFFSET(a2)
 build_sprite_table_test_bit_2_in_d5:    ; CODE XREF: build_sprite_table+4B6   j
-                btst    #2,d5
+                btst    #ATTACH_BIT_FRAME_POINT,d5
                 beq.s   build_sprite_table_test_bit_7_in_hex3c_a2_mem
                 movea.l (jim_current_sprite_offset).l,a0
                 cmpa.l  #0,a0
                 beq.w   build_sprite_table_add_hex56_a2
                 clr.w   d2
-                move.b  7(a0),d2
+                move.b  FRAME_WHIP_Y_OFFSET(a0),d2
                 subi.w  #$80,d2
                 add.w   (jim_obj_y).l,d2
                 move.w  d2,OBJ_Y_OFFSET(a2)
                 clr.w   d2
-                move.b  6(a0),d2
+                move.b  FRAME_WHIP_X_OFFSET(a0),d2
                 subi.w  #$80,d2
-                btst    #0,d5
+                btst    #ATTACH_BIT_JIM_X,d5
                 beq.s   build_sprite_table_test_is_jim_left_direction
                 addi.w  #$67,d2 ; 'g'
 build_sprite_table_test_is_jim_left_direction:  ; CODE XREF: build_sprite_table+4F8   j
@@ -71,87 +71,87 @@ build_sprite_table_test_bit_7_in_hex3c_a2_mem:  ; CODE XREF: build_sprite_table+
                 btst    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a2)
                 bne.w   build_sprite_table_add_hex56_a2
                 move.w  (a0),d2
-                adda.l  #$A,a0
+                adda.l  #FRAME_HEADER_BYTES,a0
                 move.l  OBJ_VRAM_ADDR_OFFSET(a2),d5
-                lsr.w   #5,d5
+                lsr.w   #VRAM_TILE_SHIFT,d5
                 add.w   OBJ_SPRITE_ATTR_OFFSET(a2),d5
 build_sprite_table_clear_d4:            ; CODE XREF: build_sprite_table+638   j
                 clr.l   d4
                 move.w  (a0),d4         ; Zadampil a0
                 movea.l d4,a3
                 move.b  OBJ_FLAGS_OFFSET(a2),d4
-                btst    #3,d4
+                btst    #OBJ_FLAG_BIT_SCREEN_SPACE,d4
                 beq.s   build_sprite_table_clear_d4_2
                 clr.w   d4
-                move.b  3(a0),d4
+                move.b  FRAME_PART_Y(a0),d4
                 add.w   OBJ_Y_OFFSET(a2),d4
                 subi.w  #$100,d4
-                cmpi.w  #$15F,d4
+                cmpi.w  #SAT_Y_LIMIT_EXCL,d4
                 bcc.w   build_sprite_table_add_hexa_a0_mem_d5
                 clr.w   d3
-                move.b  2(a0),d3
+                move.b  FRAME_PART_X(a0),d3
                 tst.b   OBJ_FLIP_X_OFFSET(a2)
                 beq.s   build_sprite_table_add_2_a2_mem_d3
                 neg.b   d3
-                sub.b   8(a3),d3
+                sub.b   SPR_DESC_WIDTH_OFFSET(a3),d3
 build_sprite_table_add_2_a2_mem_d3:     ; CODE XREF: build_sprite_table+576   j
                 add.w   OBJ_X_OFFSET(a2),d3
                 subi.w  #$80,d3
-                cmpi.w  #$1BF,d3
+                cmpi.w  #SAT_X_LIMIT_EXCL,d3
                 bcc.w   build_sprite_table_add_hexa_a0_mem_d5
                 bra.s   build_sprite_table_write_a1_mem
 ; ---------------------------------------------------------------------------
 build_sprite_table_clear_d4_2:          ; CODE XREF: build_sprite_table+554   j
                 clr.w   d4
-                move.b  3(a0),d4
+                move.b  FRAME_PART_Y(a0),d4
                 tst.b   OBJ_FLIP_Y_OFFSET(a2)
                 beq.s   build_sprite_table_add_4_a2_mem_d4
                 neg.b   d4
-                sub.b   9(a3),d4
+                sub.b   SPR_DESC_HEIGHT_OFFSET(a3),d4
 build_sprite_table_add_4_a2_mem_d4:     ; CODE XREF: build_sprite_table+59A   j
                 add.w   OBJ_Y_OFFSET(a2),d4
                 sub.w   d6,d4
                 subi.w  #$100,d4
                 add.w   (screen_shake_sprite_offset).l,d4
-                cmpi.w  #$15F,d4
+                cmpi.w  #SAT_Y_LIMIT_EXCL,d4
                 bcc.s   build_sprite_table_add_hexa_a0_mem_d5
                 clr.w   d3
-                move.b  2(a0),d3
+                move.b  FRAME_PART_X(a0),d3
                 tst.b   OBJ_FLIP_X_OFFSET(a2)
                 beq.s   build_sprite_table_add_2_a2_mem_d3_2
                 neg.b   d3
-                sub.b   8(a3),d3
+                sub.b   SPR_DESC_WIDTH_OFFSET(a3),d3
 build_sprite_table_add_2_a2_mem_d3_2:   ; CODE XREF: build_sprite_table+5C2   j
                 add.w   OBJ_X_OFFSET(a2),d3
                 sub.w   d7,d3
-                cmpi.w  #$1BF,d3
+                cmpi.w  #SAT_X_LIMIT_EXCL,d3
                 bcc.s   build_sprite_table_add_hexa_a0_mem_d5
                 cmpi.b  #LEVEL_ID_FOR_PETES_SAKE,(selectedLevelOption).l
                 bne.s   build_sprite_table_write_a1_mem
                 move.w  d0,-(sp)
                 move.w  OBJ_X_OFFSET(a2),d0
                 sub.w   (camera_x).l,d0
-                asr.w   #4,d0
-                addq.w  #8,d4
+                asr.w   #PETE_RENDER_SLOPE_SHIFT,d0
+                addq.w  #PETE_RENDER_SLOPE_Y,d4
                 sub.w   d0,d4
                 move.w  (sp)+,d0
-                cmpi.w  #$15F,d4
+                cmpi.w  #SAT_Y_LIMIT_EXCL,d4
                 bcc.s   build_sprite_table_add_hexa_a0_mem_d5
 build_sprite_table_write_a1_mem:        ; CODE XREF: build_sprite_table+58E   j
                                         ; build_sprite_table+5DE   j
                 move.w  d4,(a1)+
-                andi.w  #$F0FF,d1
-                or.w    6(a3),d1
+                andi.w  #SAT_CLEAR_SIZE_MASK,d1
+                or.w    SPR_DESC_SIZE_OFFSET(a3),d1
                 move.w  d1,(a1)+
                 tst.b   OBJ_FLIP_X_OFFSET(a2)
                 beq.s   build_sprite_table_test_hex35_a2_mem
-                andi.w  #$F7FF,d5
-                ori.w   #$800,d5
+                andi.w  #SAT_CLEAR_HFLIP_MASK,d5
+                ori.w   #SAT_HFLIP,d5
 build_sprite_table_test_hex35_a2_mem:   ; CODE XREF: build_sprite_table+60A   j
                 tst.b   OBJ_FLIP_Y_OFFSET(a2)
                 beq.s   build_sprite_table_write_a1_mem_2
-                andi.w  #$EFFF,d5
-                ori.w   #$1000,d5
+                andi.w  #SAT_CLEAR_VFLIP_MASK,d5
+                ori.w   #SAT_VFLIP,d5
 build_sprite_table_write_a1_mem_2:      ; CODE XREF: build_sprite_table+618   j
                 move.w  d5,(a1)+
                 sub.w   (sprite_x_offset).l,d3
@@ -159,8 +159,8 @@ build_sprite_table_write_a1_mem_2:      ; CODE XREF: build_sprite_table+618   j
                 addq.b  #1,d1
 build_sprite_table_add_hexa_a0_mem_d5:  ; CODE XREF: build_sprite_table+568   j
                                         ; build_sprite_table+58A   j ...
-                add.w   $A(a0),d5
-                adda.l  #$C,a0
+                add.w   FRAME_PART_TILE_COUNT(a0),d5
+                adda.l  #FRAME_PART_BYTES,a0
                 dbf     d2,build_sprite_table_clear_d4
 build_sprite_table_add_hex56_a2:        ; CODE XREF: build_sprite_table+490   j
                                         ; build_sprite_table+496   j ...
@@ -186,87 +186,87 @@ build_sprite_table_test_a2_mem_2:       ; CODE XREF: build_sprite_table+654   j
                 btst    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a2)
                 bne.w   build_sprite_table_add_hex56_a2_2
                 move.w  (a0),d2
-                adda.l  #$A,a0
+                adda.l  #FRAME_HEADER_BYTES,a0
                 move.l  OBJ_VRAM_ADDR_OFFSET(a2),d5
-                lsr.w   #5,d5
+                lsr.w   #VRAM_TILE_SHIFT,d5
                 add.w   OBJ_SPRITE_ATTR_OFFSET(a2),d5
 build_sprite_table_clear_d4_3:          ; CODE XREF: build_sprite_table+798   j
                 clr.l   d4
                 move.w  (a0),d4         ; Zadampil
                 movea.l d4,a3
                 move.b  OBJ_FLAGS_OFFSET(a2),d4
-                btst    #3,d4
+                btst    #OBJ_FLAG_BIT_SCREEN_SPACE,d4
                 beq.s   build_sprite_table_clear_d4_4
                 clr.w   d4
-                move.b  3(a0),d4
+                move.b  FRAME_PART_Y(a0),d4
                 add.w   OBJ_Y_OFFSET(a2),d4
                 subi.w  #$100,d4
-                cmpi.w  #$15F,d4
+                cmpi.w  #SAT_Y_LIMIT_EXCL,d4
                 bcc.w   build_sprite_table_add_hexa_a0_mem_d5_2
                 clr.w   d3
-                move.b  2(a0),d3
+                move.b  FRAME_PART_X(a0),d3
                 tst.b   OBJ_FLIP_X_OFFSET(a2)
                 beq.s   build_sprite_table_add_2_a2_mem_d3_3
                 neg.b   d3
-                sub.b   8(a3),d3
+                sub.b   SPR_DESC_WIDTH_OFFSET(a3),d3
 build_sprite_table_add_2_a2_mem_d3_3:   ; CODE XREF: build_sprite_table+6D6   j
                 add.w   OBJ_X_OFFSET(a2),d3
                 subi.w  #$80,d3
-                cmpi.w  #$1BF,d3
+                cmpi.w  #SAT_X_LIMIT_EXCL,d3
                 bcc.w   build_sprite_table_add_hexa_a0_mem_d5_2
                 bra.s   build_sprite_table_write_a1_mem_3
 ; ---------------------------------------------------------------------------
 build_sprite_table_clear_d4_4:          ; CODE XREF: build_sprite_table+6B4   j
                 clr.w   d4
-                move.b  3(a0),d4
+                move.b  FRAME_PART_Y(a0),d4
                 tst.b   OBJ_FLIP_Y_OFFSET(a2)
                 beq.s   build_sprite_table_add_4_a2_mem_d4_2
                 neg.b   d4
-                sub.b   9(a3),d4
+                sub.b   SPR_DESC_HEIGHT_OFFSET(a3),d4
 build_sprite_table_add_4_a2_mem_d4_2:   ; CODE XREF: build_sprite_table+6FA   j
                 add.w   OBJ_Y_OFFSET(a2),d4
                 sub.w   d6,d4
                 add.w   (screen_shake_sprite_offset).l,d4
                 subi.w  #$100,d4
-                cmpi.w  #$15F,d4
+                cmpi.w  #SAT_Y_LIMIT_EXCL,d4
                 bcc.s   build_sprite_table_add_hexa_a0_mem_d5_2
                 clr.w   d3
-                move.b  2(a0),d3
+                move.b  FRAME_PART_X(a0),d3
                 tst.b   OBJ_FLIP_X_OFFSET(a2)
                 beq.s   build_sprite_table_add_2_a2_mem_d3_4
                 neg.b   d3
-                sub.b   8(a3),d3
+                sub.b   SPR_DESC_WIDTH_OFFSET(a3),d3
 build_sprite_table_add_2_a2_mem_d3_4:   ; CODE XREF: build_sprite_table+722   j
                 add.w   OBJ_X_OFFSET(a2),d3
                 sub.w   d7,d3
-                cmpi.w  #$1BF,d3
+                cmpi.w  #SAT_X_LIMIT_EXCL,d3
                 bcc.s   build_sprite_table_add_hexa_a0_mem_d5_2
                 cmpi.b  #LEVEL_ID_FOR_PETES_SAKE,(selectedLevelOption).l
                 bne.s   build_sprite_table_write_a1_mem_3
                 move.w  d0,-(sp)
                 move.w  OBJ_X_OFFSET(a2),d0
                 sub.w   (camera_x).l,d0
-                asr.w   #4,d0
-                addq.w  #8,d4
+                asr.w   #PETE_RENDER_SLOPE_SHIFT,d0
+                addq.w  #PETE_RENDER_SLOPE_Y,d4
                 sub.w   d0,d4
                 move.w  (sp)+,d0
-                cmpi.w  #$15F,d4
+                cmpi.w  #SAT_Y_LIMIT_EXCL,d4
                 bcc.s   build_sprite_table_add_hexa_a0_mem_d5_2
 build_sprite_table_write_a1_mem_3:      ; CODE XREF: build_sprite_table+6EE   j
                                         ; build_sprite_table+73E   j
                 move.w  d4,(a1)+
-                andi.w  #$F0FF,d1
-                or.w    6(a3),d1
+                andi.w  #SAT_CLEAR_SIZE_MASK,d1
+                or.w    SPR_DESC_SIZE_OFFSET(a3),d1
                 move.w  d1,(a1)+
                 tst.b   OBJ_FLIP_X_OFFSET(a2)
                 beq.s   build_sprite_table_test_hex35_a2_mem_2
-                andi.w  #$F7FF,d5
-                ori.w   #$800,d5
+                andi.w  #SAT_CLEAR_HFLIP_MASK,d5
+                ori.w   #SAT_HFLIP,d5
 build_sprite_table_test_hex35_a2_mem_2:  ; CODE XREF: build_sprite_table+76A   j
                 tst.b   OBJ_FLIP_Y_OFFSET(a2)
                 beq.s   build_sprite_table_write_a1_mem_4
-                andi.w  #$EFFF,d5
-                ori.w   #$1000,d5
+                andi.w  #SAT_CLEAR_VFLIP_MASK,d5
+                ori.w   #SAT_VFLIP,d5
 build_sprite_table_write_a1_mem_4:      ; CODE XREF: build_sprite_table+778   j
                 move.w  d5,(a1)+
                 sub.w   (sprite_x_offset).l,d3
@@ -274,8 +274,8 @@ build_sprite_table_write_a1_mem_4:      ; CODE XREF: build_sprite_table+778   j
                 addq.b  #1,d1
 build_sprite_table_add_hexa_a0_mem_d5_2:  ; CODE XREF: build_sprite_table+6C8   j
                                         ; build_sprite_table+6EA   j ...
-                add.w   $A(a0),d5
-                adda.l  #$C,a0
+                add.w   FRAME_PART_TILE_COUNT(a0),d5
+                adda.l  #FRAME_PART_BYTES,a0
                 dbf     d2,build_sprite_table_clear_d4_3
 build_sprite_table_add_hex56_a2_2:      ; CODE XREF: build_sprite_table+668   j
                                         ; build_sprite_table+66E   j ...

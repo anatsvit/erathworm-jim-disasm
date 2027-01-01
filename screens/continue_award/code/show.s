@@ -28,7 +28,7 @@ award_continue_and_show_screen:                             ; CODE XREF: andy_pl
                 tst.b   (music_enable).l
                 beq.s   award_continue_and_show_screen_set_d0_to_hex1b0
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($F).w
+                pea     (GEMS_ID_END_1).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

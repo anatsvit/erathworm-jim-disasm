@@ -11,7 +11,7 @@ handle_level_end_test_is_chicken_boss_fight:  ; CODE XREF: handle_level_end+12  
                 tst.b   (is_jim_on_rocket).l
                 bne.s   handle_level_end_compare_selectedleveloption_with_4
 handle_level_end_set_andy_asteroids_race_result_to_1:  ; CODE XREF: handle_level_end+24   j
-                move.b  #1,(andy_asteroids_race_result).l
+                move.b  #ANDY_RESULT_WIN,(andy_asteroids_race_result).l
 handle_level_end_compare_selectedleveloption_with_4:  ; CODE XREF: handle_level_end+2C   j
                 cmpi.b  #LEVEL_ID_SNOT_1,(selectedLevelOption).l
                 beq.w   handle_level_end_call_fade_palettes_to_black

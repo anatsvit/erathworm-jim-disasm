@@ -16,7 +16,7 @@ snot_on_rope_call_snot_defeated_fall:   ; CODE XREF: snot_on_rope+12   j
                 beq.w   locret_257D52
                 tst.w   (snot_rage_timer).l
                 bne.w   snot_on_rope_load_frame_counter_into_d7
-                move.w  #$180,(snot_target_x).l
+                move.w  #SNOT_INITIAL_TARGET_X,(snot_target_x).l
                 jsr     (snot_step_to_target_x).l
                 jsr     (snot_spring_to_target_y).l
 locret_257D52:                          ; CODE XREF: snot_on_rope+3A   j
@@ -25,7 +25,7 @@ locret_257D52:                          ; CODE XREF: snot_on_rope+3A   j
 snot_on_rope_load_frame_counter_into_d7:  ; CODE XREF: snot_on_rope+44   j
                                         ; snot_on_rope+AC   j ...
                 move.b  (frame_counter).l,d7
-                andi.b  #$1F,d7
+                andi.b  #FRAME_MOD_32_MASK,d7
                 bne.s   snot_on_rope_call_snot_step_to_target_x
                 move.w  #$D2,d7
                 jsr     (random_in_range).l
@@ -45,7 +45,7 @@ snot_on_rope_call_snot_defeated_fall_2:  ; CODE XREF: snot_on_rope+1E   j
                 tst.w   (snot_rage_timer).l
                 bne.s   snot_on_rope_load_frame_counter_into_d7
                 move.b  (frame_counter).l,d7
-                andi.b  #$7F,d7
+                andi.b  #FRAME_MOD_128_MASK,d7
                 bne.s   snot_on_rope_call_snot_step_to_target_x_2
                 move.w  (jim_obj_x).l,d7
                 move.w  d7,(snot_target_x).l
@@ -62,7 +62,7 @@ snot_on_rope_call_snot_defeated_fall_3:  ; CODE XREF: snot_on_rope+2A   j
                 tst.w   (snot_rage_timer).l
                 bne.w   snot_on_rope_load_frame_counter_into_d7
                 move.b  (frame_counter).l,d7
-                andi.b  #$7F,d7
+                andi.b  #FRAME_MOD_128_MASK,d7
                 bne.w   snot_on_rope_call_snot_step_to_target_x_3
                 move.w  (jim_obj_x).l,d7
                 move.w  d7,(snot_target_x).l
@@ -82,11 +82,11 @@ snot_step_to_target_x:                             ; CODE XREF: snot_on_rope+50 
                 cmp.w   (snot_target_x).l,d7
                 beq.w   locret_257E2E
                 bcc.w   snot_step_to_target_x_sub_1_2_a1_mem
-                addq.w  #1,OBJ_X_OFFSET(a1)
+                addq.w  #SNOT_TARGET_STEP_X,OBJ_X_OFFSET(a1)
                 bra.w   locret_257E2E
 ; ---------------------------------------------------------------------------
 snot_step_to_target_x_sub_1_2_a1_mem:   ; CODE XREF: snot_step_to_target_x+E   j
-                subq.w  #1,OBJ_X_OFFSET(a1)
+                subq.w  #SNOT_TARGET_STEP_X,OBJ_X_OFFSET(a1)
 locret_257E2E:                          ; CODE XREF: snot_step_to_target_x+A   j
                                         ; snot_step_to_target_x+16   j
                 rts
@@ -101,10 +101,10 @@ snot_defeated_fall:                             ; CODE XREF: snot_on_rope:snot_o
                 bne.w   locret_257E4E
                 move.w  OBJ_SPEED_Y_OFFSET(a1),d7
                 bmi.s   snot_defeated_fall_add_hexc8_d7
-                cmpi.w  #$1000,d7
+                cmpi.w  #SNOT_FALL_THRESHOLD,d7
                 bcc.w   locret_257E4E
 snot_defeated_fall_add_hexc8_d7:        ; CODE XREF: snot_defeated_fall+C   j
-                addi.w  #$C8,d7
+                addi.w  #SNOT_FALL_ACCEL,d7
                 move.w  d7,OBJ_SPEED_Y_OFFSET(a1)
 locret_257E4E:                          ; CODE XREF: snot_defeated_fall+4   j
                                         ; snot_defeated_fall+12   j
@@ -133,10 +133,10 @@ snot_spring_to_target_y_shift_left_4_d7:  ; CODE XREF: snot_spring_to_target_y+C
                 move.w  (snot_spring_base_y).l,d7
                 add.w   (camera_y).l,d7
                 move.w  d7,d0
-                move.w  #$FFF0,d7
+                move.w  #SNOT_SPRING_OFFSET_UP,d7
                 tst.w   (jim_bungee_going_up).l
                 bne.w   snot_spring_to_target_y_add_d0_d7
-                move.w  #$10,d7
+                move.w  #SNOT_SPRING_OFFSET_DOWN,d7
 snot_spring_to_target_y_add_d0_d7:      ; CODE XREF: snot_spring_to_target_y+36   j
                 add.w   d0,d7
                 move.w  d7,d0
@@ -148,7 +148,7 @@ snot_spring_to_target_y_add_d0_d7:      ; CODE XREF: snot_spring_to_target_y+36 
                 cmp.w   d2,d7
                 bcs.w   snot_spring_to_target_y_restore_registers
 snot_spring_to_target_y_sub_hexc8_d7:   ; CODE XREF: snot_spring_to_target_y+4E   j
-                subi.w  #$C8,d7
+                subi.w  #SNOT_SPRING_ACCEL,d7
                 move.w  d7,OBJ_SPEED_Y_OFFSET(a1)
                 bra.w   snot_spring_to_target_y_restore_registers
 ; ---------------------------------------------------------------------------
@@ -158,7 +158,7 @@ snot_spring_to_target_y_load_hex1a_a1_mem_into_d7:  ; CODE XREF: snot_spring_to_
                 cmp.w   d1,d7
                 bcc.s   snot_spring_to_target_y_restore_registers
 snot_spring_to_target_y_add_hexc8_d7:   ; CODE XREF: snot_spring_to_target_y+66   j
-                addi.w  #$C8,d7
+                addi.w  #SNOT_SPRING_ACCEL,d7
                 move.w  d7,OBJ_SPEED_Y_OFFSET(a1)
 snot_spring_to_target_y_restore_registers:  ; CODE XREF: snot_spring_to_target_y+52   j
                                         ; snot_spring_to_target_y+5E   j ...

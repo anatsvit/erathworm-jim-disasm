@@ -41,12 +41,12 @@ activity_climbing_from_right:                             ; DATA XREF: ROM:00005
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #JIM_STATE_LEDGE_GRAB,(jim_state).l ; 'E'
                 move.w  (jim_x).l,d7
-                andi.w  #$FFF0,d7
+                andi.w  #MAP_BLOCK_ALIGN_MASK,d7
                 ori.w   #$F,d7
                 sub.w   (camera_x).l,d7
                 move.w  d7,(jim_collider_x).l
                 move.w  (jim_y).l,d7
-                andi.w  #$FFF0,d7
+                andi.w  #MAP_BLOCK_ALIGN_MASK,d7
                 sub.w   (camera_y).l,d7
                 move.w  d7,(jim_collider_y).l
                 clr.l   (jim_move_script_ptr).l
@@ -87,11 +87,11 @@ activity_climbing_from_left:                             ; DATA XREF: ROM:000057
                 clr.b   (jim_idle_anim_delay).l
                 move.b  #JIM_STATE_LEDGE_GRAB,(jim_state).l ; 'E'
                 move.w  (jim_x).l,d7
-                andi.w  #$FFF0,d7
+                andi.w  #MAP_BLOCK_ALIGN_MASK,d7
                 sub.w   (camera_x).l,d7
                 move.w  d7,(jim_collider_x).l
                 move.w  (jim_y).l,d7
-                andi.w  #$FFF0,d7
+                andi.w  #MAP_BLOCK_ALIGN_MASK,d7
                 sub.w   (camera_y).l,d7
                 move.w  d7,(jim_collider_y).l
                 clr.l   (jim_move_script_ptr).l

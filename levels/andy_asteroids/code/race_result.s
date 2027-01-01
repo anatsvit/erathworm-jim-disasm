@@ -33,7 +33,7 @@ andy_play_race_result_sequence_call_load_sprite_struct:  ; CODE XREF: andy_play_
                 tst.b   (music_enable).l
                 beq.s   andy_race_result_jump_to_delay
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($E).w
+                pea     (GEMS_ID_ANDY_WIN).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -45,20 +45,20 @@ andy_play_race_result_sequence_test_music_enable:  ; CODE XREF: andy_play_race_r
                 tst.b   (music_enable).l
                 beq.s   andy_play_race_result_sequence_set_d0_to_hex258
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($11).w
+                pea     (GEMS_ID_GAME_OVER).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 andy_play_race_result_sequence_set_d0_to_hex258:  ; CODE XREF: andy_play_race_result_sequence:andy_race_result_jump_to_delay   j
                                         ; andy_play_race_result_sequence+8C   j
-                move.w  #$258,d0
+                move.w  #ANDY_RESULT_WAIT_DBF,d0
 andy_play_race_result_sequence_loop_push_d0:  ; CODE XREF: andy_play_race_result_sequence+B4   j
                 move.w  d0,-(sp)
                 bsr.w   run_one_frame
                 move.w  (sp)+,d0
                 dbf     d0,andy_play_race_result_sequence_loop_push_d0
-                cmpi.b  #2,(andy_asteroids_race_result).l
+                cmpi.b  #ANDY_RESULT_CONTINUE_MIN,(andy_asteroids_race_result).l
                 bcs.s   andy_play_race_result_sequence_call_fade_palettes_to_black
                 jsr     (award_continue_and_show_screen).l
 andy_play_race_result_sequence_call_fade_palettes_to_black:  ; CODE XREF: andy_play_race_result_sequence+C0   j

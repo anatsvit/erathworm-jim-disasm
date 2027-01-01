@@ -46,7 +46,7 @@ collision_with_hamster_use_anim_hamster_run:  ; CODE XREF: collision_with_hamste
                 tst.b   (sound_fx_enable).l
                 beq.s   collision_with_hamster_clear_jim_move_script_ptr
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($61).w
+                pea     (GEMS_ID_JIM_SPEED).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -61,7 +61,7 @@ collision_with_hamster_clear_jim_move_script_ptr:  ; CODE XREF: collision_with_h
                 clr.b   (jump_hold_timer).l
                 clr.b   (timer_whip_blocking).l
                 clr.b   (is_jim_jumping).l
-                move.b  #$FF,(is_jim_left_direction).l
+                move.b  #JIM_FACING_LEFT,(is_jim_left_direction).l
 locret_257746:                          ; CODE XREF: collision_with_hamster+50   j
                                         ; collision_with_hamster+9C   j
                 rts

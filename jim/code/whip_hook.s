@@ -3,9 +3,9 @@ whip_to_hook:                             ; DATA XREF: ROM:00003930   o
                 beq.w   locret_2556E6
                 cmpi.b  #RIDE_ID_CAGE,(jim_ride_obj_id).l ; '`'
                 beq.w   locret_2556E6
-                cmpi.b  #$72,(jim_ride_obj_id).l ; 'r'
+                cmpi.b  #RIDE_ID_HAMSTER,(jim_ride_obj_id).l ; 'r'
                 beq.w   locret_2556E6
-                btst    #0,(frame_counter).l
+                btst    #FRAME_PARITY_BIT,(frame_counter).l
                 bne.s   locret_2556E6
                 tst.l   (jim_move_script_ptr).l
                 bne.s   locret_2556E6

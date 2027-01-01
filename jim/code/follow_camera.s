@@ -24,13 +24,13 @@ update_camera_position_clear_d0:        ; CODE XREF: update_camera_position+3E  
                 move.w  (camera_target_x).l,d7
                 sub.w   (camera_x).l,d7
                 bcc.s   update_camera_position_compare_jim_collider_x_with_hex20
-                cmpi.w  #$120,(jim_collider_x).l
+                cmpi.w  #CAMERA_FOLLOW_RIGHT_X,(jim_collider_x).l
                 bcs.s   update_camera_position_load_d7_into_d0
                 clr.w   d7
                 bra.s   update_camera_position_load_d7_into_d0
 ; ---------------------------------------------------------------------------
 update_camera_position_compare_jim_collider_x_with_hex20:  ; CODE XREF: update_camera_position+56   j
-                cmpi.w  #$20,(jim_collider_x).l ; ' '
+                cmpi.w  #CAMERA_FOLLOW_LEFT_X,(jim_collider_x).l ; ' '
                 bcc.s   update_camera_position_load_d7_into_d0
                 clr.w   d7
 update_camera_position_load_d7_into_d0:  ; CODE XREF: update_camera_position+60   j
@@ -54,7 +54,7 @@ update_camera_position_test_d0:         ; CODE XREF: update_camera_position+78  
                 move.b  (a0,d0.w),d1
                 beq.w   update_camera_position_address_of_camera_step_y_table
                 move.w  (view_map_x).l,d0
-                cmpi.w  #$11,d0
+                cmpi.w  #CAMERA_MIN_VIEW,d0
                 bcs.w   update_camera_position_address_of_camera_step_y_table
                 add.w   (scroll_debt_x).l,d0
                 add.w   d1,d0
@@ -71,7 +71,7 @@ update_camera_position_load_a0_d0_mem_into_d1:  ; CODE XREF: update_camera_posit
                 add.w   (scroll_debt_x).l,d0
                 add.w   d1,d0
                 move.w  (map_width_x16).l,d7
-                subi.w  #$161,d7
+                subi.w  #CAMERA_RIGHT_SUB,d7
                 cmp.w   d7,d0
                 bcc.w   update_camera_position_address_of_camera_step_y_table
                 sub.w   d1,(jim_collider_x).l
@@ -111,7 +111,7 @@ update_camera_position_negate_d0:       ; CODE XREF: update_camera_position+14A 
                 neg.w   d0
                 move.b  (a0,d0.w),d1
                 move.w  (view_map_y).l,d0
-                cmpi.w  #$11,d0
+                cmpi.w  #CAMERA_MIN_VIEW,d0
                 bcs.w   locret_247CEA
                 add.w   (scroll_debt_y).l,d0
                 add.w   d1,d0
@@ -127,7 +127,7 @@ update_camera_position_load_a0_d0_mem_into_d1_2:  ; CODE XREF: update_camera_pos
                 add.w   (scroll_debt_y).l,d0
                 add.w   d1,d0
                 move.w  (map_height_x16).l,d7
-                subi.w  #$F1,d7
+                subi.w  #CAMERA_BOTTOM_SUB,d7
                 cmp.w   d7,d0
                 bcc.s   locret_247CEA
                 sub.w   d1,(jim_collider_y).l
@@ -146,13 +146,13 @@ update_camera_position_test_camera_disable_value:  ; CODE XREF: update_camera_po
                 beq.w   update_camera_position_load_jim_collider_y_into_d0_2
                 bcc.s   update_camera_position_compare_d0_with_hex10
                 neg.w   d0
-                cmpi.w  #$10,d0
+                cmpi.w  #CAMERA_MAX_STEP_X,d0
                 bcs.s   update_camera_position_load_d0_into_d1
-                move.w  #$10,d0
+                move.w  #CAMERA_MAX_STEP_X,d0
 update_camera_position_load_d0_into_d1:  ; CODE XREF: update_camera_position+1E2   j
                 move.w  d0,d1
                 move.w  (view_map_x).l,d0
-                cmpi.w  #$11,d0
+                cmpi.w  #CAMERA_MIN_VIEW,d0
                 bcs.w   update_camera_position_load_jim_collider_y_into_d0_2
                 add.w   (scroll_debt_x).l,d0
                 add.w   d1,d0
@@ -163,16 +163,16 @@ update_camera_position_load_d0_into_d1:  ; CODE XREF: update_camera_position+1E2
                 bra.s   update_camera_position_load_jim_collider_y_into_d0_2
 ; ---------------------------------------------------------------------------
 update_camera_position_compare_d0_with_hex10:  ; CODE XREF: update_camera_position+1DA   j
-                cmpi.w  #$10,d0
+                cmpi.w  #CAMERA_MAX_STEP_X,d0
                 bcs.s   update_camera_position_load_d0_into_d1_2
-                move.w  #$10,d0
+                move.w  #CAMERA_MAX_STEP_X,d0
 update_camera_position_load_d0_into_d1_2:  ; CODE XREF: update_camera_position+21E   j
                 move.w  d0,d1
                 move.w  (view_map_x).l,d0
                 add.w   (scroll_debt_x).l,d0
                 add.w   d1,d0
                 move.w  (map_width_x16).l,d7
-                subi.w  #$161,d7
+                subi.w  #CAMERA_RIGHT_SUB,d7
                 cmp.w   d7,d0
                 bcc.w   update_camera_position_load_jim_collider_y_into_d0_2
                 sub.w   d1,(jim_collider_x).l
@@ -191,7 +191,7 @@ update_camera_position_negate_d0_2:     ; CODE XREF: update_camera_position+268 
                 neg.w   d0
                 move.w  d0,d1
                 move.w  (view_map_y).l,d0
-                cmpi.w  #$11,d0
+                cmpi.w  #CAMERA_MIN_VIEW,d0
                 bcs.w   locret_247E04
                 add.w   (scroll_debt_y).l,d0
                 add.w   d1,d0
@@ -207,7 +207,7 @@ update_camera_position_load_d0_into_d1_3:  ; CODE XREF: update_camera_position+2
                 add.w   (scroll_debt_y).l,d0
                 add.w   d1,d0
                 move.w  (map_height_x16).l,d7
-                subi.w  #$F1,d7
+                subi.w  #CAMERA_BOTTOM_SUB,d7
                 cmp.w   d7,d0
                 bcc.s   locret_247E04
                 sub.w   d1,(jim_collider_y).l
@@ -226,7 +226,7 @@ update_camera_position_load_jim_collider_x_into_d0_2:  ; CODE XREF: update_camer
                 neg.w   d0
                 move.w  d0,d1
                 move.w  (view_map_x).l,d0
-                cmpi.w  #$11,d0
+                cmpi.w  #CAMERA_MIN_VIEW,d0
                 bcs.w   update_camera_position_set_d1_to_hexe
                 add.w   (scroll_debt_x).l,d0
                 add.w   d1,d0
@@ -242,7 +242,7 @@ update_camera_position_load_d0_into_d1_4:  ; CODE XREF: update_camera_position+2
                 add.w   (scroll_debt_x).l,d0
                 add.w   d1,d0
                 move.w  (map_width_x16).l,d7
-                subi.w  #$161,d7
+                subi.w  #CAMERA_RIGHT_SUB,d7
                 cmp.w   d7,d0
                 bcc.w   update_camera_position_set_d1_to_hexe
                 sub.w   d1,(jim_collider_x).l
@@ -256,7 +256,7 @@ update_camera_position_set_d1_to_hexe:  ; CODE XREF: update_camera_position+2E6 
                 add.w   (scroll_debt_y).l,d0
                 add.w   d1,d0
                 move.w  (map_height_x16).l,d7
-                subi.w  #$F1,d7
+                subi.w  #CAMERA_BOTTOM_SUB,d7
                 cmp.w   d7,d0
                 bcc.s   locret_247EB6
                 add.w   d1,(camera_y).l

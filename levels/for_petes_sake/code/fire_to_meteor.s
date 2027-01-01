@@ -1,6 +1,6 @@
 fire_to_meteor:                             ; DATA XREF: ROM:000038A4   o
                                         ; ROM:000038A8   o ...
-                cmpi.b  #$7B,(a1) ; '{'
+                cmpi.b  #OBJ_ID_SHOT_HITBOX,(a1) ; '{'
                 bne.s   locret_255DE2
                 jsr     spawn_hit_effect(pc)
                 clr.b   (a2)

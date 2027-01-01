@@ -2,7 +2,7 @@ collision_with_diamond:                             ; DATA XREF: ROM:0000373C   
                 tst.w   (jim_y_speed).l
                 bmi.w   collision_with_diamond_set_skip_platform_landing
                 move.b  OBJ_FLAGS_OFFSET(a1),d0
-                btst    #4,d0
+                btst    #OBJ_FLAG_BIT_INTERACTION,d0
                 beq.w   collision_with_diamond_set_skip_platform_landing
                 move.w  (jim_collider_y).l,d7
                 move.b  OBJ_DELTA_Y_OFFSET(a1),d6
@@ -10,12 +10,12 @@ collision_with_diamond:                             ; DATA XREF: ROM:0000373C   
                 add.w   d6,d7
                 move.w  OBJ_Y_OFFSET(a1),d5
                 sub.w   (camera_y).l,d5
-                subi.w  #$1C,d5
+                subi.w  #GEM_SURFACE_OFFSET_Y,d5
                 move.w  d5,d6
                 cmp.w   d7,d5
                 bcs.w   collision_with_diamond_set_skip_platform_landing
                 sub.w   d7,d5
-                cmpi.w  #$20,d5 ; ' '
+                cmpi.w  #GEM_LANDING_RANGE_Y,d5 ; ' '
                 bcc.w   collision_with_diamond_set_skip_platform_landing
                 move.w  d6,(jim_collider_y).l
                 clr.w   d7

@@ -16,7 +16,7 @@ jim_activities_collision:                             ; CODE XREF: game_main+24E
                 move.w  (map_height_x16).l,d7
                 cmp.w   d7,d6
                 bcc.w   locret_24BDA6
-                andi.w  #$FFF0,d6
+                andi.w  #MAP_BLOCK_ALIGN_MASK,d6
                 lsr.w   #2,d6
                 lea     (level_map_pointers).l,a3
                 movea.l (a3,d6.w),a0

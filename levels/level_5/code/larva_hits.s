@@ -7,8 +7,8 @@ whip_to_green_goose_caterpillar_write_hex18_a2_mem:  ; CODE XREF: whip_to_green_
                 move.w  d7,OBJ_SPEED_X_OFFSET(a2)
                 move.b  #OBJ_ID_GENERIC,(a2)
                 jsr     (random_function).l
-                andi.w  #$3FF,d7
-                addi.w  #$200,d7
+                andi.w  #RANDOM_10BIT_MASK,d7
+                addi.w  #LARVA_HIT_BASE_Y,d7
                 neg.w   d7
                 move.w  d7,OBJ_SPEED_Y_OFFSET(a2)
                 move.b  #OBJ_GRAVITY_MASK,OBJ_FLAGS_OFFSET(a2) ; '@'

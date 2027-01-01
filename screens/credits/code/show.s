@@ -6,7 +6,7 @@ show_end_credits:                             ; CODE XREF: run_title_and_options
                 tst.b   (music_enable).l
                 beq.s   show_end_credits_call_reset_vscroll
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($F).w
+                pea     (GEMS_ID_END_1).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

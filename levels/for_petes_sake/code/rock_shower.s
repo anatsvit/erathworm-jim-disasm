@@ -1,5 +1,5 @@
 activity_start_rock_shower:             ; DATA XREF: ROM:000058B8   o
-                cmpi.b  #9,(pete_state).l
+                cmpi.b  #PETE_STATE_PLANT_SWALLOW,(pete_state).l
                 bcc.w   locret_24DC8C
                 tst.w   (rock_shower_intensity).l
                 bne.s   locret_24DC8C

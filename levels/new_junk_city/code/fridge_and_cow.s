@@ -1,18 +1,18 @@
 fridge_fall:                             ; DATA XREF: ROM:object_fridge   o
                 move.w  OBJ_Y_OFFSET(a1),d7
-                cmpi.w  #$41C,d7
+                cmpi.w  #COW_SCENE_END_Y,d7
                 bcs.s   fridge_check_cow_scene
-                cmpi.b  #6,(cow_scene_state).l
+                cmpi.b  #COW_SCENE_FINISHED,(cow_scene_state).l
                 beq.w   fridge_fall_return
                 movem.l d0-d7/a0-a6,-(sp)
-                move.b  #$25,(funchar_text_id).l ; '%'
+                move.b  #FUNCHAR_TEXT_FRIDGE,(funchar_text_id).l ; '%'
                 jsr     (show_funchar_text).l
                 movem.l (sp)+,d0-d7/a0-a6
-                move.b  #6,(cow_scene_state).l
+                move.b  #COW_SCENE_FINISHED,(cow_scene_state).l
                 tst.b   (sound_fx_enable).l
                 beq.s   fridge_release_camera
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($19).w
+                pea     (GEMS_ID_COW).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -22,28 +22,28 @@ fridge_release_camera:                             ; CODE XREF: fridge_fall+3A  
                 bra.s   fridge_fall_return
 ; ---------------------------------------------------------------------------
 fridge_check_cow_scene:                             ; CODE XREF: fridge_fall+8   j
-                cmpi.b  #5,(cow_scene_state).l
+                cmpi.b  #COW_SCENE_BOUNCE,(cow_scene_state).l
                 beq.s   fridge_fall_return
-                cmpi.b  #4,(cow_scene_state).l
+                cmpi.b  #COW_SCENE_LAUNCHED,(cow_scene_state).l
                 beq.s   fridge_check_bounce_height
-                cmpi.w  #$3A6,d7
+                cmpi.w  #COW_TRIGGER_Y,d7
                 bcs.s   fridge_fall_return
-                move.b  #3,(cow_scene_state).l
+                move.b  #COW_SCENE_LAUNCH_READY,(cow_scene_state).l
 fridge_check_bounce_height:                             ; CODE XREF: fridge_fall+70   j
-                cmpi.w  #$3CC,d7
+                cmpi.w  #COW_FRIDGE_BOUNCE_Y,d7
                 bcs.s   fridge_fall_return
                 tst.b   (sound_fx_enable).l
                 beq.s   fridge_bounce
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($29).w
+                pea     (GEMS_ID_REFREGER).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
                 movem.l (sp)+,d0-d1/a0-a1/a6
 fridge_bounce:                             ; CODE XREF: fridge_fall+8C   j
-                move.w  #$FD00,OBJ_SPEED_X_OFFSET(a1)
-                move.w  #$FB00,OBJ_SPEED_Y_OFFSET(a1)
-                move.b  #5,(cow_scene_state).l
+                move.w  #COW_FRIDGE_SPEED_X,OBJ_SPEED_X_OFFSET(a1)
+                move.w  #COW_FRIDGE_SPEED_Y,OBJ_SPEED_Y_OFFSET(a1)
+                move.b  #COW_SCENE_BOUNCE,(cow_scene_state).l
 fridge_fall_return:                          ; CODE XREF: fridge_fall+12   j
                                         ; fridge_fall+5C   j ...
                 rts
@@ -51,18 +51,18 @@ fridge_fall_return:                          ; CODE XREF: fridge_fall+12   j
 
 
 cow_launch:                             ; DATA XREF: ROM:object_cow   o
-                cmpi.b  #3,(cow_scene_state).l
+                cmpi.b  #COW_SCENE_LAUNCH_READY,(cow_scene_state).l
                 bne.s   locret_258502
-                move.b  #4,(cow_scene_state).l
+                move.b  #COW_SCENE_LAUNCHED,(cow_scene_state).l
                 move.l  #anim_cow_launch,OBJ_ANIM_PTR_OFFSET(a1)
-                move.w  #$400,OBJ_SPEED_X_OFFSET(a1)
-                move.w  #$F000,OBJ_SPEED_Y_OFFSET(a1)
+                move.w  #COW_LAUNCH_SPEED_X,OBJ_SPEED_X_OFFSET(a1)
+                move.w  #COW_LAUNCH_SPEED_Y,OBJ_SPEED_Y_OFFSET(a1)
                 clr.b   OBJ_FLAGS_OFFSET(a1)
                 move.b  #OBJ_ID_GENERIC,(a1)
                 tst.b   (sound_fx_enable).l
                 beq.s   locret_258502
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($19).w
+                pea     (GEMS_ID_COW).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

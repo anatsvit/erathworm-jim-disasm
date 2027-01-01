@@ -1,14 +1,14 @@
 fire_to_chuck_boss:                             ; DATA XREF: ROM:000037FC   o
-                cmpi.b  #$7E,(a1) ; '~'
+                cmpi.b  #OBJ_ID_LAUNCHED_BOX,(a1) ; '~'
                 beq.s   chuck_hit_by_box
-                btst    #5,OBJ_BEHAVIOR_OFFSET(a2)
+                btst    #CHUCK_BIT_DISABLE_REACTIONS,OBJ_BEHAVIOR_OFFSET(a2)
                 bne.s   fire_to_chuck_boss_load_frame_counter_into_d7
                 move.b  #OBJ_ID_GENERIC,(a2)
                 move.l  #anim_chuck_block,OBJ_ANIM_PTR_OFFSET(a2)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
 fire_to_chuck_boss_load_frame_counter_into_d7:  ; CODE XREF: fire_to_chuck_boss+C   j
                 move.b  (frame_counter).l,d7
-                andi.b  #7,d7
+                andi.b  #FRAME_MOD_8_MASK,d7
                 bne.s   locret_2547E0
                 jsr     spawn_hit_effect(pc)
 locret_2547E0:                          ; CODE XREF: fire_to_chuck_boss+28   j
@@ -20,7 +20,7 @@ chuck_hit_by_box:                             ; CODE XREF: fire_to_chuck_boss+4 
                 tst.b   (sound_fx_enable).l
                 beq.s   resolve_chuck_box_damage
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($3A).w
+                pea     (GEMS_ID_CHUCK_3).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -31,16 +31,16 @@ resolve_chuck_box_damage:                             ; CODE XREF: fire_to_chuck
                 move.b  OBJ_HEALTH_OFFSET(a2),d7
                 cmpi.b  #DIFF_PRACTICE,(difficulty_level).l
                 bne.s   fire_to_chuck_boss_compare_d7_with_3
-                addq.b  #1,d7
+                addq.b  #CHUCK_PRACTICE_HP_BIAS,d7
 fire_to_chuck_boss_compare_d7_with_3:   ; CODE XREF: fire_to_chuck_boss+72   j
-                cmpi.b  #3,d7
+                cmpi.b  #CHUCK_BOX_HP_THRESHOLD,d7
                 beq.s   fire_to_chuck_boss_set_hexa_a2_mem_to_chuck_patrol_script
                 tst.b   OBJ_HEALTH_OFFSET(a2)
                 beq.s   fire_to_chuck_boss_set_a2_mem_to_hex86
 apply_chuck_box_damage:                             ; CODE XREF: fire_to_chuck_boss+A0   j
                 move.l  #anim_chuck_hit,OBJ_ANIM_PTR_OFFSET(a2)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
-                subq.b  #1,OBJ_HEALTH_OFFSET(a2)
+                subq.b  #OBJ_HIT_DAMAGE_UNIT,OBJ_HEALTH_OFFSET(a2)
                 rts
 ; ---------------------------------------------------------------------------
 fire_to_chuck_boss_set_hexa_a2_mem_to_chuck_patrol_script:  ; CODE XREF: fire_to_chuck_boss+7A   j
@@ -54,6 +54,6 @@ fire_to_chuck_boss_set_a2_mem_to_hex86:  ; CODE XREF: fire_to_chuck_boss+80   j
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a2)
                 move.l  #chuck_death_script,OBJ_MOVE_PTR_OFFSET(a2)
                 clr.b   OBJ_MOVE_DELAY_OFFSET(a2)
-                move.b  #3,(magnet_move_state).l
+                move.b  #MAGNET_STATE_DISABLED,(magnet_move_state).l
                 rts
 ; End of function fire_to_chuck_boss

@@ -2,7 +2,7 @@ collision_with_cage:                             ; DATA XREF: ROM:00003764   o
                 tst.w   (jim_y_speed).l
                 bmi.w   collision_with_diamond_set_skip_platform_landing
                 move.b  OBJ_FLAGS_OFFSET(a1),d0
-                btst    #4,d0
+                btst    #OBJ_FLAG_BIT_INTERACTION,d0
                 beq.w   collision_with_diamond_set_skip_platform_landing
                 move.b  OBJ_DELTA_Y_OFFSET(a1),d7
                 ext.w   d7

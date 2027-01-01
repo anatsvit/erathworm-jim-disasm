@@ -2,15 +2,15 @@ spawn_bee:                             ; DATA XREF: ROM:001A3F0C   o
                                         ; ROM:001A3F12   o ...
                 clr.b   d7
                 lea     (obj_01).l,a5
-                move.w  #$19,d6
+                move.w  #OBJ_DISPATCH_DBF,d6
 spawn_bee_compare_a5_mem_with_hex18:    ; CODE XREF: spawn_bee+18   j
-                cmpi.b  #$18,(a5)
+                cmpi.b  #OBJ_ID_BEE,(a5)
                 bne.s   spawn_bee_add_hex56_a5
                 addq.b  #1,d7
 spawn_bee_add_hex56_a5:                 ; CODE XREF: spawn_bee+10   j
                 adda.w  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d6,spawn_bee_compare_a5_mem_with_hex18
-                cmpi.b  #6,d7
+                cmpi.b  #BEE_SPAWN_LIMIT,d7
                 bcc.s   locret_256B3E
                 jsr     (find_free_obj_slot_ad06).l
                 bne.s   locret_256B3E

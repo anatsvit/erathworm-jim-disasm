@@ -9,10 +9,10 @@ save_respawn_point:                             ; CODE XREF: game_main+138   p
                 add.w   (jim_collider_y).l,d0
                 move.w  d0,(respawn_jim_y).l
                 move.w  (camera_x).l,d0
-                andi.w  #$FFF0,d0
+                andi.w  #MAP_BLOCK_ALIGN_MASK,d0
                 move.w  d0,(respawn_camera_x).l
                 move.w  (camera_y).l,d0
-                andi.w  #$FFF0,d0
+                andi.w  #MAP_BLOCK_ALIGN_MASK,d0
                 move.w  d0,(respawn_camera_y).l
                 rts
 ; End of function save_respawn_point

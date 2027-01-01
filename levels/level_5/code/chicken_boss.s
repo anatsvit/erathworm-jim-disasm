@@ -1,6 +1,6 @@
 update_chicken_boss:                             ; DATA XREF: ROM:object_chicken_boss   o
                                         ; ROM:object_chicken_boss_flying   o
-                btst    #0,(frame_counter).l
+                btst    #FRAME_PARITY_BIT,(frame_counter).l
                 beq.w   update_chicken_boss_save_registers
                 tst.w   (chicken_boss_pose).l
                 beq.w   update_chicken_boss_save_registers
@@ -26,12 +26,12 @@ update_chicken_boss_clear_d7:           ; CODE XREF: update_chicken_boss+C6   j
                 neg.b   d7
 update_chicken_boss_add_d2_d7:          ; CODE XREF: update_chicken_boss+54   j
                 add.w   d2,d7
-                subi.w  #$80,d7
+                subi.w  #CHICKEN_POSE_X_BIAS,d7
                 move.w  d7,OBJ_X_OFFSET(a5)
                 clr.w   d7
                 move.b  (a0)+,d7
                 add.w   d3,d7
-                subi.w  #$70,d7 ; 'p'
+                subi.w  #CHICKEN_POSE_Y_BIAS,d7 ; 'p'
                 move.w  d7,OBJ_Y_OFFSET(a5)
                 bset    #OBJ_DRAW_BIT_HIDDEN,OBJ_DRAW_FLAGS_OFFSET(a5)
                 clr.w   d7
@@ -46,7 +46,7 @@ update_chicken_boss_load_a0_mem_into_d7:  ; CODE XREF: update_chicken_boss+7A   
                 tst.b   OBJ_FLIP_X_OFFSET(a1)
                 bne.s   update_chicken_boss_clear_9_a5_mem
                 clr.b   OBJ_FLIP_X_OFFSET(a5)
-                btst    #0,d7
+                btst    #CHICKEN_PART_BIT_FLIP_X,d7
                 beq.s   chicken_boss_jump_to_clear_field_35
                 st      OBJ_FLIP_X_OFFSET(a5)
 chicken_boss_jump_to_clear_field_35:    ; CODE XREF: update_chicken_boss+9C   j
@@ -54,13 +54,13 @@ chicken_boss_jump_to_clear_field_35:    ; CODE XREF: update_chicken_boss+9C   j
 ; ---------------------------------------------------------------------------
 update_chicken_boss_clear_9_a5_mem:     ; CODE XREF: update_chicken_boss+92   j
                 clr.b   OBJ_FLIP_X_OFFSET(a5)
-                btst    #0,d7
+                btst    #CHICKEN_PART_BIT_FLIP_X,d7
                 bne.s   update_chicken_boss_clear_hex35_a5_mem
                 st      OBJ_FLIP_X_OFFSET(a5)
 update_chicken_boss_clear_hex35_a5_mem:  ; CODE XREF: update_chicken_boss:chicken_boss_jump_to_clear_field_35   j
                                         ; update_chicken_boss+AC   j
                 clr.b   OBJ_FLIP_Y_OFFSET(a5)
-                btst    #1,d7
+                btst    #CHICKEN_PART_BIT_FLIP_Y,d7
                 beq.s   update_chicken_boss_add_hex56_a5
                 st      OBJ_FLIP_Y_OFFSET(a5)
 update_chicken_boss_add_hex56_a5:       ; CODE XREF: update_chicken_boss+BA   j
@@ -110,7 +110,7 @@ update_chicken_boss_compare_hex3d_a1_mem_with_hex84:  ; CODE XREF: update_chicke
                 clr.b   OBJ_MOVE_DELAY_OFFSET(a1)
 update_chicken_boss_compare_chicken_boss_anim_id_with_1:  ; CODE XREF: update_chicken_boss+128   j
                                         ; update_chicken_boss+13E   j ...
-                cmpi.b  #1,(chicken_boss_anim_id).l
+                cmpi.b  #CHICKEN_ANIM_GROUND_TRACK,(chicken_boss_anim_id).l
                 bne.s   locret_2569FA
                 move.w  (jim_x).l,d7
                 tst.b   OBJ_FLIP_X_OFFSET(a1)
@@ -128,7 +128,7 @@ update_chicken_boss_set_hexa_a1_mem_to_byte_1a5402:  ; CODE XREF: update_chicken
                                         ; update_chicken_boss+188   j
                 move.l  #byte_1A5402,OBJ_MOVE_PTR_OFFSET(a1)
                 clr.b   OBJ_MOVE_DELAY_OFFSET(a1)
-                move.b  #8,(chicken_boss_anim_id).l
+                move.b  #CHICKEN_ANIM_GROUND_TURN,(chicken_boss_anim_id).l
                 rts
 ; ---------------------------------------------------------------------------
 locret_2569F8:                          ; CODE XREF: update_chicken_boss+182   j
@@ -139,7 +139,7 @@ locret_2569FA:                          ; CODE XREF: update_chicken_boss+16E   j
                 rts
 ; ---------------------------------------------------------------------------
 update_chicken_boss_compare_chicken_boss_anim_id_with_hexa:  ; CODE XREF: update_chicken_boss+114   j
-                cmpi.b  #$A,(chicken_boss_anim_id).l
+                cmpi.b  #CHICKEN_ANIM_FLY,(chicken_boss_anim_id).l
                 bne.s   update_chicken_boss_compare_2_a1_mem_with_hex94
                 move.w  (jim_x).l,d7
                 tst.b   OBJ_FLIP_X_OFFSET(a1)
@@ -157,30 +157,30 @@ update_chicken_boss_set_hexa_a1_mem_to_byte_1a51fc:  ; CODE XREF: update_chicken
                                         ; update_chicken_boss+1C8   j
                 move.l  #byte_1A51FC,OBJ_MOVE_PTR_OFFSET(a1)
                 clr.b   OBJ_MOVE_DELAY_OFFSET(a1)
-                move.b  #$C,(chicken_boss_anim_id).l
+                move.b  #CHICKEN_ANIM_FLY_TURN,(chicken_boss_anim_id).l
                 rts
 ; ---------------------------------------------------------------------------
 update_chicken_boss_compare_2_a1_mem_with_hex94:  ; CODE XREF: update_chicken_boss+1AE   j
                                         ; update_chicken_boss+1C2   j ...
-                cmpi.w  #$94,OBJ_X_OFFSET(a1)
+                cmpi.w  #CHICKEN_ARENA_MIN_X,OBJ_X_OFFSET(a1)
                 bcs.s   update_chicken_boss_clear_hex18_a1_mem
-                cmpi.w  #$27B,OBJ_X_OFFSET(a1)
+                cmpi.w  #CHICKEN_ARENA_END_X,OBJ_X_OFFSET(a1)
                 bcs.w   locret_256AFA
                 clr.w   OBJ_SPEED_X_OFFSET(a1)
-                move.w  #$27A,OBJ_X_OFFSET(a1)
+                move.w  #CHICKEN_ARENA_MAX_X,OBJ_X_OFFSET(a1)
                 jsr     (find_free_obj_slot_ad06).l
                 bne.w   locret_256AFA
                 lea     (object_small_explode).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 move.w  OBJ_X_OFFSET(a1),d7
-                addi.w  #$1E,d7
+                addi.w  #CHICKEN_WALL_BLAST_OFFSET,d7
                 move.w  d7,OBJ_X_OFFSET(a5)
                 move.w  OBJ_Y_OFFSET(a1),OBJ_Y_OFFSET(a5)
                 jsr     drop_health_atom_from_a2(pc)
                 tst.b   (sound_fx_enable).l
                 beq.s   update_chicken_boss_jump_locret_256afa
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($4A).w
+                pea     (GEMS_ID_DESTROY).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp
@@ -190,19 +190,19 @@ update_chicken_boss_jump_locret_256afa:  ; CODE XREF: update_chicken_boss+230   
 ; ---------------------------------------------------------------------------
 update_chicken_boss_clear_hex18_a1_mem:  ; CODE XREF: update_chicken_boss+1E8   j
                 clr.w   OBJ_SPEED_X_OFFSET(a1)
-                move.w  #$94,OBJ_X_OFFSET(a1)
+                move.w  #CHICKEN_ARENA_MIN_X,OBJ_X_OFFSET(a1)
                 jsr     (find_free_obj_slot_ad06).l
                 bne.s   locret_256AFA
                 lea     (object_small_explode).l,a6
                 jsr     (load_sprite_struct).l ; При отключении нет спрайтов и объектов на уровнях
                 move.w  OBJ_X_OFFSET(a1),d7
-                subi.w  #$1E,d7
+                subi.w  #CHICKEN_WALL_BLAST_OFFSET,d7
                 move.w  d7,OBJ_X_OFFSET(a5)
                 move.w  OBJ_Y_OFFSET(a1),OBJ_Y_OFFSET(a5)
                 tst.b   (sound_fx_enable).l
                 beq.s   update_chicken_boss_call_drop_health_atom_from_a2
                 movem.l d0-d1/a0-a1/a6,-(sp)
-                pea     ($4A).w
+                pea     (GEMS_ID_DESTROY).w
                 jsr     (gems_stop_song).l
                 jsr     (gems_start_song).l
                 addq.l  #4,sp

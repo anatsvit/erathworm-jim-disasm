@@ -1,7 +1,7 @@
 collision_with_puppy_evil:                             ; DATA XREF: ROM:0000378C   o
                 tst.b   (is_jim_blocked_by_enemy).l
                 bne.s   locret_252650
-                cmpi.b  #$C,(pete_state).l
+                cmpi.b  #PETE_STATE_MONSTER_CHASE,(pete_state).l
                 bne.s   locret_252650
                 jsr     do_damage_from_enemy(pc)
                 clr.b   (invincibility_timer).l
@@ -10,7 +10,7 @@ collision_with_puppy_evil:                             ; DATA XREF: ROM:0000378C
                 move.l  #anim_pete_carry_jim,OBJ_ANIM_PTR_OFFSET(a1)
                 clr.w   (rock_shower_intensity).l
                 clr.b   (rock_shower_active).l
-                move.b  #$D,(pete_state).l
+                move.b  #PETE_STATE_GRAB_JIM,(pete_state).l
                 move.l  #anim_jim_in_pete_mouth,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 clr.w   (jim_delta_x_speed).l

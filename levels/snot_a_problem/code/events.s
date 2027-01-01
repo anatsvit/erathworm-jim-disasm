@@ -1,7 +1,7 @@
 snt_level_events:                             ; DATA XREF: ROM:0025BCF0   o
                                         ; ROM:0025BD30   o ...
                 move.b  (frame_counter).l,d7
-                andi.b  #3,d7
+                andi.b  #FRAME_MOD_4_MASK,d7
                 bne.s   snt_level_events_test_snot_frame_70_latch
                 move.l  #VDP_CRAM_WRITE_BYTE_12,(VDP_CTRL).l
                 lea     (palette_cycle_buf).l,a0
@@ -37,7 +37,7 @@ snt_level_events_test_snot_level_intro_delay:  ; CODE XREF: snt_level_events+44 
 snt_level_events_load_frame_counter_into_d7:  ; CODE XREF: snt_level_events+5E   j
                                         ; snt_level_events+78   j
                 move.b  (frame_counter).l,d7
-                andi.b  #$F,d7
+                andi.b  #FRAME_MOD_16_MASK,d7
                 bne.w   locret_24F5A0
                 tst.b   (ropejump_impact_timer).l
                 beq.w   locret_24F5A0

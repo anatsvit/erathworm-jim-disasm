@@ -1,14 +1,14 @@
 lvl5_chi_level_events:                             ; DATA XREF: ROM:0025BEB0   o
-                move.w  #$24,d4 ; '$'
+                move.w  #OBJ_OTHERS_DBF,d4 ; '$'
                 lea     (obj_01).l,a5
 lvl5_chi_level_events_loop_add_hexe_obj_01_y:  ; CODE XREF: lvl5_chi_level_events+16   j
-                addi.w  #$E,obj_01_y-obj_01(a5)
+                addi.w  #CHICKEN_FALL_STEP_Y,obj_01_y-obj_01(a5)
                 adda.l  #OBJ_SLOT_SIZE,a5 ; 'V'
                 dbf     d4,lvl5_chi_level_events_loop_add_hexe_obj_01_y
-                cmpi.b  #$27,(obj_pool_ad4e).l ; '''
+                cmpi.b  #OBJ_ID_CHICKEN_FLY,(obj_pool_ad4e).l ; '''
                 beq.s   lvl5_chi_level_events_test_chicken_fly_boss_invul_timer
                 move.b  (frame_counter).l,d7
-                andi.b  #7,d7
+                andi.b  #FRAME_MOD_8_MASK,d7
                 bne.s   lvl5_chi_level_events_test_chicken_fly_boss_invul_timer
                 subq.b  #1,(chicken_fly_boss_death_timer).l
                 bne.s   lvl5_chi_level_events_test_chicken_fly_boss_invul_timer
@@ -21,27 +21,27 @@ lvl5_chi_level_events_test_chicken_fly_boss_invul_timer:  ; CODE XREF: lvl5_chi_
 lvl5_chi_level_events_compare_byte_ffaf8f_with_hexb:  ; CODE XREF: lvl5_chi_level_events+44   j
                 cmpi.b  #$B,(byte_FFAF8F).l
                 bcs.s   lvl5_chi_level_events_test_fall_long_wrap_flag
-                cmpi.w  #$2BF,(camera_y).l
+                cmpi.w  #CHICKEN_WRAP_FIXED_LIMIT,(camera_y).l
                 bcs.w   locret_24F95A
                 move.w  (camera_y).l,d6
-                subi.w  #$40,d6 ; '@'
+                subi.w  #CHICKEN_WRAP_BASE_Y,d6 ; '@'
                 bra.s   lvl5_chi_level_events_sub_d6_jim_obj_y
 ; ---------------------------------------------------------------------------
 lvl5_chi_level_events_test_fall_long_wrap_flag:  ; CODE XREF: lvl5_chi_level_events+54   j
                 tst.b   (fall_long_wrap_flag).l
                 bne.s   lvl5_chi_level_events_compare_camera_y_with_hex8af
-                cmpi.w  #$6CF,(camera_y).l
+                cmpi.w  #CHICKEN_WRAP_SHORT_LIMIT,(camera_y).l
                 bcs.w   locret_24F95A
                 bra.s   lvl5_chi_level_events_set_d7_to_hex2d0
 ; ---------------------------------------------------------------------------
 lvl5_chi_level_events_compare_camera_y_with_hex8af:  ; CODE XREF: lvl5_chi_level_events+74   j
-                cmpi.w  #$8AF,(camera_y).l
+                cmpi.w  #CHICKEN_WRAP_LONG_LIMIT,(camera_y).l
                 bcs.w   locret_24F95A
                 clr.b   (fall_long_wrap_flag).l
 lvl5_chi_level_events_set_d7_to_hex2d0:  ; CODE XREF: lvl5_chi_level_events+82   j
-                move.w  #$2D0,d7
+                move.w  #CHICKEN_WRAP_RANDOM_RANGE,d7
                 bsr.w   random_in_range
-                addi.w  #$40,d7 ; '@'
+                addi.w  #CHICKEN_WRAP_BASE_Y,d7 ; '@'
                 move.w  (camera_y).l,d6
                 sub.w   d7,d6
                 move.w  #9,d7
@@ -55,7 +55,7 @@ lvl5_chi_level_events_sub_d6_jim_obj_y:  ; CODE XREF: lvl5_chi_level_events+6C  
                 sub.w   d6,(jim_y).l
                 sub.w   d6,(camera_y).l
                 sub.w   d6,(view_map_y).l
-                move.w  #$19,d4
+                move.w  #OBJ_DISPATCH_DBF,d4
                 lea     (obj_01).l,a5
 lvl5_chi_level_events_loop_sub_d6_obj_01_y:  ; CODE XREF: lvl5_chi_level_events+E8   j
                 sub.w   d6,obj_01_y-obj_01(a5)

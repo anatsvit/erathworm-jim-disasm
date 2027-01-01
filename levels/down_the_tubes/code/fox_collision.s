@@ -25,8 +25,8 @@ collision_with_diamond_set_is_jim_blocked_by_enemy:  ; CODE XREF: collision_with
                 clr.w   (jim_walking_speed).l
                 clr.b   (jim_walking_direction).l
                 clr.b   (is_jim_jumping).l
-                move.b  #0,OBJ_FLIP_X_OFFSET(a1)
-                move.b  #0,(is_jim_left_direction).l
+                move.b  #OBJ_FLIP_OFF,OBJ_FLIP_X_OFFSET(a1)
+                move.b  #JIM_FACING_RIGHT,(is_jim_left_direction).l
                 rts
 ; ---------------------------------------------------------------------------
 collision_with_diamond_clear_a1_mem:    ; CODE XREF: collision_with_diamond+428   j

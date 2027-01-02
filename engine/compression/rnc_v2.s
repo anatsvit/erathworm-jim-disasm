@@ -22,7 +22,7 @@ unpack_rnc_v2_load_a2_into_a0:          ; CODE XREF: unpack_rnc_v2+94   j
                 bsr.w   rnc_build_huffman_table
                 lea     RNC_LENGTH_TABLE(a2),a0
                 bsr.w   rnc_build_huffman_table
-                moveq   #$FFFFFFFF,d0
+                moveq   #RNC_COUNT_READ_MASK,d0
                 moveq   #RNC_COUNT_BITS,d1
                 bsr.w   rnc_read_bits
                 move.w  d0,d4
@@ -31,7 +31,7 @@ unpack_rnc_v2_load_a2_into_a0:          ; CODE XREF: unpack_rnc_v2+94   j
 ; ---------------------------------------------------------------------------
 unpack_rnc_v2_address_of_hex80_a2_mem:  ; CODE XREF: unpack_rnc_v2:unpack_rnc_v2_loop_d4   j
                 lea     RNC_DIST_TABLE(a2),a0
-                moveq   #0,d0
+                moveq   #RNC_DISTANCE_INIT,d0
                 bsr.s   rnc_decode_huffman_value
                 neg.l   d0
                 lea     -RNC_MATCH_DISTANCE_BIAS(a4,d0.l),a1

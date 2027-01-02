@@ -1,6 +1,6 @@
 pete_try_land_on_platform:                             ; CODE XREF: update_pete:update_pete_call_pete_try_land_on_platform   p
                 move.l  d0,-(sp)
-                subq.b  #1,OBJ_HEALTH_OFFSET(a5)
+                subq.b  #PETE_PLATFORM_COUNTER_STEP,OBJ_HEALTH_OFFSET(a5)
                 cmpi.b  #OBJ_ID_PETE_BALANCE,(a5) ; 'Y'
                 bne.s   pete_try_land_on_platform_clear_d7
                 bsr.w   pete_calc_balance_platform_response

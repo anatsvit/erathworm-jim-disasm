@@ -2509,3 +2509,271 @@ EVIL_CAT_SOUL_COUNT_STEP             equ 1          ; Увеличение сч�
 FAUCET_ATTEMPT_STEP                  equ 1          ; Учёт одной попытки получить приз из крана
 CONTINUE_LAST_CAN_SUB                equ 1          ; Переход от числа продолжений к последнему индексу для центрирования ряда
 FRAME_MOD6_COUNTDOWN_STEP            equ 1          ; Шаг шестикадрового обратного счётчика
+
+; Движок и память
+VRAM_ALLOC_ENTRY_BYTES               equ 1          ; Шаг назад к первому найденному байту таблицы после постинкремента A6
+ACTIVE_OBJECT_COUNT_STEP             equ 1          ; Прибавка к числу активных объектов после проверки непустого слота
+TRAP15_COLOR_STEP                    equ 1          ; Приращение слова цвета после записи в CRAM в цикле Trap 15
+CHECKSUM_WORD_STEP                   equ 1          ; Уменьшение счётчика оставшихся слов после суммирования одного слова ROM
+RNC_COUNT_READ_MASK                  equ -1         ; Маска со всеми установленными битами для чтения счётчика в D0
+
+; Джим и взаимодействие с объектами
+WALK_NONE                            equ 0          ; Начальное состояние без направления ходьбы
+SUB_EXIT_FIRE_FLAG                   equ 1          ; Значение флага is_jim_fire при отключении столкновений подлодки
+FRIDGE_HIT_COUNT_STEP                equ 1          ; Уменьшение оставшегося счётчика холодильника при ударе
+PETE_PLATFORM_COUNTER_STEP           equ 1          ; Уменьшение поля OBJ_HEALTH_OFFSET в начале проверки приземления Пита
+FIRE_TRIGGER_FLAG_OFFSET             equ $50        ; Смещение байта, устанавливаемого при столкновении с огненным триггером
+STALACTITE_INDEX_STEP                equ 1          ; Переход к следующему сталактиту после создания текущего
+
+; Анимация и прокрутка
+ANDY_FLAME_FRAME_DEC                 equ 1          ; Шаг обратного счётчика анимации пламени ракеты
+BUTT_FLASH_DELAY_STEP                equ 1          ; Приращение задержки перед следующим шагом вспышки палитры
+BUTT_FLASH_CHANCE_BIAS               equ 1          ; Прибавка к порогу случайной вспышки после сдвига координаты Джима
+
+; Snot a Problem
+SNOT_INTRO_DELAY_STEP                equ 1          ; Шаг счётчика вступления перед применением маски
+SNOT_BUMP_DAMAGE_ALLOWED             equ 0          ; Начальное нулевое значение D0, допускающее дальнейшую проверку урона
+SNOT_RAGE_DAMAGE_GUARD_SUB           equ 1          ; Вычитаемая единица для пропуска урона в момент перехода в ярость
+SNOT_SPRING_MAGNITUDE_BONUS          equ 1          ; Прибавка к ненулевому модулю вертикального смещения перед масштабированием
+SNOT_DEFEAT_PHASE_STEP               equ 1          ; Переход к следующей фазе после установки анимации троса
+SNOT_WALL_HIT_DAMAGE                 equ 1          ; Потеря здоровья соперника при ударе о стену
+
+; Экраны и ввод
+CHEAT_INPUT_MISMATCH                 equ 1          ; Признак несовпадения хотя бы одного байта введённой комбинации
+ENDING_RIDE_ID                       equ 1          ; Значение jim_ride_obj_id перед запуском кадров финального экрана
+
+; Распределение VRAM · последний индекс участка
+VRAM_RUN_02_LAST_INDEX               equ 1          ; Последний индекс участка длиной 2 блока
+VRAM_RUN_03_LAST_INDEX               equ 2          ; Последний индекс участка длиной 3 блока
+VRAM_RUN_04_LAST_INDEX               equ 3          ; Последний индекс участка длиной 4 блока
+VRAM_RUN_05_LAST_INDEX               equ 4          ; Последний индекс участка длиной 5 блоков
+VRAM_RUN_06_LAST_INDEX               equ 5          ; Последний индекс участка длиной 6 блоков
+VRAM_RUN_07_LAST_INDEX               equ 6          ; Последний индекс участка длиной 7 блоков
+VRAM_RUN_08_LAST_INDEX               equ 7          ; Последний индекс участка длиной 8 блоков
+VRAM_RUN_09_LAST_INDEX               equ 8          ; Последний индекс участка длиной 9 блоков
+VRAM_RUN_10_LAST_INDEX               equ 9          ; Последний индекс участка длиной 10 блоков
+VRAM_RUN_11_LAST_INDEX               equ $A         ; Последний индекс участка длиной 11 блоков
+VRAM_RUN_12_LAST_INDEX               equ $B         ; Последний индекс участка длиной 12 блоков
+VRAM_RUN_13_LAST_INDEX               equ $C         ; Последний индекс участка длиной 13 блоков
+VRAM_RUN_14_LAST_INDEX               equ $D         ; Последний индекс участка длиной 14 блоков
+VRAM_RUN_15_LAST_INDEX               equ $E         ; Последний индекс участка длиной 15 блоков
+VRAM_RUN_16_LAST_INDEX               equ $F         ; Последний индекс участка длиной 16 блоков
+VRAM_RUN_17_LAST_INDEX               equ $10        ; Последний индекс участка длиной 17 блоков
+VRAM_RUN_18_LAST_INDEX               equ $11        ; Последний индекс участка длиной 18 блоков
+VRAM_RUN_19_LAST_INDEX               equ $12        ; Последний индекс участка длиной 19 блоков
+VRAM_RUN_20_LAST_INDEX               equ $13        ; Последний индекс участка длиной 20 блоков
+VRAM_RUN_21_LAST_INDEX               equ $14        ; Последний индекс участка длиной 21 блок
+VRAM_RUN_22_LAST_INDEX               equ $15        ; Последний индекс участка длиной 22 блока
+VRAM_RUN_23_LAST_INDEX               equ $16        ; Последний индекс участка длиной 23 блока
+VRAM_RUN_24_LAST_INDEX               equ $17        ; Последний индекс участка длиной 24 блока
+VRAM_RUN_25_LAST_INDEX               equ $18        ; Последний индекс участка длиной 25 блоков
+VRAM_RUN_26_LAST_INDEX               equ $19        ; Последний индекс участка длиной 26 блоков
+VRAM_RUN_27_LAST_INDEX               equ $1A        ; Последний индекс участка длиной 27 блоков
+VRAM_RUN_28_LAST_INDEX               equ $1B        ; Последний индекс участка длиной 28 блоков
+VRAM_RUN_29_LAST_INDEX               equ $1C        ; Последний индекс участка длиной 29 блоков
+VRAM_RUN_30_LAST_INDEX               equ $1D        ; Последний индекс участка длиной 30 блоков
+VRAM_RUN_31_LAST_INDEX               equ $1E        ; Последний индекс участка длиной 31 блок
+
+; Переходы 68000
+M68K_BRANCH_W_BYTES                  equ 4          ; Размер команды перехода с 16-битным смещением в байтах
+
+; Проверка платформ
+PLATFORM_PROBE_FIRST_ROW             equ 0          ; Номер первой проверяемой строки карты в D1
+PLATFORM_PROBE_SECOND_ROW            equ 1          ; Номер пробы после перехода на одну строку ниже
+PLATFORM_PROBE_THIRD_ROW             equ 2          ; Номер пробы после перехода на две строки ниже
+
+; Камера и направление Джима
+CAMERA_LEFT_D0_X                     equ $D0        ; Значение X в D0 при взгляде Джима влево вне режима банджи
+CAMERA_RIGHT_D0_X                    equ $90        ; Значение X в D0 при взгляде Джима вправо вне режима банджи
+
+; Распаковка RNC
+RNC_BLOCK_COUNTER_INIT               equ 0          ; Начальное значение D4 перед чтением байта числа блоков
+RNC_DISTANCE_INIT                    equ 0          ; Начальное значение D0 перед декодированием расстояния до совпадения
+
+; Звук и обмен с Z80
+Z80_RESET_DELAY_STEP                 equ 1          ; Шаг обратного отсчёта задержки перед освобождением шины Z80
+GEMS_INIT_PREFIX                     equ $FFFFFFFF  ; Длинное значение для передачи стартового байта $FF перед командой GEMS_CMD_INIT
+GEMS_MBOX_INDEX_INIT                 equ 0          ; Обнуление D0 перед загрузкой младшего байта индекса почтового ящика
+
+; Инициализация слота объекта
+OBJ_AUX_BYTE_OFFSET                  equ 19         ; Байт между счётчиком цикла движения и указателем кадра
+OBJ_AUX_LONG_OFFSET                  equ 72         ; Четыре байта перед адресом возврата скрипта движения
+OBJ_AUX_WORD1_OFFSET                 equ 80         ; Первое дополнительное слово после адреса возврата скрипта движения
+OBJ_AUX_WORD2_OFFSET                 equ 82         ; Второе дополнительное слово перед признаком контакта с Джимом
+
+; Сброс консоли
+BOOT_CLEAR_VALUE                     equ 0          ; Общий ноль в D0 для начальной установки A6 и USP, записи в VDP и очистки рабочей RAM
+
+; Buttville и Intestinal Distress
+BUTT_HELI_INIT_D0                    equ $160       ; Начальное значение D0 перед проверкой сложности в процедуре вертолёта
+INTS_EVEN_FRAME_D7                   equ 0          ; Значение D7 при чётном кадре до обработки тряски экрана
+INTS_EVEN_FRAME_PHASE                equ 0          ; Чётная фаза после маскирования счётчика кадров
+INTS_ODD_FRAME_D7                    equ $80        ; Значение D7 при нечётном кадре до обработки тряски экрана
+
+; Snot a Problem
+BUNGEE_HP_DIGIT_MASK                 equ $FF        ; Полная маска байта каждой цифры перед вычитанием ASCII_DIGIT_0
+BUNGEE_SNAP_STATE_VALUE              equ 2          ; Значение, записываемое в word_FFFF46 в момент обрыва троса
+
+; Начальное здоровье в шаблонах объектов
+BEE_HOME_START_HP                                 equ 5      ; object_bee_home / health
+BUTT_MONSTER_START_HP                             equ 8      ; object_butt_monster / health
+QUEEN_TAIL_START_HP                               equ $32    ; object_queen_tail / health
+PETE_MACHINE_START_HP                             equ $C     ; object_machine / health
+PETE_UFO_START_HP                                 equ 4      ; object_ufo / health
+INTESTINAL_BOSS_START_HP                          equ $14    ; object_intestinal_boss / health
+CHICKEN_BOSS_START_HP                             equ 4      ; object_chicken_boss / health
+CHICKEN_BOSS_FLYING_START_HP                      equ $13    ; object_chicken_boss_flying / health
+NJC_CHUCK_START_HP                                equ 5      ; object_chuck_boss / health
+NJC_BUCKET_START_HP                               equ $A     ; object_bucket_boss / health
+NJC_FRIDGE_START_HP                               equ 2      ; object_fridge / health
+NJC_DOG_START_HP                                  equ 3      ; object_dog / health
+NJC_CROW_START_HP                                 equ 1      ; object_crow / health
+NJC_CROW_DRAGGING_START_HP                        equ 2      ; object_crow_dragging / health
+PSYCROW_TEMPLATE_HP                               equ 5      ; object_psyq_boss / health
+SNOT_BOSS_START_HP                                equ $A     ; object_snot_boss / health
+DAEMON_START_HP                                   equ 3      ; object_daemon / health
+LAWYER_START_HP                                   equ 3      ; object_lawyer / health
+SNOWMAN_BOSS_START_HP                             equ $96    ; object_snowman_boss / health
+
+; Здоровье Psy-Crow по ID следующего уровня
+PSYCROW_START_HP_NJC                              equ 1      ; $00 New Junk City
+PSYCROW_START_HP_WTH                              equ 2      ; $01 What the Heck?
+PSYCROW_START_HP_SNOWMAN                          equ 2      ; $02 What the Heck? - Snowman
+PSYCROW_START_HP_EVILCAT                          equ 2      ; $03 What the Heck? - Evil the Cat
+PSYCROW_START_HP_SNOT_1                           equ 4      ; $04 Snot a Problem, раунд 1
+PSYCROW_START_HP_SNOT_2                           equ 4      ; $05 Snot a Problem, раунд 2
+PSYCROW_START_HP_SNOT_3                           equ 4      ; $06 Snot a Problem, раунд 3
+PSYCROW_START_HP_PETE                             equ 6      ; $07 For Petes Sake
+PSYCROW_START_HP_BUTTVILLE_SLUG                   equ 8      ; $08 Buttville - Slug for Butt
+PSYCROW_START_HP_BUTTVILLE_HELI                   equ 8      ; $09 Buttville - Helicopter
+PSYCROW_START_HP_LAB                              equ 5      ; $0A Level 5 - Profs Lab
+PSYCROW_START_HP_CHICKEN                          equ 5      ; $0B Level 5 - Chicken boss
+PSYCROW_START_HP_NAKED_WORM                       equ 5      ; $0C Level 5 - Naked Worm
+PSYCROW_START_HP_INTESTINES                       equ 7      ; $0D Intestinal Distress
+PSYCROW_START_HP_SEA_TUNNELS                      equ 3      ; $0E Down the Tubes - Sea tunnels
+PSYCROW_START_HP_POD_RACES                        equ 3      ; $0F Down the Tubes - Pod races
+PSYCROW_START_HP_ANDY_1                           equ 0      ; $10 Andy Asteroids 1
+PSYCROW_START_HP_ANDY_2                           equ 0      ; $11 Andy Asteroids 2
+PSYCROW_START_HP_ANDY_3                           equ 0      ; $12 Andy Asteroids 3
+PSYCROW_START_HP_ANDY_4                           equ 0      ; $13 Andy Asteroids 4
+PSYCROW_START_HP_ANDY_5                           equ 0      ; $14 Andy Asteroids 5
+PSYCROW_START_HP_ANDY_6                           equ 0      ; $15 Andy Asteroids 6
+PSYCROW_START_HP_ANDY_7                           equ 0      ; $16 Andy Asteroids 7
+PSYCROW_START_HP_DARKNESS_1                       equ 5      ; $17 Darkness 1
+PSYCROW_START_HP_DARKNESS_2                       equ 5      ; $18 Darkness 2
+PSYCROW_START_HP_DARKNESS_3                       equ 5      ; $19 Darkness 3
+PSYCROW_START_HP_DARKNESS_4                       equ 5      ; $1A Darkness 4
+PSYCROW_START_HP_DARKNESS_5                       equ 5      ; $1B Darkness 5
+PSYCROW_START_HP_PSYCROW                          equ 2      ; $1C Psy-Crow
+
+; Идентификаторы объектов в шаблонах
+OBJ_ID_EXPLOSION_SPARKS                           equ $4E    ; object_explosion_sparks
+OBJ_ID_EXPLOSION_WITH_SPIRAL                      equ $84    ; object_explosion_with_spiral
+OBJ_ID_EXPLODE                                    equ $8A    ; object_small_explode, object_spiral_explode
+OBJ_ID_WHIP_AIR_FX                                equ $90    ; object_whip_air_fx
+OBJ_ID_AIR_FX                                     equ $91    ; object_air_fx
+OBJ_ID_SPACESUIT                                  equ $69    ; object_spacesuit
+OBJ_ID_PLASMA_SHOT                                equ $95    ; object_plasma_shot
+OBJ_ID_ANDY_SUPER_BUBBLE                          equ $10    ; object_andy_super_bubble
+OBJ_ID_ANDY_BUBBLE                                equ $13    ; object_andy_bubble
+OBJ_ID_BEE_HOME                                   equ $32    ; object_bee_home
+OBJ_ID_BUTT_MONSTER                               equ $6C    ; object_butt_monster
+OBJ_ID_BUTTVILLE_DEBRIS                           equ $74    ; object_buttville_debris
+OBJ_ID_FROG                                       equ $42    ; object_frog
+OBJ_ID_MOVING_PLATFORM                            equ $61    ; object_queen_butt_platform, object_moving_platform
+OBJ_ID_QUEEN_ABSCESS                              equ $1E    ; object_queen_abscess
+OBJ_ID_QUEEN_TAIL                                 equ $24    ; object_queen_tail
+OBJ_ID_HOOK                                       equ $A     ; object_hook
+OBJ_ID_SPONGE                                     equ $43    ; object_sponge
+OBJ_ID_DARK_ENEMY                                 equ $1B    ; object_dark_enemy
+OBJ_ID_DARK_ENEMY_2                               equ $1B    ; object_dark_enemy_2
+OBJ_ID_DARK_MONSTER                               equ $66    ; object_dark_monster
+OBJ_ID_EXIT_DOOR                                  equ $62    ; object_exit_door
+OBJ_ID_FISH_BOSS_AQUARIUM                         equ $46    ; object_fish_boss_aquarium
+OBJ_ID_BOB_CAT                                    equ $2B    ; object_bob_cat
+OBJ_ID_FOX                                        equ $33    ; object_fox
+OBJ_ID_OPEN_HANDLER                               equ $3C    ; object_open_handler
+OBJ_ID_SEA_GATE                                   equ $3A    ; object_sea_gate
+OBJ_ID_SUBMARINE                                  equ $40    ; obj_submarine
+OBJ_ID_MACHINE                                    equ $38    ; object_machine
+OBJ_ID_PETE                                       equ $16    ; object_pete
+OBJ_ID_PETE_PLANT                                 equ $34    ; object_pete_plant
+OBJ_ID_SMALL_SKYROCK                              equ $6B    ; object_small_skyrock
+OBJ_ID_PETE_MEDIUM_ROCK                           equ $36    ; object_pete_medium_rock
+OBJ_ID_BIG_SKYROCK                                equ $37    ; object_big_skyrock
+OBJ_ID_UFO                                        equ $2A    ; object_ufo
+OBJ_ID_INTESTINAL_WHEEL                           equ $78    ; object_intestinal_wheel
+OBJ_ID_INTESTINAL_BALL                            equ $77    ; object_intestinal_ball
+OBJ_ID_FAN_FISH                                   equ $45    ; object_fan_fish
+OBJ_ID_INTESTINAL_BOSS                            equ $17    ; object_intestinal_boss
+OBJ_ID_INTESTINAL_BOSS_TEAR                       equ $79    ; object_intestinal_boss_tear
+OBJ_ID_BRAIN                                      equ $20    ; object_brain
+OBJ_ID_CAGE                                       equ $60    ; object_cage
+OBJ_ID_LEVER_CHICKEN_BOSS                         equ $39    ; object_lever_chicken_boss
+OBJ_ID_CHICKEN_LEVER_NEEDLE_EGG                   equ $7D    ; object_chicken_lever_needle_egg
+OBJ_ID_CHICKEN_EGG                                equ $28    ; object_chicken_boss_egg, object_chicken_egg_rocket
+OBJ_ID_CHICKEN_BOSS_PART                          equ $8E    ; object_chicken_boss_part
+OBJ_ID_CHICKEN_BOSS                               equ $1C    ; object_chicken_boss
+OBJ_ID_SPHERE_ELECTRO                             equ $63    ; object_sphere_electro
+OBJ_ID_ELECTRO_UP_DOWN                            equ $65    ; object_electro_up_down
+OBJ_ID_EYES_GENERATOR_ACTIVE                      equ $48    ; object_eyes_generator_active
+OBJ_ID_FAN                                        equ $68    ; object_fan
+OBJ_ID_GEARS                                      equ $73    ; object_gears
+OBJ_ID_GREEN_GOOSE                                equ $1A    ; object_green_goose
+OBJ_ID_EGG_WITH_NEEDLES                           equ 8      ; object_egg_with_needles
+OBJ_ID_LEVER                                      equ 6      ; object_lever
+OBJ_ID_MONKEY_HEAD_ROTATING_VALVE                 equ 4      ; object_monkey_head_rotating_valve
+OBJ_ID_CHEMICAL_FLASK                             equ $4B    ; object_chemical_flask
+OBJ_ID_BUCKET_BOSS_ANVIL                          equ $4D    ; object_bucket_boss_anvil
+OBJ_ID_CAR_TIRE_2                                 equ $8F    ; object_car_tire_2
+OBJ_ID_COW                                        equ $29    ; object_cow
+OBJ_ID_ZIPLINE_TANDEM_PULLEY                      equ $5E    ; object_zipline_tandem_pulley
+OBJ_ID_MAGNET_BOX                                 equ $19    ; object_magnet_box
+OBJ_ID_SAXOPHONE                                  equ $15    ; object_magnet_saxophone, object_falling_saxophone
+OBJ_ID_CHUCK_FISH                                 equ $6F    ; object_chuck_fish
+OBJ_ID_BUCKET_BOSS                                equ $14    ; object_bucket_boss
+OBJ_ID_FRIDGE                                     equ $2C    ; object_fridge
+OBJ_ID_NJC_GARBAGE                                equ $3F    ; object_njc_garbage
+OBJ_ID_CROW                                       equ $3E    ; object_crow
+OBJ_ID_PSYQ_HOOK                                  equ $26    ; object_psyq_hook
+OBJ_ID_PSYQ_BOSS                                  equ $25    ; object_psyq_boss
+OBJ_ID_SNOT_BOSS                                  equ $71    ; object_snot_boss
+OBJ_ID_DAEMON                                     equ $44    ; object_daemon
+OBJ_ID_MOVING_EMERALD_LIFT                        equ $56    ; object_moving_emerald_lift
+OBJ_ID_EMERALD_LIFT                               equ $5A    ; object_emerald_lift
+OBJ_ID_STALACTITE                                 equ $76    ; object_stalactite
+OBJ_ID_EVILCAT_SOUL_ATTACK                        equ $47    ; object_evilcat_soul_attack
+OBJ_ID_FIRE_EMITTER                               equ $6D    ; object_evilcat_moving_flame, object_evilcat_delayed_flame, object_fire_emitter, object_rising_fire_emitter, object_moving_fire_emitter
+OBJ_ID_WTH_PROJECTILE                             equ $2E    ; object_evilcat_projectile, object_snowman_bullet
+OBJ_ID_EVILCAT_SPACESUIT                          equ $69    ; object_evilcat_spacesuit
+OBJ_ID_FIRE                                       equ $6E    ; object_vertical_fire, object_side_fire
+OBJ_ID_FIREBURN                                   equ $67    ; object_fireburn
+OBJ_ID_CHAIN_MECHANISM                            equ $D     ; object_chain_mechanism
+OBJ_ID_HELL_GATES                                 equ $E     ; object_hell_gates
+OBJ_ID_LAWYER                                     equ $2F    ; object_lawyer
+OBJ_ID_LAWYER_PAPERS                              equ $35    ; object_lawyer_papers
+OBJ_ID_LAWYER_SUITCASE                            equ $9B    ; object_lawyer_suitcase
+OBJ_ID_EXTRA_LIFE                                 equ $50    ; object_extra_life
+OBJ_ID_HEALTH_ATOM_BOBBING                        equ $51    ; object_health_atom_bobbing
+OBJ_ID_HEALTH_MOLECULE                            equ $52    ; object_health_molecule
+OBJ_ID_PLASMA_GUN                                 equ $54    ; object_plasma_gun
+OBJ_ID_PRIZE_FAUCET                               equ $B     ; object_prize_faucet
+
+; Маски флагов объектов в шаблонах
+OBJ_BEHAVIOR_FIRST_PASS_MASK                      equ $80    ; behavior_flags
+OBJ_FLAGS_SCREEN_SPACE                            equ 8      ; obj_flags / SCREEN_SPACE
+OBJ_BEHAVIOR_KEEP_OFFSCREEN_MASK                  equ 2      ; behavior_flags
+OBJ_BEHAVIOR_FIRST_PASS_KEEP_OFFSCREEN_MASK       equ $82    ; behavior_flags
+OBJ_FLAGS_RESTORE                                 equ $20    ; obj_flags / RESTORE
+OBJ_FLAGS_RESTORE_GROUND_STOP                     equ $21    ; obj_flags / RESTORE + GROUND_STOP
+OBJ_FLAGS_INTERACT                                equ $10    ; obj_flags / INTERACT
+OBJ_FLAGS_RESTORE_INTERACT_GROUND_STOP            equ $31    ; obj_flags / RESTORE + INTERACT + GROUND_STOP
+OBJ_FLAGS_RESTORE_INTERACT                        equ $30    ; obj_flags / RESTORE + INTERACT
+OBJ_BEHAVIOR_FIRST_PASS_SUB_CLEANUP_MASK          equ $C0    ; behavior_flags
+OBJ_FLAGS_SKIP_FALL_RESTORE_GROUND_STOP           equ $A1    ; obj_flags / SKIP_FALL + RESTORE + GROUND_STOP
+OBJ_FLAGS_SKIP_FALL_GROUND_STOP                   equ $81    ; obj_flags / SKIP_FALL + GROUND_STOP
+OBJ_FLAGS_SKIP_FALL_RESTORE_INTERACT_GROUND_STOP  equ $B1    ; obj_flags / SKIP_FALL + RESTORE + INTERACT + GROUND_STOP
+
+; Приоритетные спрайты в шаблонах объектов
+SAT_PRIORITY_PAL3                                 equ $E000  ; Приоритет, палитра 3
+SAT_PRIORITY_PAL1                                 equ $A000  ; Приоритет, палитра 1

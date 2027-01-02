@@ -1,16 +1,16 @@
-object_daemon:    dc.b $44                ; obj_id
+object_daemon:    dc.b OBJ_ID_DAEMON      ; obj_id
                                         ; DATA XREF: spawn_daemon   o
                                         ; whip_to_prize_faucet+96   o
-                dc.b 3                  ; health
-                dc.b $20                ; obj_flags
+                dc.b DAEMON_START_HP    ; health
+                dc.b OBJ_FLAGS_RESTORE  ; obj_flags
                 dc.b 0                  ; draw_flags
                 dc.b 0                  ; skipped_1
-                dc.b 0                  ; flip_x
+                dc.b OBJ_FLIP_OFF       ; flip_x
                 dc.l daemon_hover        ; move_script
-                dc.w $4000              ; sprite_attr
+                dc.w SAT_PALETTE_2      ; sprite_attr
                 dc.l anim_daemon         ; anim_address
                 dc.b 7                  ; vram_blocks
-                dc.b 0                  ; flip_y
-                dc.b $80                ; behavior_flags
+                dc.b OBJ_FLIP_OFF       ; flip_y
+                dc.b OBJ_BEHAVIOR_FIRST_PASS_MASK ; behavior_flags
                 dc.b 0                  ; skipped_2
                 dc.l off_0              ; update_proc

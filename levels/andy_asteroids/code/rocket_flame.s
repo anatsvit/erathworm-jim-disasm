@@ -16,7 +16,7 @@ update_jim_rocket_flame_clear_bit_5_in_7_a1_mem:  ; CODE XREF: update_jim_rocket
                 move.w  (jim_tunnel_angle).l,d0
                 lsr.w   #ANDY_ROCKET_ANGLE_SHIFT,d0
                 andi.w  #ANDY_ROCKET_ANGLE_MASK,d0 ; '|'
-                subq.b  #1,(rocket_flame_anim_frame).l
+                subq.b  #ANDY_FLAME_FRAME_DEC,(rocket_flame_anim_frame).l
                 bpl.s   update_jim_rocket_flame_clear_d1
                 move.b  #ANDY_FLAME_FRAME_RESET,(rocket_flame_anim_frame).l
 update_jim_rocket_flame_clear_d1:       ; CODE XREF: update_jim_rocket_flame+40   j

@@ -10,9 +10,9 @@ pete_level_init:                             ; DATA XREF: ROM:0025BDAC   o
 pete_level_init_loop_write_vdp_data:    ; CODE XREF: pete_level_init+4A   j
                 move.w  d0,(VDP_DATA).l
                 move.w  d1,(VDP_DATA).l
-                addq.w  #1,d0
+                addq.w  #PETE_VSCROLL_COLUMN_STEP,d0
                 move.w  (a1)+,d1
-                andi.w  #$FF,d0
+                andi.w  #VSCROLL_WRAP_MASK,d0
                 dbf     d4,pete_level_init_loop_write_vdp_data
                 lea     (object_pete).l,a6
                 lea     (obj_01).l,a5

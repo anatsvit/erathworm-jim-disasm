@@ -119,7 +119,7 @@ ure_the_best_screen_clear_screen_shake_phase:  ; CODE XREF: ure_the_best_screen+
 ure_the_best_screen_loop_write_a1_mem:  ; CODE XREF: ure_the_best_screen+222   j
                 move.w  (a0)+,(a1)+
                 dbf     d0,ure_the_best_screen_loop_write_a1_mem
-                move.b  #1,(jim_ride_obj_id).l
+                move.b  #ENDING_RIDE_ID,(jim_ride_obj_id).l
 ure_the_best_screen_loop:                             ; CODE XREF: ure_the_best_screen:ure_the_best_screen_next_frame   j
                 bsr.w   run_one_frame
                 bsr.w   cycle_ending_palette

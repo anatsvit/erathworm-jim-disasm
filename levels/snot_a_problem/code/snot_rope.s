@@ -12,7 +12,7 @@ update_snot_rope:                             ; DATA XREF: ROM:object_snot_rope 
                 tst.b   OBJ_FLIP_Y_OFFSET(a1)
                 bne.s   delete_snot_rope
                 move.l  #anim_snot_rope_after_defeat,OBJ_ANIM_PTR_OFFSET(a1)
-                addq.b  #1,(is_snot_defeated).l
+                addq.b  #SNOT_DEFEAT_PHASE_STEP,(is_snot_defeated).l
 snot_rope_copy_y:                             ; CODE XREF: update_snot_rope+1E   j
                 move.w  OBJ_Y_OFFSET(a2),OBJ_Y_OFFSET(a1)
                 move.w  OBJ_X_OFFSET(a2),OBJ_X_OFFSET(a1)

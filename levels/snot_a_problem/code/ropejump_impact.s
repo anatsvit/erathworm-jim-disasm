@@ -11,7 +11,7 @@ ropejump_hit_from_right_anim:                             ; CODE XREF: ropejump_
                                         ; DATA XREF: ...
                 move.b  (jim_ropejumper_obj_delta_y).l,d7
                 bpl.w   ropejump_hit_from_right_anim_use_anim_jim_bungee_hit_rope_0_reverse
-                bra.w   *+4
+                bra.w   *+M68K_BRANCH_W_BYTES
 ; ---------------------------------------------------------------------------
 ropejump_hit_from_right_anim_use_anim_jim_bungee_hit_rope_6_forward:  ; CODE XREF: ropejump_hit_from_left_anim+A   j
                                         ; ropejump_hit_from_right_anim+A   j

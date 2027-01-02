@@ -4,7 +4,7 @@ unpack_rnc:                             ; CODE XREF: load_level+F8   p
                 lea     -RNC_WORK_BYTES(sp),sp
                 movea.l sp,a2
                 lea     RNC_BLOCK_COUNT_OFFSET(a0),a3
-                moveq   #0,d4
+                moveq   #RNC_BLOCK_COUNTER_INIT,d4
                 move.b  (a3)+,d4
                 subq.w  #RNC_COUNT_TO_DBF_SUB,d4
                 movea.l a1,a4
@@ -24,7 +24,7 @@ unpack_rnc_swap_d4:                     ; CODE XREF: unpack_rnc+158   j
                 bsr.w   make_huftable
                 lea     RNC_LENGTH_TABLE(a2),a0
                 bsr.w   make_huftable
-                moveq   #-1,d0
+                moveq   #RNC_COUNT_READ_MASK,d0
                 moveq   #RNC_COUNT_BITS,d1
                 bsr.w   input_bits
                 move.w  d0,d4
@@ -33,7 +33,7 @@ unpack_rnc_swap_d4:                     ; CODE XREF: unpack_rnc+158   j
 ; ---------------------------------------------------------------------------
 unpack_rnc_address_of_hex80_a2_mem:     ; CODE XREF: unpack_rnc:unpack_rnc_loop_d4   j
                 lea     RNC_DIST_TABLE(a2),a0
-                moveq   #0,d0
+                moveq   #RNC_DISTANCE_INIT,d0
                 bsr.w   input_value
                 move.w  d5,d3
                 addq.w  #RNC_MATCH_DISTANCE_BIAS,d0

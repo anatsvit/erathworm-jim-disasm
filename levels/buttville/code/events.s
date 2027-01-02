@@ -74,7 +74,7 @@ btv_heli_level_events:                             ; CODE XREF: btv_sfb_level_ev
                                         ; DATA XREF: ...
                 tst.b   (pal_flash_active).l
                 beq.w   btv_sfb_level_events_load_jim_x_into_d6
-                addq.b  #1,(pal_flash_delay).l
+                addq.b  #BUTT_FLASH_DELAY_STEP,(pal_flash_delay).l
                 cmpi.b  #BUTT_FLASH_DELAY_LIMIT,(pal_flash_delay).l
                 bcs.w   locret_24F806
                 clr.b   (pal_flash_delay).l
@@ -107,7 +107,7 @@ btv_sfb_level_events_add_d0_a0:         ; CODE XREF: btv_sfb_level_events+15A   
 btv_sfb_level_events_load_jim_x_into_d6:  ; CODE XREF: btv_sfb_level_events+10A   j
                 move.w  (jim_x).l,d6
                 lsr.w   #BUTT_FLASH_X_SHIFT,d6
-                addq.w  #1,d6
+                addq.w  #BUTT_FLASH_CHANCE_BIAS,d6
                 jsr     random_function(pc)
                 cmp.b   d6,d7
                 bcc.s   locret_24F806

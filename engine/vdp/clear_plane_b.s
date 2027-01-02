@@ -3,7 +3,7 @@ clear_plane_b:                             ; CODE XREF: game_main+B4   p
                 lea     (VRAM_PLANE_B_BASE).l,a0
                 move.w  #VDP_PLANE_WORDS,d0
                 move.w  #VDP_PLANE_CLEAR_VALUE,d1
-                bra.w   *+4
+                bra.w   *+M68K_BRANCH_W_BYTES
 ; ---------------------------------------------------------------------------
 clear_plane_b_save_registers:           ; CODE XREF: clear_plane_a+E   j
                                         ; clear_plane_b+E   j

@@ -10,7 +10,7 @@ update_objects_motion:                             ; CODE XREF: game_main+1F0   
 update_objects_motion_test_a1_mem:      ; CODE XREF: update_objects_motion+3AA   j
                 tst.b   (a1)
                 beq.w   update_objects_motion_add_hex56_a1
-                addq.b  #1,(active_objects_count).l
+                addq.b  #ACTIVE_OBJECT_COUNT_STEP,(active_objects_count).l
                 move.w  OBJ_X_OFFSET(a1),(obj_prev_x).l
                 move.w  OBJ_Y_OFFSET(a1),(obj_prev_y).l
                 tst.l   OBJ_FRAME_PTR_OFFSET(a1)

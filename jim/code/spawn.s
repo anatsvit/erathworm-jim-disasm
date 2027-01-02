@@ -5,7 +5,7 @@ spawn_jim_object:                             ; CODE XREF: handle_jim_death_and_
                 lea     (object_jim).l,a6
                 bsr.w   load_sprite_struct ; При отключении нет спрайтов и объектов на уровнях
                 bsr.w   set_jim_default_anim
-                move.b  #0,(jim_walking_direction).l
+                move.b  #WALK_NONE,(jim_walking_direction).l
                 st      (joypad_state).l
                 rts
 ; End of function spawn_jim_object

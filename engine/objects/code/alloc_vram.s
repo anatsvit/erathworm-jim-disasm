@@ -25,129 +25,129 @@ alloc_obj_vram_test_d1:                 ; CODE XREF: alloc_obj_vram+18   j
                 beq.w   alloc_obj_vram_sub_1_a6
                 tst.b   (a6)
                 bne.s   alloc_obj_vram_loop_d0
-                cmpi.b  #1,d1
+                cmpi.b  #VRAM_RUN_02_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   1(a6)
+                tst.b   VRAM_RUN_02_LAST_INDEX(a6)
                 bne.s   alloc_obj_vram_loop_d0
-                cmpi.b  #2,d1
+                cmpi.b  #VRAM_RUN_03_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   2(a6)
+                tst.b   VRAM_RUN_03_LAST_INDEX(a6)
                 bne.s   alloc_obj_vram_loop_d0
-                cmpi.b  #3,d1
+                cmpi.b  #VRAM_RUN_04_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   3(a6)
+                tst.b   VRAM_RUN_04_LAST_INDEX(a6)
                 bne.s   alloc_obj_vram_loop_d0
-                cmpi.b  #4,d1
+                cmpi.b  #VRAM_RUN_05_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   4(a6)
+                tst.b   VRAM_RUN_05_LAST_INDEX(a6)
                 bne.s   alloc_obj_vram_loop_d0
-                cmpi.b  #5,d1
+                cmpi.b  #VRAM_RUN_06_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   5(a6)
+                tst.b   VRAM_RUN_06_LAST_INDEX(a6)
                 bne.s   alloc_obj_vram_loop_d0
-                cmpi.b  #6,d1
+                cmpi.b  #VRAM_RUN_07_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   6(a6)
+                tst.b   VRAM_RUN_07_LAST_INDEX(a6)
                 bne.s   alloc_obj_vram_loop_d0
-                cmpi.b  #7,d1
+                cmpi.b  #VRAM_RUN_08_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   7(a6)
+                tst.b   VRAM_RUN_08_LAST_INDEX(a6)
                 bne.s   alloc_obj_vram_loop_d0
-                cmpi.b  #8,d1
+                cmpi.b  #VRAM_RUN_09_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   8(a6)
+                tst.b   VRAM_RUN_09_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #9,d1
+                cmpi.b  #VRAM_RUN_10_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   9(a6)
+                tst.b   VRAM_RUN_10_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$A,d1
+                cmpi.b  #VRAM_RUN_11_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $A(a6)
+                tst.b   VRAM_RUN_11_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$B,d1
+                cmpi.b  #VRAM_RUN_12_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $B(a6)
+                tst.b   VRAM_RUN_12_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$C,d1
+                cmpi.b  #VRAM_RUN_13_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $C(a6)
+                tst.b   VRAM_RUN_13_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$D,d1
+                cmpi.b  #VRAM_RUN_14_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $D(a6)
+                tst.b   VRAM_RUN_14_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$E,d1
+                cmpi.b  #VRAM_RUN_15_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $E(a6)
+                tst.b   VRAM_RUN_15_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$F,d1
+                cmpi.b  #VRAM_RUN_16_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $F(a6)
+                tst.b   VRAM_RUN_16_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$10,d1
+                cmpi.b  #VRAM_RUN_17_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $10(a6)
+                tst.b   VRAM_RUN_17_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$11,d1
+                cmpi.b  #VRAM_RUN_18_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $11(a6)
+                tst.b   VRAM_RUN_18_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$12,d1
+                cmpi.b  #VRAM_RUN_19_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $12(a6)
+                tst.b   VRAM_RUN_19_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$13,d1
+                cmpi.b  #VRAM_RUN_20_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $13(a6)
+                tst.b   VRAM_RUN_20_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$14,d1
+                cmpi.b  #VRAM_RUN_21_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $14(a6)
+                tst.b   VRAM_RUN_21_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$15,d1
+                cmpi.b  #VRAM_RUN_22_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $15(a6)
+                tst.b   VRAM_RUN_22_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$16,d1
+                cmpi.b  #VRAM_RUN_23_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $16(a6)
+                tst.b   VRAM_RUN_23_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$17,d1
+                cmpi.b  #VRAM_RUN_24_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $17(a6)
+                tst.b   VRAM_RUN_24_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$18,d1
+                cmpi.b  #VRAM_RUN_25_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $18(a6)
+                tst.b   VRAM_RUN_25_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$19,d1
+                cmpi.b  #VRAM_RUN_26_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $19(a6)
+                tst.b   VRAM_RUN_26_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$1A,d1
+                cmpi.b  #VRAM_RUN_27_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $1A(a6)
+                tst.b   VRAM_RUN_27_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$1B,d1
+                cmpi.b  #VRAM_RUN_28_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $1B(a6)
+                tst.b   VRAM_RUN_28_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$1C,d1
+                cmpi.b  #VRAM_RUN_29_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $1C(a6)
+                tst.b   VRAM_RUN_29_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$1D,d1
+                cmpi.b  #VRAM_RUN_30_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $1D(a6)
+                tst.b   VRAM_RUN_30_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
-                cmpi.b  #$1E,d1
+                cmpi.b  #VRAM_RUN_31_LAST_INDEX,d1
                 beq.w   alloc_obj_vram_sub_1_a6
-                tst.b   $1E(a6)
+                tst.b   VRAM_RUN_31_LAST_INDEX(a6)
                 bne.w   alloc_obj_vram_loop_d0
 alloc_obj_vram_sub_1_a6:                ; CODE XREF: alloc_obj_vram+2E   j
                                         ; alloc_obj_vram+3A   j ...
-                subq.l  #1,a6
+                subq.l  #VRAM_ALLOC_ENTRY_BYTES,a6
                 move.l  a6,OBJ_VRAM_ALLOC_PTR_OFFSET(a1)
                 move.l  a6,d0
 alloc_obj_vram_loop_set_a6_mem:         ; CODE XREF: alloc_obj_vram+212   j

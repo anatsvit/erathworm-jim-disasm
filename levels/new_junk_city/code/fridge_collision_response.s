@@ -28,7 +28,7 @@ collision_with_diamond_set_is_wall_up:  ; CODE XREF: collision_with_diamond+324 
                 bra.s   locret_253A84
 ; ---------------------------------------------------------------------------
 collision_with_diamond_sub_1_1_a1_mem:  ; CODE XREF: collision_with_diamond+362   j
-                subq.b  #1,OBJ_HEALTH_OFFSET(a1)
+                subq.b  #FRIDGE_HIT_COUNT_STEP,OBJ_HEALTH_OFFSET(a1)
 locret_253A84:                          ; CODE XREF: collision_with_diamond+302   j
                                         ; collision_with_diamond+35C   j ...
                 rts

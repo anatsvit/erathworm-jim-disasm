@@ -1,5 +1,5 @@
 set_view_shift_on_helicopter_buttville:                             ; DATA XREF: ROM:0025BE2C   o
-                move.w  #$160,d0
+                move.w  #BUTT_HELI_INIT_D0,d0
                 cmpi.b  #DIFF_PRACTICE,(difficulty_level).l
                 beq.s   locret_250180
                 move.w  #BUTT_HELI_ANCHOR_NORMAL_Y,(camera_anchor_y).l

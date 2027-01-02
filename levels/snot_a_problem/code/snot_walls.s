@@ -38,7 +38,7 @@ handle_snot_wall_hit:                             ; CODE XREF: snot_collided_wit
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
                 tst.b   OBJ_HEALTH_OFFSET(a1)
                 beq.w   locret_257CF4
-                subq.b  #1,OBJ_HEALTH_OFFSET(a1)
+                subq.b  #SNOT_WALL_HIT_DAMAGE,OBJ_HEALTH_OFFSET(a1)
                 bne.w   locret_257CF4
                 tst.b   (is_snot_defeated).l
                 bne.s   locret_257CF4

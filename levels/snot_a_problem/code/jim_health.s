@@ -1,7 +1,7 @@
 update_jim_bungee_health:                             ; DATA XREF: ROM:object_jim_bungee_health_bar   o
                 move.w  d0,-(sp)
                 move.b  (jim_health+BUNGEE_HP_FIRST_DIGIT_OFFSET).l,d7
-                andi.b  #$FF,d7
+                andi.b  #BUNGEE_HP_DIGIT_MASK,d7
                 subi.b  #ASCII_DIGIT_0,d7 ; '0'
                 add.b   d7,d7
                 move.b  d7,d0
@@ -9,7 +9,7 @@ update_jim_bungee_health:                             ; DATA XREF: ROM:object_ji
                 add.b   d7,d7
                 add.b   d7,d0
                 move.b  (jim_health+BUNGEE_HP_SECOND_DIGIT_OFFSET).l,d7
-                andi.b  #$FF,d7
+                andi.b  #BUNGEE_HP_DIGIT_MASK,d7
                 subi.b  #ASCII_DIGIT_0,d7 ; '0'
                 add.b   d0,d7
                 cmp.b   (jim_bungee_health_shown).l,d7
@@ -35,7 +35,7 @@ update_jim_bungee_health:                             ; DATA XREF: ROM:object_ji
                 jsr     (shift_d7_word_left_8).l
                 move.w  d7,(jim_y_speed).l
                 move.b  #BUNGEE_ROPE_SNAPPED,(is_jim_bungee_snapped).l
-                move.w  #2,(word_FFFF46).l
+                move.w  #BUNGEE_SNAP_STATE_VALUE,(word_FFFF46).l
                 move.l  #anim_jim_bungee_snapped,(jim_anim_offset).l
                 clr.b   (jim_idle_anim_delay).l
                 tst.b   (sound_fx_enable).l

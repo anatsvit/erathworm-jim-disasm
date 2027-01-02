@@ -88,7 +88,7 @@ gems_start_z80:                             ; CODE XREF: gems_init+8   p
                 move.w  #Z80_RESET_ASSERT,(IO_Z80RES).l
                 moveq   #Z80_RESET_DELAY,d0
 gems_start_z80_loop_sub_1_d0:           ; CODE XREF: gems_start_z80+12   j
-                subq.l  #1,d0
+                subq.l  #Z80_RESET_DELAY_STEP,d0
                 bne.s   gems_start_z80_loop_sub_1_d0
                 move.w  #Z80_BUS_CMD_RELEASE,(IO_Z80BUS).l
                 move.w  #Z80_RESET_RELEASE,(IO_Z80RES).l
@@ -189,7 +189,7 @@ arg_C           =  GEMS_ARG_FOURTH
                 link    a6,#GEMS_LOCAL_BYTES
                 jsr     load_z80_driver(pc)
                 jsr     gems_start_z80(pc)
-                moveq   #$FFFFFFFF,d0
+                moveq   #GEMS_INIT_PREFIX,d0
                 move.l  d0,-(sp)
                 jsr     gems_put_cbyte(pc)
                 moveq   #GEMS_CMD_INIT,d0
@@ -398,7 +398,7 @@ gems_read_mbox:
                 move    sr,-(sp)
                 ori     #M68K_IRQ_MASK,sr
                 jsr     z80_bus_grab(pc) ; Захватить шины z80
-                moveq   #0,d0
+                moveq   #GEMS_MBOX_INDEX_INIT,d0
                 move.b  GEMS_MBOX_INDEX_STACK_OFFSET(sp),d0
                 lea     (Z80_MBOX_BASE).l,a0
                 move.b  (a0,d0.w),d0

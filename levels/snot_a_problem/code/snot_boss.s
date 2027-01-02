@@ -41,7 +41,7 @@ update_snot_boss_compare_d7_with_3:     ; CODE XREF: update_snot_boss+7C   j
                 move.w  d7,(snot_state).l
                 move.l  #anim_snot_to_legs_down,OBJ_ANIM_PTR_OFFSET(a1)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
-                bra.w   *+4
+                bra.w   *+M68K_BRANCH_W_BYTES
 ; ---------------------------------------------------------------------------
 update_snot_boss_call_snot_on_rope:     ; CODE XREF: update_snot_boss+20   j
                                         ; update_snot_boss+38   j ...

@@ -1,6 +1,6 @@
 reset_read_vdp_status:                  ; CODE XREF: Reset+24   j
                 move.w  (a4),d0
-                moveq   #0,d0
+                moveq   #BOOT_CLEAR_VALUE,d0
                 movea.l d0,a6
                 move.l  a6,usp
                 moveq   #VDP_REGISTER_INIT_DBF,d1

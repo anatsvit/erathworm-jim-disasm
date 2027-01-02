@@ -50,7 +50,7 @@ cheat_code_set_a0_to_cheat_input_buf_2:  ; CODE XREF: cheat_code+9E   j
 cheat_code_compare_a1_mem_with_a0_mem:  ; CODE XREF: cheat_code:cheat_code_loop_d1   j
                 cmpm.b  (a0)+,(a1)+
                 beq.s   cheat_code_loop_d1
-                move.b  #1,d2
+                move.b  #CHEAT_INPUT_MISMATCH,d2
 cheat_code_loop_d1:                     ; CODE XREF: cheat_code+90   j
                 dbf     d1,cheat_code_compare_a1_mem_with_a0_mem
                 tst.b   d2

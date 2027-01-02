@@ -123,7 +123,7 @@ snot_spring_to_target_y:                             ; CODE XREF: snot_on_rope+5
                 bpl.s   snot_spring_to_target_y_add_1_d7
                 neg.w   d7
 snot_spring_to_target_y_add_1_d7:       ; CODE XREF: snot_spring_to_target_y+E   j
-                addq.w  #1,d7
+                addq.w  #SNOT_SPRING_MAGNITUDE_BONUS,d7
 snot_spring_to_target_y_shift_left_4_d7:  ; CODE XREF: snot_spring_to_target_y+C   j
                 lsl.w   #SNOT_SPRING_SHIFT_STEP,d7
                 lsl.w   #SNOT_SPRING_SHIFT_STEP,d7

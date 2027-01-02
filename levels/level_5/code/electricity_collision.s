@@ -44,7 +44,7 @@ locret_253088:                          ; CODE XREF: collision_with_electrical_c
 ; ---------------------------------------------------------------------------
 collision_with_electrical_charge_set_is_jim_jumping:  ; CODE XREF: collision_with_electrical_charge+6   j
                 st      (is_jim_jumping).l
-                move.w  #1,(jim_y_speed).l
+                move.w  #CHAIN_DROP_SPEED_Y,(jim_y_speed).l
                 jsr     apply_electric_shock_to_jim(pc)
                 move.b  #JIM_STATE_CHAIN_DROP,(jim_state).l
                 move.l  #anim_jim_electric_shock_body,(jim_anim_offset).l

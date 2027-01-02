@@ -120,4 +120,4 @@ run_title_and_options_menu_set_skip_title_music_restart:  ; CODE XREF: run_title
                 bne.s   run_title_and_options_menu_call_fill_palettes_black
                 jsr     (fade_palettes_to_black).l
                 tst.b   (skip_requested).l
-                bne.w   *+4
+                bne.w   *+M68K_BRANCH_W_BYTES

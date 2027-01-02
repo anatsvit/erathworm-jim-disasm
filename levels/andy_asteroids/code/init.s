@@ -52,8 +52,8 @@ andy_level_init_loop_write_a1_mem:      ; CODE XREF: andy_level_init+A2   j
 andy_level_init_loop_write_a1_mem_2:    ; CODE XREF: andy_level_init+B8   j
                 move.w  (a0)+,(a1)+
                 dbf     d0,andy_level_init_loop_write_a1_mem_2
-                move.l  #$5D30,(dword_FFA6AC).l
-                move.l  #$6018,(dword_FFA6B0).l
+                move.l  #andy_tilt_vscr_p00,(dword_FFA6AC).l
+                move.l  #andy_tilt_hscr_p00,(dword_FFA6B0).l
                 rts
 ; End of function andy_level_init
 

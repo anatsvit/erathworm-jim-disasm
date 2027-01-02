@@ -1,5 +1,5 @@
 collision_with_fire_trigger:                             ; DATA XREF: ROM:00003798   o
-                st      $50(a1)
+                st      FIRE_TRIGGER_FLAG_OFFSET(a1)
                 rts
 ; End of function collision_with_fire_trigger
 

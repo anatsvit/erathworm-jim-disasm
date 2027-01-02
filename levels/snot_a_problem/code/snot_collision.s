@@ -5,7 +5,7 @@ collision_with_snot:                             ; DATA XREF: ROM:000037A8   o
                 bne.w   locret_257850
                 tst.b   (is_snot_defeated).l
                 bne.w   locret_257850
-                move.w  #0,d0
+                move.w  #SNOT_BUMP_DAMAGE_ALLOWED,d0
                 tst.w   (snot_bump_cooldown).l
                 beq.s   collision_with_snot_set_snot_bump_cooldown_to_8
                 subq.w  #TIMER_COUNTDOWN_STEP,(snot_bump_cooldown).l
@@ -45,7 +45,7 @@ collision_with_snot_load_snot_state_into_d7:  ; CODE XREF: jim_bungee_select_sno
                 move.w  #SNOT_STATE_RAGE,(snot_state).l
                 move.l  #anim_snot_rage,OBJ_ANIM_PTR_OFFSET(a1)
                 clr.b   OBJ_ANIM_DELAY_OFFSET(a1)
-                subq.w  #1,d0
+                subq.w  #SNOT_RAGE_DAMAGE_GUARD_SUB,d0
 collision_with_snot_load_2_a1_mem_into_d7:  ; CODE XREF: collision_with_snot+8C   j
                 move.w  OBJ_X_OFFSET(a1),d7
                 cmp.w   (jim_obj_x).l,d7

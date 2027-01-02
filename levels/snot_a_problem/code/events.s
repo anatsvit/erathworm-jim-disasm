@@ -26,7 +26,7 @@ snt_level_events_test_snot_level_intro_delay:  ; CODE XREF: snt_level_events+44 
                                         ; snt_level_events+50   j
                 tst.b   (snot_level_intro_delay).l
                 beq.s   snt_level_events_load_frame_counter_into_d7
-                addq.b  #1,(snot_level_intro_delay).l
+                addq.b  #SNOT_INTRO_DELAY_STEP,(snot_level_intro_delay).l
                 andi.b  #SNOT_INTRO_DELAY_MASK,(snot_level_intro_delay).l
                 move.b  (snot_level_intro_delay).l,d7
                 cmpi.b  #SNOT_INTRO_START_TICK,d7

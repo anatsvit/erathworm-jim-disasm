@@ -1,10 +1,10 @@
 ints_level_scroll:                             ; DATA XREF: ROM:0025BF38   o
                 move.b  (frame_counter).l,d0
                 andi.w  #FRAME_MOD_2_MASK,d0
-                move.w  #0,d7
-                cmpi.b  #0,d0
+                move.w  #INTS_EVEN_FRAME_D7,d7
+                cmpi.b  #INTS_EVEN_FRAME_PHASE,d0
                 beq.s   ints_level_scroll_set_vdp_ctrl_to_hex70020003
-                move.w  #$80,d7
+                move.w  #INTS_ODD_FRAME_D7,d7
 ints_level_scroll_set_vdp_ctrl_to_hex70020003:  ; CODE XREF: ints_level_scroll+12   j
                 move.l  #VDP_HSCROLL_B,(VDP_CTRL).l
                 move.w  d0,(VDP_DATA).l

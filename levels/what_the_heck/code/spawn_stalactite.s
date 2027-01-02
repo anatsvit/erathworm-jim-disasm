@@ -59,7 +59,7 @@ spawn_stalactite_clear_d7_2:            ; CODE XREF: spawn_stalactite+56   j
                 move.b  (stalactite_spawn_step_x).l,d7
                 add.w   d7,(stalactite_spawn_x).l
                 move.w  (stalactite_spawn_x).l,OBJ_X_OFFSET(a5)
-                bra.w   *+4
+                bra.w   *+M68K_BRANCH_W_BYTES
 ; ---------------------------------------------------------------------------
 spawn_stalactite_write_4_a5_mem:        ; CODE XREF: spawn_stalactite+BA   j
                                         ; spawn_stalactite+FE   j
@@ -67,7 +67,7 @@ spawn_stalactite_write_4_a5_mem:        ; CODE XREF: spawn_stalactite+BA   j
                 addi.w  #STALACTITE_SPAWN_OFFSET_Y,OBJ_Y_OFFSET(a5)
                 move.w  (stalactite_spawn_vel_y).l,OBJ_SPEED_Y_OFFSET(a5)
                 addi.w  #STALACTITE_SPEED_Y_STEP,(stalactite_spawn_vel_y).l
-                addq.b  #1,(stalactite_spawn_index).l
+                addq.b  #STALACTITE_INDEX_STEP,(stalactite_spawn_index).l
                 move.b  #STALACTITE_RAIN_DELAY,(stalactite_rain_cooldown).l
 locret_258FE0:                          ; CODE XREF: spawn_stalactite+6   j
                 rts

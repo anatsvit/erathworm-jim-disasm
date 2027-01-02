@@ -15,7 +15,7 @@ reset_detect_region:                    ; CODE XREF: Reset:reset_skip_init_data 
 reset_loop_compare_d0_with_a0_mem:      ; CODE XREF: Reset+132   j
                 cmp.b   (a0),d0
                 beq.w   j_game_main
-                addq.l  #1,a0
+                addq.l  #REGION_COUNTRY_CHAR_BYTES,a0
                 dbf     d1,reset_loop_compare_d0_with_a0_mem
                 lea     (VDP_DATA).l,a4
                 lea     (VDP_CTRL).l,a5
@@ -80,14 +80,14 @@ reset_load_a2_mem_into_d4:              ; CODE XREF: Reset+1EA   j
                 beq.s   reset_address_of_region_codes
                 lea     region_error_ampersand(pc),a0
                 move.b  (a0)+,d0
-                addq.w  #1,d1
+                addq.w  #TEXT_ROW_STEP,d1
                 bsr.w   write_region_error_text
 reset_address_of_region_codes:          ; CODE XREF: Reset+1C2   j
                                         ; Reset+1CA   j
                 lea     region_codes(pc),a0
                 adda.l  (a2)+,a0
                 move.b  (a0)+,d0
-                addq.w  #1,d1
+                addq.w  #TEXT_ROW_STEP,d1
                 bsr.w   write_region_error_text
                 bra.s   reset_add_1_a1
 ; ---------------------------------------------------------------------------
@@ -103,7 +103,7 @@ reset_add_1_a1:                         ; CODE XREF: Reset+1B6   j
 reset_address_of_region_error_systems:  ; CODE XREF: Reset+1AC   j
                 lea     region_error_systems(pc),a0
                 move.b  (a0)+,d0
-                addq.w  #1,d1
+                addq.w  #TEXT_ROW_STEP,d1
                 bsr.w   write_region_error_text
 reset_halt:                             ; CODE XREF: Reset+11E   j
                                         ; Reset+1FE   j

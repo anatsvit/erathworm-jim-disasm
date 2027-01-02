@@ -48,7 +48,7 @@ jim_platform_collision:                             ; CODE XREF: game_main+1E4  
                 move.w  a0,d3
                 cmp.w   (map_size_x2).l,d3
                 bcc.w   jim_platform_collision_clear_jim_slope_under
-                move.b  #0,d1
+                move.b  #PLATFORM_PROBE_FIRST_ROW,d1
                 move.w  (a0),d3
                 lsr.w   #MAP_COLLISION_INDEX_SHIFT,d3
                 bsr.w   nullsub_1
@@ -65,7 +65,7 @@ jim_platform_collision:                             ; CODE XREF: game_main+1E4  
                 move.w  a0,d3
                 cmp.w   (map_size_x2).l,d3
                 bcc.w   jim_platform_collision_clear_jim_slope_under
-                move.b  #1,d1
+                move.b  #PLATFORM_PROBE_SECOND_ROW,d1
                 move.w  (a0),d3
                 lsr.w   #MAP_COLLISION_INDEX_SHIFT,d3
                 bsr.w   nullsub_1
@@ -82,7 +82,7 @@ jim_platform_collision:                             ; CODE XREF: game_main+1E4  
                 move.w  a0,d3
                 cmp.w   (map_size_x2).l,d3
                 bcc.w   jim_platform_collision_clear_jim_slope_under
-                move.b  #2,d1
+                move.b  #PLATFORM_PROBE_THIRD_ROW,d1
                 move.w  (a0),d3
                 lsr.w   #MAP_COLLISION_INDEX_SHIFT,d3
                 bsr.w   nullsub_1
